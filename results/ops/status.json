@@ -62,22 +62,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "01:09:25",
-    "end": "2026-11-27T20:17:23",
-    "exit": "0:0",
-    "jobid": "1508669",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "01:11:29",
-    "end": "2026-11-27T20:23:36",
-    "exit": "0:0",
-    "jobid": "1508670",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:04:08",
     "end": "2026-11-27T20:50:18",
     "exit": "0:0",
@@ -432,7 +416,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "15:34",
+    "elapsed": "1:06:04",
     "jobid": "1508754",
     "name": "levelb-anchor",
     "nodes": "1",
@@ -4047,5 +4031,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-28T19:49:18"
+ "updated": "2026-11-28T20:39:48"
 }

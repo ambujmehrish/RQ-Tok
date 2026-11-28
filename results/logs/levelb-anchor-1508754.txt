@@ -17,3 +17,40 @@ vision_denoising_type:  mar
   step 400/39720 flow 1.3062 0.59 it/s
   step 450/39720 flow 1.2599 0.59 it/s
   step 500/39720 flow 1.2304 0.59 it/s
+  step 550/39720 flow 1.1464 0.59 it/s
+  step 600/39720 flow 1.1133 0.59 it/s
+  step 650/39720 flow 1.0771 0.59 it/s
+  step 700/39720 flow 1.0622 0.59 it/s
+  step 750/39720 flow 1.0140 0.60 it/s
+  step 800/39720 flow 1.0318 0.60 it/s
+  step 850/39720 flow 1.0001 0.60 it/s
+  step 900/39720 flow 0.9994 0.60 it/s
+  step 950/39720 flow 0.9795 0.60 it/s
+  step 1000/39720 flow 0.9666 0.60 it/s
+  step 1050/39720 flow 0.9512 0.60 it/s
+  step 1100/39720 flow 0.9639 0.60 it/s
+  step 1150/39720 flow 0.9770 0.60 it/s
+  step 1200/39720 flow 0.9595 0.60 it/s
+  step 1250/39720 flow 0.9377 0.60 it/s
+  step 1300/39720 flow 0.9318 0.61 it/s
+  step 1350/39720 flow 0.9237 0.61 it/s
+  step 1400/39720 flow 0.9316 0.61 it/s
+  step 1450/39720 flow 0.9128 0.61 it/s
+  step 1500/39720 flow 0.9287 0.61 it/s
+  step 1550/39720 flow 0.9326 0.61 it/s
+  step 1600/39720 flow 0.8920 0.61 it/s
+  step 1650/39720 flow 0.8963 0.61 it/s
+  step 1700/39720 flow 0.8906 0.61 it/s
+  step 1750/39720 flow 0.8895 0.61 it/s
+  step 1800/39720 flow 0.9218 0.61 it/s
+  step 1850/39720 flow 2.0712 0.61 it/s
+  step 1900/39720 flow 1.8179 0.61 it/s
+  step 1950/39720 flow 1.6946 0.61 it/s
+  step 2000/39720 flow 1.5963 0.61 it/s
+  step 2050/39720 flow 1.5773 0.61 it/s
+  step 2100/39720 flow 1.5138 0.61 it/s
+  step 2150/39720 flow 1.5015 0.61 it/s
+  step 2200/39720 flow 1.4307 0.61 it/s
+  step 2250/39720 flow 1.4012 0.61 it/s
+  step 2300/39720 flow 1.3966 0.62 it/s
+  step 2350/39720 flow 1.3263 0.62 it/s
