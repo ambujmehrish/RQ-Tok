@@ -161,3 +161,5 @@
           155000    4.16979    3.00025    2.60280    1.16954  (-0.07%)
           158880    4.16940    3.00035    2.60284    1.16905  (-0.01%)
 
+=== Anchored bridge: deviation head on the frozen Bifrost-1 branch  (/home/ambuj.mehrish/work/levelb/anchor_dev)
+  not started

@@ -48,7 +48,10 @@
   }
  },
  "cluster": {
-  "counts": {},
+  "counts": {
+   "PENDING": 1,
+   "RUNNING": 1
+  },
   "ended_24h": [
    {
     "elapsed": "01:09:53",
@@ -104,14 +107,6 @@
     "exit": "0:0",
     "jobid": "1508674",
     "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:14:13",
-    "end": "2026-11-27T19:12:07",
-    "exit": "0:0",
-    "jobid": "1508675",
-    "name": "adm-score",
     "state": "COMPLETED"
    },
    {
@@ -417,7 +412,28 @@
     "state": "drained"
    }
   ],
-  "squeue": []
+  "squeue": [
+   {
+    "elapsed": "0:00",
+    "jobid": "1508755",
+    "name": "levelb-anchor",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1508754",
+    "name": "levelb-anchor",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-11-28T19:33:44",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   }
+  ]
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -640,7 +656,9 @@
   "2026-11-28-test-score-mix_b025-seed0-adm",
   "2026-11-28-test-score-mix_b025-seed0-val",
   "2026-11-28-test-score-mix_b050-seed0-adm",
-  "2026-11-28-test-score-mix_b050-seed0-val"
+  "2026-11-28-test-score-mix_b050-seed0-val",
+  "2026-11-28-train-anchor-flow-p1",
+  "2026-11-28-train-anchor-flow-p2"
  ],
  "requests": {
   "2026-11-18-watch-flux1024": {
@@ -3957,7 +3975,33 @@
    "submitted": "2026-11-28T08:56:18",
    "waiting_for": null,
    "waiting_for_nodes": null
+  },
+  "2026-11-28-train-anchor-flow-p1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1508754",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-11-28T19:33:44",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-11-28-train-anchor-flow-p2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1508755",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-11-28T19:33:44",
+   "waiting_for": null,
+   "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-28T19:08:25"
+ "updated": "2026-11-28T19:33:44"
 }
