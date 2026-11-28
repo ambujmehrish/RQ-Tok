@@ -61,14 +61,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "01:11:42",
-    "end": "2026-11-27T18:57:54",
-    "exit": "0:0",
-    "jobid": "1508667",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:09:53",
     "end": "2026-11-27T19:46:10",
     "exit": "0:0",
@@ -429,7 +421,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "58:21",
+    "elapsed": "1:23:40",
     "jobid": "1508729",
     "name": "adm-score",
     "nodes": "1",
@@ -3980,5 +3972,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-28T18:37:56"
+ "updated": "2026-11-28T19:03:15"
 }
