@@ -87,3 +87,4 @@ vision_denoising_type:  mar
   step 3900/39720 flow 1.0018 0.63 it/s
   step 3950/39720 flow 0.9901 0.63 it/s
 slurmstepd-vhpc14: error: *** JOB 1508754 ON vhpc14 CANCELLED AT 2026-11-28T21:20:15 ***
+[anchor] stopped at step 3992/39720; resubmit to continue
