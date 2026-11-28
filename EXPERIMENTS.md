@@ -1201,3 +1201,29 @@ One seed each; no claim. Reading:
   and no arm of ours is clearly beyond the frontier that noise + guidance on Bifrost-1 traces.
 - The nearest thing to "better on FID and sFID at about the same IS" is the simple baseline:
   FID −13%, sFID −17%, IS −3.6% against Bifrost-1 seed 0.
+
+## Anchored bridge (decided 2026-11-28): the trained method
+
+User's decisions: the no-training variants are too thin for a method paper and get no more
+time; the method must need a single MLLM run per step. Design fixed here before any result.
+
+- **Frozen:** the MLLM and the trained Bifrost-1 branch, including its linear head.
+- **Anchor:** `μ = vision_head(h)`, Bifrost-1's own prediction for a masked patch.
+- **Trained:** one head (`levelb/anchor_model.py`): flow matching on the normalised deviation
+  `ρ = (z − μ) / s`, conditioned on `h + P(μ)`; `s` = RMS of `z − μ` on train images, measured
+  once. AdaLN MLP, width 2048, 6 blocks; EMA 0.9999; 4 epochs; lr 5e-4, 2,000 warmup steps.
+- **Sampling:** token = `μ + β·s·ρ̂`, one conditional MLLM pass per step, no negative
+  branch, no second model (`sample.py --arm anchor`). β = 0 is Bifrost-1's decoding exactly
+  (tested); β is chosen on validation.
+- **Not in the core any more:** the adaptive RVQ codes. Measured reasons: they keep less class
+  information than the residual they leave (linear probe 0.660 vs 0.732), and the deviation
+  has ~70 effective dimensions (90% of variance needs 374), beyond what 2–4 codes carry.
+  Claims C1–C5 above were written for the code-based design and no longer describe the method.
+
+**Bar, fixed in advance (test set, Bifrost-1 protocol):** at equal IS the anchored bridge
+must have a lower FID than the noise line traced by Bifrost-1 + Gaussian noise (± guidance):
+seed 0, FID 14.70 at IS 260.5 and 11.37 at IS 206.9 (Bifrost-1 itself: 16.99 at 270.2). If the
+learned deviation does not beat plain noise, the method has no contribution over it.
+
+Cost against the released Bifrost-1 decoding: half the MLLM passes per step (upstream runs
+an empty-prompt pass whose result its weight-1 guidance discards).

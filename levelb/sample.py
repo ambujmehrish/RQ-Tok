@@ -258,6 +258,75 @@ def mar_decode_adarq(
     return tokens, revealed, depths
 
 
+@torch.no_grad()
+def mar_decode_anchor(
+    model,
+    head,
+    conv,
+    prompts: list[str],
+    beta: float = 1.0,
+    np_seed: int | None = None,
+    flow_steps: int = 32,
+    generator=None,
+) -> tuple[torch.Tensor, list[int]]:
+    """Anchored bridge (``levelb.anchor_model``): the MAR loop with ONE conditional MLLM pass
+    per step (no negative half, no second model). The revealed token is
+    ``mu + beta * s * rho_hat``: Bifrost-1's own prediction plus the head's sampled deviation.
+    ``beta = 0`` is Bifrost-1's decoding. Returns tokens and the reveal count per step."""
+    add_upstream_to_path()
+    from bifrost.models.mar.utils import sample_orders
+
+    n_tok = bb.NUM_TOKENS
+    bsz = len(prompts)
+    dev = next(model.parameters()).device
+    text, attn, pos_ids, img_pos = _prompt_inputs(model, conv, [], prompts, dev)
+    if np_seed is not None:
+        np.random.seed(np_seed)
+    mask = torch.ones(bsz, n_tok, device=dev)
+    tokens = model.mask_token.repeat(bsz, n_tok, 1)
+    orders = sample_orders(bsz, n_tok).to(dev)
+    revealed = []
+    for step in range(n_tok):
+        cur = tokens.clone()
+        out = model.vision_language_model(
+            inputs_embeds=torch.cat((text, tokens + model.learnable_pos_emb), dim=1),
+            use_cache=None,
+            attention_mask=attn,
+            past_key_values=None,
+            return_dict=True,
+            position_ids=pos_ids,
+            image_position_mask=img_pos,
+            t_emb=None,
+        )
+        hid = out["hidden_states"][:, -n_tok:]
+        ratio = np.cos(math.pi / 2.0 * (step + 1) / n_tok)
+        mask_len = torch.tensor([np.floor(n_tok * ratio)], device=dev)
+        mask_len = torch.maximum(
+            torch.tensor([1.0], device=dev), torch.minimum(mask.sum(-1, keepdim=True) - 1, mask_len)
+        )
+        mask_next = _mask_by_order(mask_len[0].item(), orders, bsz, n_tok, dev)
+        to_pred = mask.bool() if step >= n_tok - 1 else torch.logical_xor(mask.bool(), mask_next)
+        revealed.append(int(to_pred[0].sum()))
+        mask = mask_next.float()
+        where = to_pred.nonzero(as_tuple=True)
+        h = hid[where]
+        lat = head.sample(h, model.vision_head(h), beta, flow_steps, generator)
+        cur[where] = lat.to(cur.dtype)
+        tokens = cur
+    return tokens, revealed
+
+
+def load_anchor(vlm: str, width: int, branch_ckpt: str, head_ckpt: str, device):
+    """The frozen Bifrost-1 branch and the trained deviation head (EMA weights)."""
+    from .anchor_model import DeviationHead
+
+    model = load_bifrost_branch(vlm, width, branch_ckpt, device)
+    cfg = json.loads((pathlib.Path(head_ckpt).parent / "config.json").read_text())
+    head = DeviationHead(width, cfg["res_rms"], int(cfg["flow_width"]), int(cfg["flow_depth"]))
+    head.load_state_dict(torch.load(head_ckpt, map_location="cpu"))
+    return model, head.to(device).eval()
+
+
 def load_adarq(
     vlm: str,
     width: int,
@@ -344,7 +413,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument(
         "--arm",
-        choices=["bifrost", "adarq", "flux"],
+        choices=["bifrost", "adarq", "flux", "anchor"],
         required=True,
         help="flux: the backbone alone (paper Table 1, row 1): class prompt -> "
         "FLUX.1-dev, no MLLM, no ControlNet; a training-free protocol anchor",
@@ -410,6 +479,13 @@ def main() -> None:
         help="adarq: Bifrost-1 final_trainable.pt; tokens become mu + beta * (sample - mu)",
     )
     ap.add_argument("--anchor-beta", type=float, default=1.0)
+    ap.add_argument("--dev-head", default=None, help="anchor: final_dev_head.pt")
+    ap.add_argument(
+        "--dev-beta",
+        type=float,
+        default=1.0,
+        help="anchor: scale of the sampled deviation (0 = Bifrost-1's decoding)",
+    )
     ap.add_argument(
         "--neg-prompt",
         choices=["empty", "random-class"],
@@ -462,7 +538,7 @@ def main() -> None:
         print(f"{part} exists; nothing to do")
         return
 
-    heads = model = conv = anchor_model = None
+    heads = model = conv = anchor_model = dev_head = None
     if args.anchor_branch and args.arm != "adarq":
         raise SystemExit("--anchor-branch is for --arm adarq")
     if args.arm != "flux" and not (args.branch and args.controlnet):
@@ -488,6 +564,10 @@ def main() -> None:
             anchor_model = (
                 anchor_model.to(torch.bfloat16) if dev.type == "cuda" else anchor_model.float()
             )
+    elif args.arm == "anchor":
+        if not args.dev_head:
+            raise SystemExit("--arm anchor needs --dev-head")
+        model, dev_head = load_anchor(args.vlm, width, args.branch, args.dev_head, dev)
     else:
         model = load_bifrost_branch(args.vlm, width, args.branch, dev)
     if model is not None:
@@ -530,7 +610,18 @@ def main() -> None:
         if args.neg_prompt == "random-class":
             neg_rng = np.random.default_rng(4 * bseed + 5)  # its own stream
             neg_fn = lambda lab=lab, r=neg_rng: random_other_classes(names, lab, r)  # noqa: E731
-        if heads is None:
+        if dev_head is not None:
+            tokens, revealed = mar_decode_anchor(
+                model,
+                dev_head,
+                conv,
+                names_b,
+                beta=args.dev_beta,
+                np_seed=bseed,
+                flow_steps=args.flow_steps,
+                generator=torch.Generator(device=dev).manual_seed(4 * bseed + 3),
+            )
+        elif heads is None:
             tokens, revealed = mar_decode(
                 model,
                 conv,

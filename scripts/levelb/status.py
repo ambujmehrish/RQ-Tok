@@ -21,7 +21,9 @@ RUNS = [("ControlNet", "controlnet", ["heldout_flow_loss"]),
         ("AdaRQ-Flow branch, validation-tuned budget", "branch_adarq_tuned",
          ["heldout_loss", "heldout_code_ce", "heldout_flow"]),
         ("AdaRQ-Flow branch, soft code targets", "branch_adarq_soft",
-         ["heldout_loss", "heldout_code_ce", "heldout_code_ce_hard", "heldout_flow"])]
+         ["heldout_loss", "heldout_code_ce", "heldout_code_ce_hard", "heldout_flow"]),
+        ("Anchored bridge: deviation head on the frozen Bifrost-1 branch", "anchor_dev",
+         ["heldout_loss", "heldout_zero_predictor"])]
 JOB_HOURS = 23.8          # usable hours of a 24 h job (load + checkpoint at the end)
 
 

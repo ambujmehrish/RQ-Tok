@@ -28,7 +28,9 @@ cd "$REPO"
 mkdir -p logs
 die() { echo "FAILED: $*" >&2; exit 1; }
 
-ARM="${ARM:?set ARM=bifrost, adarq or flux}"
+ARM="${ARM:?set ARM=bifrost, adarq, flux or anchor}"
+# anchor: the anchored bridge reads the frozen Bifrost-1 branch
+[ "$ARM" = "anchor" ] && RUN="${RUN:-branch_bifrost}"
 # RES (default 256, the protocol) and BATCH: only the evaluation search changes RES
 SEED="${SEED:?set SEED (0, 1, 2)}"
 SHARD="${SHARD:-0}"; NSHARDS="${NSHARDS:-1}"
@@ -61,6 +63,14 @@ if [ "$ARM" = "adarq" ]; then
   HEADS="$LEVELB_ROOT/$RUN/final_heads.pt"
   [ -f "$HEADS" ] || die "$HEADS missing: AdaRQ-Flow Stage 1 has not finished"
   EXTRA=(--heads "$HEADS" --tok "$LEVELB_ROOT/adarq_tok")
+fi
+if [ "$ARM" = "anchor" ]; then
+  # anchored bridge: the frozen Bifrost-1 branch + the trained deviation head (DEV_RUN)
+  BRANCH="$LEVELB_ROOT/branch_bifrost/final_trainable.pt"
+  DEV_HEAD="$LEVELB_ROOT/${DEV_RUN:-anchor_dev}/final_dev_head.pt"
+  [ -f "$BRANCH" ] || die "$BRANCH missing: the Bifrost-1 branch has not finished"
+  [ -f "$DEV_HEAD" ] || die "$DEV_HEAD missing: the deviation head has not finished"
+  EXTRA=(--dev-head "$DEV_HEAD" --dev-beta "${DEV_BETA:?set DEV_BETA for ARM=anchor}")
 fi
 if [ "$ARM" != "flux" ]; then EXTRA+=(--branch "$BRANCH" --controlnet "$CN"); fi
 # validation pilots (EXPERIMENTS.md, code-sampling sweep): N, BALANCED and the AdaRQ code
