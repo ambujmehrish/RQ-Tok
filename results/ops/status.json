@@ -436,7 +436,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:31",
+    "elapsed": "22:49",
     "jobid": "1508729",
     "name": "adm-score",
     "nodes": "1",
@@ -446,7 +446,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "48:37",
+    "elapsed": "1:08:55",
     "jobid": "1508727",
     "name": "adm-score",
     "nodes": "1",
@@ -3997,5 +3997,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-28T17:42:06"
+ "updated": "2026-11-28T18:02:24"
 }
