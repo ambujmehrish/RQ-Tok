@@ -1,0 +1,14 @@
+{
+ "id": "2026-11-28-train-anchor-flow-p2",
+ "what": "TRAIN anchored bridge, flow-only deviation head: resume if part 1 hit the 24 h limit (exits at once if it finished)",
+ "script": "scripts/levelb/train_anchor.sbatch",
+ "env": {
+  "EPOCHS": "4"
+ },
+ "after": [
+  "2026-11-28-train-anchor-flow-p1"
+ ],
+ "after_mode": "afterany",
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

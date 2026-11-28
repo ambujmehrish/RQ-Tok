@@ -1,0 +1,10 @@
+{
+ "id": "2026-11-28-train-anchor-flow-p1",
+ "what": "TRAIN anchored bridge, flow-only deviation head on the frozen Bifrost-1 branch (4 epochs, head-only), part 1",
+ "script": "scripts/levelb/train_anchor.sbatch",
+ "env": {
+  "EPOCHS": "4"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
