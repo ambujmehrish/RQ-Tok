@@ -1,0 +1,8 @@
+{
+ "id": "2026-11-28-cancel-anchor-flow",
+ "what": "cancel the flow-only anchored training: its per-token velocity head breaks rules the literature treats as required, and the design is set aside",
+ "requests": [
+  "2026-11-28-train-anchor-flow-p1",
+  "2026-11-28-train-anchor-flow-p2"
+ ]
+}
