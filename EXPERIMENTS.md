@@ -1255,3 +1255,43 @@ only; (3) anchor + adaptive codes + flow. Bar as above: lower FID than the noise
 equal IS. Claims C1 (hybrid beats continuous-only: rung 3 vs 2) and C3 (adaptive beats fixed
 rate at equal mean budget) are re-tested in this form; if rung 3 does not beat rung 2, the
 codes do not earn their place and the paper says so.
+
+## New direction (2026-11-28): a rate-limited bridge with sampled anchors
+
+The user rejected the anchored variants (flow-only and code-based) as incremental; their
+training runs were cancelled before producing anything. Three literature searches (bridge
+architectures; plan-then-detail models; few-pass decoding and information theory) gave the
+reading below. Chosen direction, with the user's OK: treat the bridge as a channel with a
+set noise level and train the renderer for it (Unified Latents 2602.17270; noise-augmented
+decoders, RAE 2510.11690), and place the transmitted information in a few sampled anchor
+tokens, regressing the rest (information-curve schedules, 2511.04647).
+
+What the literature says about the results so far:
+- Our flow heads broke rules treated as required for representation-space latents: clean-
+  target prediction (2609.28473), a dimension-dependent schedule shift and width ≥ token
+  dimension (RAE: FID 23.1 → 4.8 from the shift); they were also per-patch.
+- The ControlNet only ever saw clean latents, so added variation is partly read as signal
+  (HART 2410.10812: decoder not trained on mixed inputs, FID 21.98 vs 5.30).
+- BLIP3-o (2505.09568) already reports that MSE on these features is near-deterministic.
+- MLLM passes are a weak efficiency claim: Bifrost-1 holds at 8 steps (0.66 s) and FLUX
+  takes ~15 s. A plan of a few modes cannot span a deviation with participation ratio ~70.
+
+### Checks queued 2026-11-28 (no training; validation, 2,000 real held-out images)
+
+Requests `2026-11-28-chk-*`, gated on an H200 node; each render is scored against the
+held-out reference and by class accuracy. Read IS and class accuracy; FID is comparable
+between oracle rows only. References: true latent 0.762 / IS 179; Bifrost-1 generated
+0.888 / 281; Bifrost-1 + isotropic noise 0.33 / 0.66 / 1.31: 0.882 / 255, 0.826 / 200,
+0.667 / 121 (1.31 = the deviation's own RMS).
+
+- **Anchors** (`oracle_render --mode anchors`): m real tokens at low-discrepancy (Halton)
+  positions, every other token regressed by the frozen Bifrost-1 branch in ONE conditional
+  pass; m = 0, 2, 4, 8, 16, and m = 8 with 3 passes. Question: how few sampled tokens make a
+  one-pass regression of the rest sharp and image-specific? m = 0 is Bifrost-1 at one step
+  (FID 60 in its paper). Dead if m ≤ 8 stays near the m = 0 level.
+- **Structure against noise** (`--mode dev`): the decoded Bifrost-1 output of the image's
+  class plus (a) 0.5 × the image's real deviation, (b) the real deviation's top 32 principal
+  directions, (c) Gaussian noise with the real per-patch mean and covariance at scale 1 and
+  0.5. Question: at equal energy, is real or covariance-shaped variation better than the
+  isotropic noise line? (The true-latent row already says full real deviation, 0.762 / 179,
+  beats isotropic noise of the same RMS, 0.667 / 121.)

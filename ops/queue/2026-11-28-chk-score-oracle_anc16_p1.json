@@ -1,0 +1,15 @@
+{
+ "id": "2026-11-28-chk-score-oracle_anc16_p1",
+ "what": "VALIDATION oracle_anc16_p1: FID/sFID/IS/P/R vs held-out reference (2,000)",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/oracle_anc16_p1_seed100",
+  "REF": "heldout",
+  "NSAMPLES": "2000"
+ },
+ "after": [
+  "2026-11-28-chk-render-oracle_anc16_p1"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

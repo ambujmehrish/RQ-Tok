@@ -1,0 +1,13 @@
+{
+ "id": "2026-11-28-chk-classacc-oracle_anc08_p1",
+ "what": "VALIDATION oracle_anc08_p1: requested-class top-1/top-5 (ResNet-50)",
+ "script": "scripts/levelb/class_accuracy.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/oracle_anc08_p1_seed100/samples_2000.npz"
+ },
+ "after": [
+  "2026-11-28-chk-score-oracle_anc08_p1"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

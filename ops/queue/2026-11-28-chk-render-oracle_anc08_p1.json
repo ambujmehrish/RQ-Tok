@@ -1,0 +1,15 @@
+{
+ "id": "2026-11-28-chk-render-oracle_anc08_p1",
+ "what": "VALIDATION check (2,000 real held-out images, no training): 8 real anchor tokens, the rest regressed by Bifrost-1 in 1 pass",
+ "script": "scripts/levelb/oracle_render.sbatch",
+ "env": {
+  "MODE": "anchors",
+  "ANCHORS": "8",
+  "PASSES": "1",
+  "N": "2000",
+  "SEED": "100",
+  "TAG": "oracle_anc08_p1"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

@@ -1,0 +1,15 @@
+{
+ "id": "2026-11-28-chk-render-oracle_dev_pca32",
+ "what": "VALIDATION check (2,000 real held-out images, no training): decoded Bifrost-1 output + the real deviation's top 32 directions",
+ "script": "scripts/levelb/oracle_render.sbatch",
+ "env": {
+  "MODE": "dev",
+  "DEV_KIND": "pca",
+  "DEV_RANK": "32",
+  "N": "2000",
+  "SEED": "100",
+  "TAG": "oracle_dev_pca32"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

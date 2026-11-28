@@ -6,6 +6,9 @@
 #
 #   sbatch --qos=gpulongjobs --export=ALL,MODE=latent scripts/levelb/oracle_render.sbatch
 #   MODE: latent | adaptive | depth1 .. depth4      N (default 2000), SEED (default 100)
+#   MODE=anchors ANCHORS=<m> [PASSES=<p>]: m real tokens, the rest regressed by Bifrost-1
+#   MODE=dev DEV_KIND=real|pca|cov|iso [DEV_RANK=<k>] [DEV_BETA=<b>]: decoded Bifrost-1
+#     output + a shaped deviation.   TAG names the output folder (default oracle_$MODE).
 # =====================================================================================
 #SBATCH --job-name=oracle-render
 #SBATCH --nodes=1
@@ -30,9 +33,23 @@ LEVELB_ROOT="${LEVELB_ROOT:-$HOME/work/levelb}"
 BIFROST_ROOT="${BIFROST_ROOT:-$HOME/work/bifrost1}"
 CN="${CN:-$LEVELB_ROOT/controlnet/final_controlnet.pt}"
 TOK="${TOK:-$LEVELB_ROOT/adarq_tok}"
-OUT="${OUT:-$LEVELB_ROOT/samples/oracle_${MODE}_seed${SEED}}"
+OUT="${OUT:-$LEVELB_ROOT/samples/${TAG:-oracle_${MODE}}_seed${SEED}}"
+BRANCH="${BRANCH:-$LEVELB_ROOT/branch_bifrost/final_trainable.pt}"
 [ -f "$CN" ] || die "$CN missing: Stage 2 has not finished"
-[ -f "$TOK/tokenizer.pt" ] && [ -f "$TOK/codes_train.npy" ] || die "$TOK incomplete: Stage 0 has not finished"
+EXTRA=()
+case "$MODE" in
+  anchors)
+    [ -f "$BRANCH" ] || die "$BRANCH missing: the Bifrost-1 branch has not finished"
+    EXTRA=(--branch "$BRANCH" --anchors "${ANCHORS:?set ANCHORS for MODE=anchors}" --passes "${PASSES:-1}") ;;
+  dev)
+    [ -f "$BRANCH" ] || die "$BRANCH missing: the Bifrost-1 branch has not finished"
+    EXTRA=(--branch "$BRANCH" --dev-kind "${DEV_KIND:?set DEV_KIND for MODE=dev}"
+           --dev-rank "${DEV_RANK:-32}" --dev-beta "${DEV_BETA:-1.0}") ;;
+  latent) ;;
+  *)
+    [ -f "$TOK/tokenizer.pt" ] && [ -f "$TOK/codes_train.npy" ] || die "$TOK incomplete: Stage 0 has not finished"
+    EXTRA=(--tok "$TOK") ;;
+esac
 
 # shellcheck disable=SC1091
 source "$BIFROST_ROOT/bifrost1_env.sh"
@@ -46,7 +63,7 @@ gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 ||
 [[ "$gpu" == *H200* ]] || die "expected an H200, got '${gpu:-no GPU}'"
 export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
 
-python -m levelb.oracle_render --mode "$MODE" --tok "$TOK" --controlnet "$CN" \
+python -m levelb.oracle_render --mode "$MODE" "${EXTRA[@]+"${EXTRA[@]}"}" --controlnet "$CN" \
     --data "$LEVELB_ROOT/imagenet256" --n "$N" --seed "$SEED" --out "$OUT" \
     --batch "${BATCH:-16}"
 echo "=== oracle render $MODE done: $OUT ==="

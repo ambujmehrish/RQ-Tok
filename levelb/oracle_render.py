@@ -27,12 +27,15 @@ import pathlib
 import numpy as np
 import torch
 
+from . import bifrost_build as bb
 from .adarq_tokenizer import make_quantizer
 from .class_accuracy import heldout_rows
 from .flux_text import from_bits
 from .precompute import read_latents
-from .sample import load_pipeline
-from .upstream import require_official_flux
+from .sample import _prompt_inputs, load_bifrost_branch, load_pipeline, mar_decode_anchor
+from .upstream import require_official_flux, require_official_model
+
+MODEL_MODES = ("anchors", "dev")  # modes that run the frozen Bifrost-1 branch
 
 
 def load_quantizers(tok_dir: str | pathlib.Path):
@@ -72,9 +75,105 @@ def bridge_latents(z: torch.Tensor, qa, qf, mode: str):
     return zhat.reshape(b, n, d), torch.full((b, n), k, device=z.device), None
 
 
+def halton_order(side: int = 8) -> list[int]:
+    """The grid's positions in a low-discrepancy order (Halton, bases 2 and 3): every prefix
+    is spread over the image."""
+
+    def radical(i: int, base: int) -> float:
+        f, r = 1.0, 0.0
+        while i:
+            f /= base
+            r += f * (i % base)
+            i //= base
+        return r
+
+    out: list[int] = []
+    for i in range(1, 200 * side * side):
+        pos = int(radical(i, 2) * side) * side + int(radical(i, 3) * side)
+        if pos not in out:
+            out.append(pos)
+        if len(out) == side * side:
+            return out
+    raise RuntimeError("Halton sequence did not cover the grid")
+
+
+class _MeanHead:
+    """Stands in for a deviation head: the anchored sampler then returns the regression
+    output itself, i.e. Bifrost-1's decoding with one conditional pass per step."""
+
+    def sample(self, h, mu, *args, **kwargs):
+        return mu.float(), None
+
+
+@torch.no_grad()
+def regress_from_anchors(model, conv, prompts, z, order, m: int, passes: int = 1):
+    """Anchor test: the first ``m`` positions of ``order`` hold the REAL latents; the frozen
+    Bifrost-1 branch regresses all other positions in ``passes`` conditional passes (equal
+    shares of the remaining positions, taken in ``order``). Returns [B, N, d] fp32."""
+    n_tok, dev = z.shape[1], z.device
+    text, attn, pos_ids, img_pos = _prompt_inputs(model, conv, [], prompts, dev)
+    tokens = model.mask_token.repeat(len(prompts), n_tok, 1).clone()
+    known, rest = order[:m], order[m:]
+    tokens[:, known] = z[:, known].to(tokens.dtype)
+    bounds = np.linspace(0, len(rest), passes + 1).round().astype(int)
+    for p in range(passes):
+        out = model.vision_language_model(
+            inputs_embeds=torch.cat((text, tokens + model.learnable_pos_emb), dim=1),
+            use_cache=None,
+            attention_mask=attn,
+            past_key_values=None,
+            return_dict=True,
+            position_ids=pos_ids,
+            image_position_mask=img_pos,
+            t_emb=None,
+        )
+        pred = model.vision_head(out["hidden_states"][:, -n_tok:])
+        idx = rest[bounds[p] : bounds[p + 1]]
+        tokens[:, idx] = pred[:, idx].to(tokens.dtype)
+    return tokens.float()
+
+
+@torch.no_grad()
+def shape_deviation(r: torch.Tensor, kind: str, rank: int, generator=None) -> torch.Tensor:
+    """r [n, N, d]: real deviations of latents from the decoded regression output. Returns a
+    deviation of the same shape:
+      real  r itself
+      pca   r projected on the top ``rank`` principal directions of its patches
+      cov   Gaussian noise with the patches' empirical mean and covariance (independent
+            across patches; the images' own deviations are not used)
+      iso   Gaussian noise with the patches' mean and the same total variance, isotropic."""
+    if kind == "real":
+        return r
+    n, tok, d = r.shape
+    flat = r.reshape(-1, d).double()
+    mean = flat.mean(0)
+    c = flat - mean
+    if kind == "iso":
+        eps = torch.randn(c.shape, device=r.device, generator=generator, dtype=torch.float64)
+        return (mean + eps * c.pow(2).mean().sqrt()).reshape(n, tok, d).float()
+    evals, evecs = torch.linalg.eigh(c.T @ c / len(c))  # ascending
+    if kind == "pca":
+        if not 1 <= rank <= d:
+            raise ValueError(f"rank must be 1..{d}")
+        v = evecs[:, -rank:]
+        return (mean + (c @ v) @ v.T).reshape(n, tok, d).float()
+    if kind == "cov":
+        eps = torch.randn(c.shape, device=r.device, generator=generator, dtype=torch.float64)
+        return (mean + (eps * evals.clamp_min(0).sqrt()) @ evecs.T).reshape(n, tok, d).float()
+    raise ValueError(f"unknown deviation kind {kind!r}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--mode", required=True, help="latent, adaptive, or depthK")
+    ap.add_argument("--mode", required=True, help="latent, adaptive, depthK, anchors or dev")
+    ap.add_argument("--branch", default=None, help="anchors/dev: Bifrost-1 final_trainable.pt")
+    ap.add_argument("--vlm", default="Qwen/Qwen2.5-VL-3B-Instruct")
+    ap.add_argument("--processor", default="Qwen/Qwen2.5-VL-3B-Instruct")
+    ap.add_argument("--anchors", type=int, default=0, help="anchors: real tokens revealed")
+    ap.add_argument("--passes", type=int, default=1, help="anchors: passes for the rest")
+    ap.add_argument("--dev-kind", default="real", help="dev: real, pca, cov or iso")
+    ap.add_argument("--dev-rank", type=int, default=32, help="dev pca: directions kept")
+    ap.add_argument("--dev-beta", type=float, default=1.0, help="dev: scale of the deviation")
     ap.add_argument("--tok", default=None, help="Stage-0 dir (all modes but latent)")
     ap.add_argument("--controlnet", required=True, help="final_controlnet.pt of Stage 2")
     ap.add_argument("--data", required=True, help="imagenet256 dir")
@@ -92,8 +191,14 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     require_official_flux(args.flux)
-    if args.mode != "latent" and not args.tok:
+    codes_mode = args.mode not in ("latent", *MODEL_MODES)
+    if codes_mode and not args.tok:
         raise SystemExit(f"--mode {args.mode} needs --tok")
+    if args.mode in MODEL_MODES:
+        if not args.branch:
+            raise SystemExit(f"--mode {args.mode} needs --branch")
+        require_official_model(args.vlm)
+        require_official_model(args.processor)
 
     dev = torch.device(args.device)
     dtype = torch.bfloat16 if dev.type == "cuda" else torch.float32
@@ -113,13 +218,37 @@ def main() -> None:
         print(f"{part} exists; nothing to do")
         return
 
-    qa = qf = stored = None
-    if args.mode != "latent":
+    qa = qf = stored = model = conv = bridges = None
+    names = None
+    if args.mode in MODEL_MODES:
+        names = json.loads((root / "class_names.json").read_text())
+        model = load_bifrost_branch(args.vlm, width, args.branch, dev)
+        model = model.to(torch.bfloat16) if dev.type == "cuda" else model.float()
+        conv = bb.make_conversation(args.processor)
+    if codes_mode:
         qa, qf = (q.to(dev) for q in load_quantizers(args.tok))
         if width != qa.cfg.clip_dim:
             raise SystemExit(f"tokenizer width {qa.cfg.clip_dim} != latent width {width}")
         stored = np.load(pathlib.Path(args.tok) / "codes_train.npy", mmap_mode="r")
     pipe = load_pipeline(args.flux, args.controlnet, width, dev, dtype)
+
+    order = halton_order(int(round(bb.NUM_TOKENS**0.5)))
+    if args.mode == "dev":
+        # decoded regression output of every image's class, then the shaped deviation
+        mus, zs = [], []
+        for s in range(lo, hi, args.batch):
+            e = min(s + args.batch, hi)
+            prompts = [names[int(c)] for c in labels[s:e]]
+            mu = mar_decode_anchor(
+                model, _MeanHead(), conv, prompts, beta=0.0, np_seed=args.seed * 1_000_003 + s
+            )[0]
+            mus.append(mu.float())
+            zs.append(read_latents(lat[rows[s:e]]).float().to(dev))
+        mu_all, z_all = torch.cat(mus), torch.cat(zs)
+        g_dev = torch.Generator(device=dev).manual_seed(args.seed + 17)
+        shaped = shape_deviation(z_all - mu_all, args.dev_kind, args.dev_rank, g_dev)
+        bridges = (mu_all + args.dev_beta * shaped).cpu()
+        del mus, zs, mu_all, z_all, shaped
 
     imgs = np.zeros((hi - lo, args.res, args.res, 3), dtype=np.uint8)
     err_sq = z_sq = rel_sum = 0.0
@@ -129,7 +258,14 @@ def main() -> None:
         e = min(s + args.batch, hi)
         idx = torch.from_numpy(labels[s:e])
         z = read_latents(lat[rows[s:e]]).float().to(dev)
-        bridge, depth, codes = bridge_latents(z, qa, qf, args.mode)
+        if args.mode == "anchors":
+            prompts = [names[int(c)] for c in labels[s:e]]
+            bridge = regress_from_anchors(model, conv, prompts, z, order, args.anchors, args.passes)
+            depth = codes = None
+        elif args.mode == "dev":
+            bridge, depth, codes = bridges[s - lo : e - lo].to(dev), None, None
+        else:
+            bridge, depth, codes = bridge_latents(z, qa, qf, args.mode)
         diff = (z - bridge).norm(dim=-1)
         err_sq += float(diff.pow(2).sum())
         z_sq += float(z.pow(2).sum())
