@@ -494,7 +494,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:38",
+    "elapsed": "22:56",
     "jobid": "1508724",
     "name": "adm-score",
     "nodes": "1",
@@ -504,7 +504,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "6:01:21",
+    "elapsed": "6:21:39",
     "jobid": "1508723",
     "name": "levelb-sample",
     "nodes": "1",
@@ -4055,5 +4055,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-28T15:40:13"
+ "updated": "2026-11-28T16:00:30"
 }
