@@ -1,0 +1,8 @@
+{
+ "id": "2026-11-28-cancel-anchor-codes",
+ "what": "cancel the code-based anchored training at the user's request: the method is to be changed before any code-based variant is trained",
+ "requests": [
+  "2026-11-28-train-anchor-codes-p1",
+  "2026-11-28-train-anchor-codes-p2"
+ ]
+}
