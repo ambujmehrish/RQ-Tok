@@ -45,11 +45,19 @@
     "1508545"
    ],
    "skipped": {}
+  },
+  "2026-11-28-cancel-anchor-codes": {
+   "at": "2026-11-28T19:44:07",
+   "jobs": [
+    "1508756",
+    "1508757"
+   ],
+   "skipped": {}
   }
  },
  "cluster": {
   "counts": {
-   "PENDING": 3,
+   "PENDING": 1,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -324,6 +332,14 @@
     "jobid": "1508732",
     "name": "class-acc",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:05:12",
+    "end": "2026-11-28T19:44:07",
+    "exit": "0:0",
+    "jobid": "1508756",
+    "name": "levelb-anchor",
+    "state": "CANCELLED"
    }
   ],
   "gpu_nodes": [
@@ -415,26 +431,6 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1508757",
-    "name": "levelb-anchor",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508756",
-    "name": "levelb-anchor",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1508755",
     "name": "levelb-anchor",
     "nodes": "1",
@@ -444,7 +440,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "5:11",
+    "elapsed": "10:23",
     "jobid": "1508754",
     "name": "levelb-anchor",
     "nodes": "1",
@@ -3999,13 +3995,15 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-train-anchor-codes-p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-28T19:44:07",
+   "finished": "2026-11-28T19:44:07",
    "invalid": null,
    "jobid": "1508756",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "CANCELLED"
+   ],
    "submit_error": null,
    "submitted": "2026-11-28T19:38:55",
    "waiting_for": null,
@@ -4018,7 +4016,9 @@
    "jobid": "1508757",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-11-28T19:38:55",
    "waiting_for": null,
@@ -4055,5 +4055,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-28T19:38:55"
+ "updated": "2026-11-28T19:44:07"
 }

@@ -9,3 +9,7 @@ vision_denoising_type:  mar
 [anchor] head 147,398,656 trainable | res_rms 1.3553 | 39720 steps
   step 50/39720 flow 1.9804 0.57 it/s
   step 100/39720 flow 1.8596 0.59 it/s
+  step 150/39720 flow 1.7949 0.59 it/s
+  step 200/39720 flow 1.6506 0.59 it/s
+  step 250/39720 flow 1.5684 0.59 it/s
+  step 300/39720 flow 1.5075 0.59 it/s
