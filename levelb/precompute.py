@@ -33,7 +33,7 @@ from PIL import Image
 from . import imagenet as inet
 from .upstream import add_upstream_to_path, require_official_model
 
-TOKENS = (inet.QWEN_RES // 28) ** 2     # 14-px patches, 2x2 merge: 224 px -> 8x8 = 64
+TOKENS = (inet.QWEN_RES // 28) ** 2  # 14-px patches, 2x2 merge: 224 px -> 8x8 = 64
 
 
 def _decode_crop(blob: bytes) -> np.ndarray:
@@ -70,8 +70,12 @@ def main() -> None:
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--workers", type=int, default=int(os.environ.get("SLURM_CPUS_PER_TASK", 4)))
     ap.add_argument("--device", default="cuda")
-    ap.add_argument("--expect-total", type=int, default=inet.NUM_TRAIN,
-                    help="total train rows the shards must contain")
+    ap.add_argument(
+        "--expect-total",
+        type=int,
+        default=inet.NUM_TRAIN,
+        help="total train rows the shards must contain",
+    )
     args = ap.parse_args()
     require_official_model(args.vlm)
 
@@ -124,24 +128,35 @@ def main() -> None:
                     raise SystemExit(f"unexpected Qwen grid {grid[0].tolist()} (need 1x16x16)")
                 z = visual(px["pixel_values"].to(dev, torch.bfloat16), grid_thw=grid.to(dev))
                 z = z.reshape(e - s, TOKENS, width).to(torch.bfloat16).cpu()
-                lats[s:e] = z.view(torch.int16).numpy().view(np.uint16)   # exact bf16 bits
+                lats[s:e] = z.view(torch.int16).numpy().view(np.uint16)  # exact bf16 bits
             crops.flush()
             lats.flush()
             labels.flush()
             marker.write_text(json.dumps({"shard": os.path.basename(f), "start": a, "end": b}))
             done = len(list((out / "done").glob("*.json")))
             rate = (time.time() - t0) / max(1, k + 1)
-            print(f"  shard {k + 1}/{len(files)} rows {a}-{b} | {done} shards done | "
-                  f"{rate:.0f} s/shard", flush=True)
+            print(
+                f"  shard {k + 1}/{len(files)} rows {a}-{b} | {done} shards done | "
+                f"{rate:.0f} s/shard",
+                flush=True,
+            )
 
     if len(list((out / "done").glob("*.json"))) != len(files):
         raise SystemExit("not every shard is done")
-    (out / "meta.json").write_text(json.dumps({
-        "rows": total, "vlm": args.vlm, "latent_width": width, "latent_tokens": TOKENS,
-        "latent_dtype": "bfloat16 stored as uint16 bits",
-        "crop": "resize short side 256 (bilinear) + centre crop 256",
-        "qwen_view": "same crop resized to 224 (bicubic) -> Qwen image processor",
-    }, indent=2))
+    (out / "meta.json").write_text(
+        json.dumps(
+            {
+                "rows": total,
+                "vlm": args.vlm,
+                "latent_width": width,
+                "latent_tokens": TOKENS,
+                "latent_dtype": "bfloat16 stored as uint16 bits",
+                "crop": "resize short side 256 (bilinear) + centre crop 256",
+                "qwen_view": "same crop resized to 224 (bicubic) -> Qwen image processor",
+            },
+            indent=2,
+        )
+    )
     print(f"done: {total} images -> {out}")
 
 

@@ -26,8 +26,11 @@ def read_rows(npz: pathlib.Path, idx: np.ndarray) -> tuple[np.ndarray, np.ndarra
     """Rows ``idx`` of arr_0 (and labels) without loading the whole 2 GB array."""
     with zipfile.ZipFile(npz) as z, z.open("arr_0.npy") as f:
         ver = np.lib.format.read_magic(f)
-        rd = (np.lib.format.read_array_header_1_0 if ver == (1, 0)
-              else np.lib.format.read_array_header_2_0)
+        rd = (
+            np.lib.format.read_array_header_1_0
+            if ver == (1, 0)
+            else np.lib.format.read_array_header_2_0
+        )
         shape, fortran, dtype = rd(f)
         if fortran or dtype != np.uint8:
             raise SystemExit(f"{npz}: expected C-order uint8 images")
@@ -96,7 +99,8 @@ def main() -> None:
     out.with_suffix(".txt").write_text(
         "\n".join(f"column {j}: class {int(c)} {names[int(c)]}" for j, c in enumerate(classes))
         + f"\nrows: real (held-out train image of the class), {', '.join(args.arms)}"
-        + f" (seed {args.seed}, first {args.n} samples)\n")
+        + f" (seed {args.seed}, first {args.n} samples)\n"
+    )
     print(f"wrote {out} ({w}x{h})")
 
 

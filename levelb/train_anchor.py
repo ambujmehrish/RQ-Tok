@@ -28,7 +28,7 @@ import torch
 
 from . import bifrost_build as bb
 from .adarq_model import branch_hidden
-from .anchor_model import DeviationHead
+from .anchor_model import AnchoredAdaRQ, DeviationHead
 from .sample import load_bifrost_branch
 from .train_branch import (
     _STOP,
@@ -86,7 +86,7 @@ def evaluate(model, head, conv, data, n: int, batch: int, device) -> dict:
     with isolated_rng(device):
         torch.manual_seed(1234)
         rng = np.random.default_rng(1234)
-        tot = {"loss": 0.0, "zero_predictor": 0.0, "rho_ms": 0.0}
+        tot: dict[str, float] = {}
         cnt = 0
         for s in range(0, n, batch):
             part = data.heldout[s : min(s + batch, n)]
@@ -94,8 +94,8 @@ def evaluate(model, head, conv, data, n: int, batch: int, device) -> dict:
             mask = bb.sample_mar_mask(len(part), bb.NUM_TOKENS, rng)
             h, mu, z = anchors(model, conv, prompts, lat, mask, device, batch)
             out = head.loss(h, mu, z)
-            for k in tot:
-                tot[k] += float(out[k]) * len(part)
+            for k, v in out.items():
+                tot[k] = tot.get(k, 0.0) + float(v) * len(part)
             cnt += len(part)
     return {f"heldout_{k}": v / cnt for k, v in tot.items()}
 
@@ -105,6 +105,12 @@ def main() -> None:
     ap.add_argument("--data", required=True)
     ap.add_argument("--branch", required=True, help="Bifrost-1 final_trainable.pt (frozen)")
     ap.add_argument("--out", required=True)
+    ap.add_argument(
+        "--tok",
+        default=None,
+        help="levelb.anchor_tokenizer output dir: train anchored AdaRQ-Flow (adaptive codes "
+        "for the deviation + flow); without it, the flow-only deviation head",
+    )
     ap.add_argument("--vlm", default="Qwen/Qwen2.5-VL-3B-Instruct")
     ap.add_argument("--processor", default="Qwen/Qwen2.5-VL-3B-Instruct")
     ap.add_argument("--batch", type=int, default=128)
@@ -148,13 +154,30 @@ def main() -> None:
 
     ckpt = out / "ckpt.pt"
     st = torch.load(ckpt, map_location="cpu", weights_only=False) if ckpt.exists() else None
-    if st is not None:
+    tok = None
+    if args.tok:
+        tok = torch.load(pathlib.Path(args.tok) / "tokenizer.pt", map_location="cpu")
+        if tok["width"] != data.width:
+            raise SystemExit(f"tokenizer width {tok['width']} != latent width {data.width}")
+        res_rms = tok["res_rms"]  # of what the codes leave: the flow target's normaliser
+    elif st is not None:
         res_rms = st["res_rms"]
     else:
         n_rms = min(args.rms_images, len(data.train))
         res_rms = residual_rms(model, conv, data, n_rms, args.micro_batch, device)
     torch.manual_seed(args.seed)  # the head's initial weights
-    head = DeviationHead(data.width, res_rms, args.flow_width, args.flow_depth).to(device)
+    if tok is not None:
+        head = AnchoredAdaRQ(
+            data.width,
+            tok["books"],
+            tok["scale"],
+            tok["tau"],
+            res_rms,
+            args.flow_width,
+            args.flow_depth,
+        ).to(device)
+    else:
+        head = DeviationHead(data.width, res_rms, args.flow_width, args.flow_depth).to(device)
     ema = copy.deepcopy(head).requires_grad_(False)
     opt = torch.optim.AdamW(head.parameters(), lr=args.lr, betas=(0.9, 0.999), weight_decay=0.0)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: lr_lambda(s, args.warmup, total))
@@ -189,7 +212,7 @@ def main() -> None:
         )
         tmp.replace(ckpt)
 
-    n_head = sum(p.numel() for p in head.parameters())
+    n_head = sum(p.numel() for p in head.parameters() if p.requires_grad)
     (out / "config.json").write_text(
         json.dumps(
             {
@@ -197,6 +220,11 @@ def main() -> None:
                 "steps_total": total,
                 "steps_per_epoch": steps_per_epoch,
                 "res_rms": res_rms,
+                "variant": "codes+flow" if tok is not None else "flow",
+                "codebook_size": None if tok is None else tok["codebook_size"],
+                "max_depth": None if tok is None else tok["max_depth"],
+                "tau": None if tok is None else tok["tau"],
+                "scale": None if tok is None else tok["scale"],
                 "head_parameters": n_head,
                 "frozen_parameters": sum(p.numel() for p in model.parameters()),
             },
@@ -237,15 +265,14 @@ def main() -> None:
             rec = {
                 "step": step,
                 "epoch": epoch,
-                "loss": float(res["loss"]),
-                "zero_predictor": float(res["zero_predictor"]),
+                **{k: float(v) for k, v in res.items()},
                 "grad_norm": float(gnorm),
                 "lr": sched.get_last_lr()[0],
                 "steps_per_s": rate,
             }
             log.write(json.dumps(rec) + "\n")
             log.flush()
-            print(f"  step {step}/{total} flow {rec['loss']:.4f} {rate:.2f} it/s", flush=True)
+            print(f"  step {step}/{total} loss {rec['loss']:.4f} {rate:.2f} it/s", flush=True)
         if step % args.eval_every == 0 or step == total:
             val = evaluate(model, ema, conv, data, args.eval_n, args.micro_batch, device)
             log.write(json.dumps({"step": step, **val}) + "\n")

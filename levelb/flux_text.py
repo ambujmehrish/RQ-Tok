@@ -34,13 +34,15 @@ def from_bits(a: np.ndarray) -> torch.Tensor:
 def encode(flux_id: str, prompts: list[str], device: str = "cuda", batch: int = 32):
     from diffusers import FluxPipeline
 
-    pipe = FluxPipeline.from_pretrained(flux_id, transformer=None, vae=None,
-                                        torch_dtype=torch.bfloat16).to(device)
+    pipe = FluxPipeline.from_pretrained(
+        flux_id, transformer=None, vae=None, torch_dtype=torch.bfloat16
+    ).to(device)
     t5, pooled = [], []
     for s in range(0, len(prompts), batch):
-        part = prompts[s:s + batch]
-        pe, pp, _ = pipe.encode_prompt(prompt=part, prompt_2=part, device=torch.device(device),
-                                       max_sequence_length=MAX_SEQ)
+        part = prompts[s : s + batch]
+        pe, pp, _ = pipe.encode_prompt(
+            prompt=part, prompt_2=part, device=torch.device(device), max_sequence_length=MAX_SEQ
+        )
         t5.append(pe.cpu())
         pooled.append(pp.cpu())
     return torch.cat(t5), torch.cat(pooled)
@@ -59,9 +61,18 @@ def main() -> None:
         raise SystemExit(f"unexpected shapes {tuple(t5.shape)} / {tuple(pooled.shape)}")
     np.save(root / "flux_t5.npy", bf16_bits(t5))
     np.save(root / "flux_pooled.npy", bf16_bits(pooled))
-    (root / "flux_text_meta.json").write_text(json.dumps(
-        {"flux": args.flux, "max_sequence_length": MAX_SEQ, "prompts": len(names),
-         "t5_shape": list(t5.shape), "pooled_shape": list(pooled.shape)}, indent=2))
+    (root / "flux_text_meta.json").write_text(
+        json.dumps(
+            {
+                "flux": args.flux,
+                "max_sequence_length": MAX_SEQ,
+                "prompts": len(names),
+                "t5_shape": list(t5.shape),
+                "pooled_shape": list(pooled.shape),
+            },
+            indent=2,
+        )
+    )
     print(f"encoded {len(names)} class prompts: T5 {tuple(t5.shape)}, pooled {tuple(pooled.shape)}")
 
 

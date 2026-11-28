@@ -1227,3 +1227,31 @@ learned deviation does not beat plain noise, the method has no contribution over
 
 Cost against the released Bifrost-1 decoding: half the MLLM passes per step (upstream runs
 an empty-prompt pass whose result its weight-1 guidance discards).
+
+### Anchored AdaRQ-Flow (decided 2026-11-28): the original idea, applied to the deviation
+
+The user's objection: dropping the discrete codes abandons the idea the project started
+with. What the results rule out is quantizing the raw latent for reconstruction error; codes
+for the deviation from the anchor were never tested. Design fixed here before any result.
+
+- **Token** = `μ + β·(codes + residual)`: the frozen Bifrost-1 anchor, adaptive residual
+  codes for the deviation `δ = z − μ`, and a flow head for what the codes leave
+  (`levelb/anchor_codes.py`, `levelb/anchor_tokenizer.py`, `AnchoredAdaRQ` in
+  `levelb/anchor_model.py`). One model, one conditional MLLM pass per step; β = 0 is
+  Bifrost-1's decoding exactly (tested).
+- **Stage 0 on deviations:** δ is produced by the frozen branch under its training masks
+  (it depends on the visible context). Per-depth EMA codebooks, K = 1024, D = 4, reserved
+  zero codeword, 10,000 steps × 64 images: the rate of the original pre-registration.
+- **Adaptive depth, absolute rule:** a patch stops at the first level (≥ 1) after which
+  `‖δ − ẑ_k‖ / (s·√d) < τ`, s = RMS of δ on train; τ set on held-out images for mean depth
+  2.0. Patches the anchor predicts well stop early; unpredictable ones get more codes.
+- **Heads:** the code head and flow head of the original design (`AdaRQHeads`) on δ,
+  conditioned on `h + P(μ)`; codes are computed online each step. Flow width 2048, 6 blocks,
+  EMA 0.9999, 4 epochs: identical to the flow-only head, which is this method's
+  continuous-only ablation.
+
+**Three rungs, same test protocol:** (1) Bifrost-1 + noise (no training); (2) anchor + flow
+only; (3) anchor + adaptive codes + flow. Bar as above: lower FID than the noise line at
+equal IS. Claims C1 (hybrid beats continuous-only: rung 3 vs 2) and C3 (adaptive beats fixed
+rate at equal mean budget) are re-tested in this form; if rung 3 does not beat rung 2, the
+codes do not earn their place and the paper says so.

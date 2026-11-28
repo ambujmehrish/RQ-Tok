@@ -5,6 +5,7 @@
 #
 #   sbatch --qos=gpulongjobs --export=ALL scripts/levelb/train_anchor.sbatch
 #   EPOCHS (default 4), OUT (default $LEVELB_ROOT/anchor_dev). Resubmit to resume.
+#   CODES=1: the code-based variant (OUT default $LEVELB_ROOT/anchor_codes, TOK anchor_tok).
 # =====================================================================================
 #SBATCH --job-name=levelb-anchor
 #SBATCH --nodes=1
@@ -27,6 +28,7 @@ die() { echo "FAILED: $*" >&2; exit 1; }
 LEVELB_ROOT="${LEVELB_ROOT:-$HOME/work/levelb}"
 BIFROST_ROOT="${BIFROST_ROOT:-$HOME/work/bifrost1}"
 DATA="$LEVELB_ROOT/imagenet256"
+if [ "${CODES:-0}" = 1 ]; then OUT="${OUT:-$LEVELB_ROOT/anchor_codes}"; fi
 OUT="${OUT:-$LEVELB_ROOT/anchor_dev}"
 BRANCH="${BRANCH:-$LEVELB_ROOT/branch_bifrost/final_trainable.pt}"
 [ -f "$DATA/meta.json" ] || die "run scripts/levelb/precompute.sbatch first"
@@ -53,8 +55,19 @@ if [ -f "$OUT/RUNNING_JOB" ]; then
 fi
 echo "${SLURM_JOB_ID:-local}" > "$OUT/RUNNING_JOB"
 
+# CODES=1: anchored AdaRQ-Flow (adaptive residual codes for the deviation + flow); its
+# deviation tokenizer is fitted first if missing. Default: the flow-only deviation head.
+TOKARG=()
+if [ "${CODES:-0}" = 1 ]; then
+  TOK="${TOK:-$LEVELB_ROOT/anchor_tok}"
+  if [ ! -f "$TOK/tokenizer.pt" ]; then
+    echo "### Stage 0: fitting the deviation tokenizer"
+    python -m levelb.anchor_tokenizer --data "$DATA" --branch "$BRANCH" --out "$TOK"
+  fi
+  TOKARG=(--tok "$TOK")
+fi
 python -m levelb.train_anchor --data "$DATA" --branch "$BRANCH" --out "$OUT" \
-    --epochs "${EPOCHS:-4}" --micro-batch "${MICRO:-64}" &
+    --epochs "${EPOCHS:-4}" --micro-batch "${MICRO:-64}" "${TOKARG[@]+"${TOKARG[@]}"}" &
 PID=$!
 # SLURM signals the batch shell (B:USR1); forward it so Python checkpoints and exits.
 trap 'echo "### USR1: asking trainer to checkpoint"; kill -USR1 "$PID"' USR1

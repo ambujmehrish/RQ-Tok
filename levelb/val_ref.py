@@ -44,9 +44,13 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=int(os.environ.get("SLURM_CPUS_PER_TASK", 4)))
     ap.add_argument("--expect", type=int, default=inet.NUM_VAL)
-    ap.add_argument("--mode", choices=["crop", "squash"], default="crop",
-                    help="crop: the training crop (secondary test reference); squash: "
-                         "evaluation-search variant")
+    ap.add_argument(
+        "--mode",
+        choices=["crop", "squash"],
+        default="crop",
+        help="crop: the training crop (secondary test reference); squash: "
+        "evaluation-search variant",
+    )
     args = ap.parse_args()
     import pyarrow.parquet as pq
 
@@ -57,15 +61,17 @@ def main() -> None:
     if total != args.expect:
         raise SystemExit(f"validation shards hold {total} rows, expected {args.expect}")
     tmp = args.out + ".tmp.npy"
-    arr = np.lib.format.open_memmap(tmp, mode="w+", dtype=np.uint8,
-                                    shape=(total, inet.VAE_RES, inet.VAE_RES, 3))
+    arr = np.lib.format.open_memmap(
+        tmp, mode="w+", dtype=np.uint8, shape=(total, inet.VAE_RES, inet.VAE_RES, 3)
+    )
     pos = 0
     with ProcessPoolExecutor(args.workers) as pool:
         for f in files:
-            blobs = [r["bytes"] for r in pq.read_table(f, columns=["image"]).column(
-                "image").to_pylist()]
+            blobs = [
+                r["bytes"] for r in pq.read_table(f, columns=["image"]).column("image").to_pylist()
+            ]
             fn = _crop if args.mode == "crop" else _squash
-            arr[pos:pos + len(blobs)] = np.stack(list(pool.map(fn, blobs, chunksize=64)))
+            arr[pos : pos + len(blobs)] = np.stack(list(pool.map(fn, blobs, chunksize=64)))
             pos += len(blobs)
             print(f"  {pos}/{total}", flush=True)
     arr.flush()

@@ -47,8 +47,10 @@ def isolated_rng(device: torch.device):
 
 
 def rng_state() -> dict:
-    return {"torch_rng": torch.get_rng_state(),
-            "cuda_rng": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None}
+    return {
+        "torch_rng": torch.get_rng_state(),
+        "cuda_rng": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+    }
 
 
 def set_rng_state(state: dict) -> None:
@@ -73,7 +75,7 @@ class LatentData:
         self.width = int(meta["latent_width"])
 
     def batch(self, idx: np.ndarray) -> tuple[list[str], torch.Tensor]:
-        idx = np.sort(idx)                                   # sequential-ish memmap reads
+        idx = np.sort(idx)  # sequential-ish memmap reads
         lat = read_latents(self.lat[idx])
         prompts = [self.names[int(c)] for c in self.lab[idx]]
         return prompts, lat
@@ -86,13 +88,24 @@ def lr_lambda(step: int, warmup: int, total: int) -> float:
     return max(0.0, (total - step) / max(1, total - warmup))
 
 
-def _save(out: pathlib.Path, model, opt, sched, step: int, rng: np.random.Generator,
-          epoch: int, pos: int) -> None:
+def _save(
+    out: pathlib.Path, model, opt, sched, step: int, rng: np.random.Generator, epoch: int, pos: int
+) -> None:
     trainable = {n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad}
     tmp = out / "ckpt.tmp"
-    torch.save({"step": step, "epoch": epoch, "pos": pos, "trainable": trainable,
-                "opt": opt.state_dict(), "sched": sched.state_dict(),
-                "rng": rng.bit_generator.state, **rng_state()}, tmp)
+    torch.save(
+        {
+            "step": step,
+            "epoch": epoch,
+            "pos": pos,
+            "trainable": trainable,
+            "opt": opt.state_dict(),
+            "sched": sched.state_dict(),
+            "rng": rng.bit_generator.state,
+            **rng_state(),
+        },
+        tmp,
+    )
     tmp.replace(out / "ckpt.pt")
 
 
@@ -110,11 +123,13 @@ def _evaluate(model, conv, data: LatentData, n: int, batch: int, device) -> floa
     idx = data.heldout[:n]
     total, count = 0.0, 0
     for s in range(0, len(idx), batch):
-        part = idx[s:s + batch]
+        part = idx[s : s + batch]
         prompts, lat = data.batch(part)
         mask = bb.sample_mar_mask(len(part), bb.NUM_TOKENS, rng)
-        flow = {k: v.to(device) if torch.is_tensor(v) else v
-                for k, v in bb.t2i_flow(conv, prompts, lat.to(device), mask).items()}
+        flow = {
+            k: v.to(device) if torch.is_tensor(v) else v
+            for k, v in bb.t2i_flow(conv, prompts, lat.to(device), mask).items()
+        }
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
             loss = model(t2i_flow=flow, **bb.forward_kwargs(len(part)))["loss"]
         total += float(loss) * len(part)
@@ -134,19 +149,27 @@ def main() -> None:
     ap.add_argument("--warmup", type=int, default=5000)
     ap.add_argument("--epochs", type=float, default=16)
     ap.add_argument("--max-grad-norm", type=float, default=1.0)
-    ap.add_argument("--micro-batch", type=int, default=None,
-                    help="gradient accumulation: split each batch into micro-batches of this "
-                         "size. The batch is sorted and its masks drawn ONCE, then split, and "
-                         "each part's mean loss is weighted by its share, so the update is the "
-                         "full-batch update whatever the split")
+    ap.add_argument(
+        "--micro-batch",
+        type=int,
+        default=None,
+        help="gradient accumulation: split each batch into micro-batches of this "
+        "size. The batch is sorted and its masks drawn ONCE, then split, and "
+        "each part's mean loss is weighted by its share, so the update is the "
+        "full-batch update whatever the split",
+    )
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--save-every", type=int, default=2000)
     ap.add_argument("--eval-every", type=int, default=5000)
     ap.add_argument("--eval-n", type=int, default=2048)
     ap.add_argument("--device", default="cuda")
-    ap.add_argument("--max-steps", type=int, default=None,
-                    help="stop after this many steps in THIS run (resumable); the schedule "
-                         "still spans the full budget")
+    ap.add_argument(
+        "--max-steps",
+        type=int,
+        default=None,
+        help="stop after this many steps in THIS run (resumable); the schedule "
+        "still spans the full budget",
+    )
     args = ap.parse_args()
     require_official_model(args.vlm)
     require_official_model(args.processor)
@@ -164,7 +187,7 @@ def main() -> None:
     # linear head randomly (and AdaRQ its heads), so --seed must fix the initial weights
     torch.manual_seed(args.seed)
     model = bb.build_model(args.vlm, inner_dim=data.width).to(device)
-    if device.type == "cpu":          # tests only: CPU has no bf16 autocast for these ops
+    if device.type == "cpu":  # tests only: CPU has no bf16 autocast for these ops
         model = model.float()
     counts = bb.set_trainable(model)
     conv = bb.make_conversation(args.processor)
@@ -186,11 +209,17 @@ def main() -> None:
         set_rng_state(state)
         step, epoch, pos = state["step"], state["epoch"], state["pos"]
         print(f"[resume] step {step} (epoch {epoch}, pos {pos})", flush=True)
-    (out / "config.json").write_text(json.dumps(
-        {**vars(args), "steps_total": total, "steps_per_epoch": steps_per_epoch, **counts},
-        indent=2))
-    print(f"[branch] {counts['trainable']:,} trainable / {counts['frozen']:,} frozen | "
-          f"{total} steps ({args.epochs} epochs x {steps_per_epoch})", flush=True)
+    (out / "config.json").write_text(
+        json.dumps(
+            {**vars(args), "steps_total": total, "steps_per_epoch": steps_per_epoch, **counts},
+            indent=2,
+        )
+    )
+    print(
+        f"[branch] {counts['trainable']:,} trainable / {counts['frozen']:,} frozen | "
+        f"{total} steps ({args.epochs} epochs x {steps_per_epoch})",
+        flush=True,
+    )
 
     log = (out / "metrics.jsonl").open("a")
     model.train()
@@ -200,19 +229,20 @@ def main() -> None:
         if pos + args.batch > len(perm):
             epoch, pos = epoch + 1, 0
             perm = np.random.default_rng(args.seed + epoch).permutation(data.train)
-        part = np.sort(perm[pos:pos + args.batch])
+        part = np.sort(perm[pos : pos + args.batch])
         pos += args.batch
         mask = bb.sample_mar_mask(len(part), bb.NUM_TOKENS, rng)
         micro = args.micro_batch or len(part)
         opt.zero_grad(set_to_none=True)
         loss_sum = 0.0
         for s in range(0, len(part), micro):
-            sub_idx, sub_mask = part[s:s + micro], mask[s:s + micro]
+            sub_idx, sub_mask = part[s : s + micro], mask[s : s + micro]
             prompts, lat = data.batch(sub_idx)
-            flow = {k: v.to(device, non_blocking=True) if torch.is_tensor(v) else v
-                    for k, v in bb.t2i_flow(conv, prompts, lat, sub_mask).items()}
-            with torch.autocast(device.type, dtype=torch.bfloat16,
-                                enabled=device.type == "cuda"):
+            flow = {
+                k: v.to(device, non_blocking=True) if torch.is_tensor(v) else v
+                for k, v in bb.t2i_flow(conv, prompts, lat, sub_mask).items()
+            }
+            with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
                 sub_loss = model(t2i_flow=flow, **bb.forward_kwargs(len(sub_idx)))["loss"]
             if not torch.isfinite(sub_loss):
                 raise FloatingPointError(f"non-finite loss {sub_loss.item()} at step {step}")
@@ -225,15 +255,23 @@ def main() -> None:
         step += 1
         if step % 50 == 0:
             rate = (step - started) / (time.time() - t0)
-            rec = {"step": step, "epoch": epoch, "loss": float(loss), "grad_norm": float(gnorm),
-                   "lr": sched.get_last_lr()[0], "steps_per_s": rate}
+            rec = {
+                "step": step,
+                "epoch": epoch,
+                "loss": float(loss),
+                "grad_norm": float(gnorm),
+                "lr": sched.get_last_lr()[0],
+                "steps_per_s": rate,
+            }
             log.write(json.dumps(rec) + "\n")
             log.flush()
-            print(f"  step {step}/{total} loss {float(loss):.5f} |g| {float(gnorm):.3f} "
-                  f"lr {rec['lr']:.2e} {rate:.2f} it/s", flush=True)
+            print(
+                f"  step {step}/{total} loss {float(loss):.5f} |g| {float(gnorm):.3f} "
+                f"lr {rec['lr']:.2e} {rate:.2f} it/s",
+                flush=True,
+            )
         if step % args.eval_every == 0 or step == total:
-            val = evaluate(model, conv, data, args.eval_n, args.micro_batch or args.batch,
-                           device)
+            val = evaluate(model, conv, data, args.eval_n, args.micro_batch or args.batch, device)
             log.write(json.dumps({"step": step, "heldout_mse": val}) + "\n")
             log.flush()
             print(f"  [heldout] step {step} mse {val:.5f}", flush=True)
@@ -243,8 +281,10 @@ def main() -> None:
             break
     _save(out, model, opt, sched, step, rng, epoch, pos)
     if step >= total:
-        torch.save({n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad},
-                   out / "final_trainable.pt")
+        torch.save(
+            {n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad},
+            out / "final_trainable.pt",
+        )
         print(f"[branch] finished {total} steps -> {out / 'final_trainable.pt'}", flush=True)
     else:
         print(f"[branch] stopped at step {step}/{total}; resubmit to continue", flush=True)

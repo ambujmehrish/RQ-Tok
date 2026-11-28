@@ -17,9 +17,9 @@ from PIL import Image
 NUM_CLASSES = 1000
 NUM_TRAIN = 1_281_167
 NUM_VAL = 50_000
-HELDOUT = 10_000          # slice of train used ONLY for checkpoint selection
-VAE_RES = 256             # FLUX VAE input (ImageNet 256 x 256)
-QWEN_RES = 224            # Qwen2.5-VL visual input -> 16x16 patches -> 8x8 = 64 tokens
+HELDOUT = 10_000  # slice of train used ONLY for checkpoint selection
+VAE_RES = 256  # FLUX VAE input (ImageNet 256 x 256)
+QWEN_RES = 224  # Qwen2.5-VL visual input -> 16x16 patches -> 8x8 = 64 tokens
 
 
 def class_names(classes_py: str | pathlib.Path) -> list[str]:
@@ -29,9 +29,10 @@ def class_names(classes_py: str | pathlib.Path) -> list[str]:
     mapping = None
     for node in ast.walk(tree):
         if isinstance(node, ast.Assign) and any(
-                isinstance(t, ast.Name) and t.id == "IMAGENET2012_CLASSES" for t in node.targets):
+            isinstance(t, ast.Name) and t.id == "IMAGENET2012_CLASSES" for t in node.targets
+        ):
             value = node.value
-            if isinstance(value, ast.Call) and value.args:      # OrderedDict({...})
+            if isinstance(value, ast.Call) and value.args:  # OrderedDict({...})
                 value = value.args[0]
             mapping = ast.literal_eval(value)
     if not isinstance(mapping, dict):

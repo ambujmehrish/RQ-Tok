@@ -1,0 +1,15 @@
+{
+ "id": "2026-11-28-train-anchor-codes-p2",
+ "what": "TRAIN anchored AdaRQ-Flow: resume if part 1 hit the 24 h limit (exits at once if it finished)",
+ "script": "scripts/levelb/train_anchor.sbatch",
+ "env": {
+  "EPOCHS": "4",
+  "CODES": "1"
+ },
+ "after": [
+  "2026-11-28-train-anchor-codes-p1"
+ ],
+ "after_mode": "afterany",
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

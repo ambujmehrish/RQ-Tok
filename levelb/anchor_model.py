@@ -19,7 +19,8 @@ from __future__ import annotations
 import torch
 from torch import nn
 
-from .adarq_model import FlowHead
+from .adarq_model import AdaRQHeads, FlowHead
+from .anchor_codes import encode
 
 
 class DeviationHead(nn.Module):
@@ -60,14 +61,77 @@ class DeviationHead(nn.Module):
         beta: float = 1.0,
         flow_steps: int = 32,
         generator: torch.Generator | None = None,
-    ) -> torch.Tensor:
-        """Bridge tokens [M, d]: mu + beta * s * rho_hat. beta = 0 returns mu itself."""
+        **_unused,
+    ):
+        """Bridge tokens [M, d]: mu + beta * s * rho_hat (beta = 0 returns mu itself), and
+        ``None`` in place of a code depth (this head has no codes)."""
         mu = mu.float()
         if beta == 0:
-            return mu
+            return mu, None
         cond = self.cond(h.float(), mu)
         x = torch.randn(mu.shape, device=mu.device, generator=generator)
         for i in range(flow_steps):
             t = torch.full((mu.shape[0],), i / flow_steps, device=mu.device)
             x = x + self.flow(x, t, cond) / flow_steps
-        return mu + beta * self.res_rms * x
+        return mu + beta * self.res_rms * x, None
+
+
+class AnchoredAdaRQ(nn.Module):
+    """Anchored AdaRQ-Flow: adaptive residual codes for the deviation ``z - mu`` plus a flow
+    head for what the codes leave (``levelb.anchor_codes``; heads = ``AdaRQHeads`` applied to
+    the deviation, conditioned on ``h + P(mu)``). Token = mu + beta * (codes + residual)."""
+
+    def __init__(
+        self,
+        dim: int,
+        books: torch.Tensor,
+        scale: float,
+        tau: float,
+        res_rms: float,
+        width: int = 2048,
+        depth: int = 6,
+    ) -> None:
+        super().__init__()
+        self.register_buffer("scale", torch.tensor(float(scale)), persistent=True)
+        self.register_buffer("tau", torch.tensor(float(tau)), persistent=True)
+        self.mu_cond = nn.Linear(dim, dim)
+        self.heads = AdaRQHeads(dim, books, res_rms, width, depth)
+
+    def cond(self, h: torch.Tensor, mu: torch.Tensor) -> torch.Tensor:
+        return h + self.mu_cond(mu)
+
+    def loss(self, h: torch.Tensor, mu: torch.Tensor, z: torch.Tensor, reps: int = 4) -> dict:
+        """Patches [M, d] (the masked ones): code cross-entropy on the deviation's codes
+        (computed here, online) + flow matching on what they leave."""
+        h, mu, z = h.float(), mu.float(), z.float()
+        delta = z - mu
+        codes, depth, _, _ = encode(self.heads.books, delta, float(self.tau), float(self.scale))
+        every = torch.ones(1, len(delta), dtype=torch.bool, device=delta.device)
+        out = self.heads.loss(self.cond(h, mu)[None], delta[None], codes[None], every, reps)
+        return {**out, "mean_depth": depth.float().mean()}
+
+    @torch.no_grad()
+    def sample(
+        self,
+        h: torch.Tensor,
+        mu: torch.Tensor,
+        beta: float = 1.0,
+        flow_steps: int = 32,
+        generator: torch.Generator | None = None,
+        code_temps=None,
+        top_p: float | None = None,
+        greedy: bool = False,
+        residual_scale: float = 1.0,
+    ):
+        """(bridge tokens [M, d], code depth [M]). beta = 0 returns mu itself."""
+        mu = mu.float()
+        dev, depth = self.heads.sample(
+            self.cond(h.float(), mu),
+            code_temps=code_temps,
+            top_p=top_p,
+            greedy=greedy,
+            residual_scale=residual_scale,
+            flow_steps=flow_steps,
+            generator=generator,
+        )
+        return (mu if beta == 0 else mu + beta * dev), depth

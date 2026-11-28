@@ -52,12 +52,15 @@ class CodedData(LatentData):
 
 
 def _step_loss(model, heads, conv, prompts, lat, codes, mask, device, totals=None):
-    flow = {k: v.to(device, non_blocking=True) if torch.is_tensor(v) else v
-            for k, v in bb.t2i_flow(conv, prompts, lat, mask).items()}
+    flow = {
+        k: v.to(device, non_blocking=True) if torch.is_tensor(v) else v
+        for k, v in bb.t2i_flow(conv, prompts, lat, mask).items()
+    }
     with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
         h = branch_hidden(model, flow, len(prompts))
-        return heads.loss(h, lat.to(device), codes.to(device), mask.to(device).bool(),
-                          totals=totals)
+        return heads.loss(
+            h, lat.to(device), codes.to(device), mask.to(device).bool(), totals=totals
+        )
 
 
 @torch.no_grad()
@@ -76,7 +79,7 @@ def _evaluate(model, heads, conv, data, n, batch, device):
     tot = {"loss": 0.0, "code_ce": 0.0, "code_ce_hard": 0.0, "flow": 0.0}
     cnt = 0
     for s in range(0, n, batch):
-        part = data.heldout[s:min(s + batch, n)]
+        part = data.heldout[s : min(s + batch, n)]
         prompts, lat, codes = data.batch(part)
         mask = bb.sample_mar_mask(len(part), bb.NUM_TOKENS, rng)
         out = _step_loss(model, heads, conv, prompts, lat, codes, mask, device)
@@ -96,7 +99,7 @@ def soft_temperatures(heads, data, n: int, device, seed: int = 11) -> list[float
     idx = np.sort(np.random.default_rng(seed).choice(data.train, n, replace=False))
     gaps: list[list[torch.Tensor]] = [[] for _ in range(heads.D)]
     for s in range(0, n, 64):
-        _, lat, codes = data.batch(idx[s:s + 64])
+        _, lat, codes = data.batch(idx[s : s + 64])
         z = lat.to(device).float().reshape(-1, lat.shape[-1])
         cd = codes.to(device).reshape(-1, heads.D)
         pre = heads.prefixes(cd)
@@ -123,9 +126,13 @@ def main() -> None:
     ap.add_argument("--warmup", type=int, default=5000)
     ap.add_argument("--epochs", type=float, default=16)
     ap.add_argument("--max-grad-norm", type=float, default=1.0)
-    ap.add_argument("--micro-batch", type=int, default=None,
-                    help="gradient accumulation; the loss is normalised by the WHOLE batch's "
-                         "target counts, so the update equals the full-batch update")
+    ap.add_argument(
+        "--micro-batch",
+        type=int,
+        default=None,
+        help="gradient accumulation; the loss is normalised by the WHOLE batch's "
+        "target counts, so the update equals the full-batch update",
+    )
     ap.add_argument("--flow-width", type=int, default=1024)
     ap.add_argument("--flow-depth", type=int, default=3)
     ap.add_argument("--seed", type=int, default=0)
@@ -134,14 +141,25 @@ def main() -> None:
     ap.add_argument("--eval-n", type=int, default=2048)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--max-steps", type=int, default=None)
-    ap.add_argument("--soft-targets", action="store_true",
-                    help="distance-based soft code targets, q(j) = softmax(-||r - c_j||^2 / T_k), "
-                         "T_k = median (d2^2 - d1^2) at level k over train patches")
-    ap.add_argument("--soft-temp-images", type=int, default=1024,
-                    help="train images used to measure T_k (fixed seed)")
-    ap.add_argument("--total-steps", type=int, default=None,
-                    help="the training budget in steps (overrides --epochs): warmup, linear "
-                         "decay to zero and the final checkpoint all fall at this step")
+    ap.add_argument(
+        "--soft-targets",
+        action="store_true",
+        help="distance-based soft code targets, q(j) = softmax(-||r - c_j||^2 / T_k), "
+        "T_k = median (d2^2 - d1^2) at level k over train patches",
+    )
+    ap.add_argument(
+        "--soft-temp-images",
+        type=int,
+        default=1024,
+        help="train images used to measure T_k (fixed seed)",
+    )
+    ap.add_argument(
+        "--total-steps",
+        type=int,
+        default=None,
+        help="the training budget in steps (overrides --epochs): warmup, linear "
+        "decay to zero and the final checkpoint all fall at this step",
+    )
     args = ap.parse_args()
     require_official_model(args.vlm)
     require_official_model(args.processor)
@@ -154,8 +172,11 @@ def main() -> None:
     data = CodedData(args.data, args.tok)
     books, res_rms, tau, _ = load_books(str(pathlib.Path(args.tok) / "tokenizer.pt"))
     steps_per_epoch = len(data.train) // args.batch
-    total = (args.total_steps if args.total_steps is not None
-             else int(math.ceil(args.epochs * steps_per_epoch)))
+    total = (
+        args.total_steps
+        if args.total_steps is not None
+        else int(math.ceil(args.epochs * steps_per_epoch))
+    )
     if total <= args.warmup:
         raise SystemExit(f"budget {total} steps does not exceed the {args.warmup}-step warmup")
     # seed BEFORE building: upstream initialises the mask token, position embedding and
@@ -165,11 +186,14 @@ def main() -> None:
     heads = AdaRQHeads(data.width, books, res_rms, args.flow_width, args.flow_depth).to(device)
     soft_temps = None
     if args.soft_targets:
-        soft_temps = soft_temperatures(heads, data, min(args.soft_temp_images, len(data.train)),
-                                       device)
+        soft_temps = soft_temperatures(
+            heads, data, min(args.soft_temp_images, len(data.train)), device
+        )
         heads.soft_temps = soft_temps
-        print(f"[adarq] soft code targets, T per level {[round(t, 3) for t in soft_temps]}",
-              flush=True)
+        print(
+            f"[adarq] soft code targets, T per level {[round(t, 3) for t in soft_temps]}",
+            flush=True,
+        )
     if device.type == "cpu":
         model, heads = model.float(), heads.float()
     counts = set_trainable_adarq(model, heads)
@@ -196,20 +220,43 @@ def main() -> None:
 
     def save():
         tmp = out / "ckpt.tmp"
-        torch.save({"step": step, "epoch": epoch, "pos": pos,
-                    "trainable": {n: p.detach().cpu() for n, p in model.named_parameters()
-                                  if p.requires_grad},
-                    "heads": heads.state_dict(), "opt": opt.state_dict(),
-                    "sched": sched.state_dict(), "rng": rng.bit_generator.state,
-                    **rng_state()}, tmp)
+        torch.save(
+            {
+                "step": step,
+                "epoch": epoch,
+                "pos": pos,
+                "trainable": {
+                    n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad
+                },
+                "heads": heads.state_dict(),
+                "opt": opt.state_dict(),
+                "sched": sched.state_dict(),
+                "rng": rng.bit_generator.state,
+                **rng_state(),
+            },
+            tmp,
+        )
         tmp.replace(ckpt)
 
-    (out / "config.json").write_text(json.dumps(
-        {**vars(args), "steps_total": total, "steps_per_epoch": steps_per_epoch,
-         "tau": tau, "res_rms": res_rms, "soft_temps": soft_temps, **counts}, indent=2))
-    print(f"[adarq] {counts['trainable']:,} trainable (heads {counts['adarq_heads']:,} vs "
-          f"Bifrost-1 linear head {counts['bifrost_linear_head']:,}) | {total} steps",
-          flush=True)
+    (out / "config.json").write_text(
+        json.dumps(
+            {
+                **vars(args),
+                "steps_total": total,
+                "steps_per_epoch": steps_per_epoch,
+                "tau": tau,
+                "res_rms": res_rms,
+                "soft_temps": soft_temps,
+                **counts,
+            },
+            indent=2,
+        )
+    )
+    print(
+        f"[adarq] {counts['trainable']:,} trainable (heads {counts['adarq_heads']:,} vs "
+        f"Bifrost-1 linear head {counts['bifrost_linear_head']:,}) | {total} steps",
+        flush=True,
+    )
 
     log = (out / "metrics.jsonl").open("a")
     model.train()
@@ -220,7 +267,7 @@ def main() -> None:
         if pos + args.batch > len(perm):
             epoch, pos = epoch + 1, 0
             perm = np.random.default_rng(args.seed + epoch).permutation(data.train)
-        part = np.sort(perm[pos:pos + args.batch])
+        part = np.sort(perm[pos : pos + args.batch])
         pos += args.batch
         mask = bb.sample_mar_mask(len(part), bb.NUM_TOKENS, rng)
         all_codes = torch.from_numpy(np.asarray(data.codes[part], dtype=np.int64))
@@ -229,9 +276,10 @@ def main() -> None:
         opt.zero_grad(set_to_none=True)
         acc = {"loss": 0.0, "code_ce": 0.0, "code_ce_hard": 0.0, "flow": 0.0}
         for s in range(0, len(part), micro):
-            prompts, lat, codes = data.batch(part[s:s + micro])
-            sub_res = _step_loss(model, heads, conv, prompts, lat, codes, mask[s:s + micro],
-                                 device, totals=totals)
+            prompts, lat, codes = data.batch(part[s : s + micro])
+            sub_res = _step_loss(
+                model, heads, conv, prompts, lat, codes, mask[s : s + micro], device, totals=totals
+            )
             if not torch.isfinite(sub_res["loss"]):
                 raise FloatingPointError(f"non-finite loss at step {step}")
             sub_res["loss"].backward()
@@ -245,17 +293,28 @@ def main() -> None:
         step += 1
         if step % 50 == 0:
             rate = (step - started) / (time.time() - t0)
-            rec = {"step": step, "epoch": epoch, "loss": float(loss),
-                   "code_ce": float(res["code_ce"]), "flow": float(res["flow"]),
-                   "code_ce_hard": float(res["code_ce_hard"]),
-                   "grad_norm": float(gnorm), "lr": sched.get_last_lr()[0], "steps_per_s": rate}
+            rec = {
+                "step": step,
+                "epoch": epoch,
+                "loss": float(loss),
+                "code_ce": float(res["code_ce"]),
+                "flow": float(res["flow"]),
+                "code_ce_hard": float(res["code_ce_hard"]),
+                "grad_norm": float(gnorm),
+                "lr": sched.get_last_lr()[0],
+                "steps_per_s": rate,
+            }
             log.write(json.dumps(rec) + "\n")
             log.flush()
-            print(f"  step {step}/{total} loss {float(loss):.4f} (ce {rec['code_ce']:.4f} "
-                  f"flow {rec['flow']:.4f}) {rate:.2f} it/s", flush=True)
+            print(
+                f"  step {step}/{total} loss {float(loss):.4f} (ce {rec['code_ce']:.4f} "
+                f"flow {rec['flow']:.4f}) {rate:.2f} it/s",
+                flush=True,
+            )
         if step % args.eval_every == 0 or step == total:
-            val = evaluate(model, heads, conv, data, args.eval_n, args.micro_batch or args.batch,
-                           device)
+            val = evaluate(
+                model, heads, conv, data, args.eval_n, args.micro_batch or args.batch, device
+            )
             log.write(json.dumps({"step": step, **val}) + "\n")
             log.flush()
             print(f"  [heldout] step {step} {val}", flush=True)
@@ -265,8 +324,10 @@ def main() -> None:
             break
     save()
     if step >= total:
-        torch.save({n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad},
-                   out / "final_trainable.pt")
+        torch.save(
+            {n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad},
+            out / "final_trainable.pt",
+        )
         torch.save(heads.state_dict(), out / "final_heads.pt")
         print(f"[adarq] finished {total} steps -> {out}", flush=True)
     else:

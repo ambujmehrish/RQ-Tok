@@ -24,9 +24,9 @@ import torch
 
 from .upstream import add_upstream_to_path
 
-NUM_TOKENS = 64          # 8x8 post-merger latents at 224 px (EXPERIMENTS.md Level B)
+NUM_TOKENS = 64  # 8x8 post-merger latents at 224 px (EXPERIMENTS.md Level B)
 RESOLUTION = 224
-MAX_SEQ_LEN = 60         # upstream Conversation default; "only enough for imagenet"
+MAX_SEQ_LEN = 60  # upstream Conversation default; "only enough for imagenet"
 
 _TRAINABLE_PREFIXES = ("vision_head.", "mask_token", "learnable_pos_emb")
 _BRANCH_MARKER = "vision_branch_"
@@ -43,22 +43,38 @@ def model_config(vlm_name: str, inner_dim: int) -> dict[str, Any]:
         "vision_language_model_config": {
             "cls": "Qwen2_5_VLForConditionalGeneration",
             "model_type": "vision_language_model",
-            "params": {"model_name_or_path": vlm_name, "load_from_pretrained": True,
-                       "remove_vision_und_encoder": False,
-                       "frozen_modules_in_vlm": [], "huggingface_token": None},
+            "params": {
+                "model_name_or_path": vlm_name,
+                "load_from_pretrained": True,
+                "remove_vision_und_encoder": False,
+                "frozen_modules_in_vlm": [],
+                "huggingface_token": None,
+            },
         },
-        "vision_gen_vae_config": {"cls": "AutoencoderKL", "model_type": "vision_gen_vae",
-                                  "params": {"model_name_or_path": None,
-                                             "load_from_pretrained": False,
-                                             "frozen_vision_gen_vae": True,
-                                             "huggingface_token": None}},
+        "vision_gen_vae_config": {
+            "cls": "AutoencoderKL",
+            "model_type": "vision_gen_vae",
+            "params": {
+                "model_name_or_path": None,
+                "load_from_pretrained": False,
+                "frozen_vision_gen_vae": True,
+                "huggingface_token": None,
+            },
+        },
         # as upstream inference; recorded in the config only, never loaded by the MLLM
         "diffusion_decoder_config": {
-            "cls": "black-forest-labs/FLUX.1-dev", "model_type": "diffusion_decoder",
-            "params": {"pretrained_model_name_or_path": "black-forest-labs/FLUX.1-dev",
-                       "revision": None, "variant": None,
-                       "controlnet_model_name_or_path": None, "num_single_layers": 1,
-                       "num_double_layers": 4, "diffusion_decoder_text_dropout_prob": 0.0}},
+            "cls": "black-forest-labs/FLUX.1-dev",
+            "model_type": "diffusion_decoder",
+            "params": {
+                "pretrained_model_name_or_path": "black-forest-labs/FLUX.1-dev",
+                "revision": None,
+                "variant": None,
+                "controlnet_model_name_or_path": None,
+                "num_single_layers": 1,
+                "num_double_layers": 4,
+                "diffusion_decoder_text_dropout_prob": 0.0,
+            },
+        },
         "timestep_sampling_strategy": "uniform",
         "vision_denoising_type": "mar",
         "max_seq_length": MAX_SEQ_LEN,
@@ -114,14 +130,28 @@ def init_branch_from_mllm(model) -> dict[str, int]:
     for i, layer in enumerate(lm.layers):
         att = layer.self_attn
         for name in ("q_proj", "k_proj", "v_proj", "o_proj"):
-            pairs.append((f"layers.{i}.self_attn.vision_branch_{name}",
-                          getattr(att, f"vision_branch_{name}"), getattr(att, name)))
+            pairs.append(
+                (
+                    f"layers.{i}.self_attn.vision_branch_{name}",
+                    getattr(att, f"vision_branch_{name}"),
+                    getattr(att, name),
+                )
+            )
         pairs.append((f"layers.{i}.vision_branch_mlp", layer.vision_branch_mlp, layer.mlp))
-        pairs.append((f"layers.{i}.vision_branch_input_layernorm",
-                      layer.vision_branch_input_layernorm, layer.input_layernorm))
-        pairs.append((f"layers.{i}.vision_branch_post_attention_layernorm",
-                      layer.vision_branch_post_attention_layernorm,
-                      layer.post_attention_layernorm))
+        pairs.append(
+            (
+                f"layers.{i}.vision_branch_input_layernorm",
+                layer.vision_branch_input_layernorm,
+                layer.input_layernorm,
+            )
+        )
+        pairs.append(
+            (
+                f"layers.{i}.vision_branch_post_attention_layernorm",
+                layer.vision_branch_post_attention_layernorm,
+                layer.post_attention_layernorm,
+            )
+        )
     pairs.append(("vision_branch_norm", lm.vision_branch_norm, lm.norm))
 
     copied: set[int] = set()
@@ -138,8 +168,9 @@ def init_branch_from_mllm(model) -> dict[str, int]:
     branch = [(n, p) for n, p in lm.named_parameters() if _BRANCH_MARKER in n]
     missed = [n for n, p in branch if id(p) not in copied]
     if missed:
-        raise RuntimeError(f"{len(missed)} vision-branch tensors not initialised from the "
-                           f"MLLM, e.g. {missed[:3]}")
+        raise RuntimeError(
+            f"{len(missed)} vision-branch tensors not initialised from the MLLM, e.g. {missed[:3]}"
+        )
     return {"modules": len(pairs), "tensors": len(branch)}
 
 
@@ -176,32 +207,48 @@ def sample_mar_mask(bsz: int, num_tokens: int, rng: np.random.Generator) -> torc
     return mask
 
 
-def make_conversation(processor_name: str = "Qwen/Qwen2.5-VL-3B-Instruct",
-                      code_dir: str | None = None):
+def make_conversation(
+    processor_name: str = "Qwen/Qwen2.5-VL-3B-Instruct", code_dir: str | None = None
+):
     """Upstream ``Conversation`` with upstream inference's settings. ``processor_name``
     must be the hub id: upstream keys the image-pad token on it."""
     add_upstream_to_path(code_dir)
     from bifrost.conversation import Conversation
 
-    return Conversation(processor_name_or_path=processor_name, full_vision_mask=True,
-                        precise_prompt_mask=True, add_timestep_token=False,
-                        cond_dropout_prob=0.0, add_vision_soi_eoi_tokens=False,
-                        add_vision_soi_token=False, vision_pos_emb_type="learnable_pos_emb",
-                        max_seq_length=MAX_SEQ_LEN)
+    return Conversation(
+        processor_name_or_path=processor_name,
+        full_vision_mask=True,
+        precise_prompt_mask=True,
+        add_timestep_token=False,
+        cond_dropout_prob=0.0,
+        add_vision_soi_eoi_tokens=False,
+        add_vision_soi_token=False,
+        vision_pos_emb_type="learnable_pos_emb",
+        max_seq_length=MAX_SEQ_LEN,
+    )
 
 
 def forward_kwargs(batch_size: int) -> dict[str, Any]:
     """Keyword arguments upstream's training ``forward`` reads."""
-    return {"max_seq_length": MAX_SEQ_LEN, "num_visual_gen_tokens": NUM_TOKENS,
-            "precise_prompt_mask": True, "add_vision_branch": True,
-            "add_vision_branch_reuse_layernorm": False, "add_timestep_token": False,
-            "use_discrete_visual_tokenizer": False, "skip_text_part2": True,
-            "add_vision_gen_mask_token": False, "add_vision_soi_eoi_tokens": False,
-            "add_vision_soi_token": False, "batch_size_t2i": batch_size}
+    return {
+        "max_seq_length": MAX_SEQ_LEN,
+        "num_visual_gen_tokens": NUM_TOKENS,
+        "precise_prompt_mask": True,
+        "add_vision_branch": True,
+        "add_vision_branch_reuse_layernorm": False,
+        "add_timestep_token": False,
+        "use_discrete_visual_tokenizer": False,
+        "skip_text_part2": True,
+        "add_vision_gen_mask_token": False,
+        "add_vision_soi_eoi_tokens": False,
+        "add_vision_soi_token": False,
+        "batch_size_t2i": batch_size,
+    }
 
 
-def t2i_flow(conv, prompts: list[str], clip_embs: torch.Tensor,
-             ar_mask: torch.Tensor) -> dict[str, torch.Tensor]:
+def t2i_flow(
+    conv, prompts: list[str], clip_embs: torch.Tensor, ar_mask: torch.Tensor
+) -> dict[str, torch.Tensor]:
     """One Stage-1 batch in upstream's ``t2i_flow`` format.
 
     ``clip_embs`` [B, 64, d] are the precomputed post-merger Qwen latents of the real
@@ -210,14 +257,20 @@ def t2i_flow(conv, prompts: list[str], clip_embs: torch.Tensor,
     """
     b = len(prompts)
     if clip_embs.shape[:2] != (b, NUM_TOKENS) or ar_mask.shape != (b, NUM_TOKENS):
-        raise ValueError(f"expected [{b}, {NUM_TOKENS}, d] latents and [{b}, {NUM_TOKENS}] mask, "
-                         f"got {tuple(clip_embs.shape)} / {tuple(ar_mask.shape)}")
+        raise ValueError(
+            f"expected [{b}, {NUM_TOKENS}, d] latents and [{b}, {NUM_TOKENS}] mask, "
+            f"got {tuple(clip_embs.shape)} / {tuple(ar_mask.shape)}"
+        )
     input_ids, labels, attn, img_pos, pos_ids = conv.t2i_prompt(
-        prompts, img_h=RESOLUTION, img_w=RESOLUTION, num_visual_gen_tokens=NUM_TOKENS)
+        prompts, img_h=RESOLUTION, img_w=RESOLUTION, num_visual_gen_tokens=NUM_TOKENS
+    )
     side = RESOLUTION // 14
     return {
-        "input_ids": input_ids, "labels": labels, "attention_mask": attn,
-        "image_position_mask": img_pos, "position_ids": pos_ids,
+        "input_ids": input_ids,
+        "labels": labels,
+        "attention_mask": attn,
+        "image_position_mask": img_pos,
+        "position_ids": pos_ids,
         "t2i_image_grid_thw": torch.tensor([b, side, side]),
         "ar_mask": ar_mask,
         "image_clip_embs": clip_embs,

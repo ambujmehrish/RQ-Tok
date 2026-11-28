@@ -1,0 +1,11 @@
+{
+ "id": "2026-11-28-train-anchor-codes-p1",
+ "what": "TRAIN anchored AdaRQ-Flow: deviation tokenizer (Stage 0), then code + flow heads on the frozen Bifrost-1 branch (4 epochs, head-only), part 1",
+ "script": "scripts/levelb/train_anchor.sbatch",
+ "env": {
+  "EPOCHS": "4",
+  "CODES": "1"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

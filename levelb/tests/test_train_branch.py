@@ -26,9 +26,34 @@ def _data(root, n=24, width=HIDDEN):
 
 
 def _run(data, out, vlm, *extra):
-    cmd = [sys.executable, "-m", "levelb.train_branch", "--data", str(data), "--out", str(out),
-           "--vlm", vlm, "--batch", "4", "--warmup", "2", "--epochs", "1", "--save-every", "2",
-           "--eval-every", "2", "--eval-n", "4", "--micro-batch", "2", "--device", "cpu", *extra]
+    cmd = [
+        sys.executable,
+        "-m",
+        "levelb.train_branch",
+        "--data",
+        str(data),
+        "--out",
+        str(out),
+        "--vlm",
+        vlm,
+        "--batch",
+        "4",
+        "--warmup",
+        "2",
+        "--epochs",
+        "1",
+        "--save-every",
+        "2",
+        "--eval-every",
+        "2",
+        "--eval-n",
+        "4",
+        "--micro-batch",
+        "2",
+        "--device",
+        "cpu",
+        *extra,
+    ]
     return subprocess.run(cmd, check=True, capture_output=True, text=True)
 
 
@@ -36,7 +61,7 @@ def test_train_resume_and_freeze(tiny_vlm, tmp_path):  # noqa: F811
     data, out = tmp_path / "data", tmp_path / "run"
     data.mkdir()
     _data(data)
-    r = _run(data, out, tiny_vlm, "--max-steps", "3")          # 20 train rows / 4 = 5 steps
+    r = _run(data, out, tiny_vlm, "--max-steps", "3")  # 20 train rows / 4 = 5 steps
     assert "stopped at step 3/5" in r.stdout
     state = torch.load(out / "ckpt.pt", weights_only=False)
     assert state["step"] == 3
@@ -48,8 +73,10 @@ def test_train_resume_and_freeze(tiny_vlm, tmp_path):  # noqa: F811
     named = dict(fresh.named_parameters())
     moved = [n for n, t in final.items() if not torch.equal(t.float(), named[n].detach().float())]
     assert any("vision_branch_q_proj" in n for n in moved) and "vision_head.weight" in moved
-    assert all(("vision_branch_" in n) or n.startswith(("vision_head.", "mask_token",
-                                                        "learnable_pos_emb")) for n in final)
+    assert all(
+        ("vision_branch_" in n) or n.startswith(("vision_head.", "mask_token", "learnable_pos_emb"))
+        for n in final
+    )
     recs = [json.loads(line) for line in (out / "metrics.jsonl").read_text().splitlines()]
     assert any("heldout_mse" in r for r in recs)
     assert all(np.isfinite(r.get("heldout_mse", 0.0)) for r in recs)
@@ -66,8 +93,17 @@ def test_seeded_and_independent_of_evals(tiny_vlm, tmp_path, monkeypatch):  # no
     _data(data)
     states = []
     for name, every in (("a", "1000"), ("b", "1000"), ("c", "1")):
-        _run(data, tmp_path / name, tiny_vlm, "--max-steps", "3", "--eval-every", every,
-             "--save-every", "1000")
+        _run(
+            data,
+            tmp_path / name,
+            tiny_vlm,
+            "--max-steps",
+            "3",
+            "--eval-every",
+            every,
+            "--save-every",
+            "1000",
+        )
         states.append(torch.load(tmp_path / name / "ckpt.pt", weights_only=False)["trainable"])
     for other in states[1:]:
         assert all(torch.equal(states[0][k], other[k]) for k in states[0])

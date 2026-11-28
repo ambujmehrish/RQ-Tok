@@ -39,10 +39,14 @@ def tiny_imagenet(tmp_path_factory):
     sizes = [(320, 240), (240, 320), (500, 375)]
     for shard, rows in enumerate([[0, 1], [2]]):
         blobs = [_jpeg(*sizes[i], seed=i) for i in rows]
-        table = pa.table({
-            "image": pa.array([{"bytes": b, "path": f"{i}.jpg"}
-                               for i, b in zip(rows, blobs, strict=True)]),
-            "label": pa.array([7 * i for i in rows], type=pa.int64())})
+        table = pa.table(
+            {
+                "image": pa.array(
+                    [{"bytes": b, "path": f"{i}.jpg"} for i, b in zip(rows, blobs, strict=True)]
+                ),
+                "label": pa.array([7 * i for i in rows], type=pa.int64()),
+            }
+        )
         pq.write_table(table, root / "data" / f"train-{shard:05d}-of-00002.parquet")
     return root, [_jpeg(*s, seed=i) for i, s in enumerate(sizes)]
 
@@ -57,10 +61,31 @@ def tiny_vlm_with_processor(tiny_vlm):  # noqa: F811
 
 def _run(imagenet_root, out, vlm):
     env = dict(os.environ)
-    subprocess.run([sys.executable, "-m", "levelb.precompute", "--imagenet", str(imagenet_root),
-                    "--out", str(out), "--vlm", vlm, "--batch", "2", "--workers", "1",
-                    "--device", "cpu", "--expect-total", "3"], check=True, env=env,
-                   capture_output=True, text=True)
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "levelb.precompute",
+            "--imagenet",
+            str(imagenet_root),
+            "--out",
+            str(out),
+            "--vlm",
+            vlm,
+            "--batch",
+            "2",
+            "--workers",
+            "1",
+            "--device",
+            "cpu",
+            "--expect-total",
+            "3",
+        ],
+        check=True,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
 
 
 def test_precompute_matches_direct_computation(tiny_imagenet, tiny_vlm_with_processor, tmp_path):
@@ -80,15 +105,18 @@ def test_precompute_matches_direct_computation(tiny_imagenet, tiny_vlm_with_proc
     from bifrost.models.qwen2_5_vl.modeling_qwen2_5_vl import Qwen2_5_VLForConditionalGeneration
     from transformers import AutoProcessor
 
-    vlm = Qwen2_5_VLForConditionalGeneration.from_pretrained(tiny_vlm_with_processor,
-                                                             torch_dtype=torch.bfloat16)
+    vlm = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+        tiny_vlm_with_processor, torch_dtype=torch.bfloat16
+    )
     proc = AutoProcessor.from_pretrained(tiny_vlm_with_processor).image_processor
+
     def direct(idx):
         views = [inet.qwen_view(Image.fromarray(crops[i])) for i in idx]
         px = proc(images=views, return_tensors="pt")
         with torch.no_grad():
-            z = vlm.visual.eval()(px["pixel_values"].to(torch.bfloat16),
-                                  grid_thw=px["image_grid_thw"])
+            z = vlm.visual.eval()(
+                px["pixel_values"].to(torch.bfloat16), grid_thw=px["image_grid_thw"]
+            )
         return z.reshape(len(idx), 64, -1).to(torch.bfloat16)
 
     # exact, batch for batch (shard 0 = rows 0,1 in one batch; shard 1 = row 2)
@@ -108,7 +136,23 @@ def test_precompute_matches_direct_computation(tiny_imagenet, tiny_vlm_with_proc
 
 def test_wrong_total_is_refused(tiny_imagenet, tiny_vlm_with_processor, tmp_path):
     root, _ = tiny_imagenet
-    r = subprocess.run([sys.executable, "-m", "levelb.precompute", "--imagenet", str(root),
-                        "--out", str(tmp_path / "x"), "--vlm", tiny_vlm_with_processor,
-                        "--device", "cpu", "--expect-total", "4"], capture_output=True, text=True)
+    r = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "levelb.precompute",
+            "--imagenet",
+            str(root),
+            "--out",
+            str(tmp_path / "x"),
+            "--vlm",
+            tiny_vlm_with_processor,
+            "--device",
+            "cpu",
+            "--expect-total",
+            "4",
+        ],
+        capture_output=True,
+        text=True,
+    )
     assert r.returncode != 0 and "expected 4" in (r.stderr + r.stdout)

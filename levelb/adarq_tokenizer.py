@@ -31,12 +31,21 @@ from .precompute import read_latents
 TOKENS = 64
 
 
-def make_quantizer(width: int, k: int, depth: int, tau: float = 0.5,
-                   adaptive: bool = False) -> AdaptiveResidualQuantizer:
-    cfg = TokenizerConfig(clip_dim=width, num_patches=TOKENS, codebook_size=k,
-                          max_depth=depth, shared_codebook=False, include_zero_code=True,
-                          dead_code_threshold=0.5, ema_decay=0.99, adaptive_depth=adaptive,
-                          halt_residual_threshold=tau)
+def make_quantizer(
+    width: int, k: int, depth: int, tau: float = 0.5, adaptive: bool = False
+) -> AdaptiveResidualQuantizer:
+    cfg = TokenizerConfig(
+        clip_dim=width,
+        num_patches=TOKENS,
+        codebook_size=k,
+        max_depth=depth,
+        shared_codebook=False,
+        include_zero_code=True,
+        dead_code_threshold=0.5,
+        ema_decay=0.99,
+        adaptive_depth=adaptive,
+        halt_residual_threshold=tau,
+    )
     return AdaptiveResidualQuantizer(cfg)
 
 
@@ -44,8 +53,17 @@ def _patches(lat: np.ndarray, idx: np.ndarray, device) -> torch.Tensor:
     return read_latents(lat[np.sort(idx)]).float().reshape(-1, lat.shape[-1]).to(device)
 
 
-def fit(lat: np.ndarray, train: np.ndarray, width: int, k: int, depth: int, steps: int,
-        images_per_step: int, seed: int, device) -> AdaptiveResidualQuantizer:
+def fit(
+    lat: np.ndarray,
+    train: np.ndarray,
+    width: int,
+    k: int,
+    depth: int,
+    steps: int,
+    images_per_step: int,
+    seed: int,
+    device,
+) -> AdaptiveResidualQuantizer:
     q = make_quantizer(width, k, depth).to(device)
     q.train()
     rng = np.random.default_rng(seed)
@@ -68,7 +86,8 @@ def residual_ratios(q: AdaptiveResidualQuantizer, x: torch.Tensor) -> torch.Tens
     for lvl in range(q.max_depth):
         c = out.codes[:, lvl]
         r = r - q._book(lvl).embed[c.clamp_max(q.codebook_size - 1)] * (
-            c != q.codebook_size).unsqueeze(-1)
+            c != q.codebook_size
+        ).unsqueeze(-1)
         ratios.append(r.norm(dim=-1) / zn)
     return torch.stack(ratios, dim=-1)
 
@@ -76,13 +95,16 @@ def residual_ratios(q: AdaptiveResidualQuantizer, x: torch.Tensor) -> torch.Tens
 def depth_at(ratios: torch.Tensor, tau: float) -> torch.Tensor:
     """The quantizer's rule: stop after the first level whose ratio < tau (cap D)."""
     below = ratios < tau
-    first = torch.where(below.any(-1), below.float().argmax(-1) + 1,
-                        torch.full_like(below[:, 0], ratios.shape[-1], dtype=torch.long))
+    first = torch.where(
+        below.any(-1),
+        below.float().argmax(-1) + 1,
+        torch.full_like(below[:, 0], ratios.shape[-1], dtype=torch.long),
+    )
     return first
 
 
 def choose_tau(ratios: torch.Tensor, target: float, iters: int = 60) -> float:
-    lo, hi = 1e-6, 1.0 - 1e-6           # depth(tau) is non-increasing in tau
+    lo, hi = 1e-6, 1.0 - 1e-6  # depth(tau) is non-increasing in tau
     d_lo, d_hi = depth_at(ratios, lo).float().mean(), depth_at(ratios, hi).float().mean()
     if not (d_hi <= target <= d_lo):
         raise SystemExit(f"target mean depth {target} outside reachable [{d_hi:.2f}, {d_lo:.2f}]")
@@ -119,30 +141,46 @@ def main() -> None:
     train, held = split["train"], split["heldout"]
     width = int(meta["latent_width"])
 
-    q = fit(lat, train, width, args.codebook_size, args.max_depth, args.steps,
-            args.images_per_step, args.seed, dev)
-    xv = _patches(lat, held[:args.val_images], dev)
+    q = fit(
+        lat,
+        train,
+        width,
+        args.codebook_size,
+        args.max_depth,
+        args.steps,
+        args.images_per_step,
+        args.seed,
+        dev,
+    )
+    xv = _patches(lat, held[: args.val_images], dev)
     ratios = residual_ratios(q, xv)
     tau = choose_tau(ratios, args.target_mean_depth)
     d = depth_at(ratios, tau).float()
     final = residual_ratios(q, xv)[torch.arange(len(xv)), (d.long() - 1)]
-    print(f"  tau {tau:.5f}: validation mean depth {d.mean():.3f} "
-          f"(histogram {[int((d == k).sum()) for k in range(1, args.max_depth + 1)]}), "
-          f"mean relative residual {final.mean():.3f}", flush=True)
+    print(
+        f"  tau {tau:.5f}: validation mean depth {d.mean():.3f} "
+        f"(histogram {[int((d == k).sum()) for k in range(1, args.max_depth + 1)]}), "
+        f"mean relative residual {final.mean():.3f}",
+        flush=True,
+    )
 
     qa = make_quantizer(width, args.codebook_size, args.max_depth, tau=tau, adaptive=True)
     qa.load_state_dict(q.state_dict())
     qa = qa.to(dev).eval()
     res_sq, n_res = 0.0, 0
     with torch.no_grad():
-        for s in range(0, len(held[:args.val_images]), args.encode_batch):
-            o = qa(_patches(lat, held[s:s + args.encode_batch], dev), update_codebook=False)
+        for s in range(0, len(held[: args.val_images]), args.encode_batch):
+            o = qa(_patches(lat, held[s : s + args.encode_batch], dev), update_codebook=False)
             res_sq += float(o.res.pow(2).sum())
             n_res += o.res.numel()
     res_rms = (res_sq / n_res) ** 0.5
 
-    codes = np.lib.format.open_memmap(out / "codes_train.npy", mode="w+", dtype=np.int16,
-                                      shape=(lat.shape[0], TOKENS, args.max_depth))
+    codes = np.lib.format.open_memmap(
+        out / "codes_train.npy",
+        mode="w+",
+        dtype=np.int16,
+        shape=(lat.shape[0], TOKENS, args.max_depth),
+    )
     with torch.no_grad():
         for s in range(0, lat.shape[0], args.encode_batch):
             e = min(s + args.encode_batch, lat.shape[0])
@@ -151,12 +189,23 @@ def main() -> None:
             if s % (100 * args.encode_batch) == 0:
                 print(f"  encoded {e}/{lat.shape[0]}", flush=True)
     codes.flush()
-    torch.save({"state_dict": qa.state_dict(), "tau": tau, "res_rms": res_rms,
-                "codebook_size": args.codebook_size, "max_depth": args.max_depth,
-                "width": width}, out / "tokenizer.pt")
-    (out / "tokenizer.json").write_text(json.dumps(
-        {**vars(args), "tau": tau, "val_mean_depth": float(d.mean()), "res_rms": res_rms},
-        indent=2))
+    torch.save(
+        {
+            "state_dict": qa.state_dict(),
+            "tau": tau,
+            "res_rms": res_rms,
+            "codebook_size": args.codebook_size,
+            "max_depth": args.max_depth,
+            "width": width,
+        },
+        out / "tokenizer.pt",
+    )
+    (out / "tokenizer.json").write_text(
+        json.dumps(
+            {**vars(args), "tau": tau, "val_mean_depth": float(d.mean()), "res_rms": res_rms},
+            indent=2,
+        )
+    )
     print(f"[tokenizer] tau {tau:.5f}, residual RMS {res_rms:.4f} -> {out}")
 
 
@@ -167,8 +216,9 @@ if __name__ == "__main__":
 def load_books(path: str) -> tuple[torch.Tensor, float, float, AdaptiveResidualQuantizer]:
     """Stage-0 artefact -> (codebooks [D, K, d], residual RMS, tau, quantizer)."""
     blob = torch.load(path, map_location="cpu", weights_only=False)
-    q = make_quantizer(blob["width"], blob["codebook_size"], blob["max_depth"],
-                       tau=blob["tau"], adaptive=True)
+    q = make_quantizer(
+        blob["width"], blob["codebook_size"], blob["max_depth"], tau=blob["tau"], adaptive=True
+    )
     q.load_state_dict(blob["state_dict"])
     books = torch.stack([q._book(k).embed.detach().clone() for k in range(q.max_depth)])
     return books, float(blob["res_rms"]), float(blob["tau"]), q.eval()

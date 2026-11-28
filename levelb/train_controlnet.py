@@ -68,7 +68,7 @@ class ControlData:
     def batch(self, idx: np.ndarray):
         idx = np.sort(idx)
         img = torch.from_numpy(np.ascontiguousarray(self.crops[idx])).permute(0, 3, 1, 2)
-        img = img.float() / 127.5 - 1.0                              # ToTensor + Normalize(0.5)
+        img = img.float() / 127.5 - 1.0  # ToTensor + Normalize(0.5)
         lab = torch.from_numpy(np.asarray(self.lab[idx], dtype=np.int64))
         return img, read_latents(self.lat[idx]), self.t5[lab], self.pooled[lab]
 
@@ -82,7 +82,8 @@ class Flux:
 
         self.vae = AutoencoderKL.from_pretrained(flux_id, subfolder="vae", torch_dtype=dtype)
         self.transformer = FluxTransformer2DModel.from_pretrained(
-            flux_id, subfolder="transformer", torch_dtype=dtype)
+            flux_id, subfolder="transformer", torch_dtype=dtype
+        )
         self.sched = FlowMatchEulerDiscreteScheduler.from_pretrained(flux_id, subfolder="scheduler")
         for m in (self.vae, self.transformer):
             m.requires_grad_(False)
@@ -109,8 +110,13 @@ class Flux:
         return packed, ids
 
 
-def flow_step(flux: Flux, cn, data_batch, generator: torch.Generator | None = None,
-              guidance_scale: float = 3.5) -> torch.Tensor:
+def flow_step(
+    flux: Flux,
+    cn,
+    data_batch,
+    generator: torch.Generator | None = None,
+    guidance_scale: float = 3.5,
+) -> torch.Tensor:
     """One diffusers-recipe flow-matching loss on a batch (mean over all elements)."""
     from diffusers.training_utils import compute_density_for_timestep_sampling
 
@@ -119,45 +125,77 @@ def flow_step(flux: Flux, cn, data_batch, generator: torch.Generator | None = No
     x0, img_ids = flux.encode(img)
     side = int(math.isqrt(x0.shape[1]))
     if qwen.shape[1] * 4 != x0.shape[1] or side * side != x0.shape[1]:
-        raise ValueError(f"{qwen.shape[1]} bridge tokens do not upsample 2x to the "
-                         f"{x0.shape[1]}-token FLUX grid")
+        raise ValueError(
+            f"{qwen.shape[1]} bridge tokens do not upsample 2x to the {x0.shape[1]}-token FLUX grid"
+        )
     # generator (CPU) only for the held-out evaluation; training uses the global RNG as
     # diffusers does
-    noise = (torch.randn(x0.shape, generator=generator).to(dev, dt) if generator is not None
-             else torch.randn_like(x0))
-    u = compute_density_for_timestep_sampling(weighting_scheme="logit_normal",
-                                              batch_size=x0.shape[0], logit_mean=0.0,
-                                              logit_std=1.0, mode_scale=1.29,
-                                              generator=generator)
+    noise = (
+        torch.randn(x0.shape, generator=generator).to(dev, dt)
+        if generator is not None
+        else torch.randn_like(x0)
+    )
+    u = compute_density_for_timestep_sampling(
+        weighting_scheme="logit_normal",
+        batch_size=x0.shape[0],
+        logit_mean=0.0,
+        logit_std=1.0,
+        mode_scale=1.29,
+        generator=generator,
+    )
     idx = (u * flux.sched.config.num_train_timesteps).long()
     timesteps = flux.sched.timesteps[idx].to(dev)
-    sig = flux.sigmas(timesteps, x0.dim()).to(dt)      # diffusers: get_sigmas(dtype=latents)
+    sig = flux.sigmas(timesteps, x0.dim()).to(dt)  # diffusers: get_sigmas(dtype=latents)
     x_t = (1.0 - sig) * x0 + sig * noise
-    guidance = (torch.full((x0.shape[0],), guidance_scale, device=dev, dtype=dt)
-                if flux.transformer.config.guidance_embeds else None)
+    guidance = (
+        torch.full((x0.shape[0],), guidance_scale, device=dev, dtype=dt)
+        if flux.transformer.config.guidance_embeds
+        else None
+    )
     txt = t5.to(dev, dt)
     txt_ids = torch.zeros(txt.shape[1], 3, device=dev, dtype=dt)
     with torch.autocast(dev.type, dtype=torch.bfloat16, enabled=dev.type == "cuda"):
-        blocks, singles = cn(hidden_states=x_t, controlnet_cond=qwen.to(dev, dt),
-                             timestep=timesteps / 1000, guidance=guidance,
-                             pooled_projections=pooled.to(dev, dt), encoder_hidden_states=txt,
-                             txt_ids=txt_ids, img_ids=img_ids, return_dict=False)
+        blocks, singles = cn(
+            hidden_states=x_t,
+            controlnet_cond=qwen.to(dev, dt),
+            timestep=timesteps / 1000,
+            guidance=guidance,
+            pooled_projections=pooled.to(dev, dt),
+            encoder_hidden_states=txt,
+            txt_ids=txt_ids,
+            img_ids=img_ids,
+            return_dict=False,
+        )
     pred = flux.transformer(
-        hidden_states=x_t, timestep=timesteps / 1000, guidance=guidance,
-        pooled_projections=pooled.to(dev, dt), encoder_hidden_states=txt,
+        hidden_states=x_t,
+        timestep=timesteps / 1000,
+        guidance=guidance,
+        pooled_projections=pooled.to(dev, dt),
+        encoder_hidden_states=txt,
         controlnet_block_samples=None if blocks is None else [s.to(dt) for s in blocks],
         controlnet_single_block_samples=None if singles is None else [s.to(dt) for s in singles],
-        txt_ids=txt_ids, img_ids=img_ids, return_dict=False)[0]
+        txt_ids=txt_ids,
+        img_ids=img_ids,
+        return_dict=False,
+    )[0]
     return F.mse_loss(pred.float(), (noise - x0).float(), reduction="mean")
 
 
 def _save(out, cn, opt, sched, step, epoch, pos):
     tmp = out / "ckpt.tmp"
-    torch.save({"step": step, "epoch": epoch, "pos": pos, "controlnet": cn.state_dict(),
-                "opt": opt.state_dict(), "sched": sched.state_dict(),
-                "torch_rng": torch.get_rng_state(),
-                "cuda_rng": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None},
-               tmp)
+    torch.save(
+        {
+            "step": step,
+            "epoch": epoch,
+            "pos": pos,
+            "controlnet": cn.state_dict(),
+            "opt": opt.state_dict(),
+            "sched": sched.state_dict(),
+            "torch_rng": torch.get_rng_state(),
+            "cuda_rng": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+        },
+        tmp,
+    )
     tmp.replace(out / "ckpt.pt")
 
 
@@ -174,8 +212,8 @@ def _heldout_loss(flux, cn, data: ControlData, n: int, batch: int) -> float:
     g = torch.Generator().manual_seed(1234)
     tot, cnt = 0.0, 0
     for s in range(0, n, batch):
-        part = data.heldout[s:min(s + batch, n)]
-        torch.manual_seed(1234 + s)                      # fixed VAE posterior samples
+        part = data.heldout[s : min(s + batch, n)]
+        torch.manual_seed(1234 + s)  # fixed VAE posterior samples
         loss = flow_step(flux, cn, data.batch(part), generator=g)
         tot += float(loss) * len(part)
         cnt += len(part)
@@ -191,9 +229,13 @@ def main() -> None:
     ap.add_argument("--batch", type=int, default=48)
     ap.add_argument("--num-double", type=int, default=4)
     ap.add_argument("--num-single", type=int, default=1)
-    ap.add_argument("--micro-batch", type=int, default=None,
-                    help="split each batch for memory (gradient accumulation). NOTE: the "
-                         "upsample block's BatchNorm then sees micro-batch statistics")
+    ap.add_argument(
+        "--micro-batch",
+        type=int,
+        default=None,
+        help="split each batch for memory (gradient accumulation). NOTE: the "
+        "upsample block's BatchNorm then sees micro-batch statistics",
+    )
     ap.add_argument("--lr", type=float, default=5e-6)
     ap.add_argument("--epochs", type=float, default=2)
     ap.add_argument("--max-grad-norm", type=float, default=1.0)
@@ -206,6 +248,7 @@ def main() -> None:
     ap.add_argument("--max-steps", type=int, default=None)
     args = ap.parse_args()
     from .upstream import require_official_flux
+
     require_official_flux(args.flux)
 
     signal.signal(signal.SIGTERM, _on_signal)
@@ -218,18 +261,27 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     data = ControlData(args.data)
     flux = Flux(args.flux, dev, torch.bfloat16 if dev.type == "cuda" else torch.float32)
-    cn = build_controlnet(flux.transformer, data.width, num_double=args.num_double,
-                          num_single=args.num_single, seed=args.seed).to(dev).float()
+    cn = (
+        build_controlnet(
+            flux.transformer,
+            data.width,
+            num_double=args.num_double,
+            num_single=args.num_single,
+            seed=args.seed,
+        )
+        .to(dev)
+        .float()
+    )
     cn.train()
     if args.grad_checkpointing:
         flux.transformer.enable_gradient_checkpointing()
         cn.enable_gradient_checkpointing()
-    opt = torch.optim.AdamW(cn.parameters(), lr=args.lr, betas=(0.9, 0.999),
-                            weight_decay=1e-2, eps=1e-8)
+    opt = torch.optim.AdamW(
+        cn.parameters(), lr=args.lr, betas=(0.9, 0.999), weight_decay=1e-2, eps=1e-8
+    )
     steps_per_epoch = len(data.train) // args.batch
     total = int(math.ceil(args.epochs * steps_per_epoch))
-    sched = get_scheduler("constant", optimizer=opt, num_warmup_steps=500,
-                          num_training_steps=total)
+    sched = get_scheduler("constant", optimizer=opt, num_warmup_steps=500, num_training_steps=total)
     micro = args.micro_batch or args.batch
     if args.batch % micro:
         raise SystemExit("--batch must be a multiple of --micro-batch")
@@ -247,11 +299,23 @@ def main() -> None:
         step, epoch, pos = st["step"], st["epoch"], st["pos"]
         print(f"[resume] step {step} (epoch {epoch}, pos {pos})", flush=True)
     n_params = sum(p.numel() for p in cn.parameters())
-    (out / "config.json").write_text(json.dumps(
-        {**vars(args), "steps_total": total, "steps_per_epoch": steps_per_epoch,
-         "controlnet_params": n_params, "bridge_width": data.width}, indent=2))
-    print(f"[controlnet] {n_params:,} trainable | {total} steps ({args.epochs} epochs x "
-          f"{steps_per_epoch}) | batch {args.batch} (micro {micro})", flush=True)
+    (out / "config.json").write_text(
+        json.dumps(
+            {
+                **vars(args),
+                "steps_total": total,
+                "steps_per_epoch": steps_per_epoch,
+                "controlnet_params": n_params,
+                "bridge_width": data.width,
+            },
+            indent=2,
+        )
+    )
+    print(
+        f"[controlnet] {n_params:,} trainable | {total} steps ({args.epochs} epochs x "
+        f"{steps_per_epoch}) | batch {args.batch} (micro {micro})",
+        flush=True,
+    )
 
     log = (out / "metrics.jsonl").open("a")
     perm = np.random.default_rng(args.seed + epoch).permutation(data.train)
@@ -261,12 +325,12 @@ def main() -> None:
         if pos + args.batch > len(perm):
             epoch, pos = epoch + 1, 0
             perm = np.random.default_rng(args.seed + epoch).permutation(data.train)
-        part = perm[pos:pos + args.batch]
+        part = perm[pos : pos + args.batch]
         pos += args.batch
         opt.zero_grad(set_to_none=True)
         loss_sum = 0.0
         for s in range(0, len(part), micro):
-            loss = flow_step(flux, cn, data.batch(part[s:s + micro])) * (micro / len(part))
+            loss = flow_step(flux, cn, data.batch(part[s : s + micro])) * (micro / len(part))
             if not torch.isfinite(loss):
                 raise FloatingPointError(f"non-finite loss at step {step}")
             loss.backward()
@@ -277,12 +341,24 @@ def main() -> None:
         step += 1
         if step % 25 == 0:
             rate = (step - started) / (time.time() - t0)
-            log.write(json.dumps({"step": step, "epoch": epoch, "loss": loss_sum,
-                                  "grad_norm": float(gnorm), "lr": sched.get_last_lr()[0],
-                                  "steps_per_s": rate}) + "\n")
+            log.write(
+                json.dumps(
+                    {
+                        "step": step,
+                        "epoch": epoch,
+                        "loss": loss_sum,
+                        "grad_norm": float(gnorm),
+                        "lr": sched.get_last_lr()[0],
+                        "steps_per_s": rate,
+                    }
+                )
+                + "\n"
+            )
             log.flush()
-            print(f"  step {step}/{total} loss {loss_sum:.5f} |g| {float(gnorm):.3f} "
-                  f"{rate:.3f} it/s", flush=True)
+            print(
+                f"  step {step}/{total} loss {loss_sum:.5f} |g| {float(gnorm):.3f} {rate:.3f} it/s",
+                flush=True,
+            )
         if step % args.eval_every == 0 or step == total:
             val = heldout_loss(flux, cn, data, args.eval_n, micro)
             log.write(json.dumps({"step": step, "heldout_flow_loss": val}) + "\n")

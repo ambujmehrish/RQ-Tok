@@ -26,14 +26,31 @@ def tiny_vlm(tmp_path_factory):
     from bifrost.models.qwen2_5_vl.modeling_qwen2_5_vl import Qwen2_5_VLForConditionalGeneration
 
     cfg = Qwen2_5_VLConfig(
-        vocab_size=151936, hidden_size=HIDDEN, intermediate_size=128, num_hidden_layers=2,
-        num_attention_heads=4, num_key_value_heads=2, max_position_embeddings=1024,
+        vocab_size=151936,
+        hidden_size=HIDDEN,
+        intermediate_size=128,
+        num_hidden_layers=2,
+        num_attention_heads=4,
+        num_key_value_heads=2,
+        max_position_embeddings=1024,
         rope_scaling={"type": "mrope", "mrope_section": [4, 2, 2]},
-        vision_config={"depth": 2, "hidden_size": 32, "intermediate_size": 64, "num_heads": 2,
-                       "out_hidden_size": HIDDEN, "patch_size": 14, "spatial_merge_size": 2,
-                       "temporal_patch_size": 2, "window_size": 112,
-                       "fullatt_block_indexes": [1], "in_chans": 3},
-        vision_start_token_id=151652, image_token_id=151655, video_token_id=151656)
+        vision_config={
+            "depth": 2,
+            "hidden_size": 32,
+            "intermediate_size": 64,
+            "num_heads": 2,
+            "out_hidden_size": HIDDEN,
+            "patch_size": 14,
+            "spatial_merge_size": 2,
+            "temporal_patch_size": 2,
+            "window_size": 112,
+            "fullatt_block_indexes": [1],
+            "in_chans": 3,
+        },
+        vision_start_token_id=151652,
+        image_token_id=151655,
+        video_token_id=151656,
+    )
     torch.manual_seed(0)
     model = Qwen2_5_VLForConditionalGeneration(cfg)
     out = tmp_path_factory.mktemp("tiny_qwen25vl")
@@ -67,8 +84,10 @@ def test_trainable_set(model):
     counts = bb.set_trainable(model)
     names = {n for n, p in model.named_parameters() if p.requires_grad}
     assert counts["trainable"] > 0
-    assert all(("vision_branch_" in n) or n.startswith(("vision_head.", "mask_token",
-                                                        "learnable_pos_emb")) for n in names)
+    assert all(
+        ("vision_branch_" in n) or n.startswith(("vision_head.", "mask_token", "learnable_pos_emb"))
+        for n in names
+    )
     assert not any(n.startswith("vision_language_model.visual") for n in names)
     assert "mask_token" in names and "learnable_pos_emb" in names
 
@@ -82,7 +101,7 @@ def test_mar_mask_ratio_range():
 
 def test_upstream_forward_backward(model):
     bb.set_trainable(model)
-    conv = bb.make_conversation()          # real Qwen2.5-VL-3B processor (tokenizer only)
+    conv = bb.make_conversation()  # real Qwen2.5-VL-3B processor (tokenizer only)
     prompts = ["tench", "goldfish"]
     torch.manual_seed(0)
     clip = torch.randn(2, bb.NUM_TOKENS, HIDDEN)

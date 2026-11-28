@@ -268,11 +268,14 @@ def mar_decode_anchor(
     np_seed: int | None = None,
     flow_steps: int = 32,
     generator=None,
-) -> tuple[torch.Tensor, list[int]]:
+    **code_opts,
+):
     """Anchored bridge (``levelb.anchor_model``): the MAR loop with ONE conditional MLLM pass
     per step (no negative half, no second model). The revealed token is
     ``mu + beta * s * rho_hat``: Bifrost-1's own prediction plus the head's sampled deviation.
-    ``beta = 0`` is Bifrost-1's decoding. Returns tokens and the reveal count per step."""
+    ``beta = 0`` is Bifrost-1's decoding. ``code_opts`` (code_temps, top_p, greedy,
+    residual_scale) reach a head with codes. Returns tokens, the reveal count per step, and
+    each patch's code depth (zeros for the flow-only head)."""
     add_upstream_to_path()
     from bifrost.models.mar.utils import sample_orders
 
@@ -285,6 +288,7 @@ def mar_decode_anchor(
     mask = torch.ones(bsz, n_tok, device=dev)
     tokens = model.mask_token.repeat(bsz, n_tok, 1)
     orders = sample_orders(bsz, n_tok).to(dev)
+    depths = torch.zeros(bsz, n_tok, dtype=torch.long, device=dev)
     revealed = []
     for step in range(n_tok):
         cur = tokens.clone()
@@ -310,20 +314,28 @@ def mar_decode_anchor(
         mask = mask_next.float()
         where = to_pred.nonzero(as_tuple=True)
         h = hid[where]
-        lat = head.sample(h, model.vision_head(h), beta, flow_steps, generator)
+        lat, dep = head.sample(h, model.vision_head(h), beta, flow_steps, generator, **code_opts)
         cur[where] = lat.to(cur.dtype)
+        if dep is not None:
+            depths[where] = dep
         tokens = cur
-    return tokens, revealed
+    return tokens, revealed, depths
 
 
 def load_anchor(vlm: str, width: int, branch_ckpt: str, head_ckpt: str, device):
-    """The frozen Bifrost-1 branch and the trained deviation head (EMA weights)."""
-    from .anchor_model import DeviationHead
+    """The frozen Bifrost-1 branch and the trained deviation head (EMA weights): flow-only,
+    or adaptive codes + flow when it was trained with a deviation tokenizer."""
+    from .anchor_model import AnchoredAdaRQ, DeviationHead
 
     model = load_bifrost_branch(vlm, width, branch_ckpt, device)
     cfg = json.loads((pathlib.Path(head_ckpt).parent / "config.json").read_text())
-    head = DeviationHead(width, cfg["res_rms"], int(cfg["flow_width"]), int(cfg["flow_depth"]))
-    head.load_state_dict(torch.load(head_ckpt, map_location="cpu"))
+    fw, fd = int(cfg["flow_width"]), int(cfg["flow_depth"])
+    if cfg.get("variant") == "codes+flow":
+        books = torch.zeros(int(cfg["max_depth"]), int(cfg["codebook_size"]), width)
+        head = AnchoredAdaRQ(width, books, cfg["scale"], cfg["tau"], cfg["res_rms"], fw, fd)
+    else:
+        head = DeviationHead(width, cfg["res_rms"], fw, fd)
+    head.load_state_dict(torch.load(head_ckpt, map_location="cpu"))  # incl. the codebooks
     return model, head.to(device).eval()
 
 
@@ -611,7 +623,7 @@ def main() -> None:
             neg_rng = np.random.default_rng(4 * bseed + 5)  # its own stream
             neg_fn = lambda lab=lab, r=neg_rng: random_other_classes(names, lab, r)  # noqa: E731
         if dev_head is not None:
-            tokens, revealed = mar_decode_anchor(
+            tokens, revealed, depth = mar_decode_anchor(
                 model,
                 dev_head,
                 conv,
@@ -620,7 +632,15 @@ def main() -> None:
                 np_seed=bseed,
                 flow_steps=args.flow_steps,
                 generator=torch.Generator(device=dev).manual_seed(4 * bseed + 3),
+                code_temps=code_temps,
+                top_p=args.top_p,
+                greedy=args.greedy_codes,
+                residual_scale=args.residual_scale,
             )
+            if depth.any():
+                depth_sum += int(depth.sum())
+                depth_n += depth.numel()
+                depth_hist += np.bincount(depth.flatten().cpu().numpy(), minlength=5)[:5]
         elif heads is None:
             tokens, revealed = mar_decode(
                 model,

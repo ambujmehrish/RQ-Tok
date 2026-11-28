@@ -19,10 +19,10 @@ from levelb import controlnet_build as cb
 from levelb.flux_text import bf16_bits, encode
 
 TINY_FLUX = "hf-internal-testing/tiny-flux-pipe"
-WIDTH = 8                        # bridge latent width in the tiny test (2048 for Qwen-3B)
+WIDTH = 8  # bridge latent width in the tiny test (2048 for Qwen-3B)
 
 
-def build_controlnet(tr, width):   # tiny FLUX has 1 double / 1 single block (real: 19 / 38)
+def build_controlnet(tr, width):  # tiny FLUX has 1 double / 1 single block (real: 19 / 38)
     return cb.build_controlnet(tr, width, num_double=1, num_single=1)
 
 
@@ -52,15 +52,16 @@ def _inputs(tr, b=2, tokens=256, gen=0):
         encoder_hidden_states=torch.randn(b, 7, c.joint_attention_dim, generator=g),
         txt_ids=torch.zeros(7, 3),
         img_ids=FluxControlNetPipeline._prepare_latent_image_ids(b, 16, 16, "cpu", torch.float32),
-        guidance=None)
+        guidance=None,
+    )
 
 
 def test_controlnet_starts_as_upstream_recipe(transformer):
-    cn = build_controlnet(transformer, WIDTH)           # verify_init raises on any deviation
+    cn = build_controlnet(transformer, WIDTH)  # verify_init raises on any deviation
     assert cn.controlnet_x_embedder.in_features == WIDTH
     assert cn.up_sampling_block.upconv.in_channels == WIDTH
     assert len(cn.transformer_blocks) == 1 and len(cn.single_transformer_blocks) == 1
-    with pytest.raises(ValueError, match="cannot copy"):     # 4 double > tiny FLUX's 1
+    with pytest.raises(ValueError, match="cannot copy"):  # 4 double > tiny FLUX's 1
         cb.build_controlnet(transformer, WIDTH)
 
 
@@ -72,8 +73,12 @@ def test_zero_init_leaves_flux_unchanged(transformer):
     blocks, singles = cn(controlnet_cond=control, return_dict=False, **x)
     assert all(torch.count_nonzero(s) == 0 for s in [*blocks, *singles])
     plain = transformer(**x, return_dict=False)[0]
-    steered = transformer(**x, controlnet_block_samples=blocks,
-                          controlnet_single_block_samples=singles, return_dict=False)[0]
+    steered = transformer(
+        **x,
+        controlnet_block_samples=blocks,
+        controlnet_single_block_samples=singles,
+        return_dict=False,
+    )[0]
     assert torch.equal(plain, steered)
 
 
@@ -102,10 +107,34 @@ def _data(root, tiny_flux, n=24, res=32):
 
 
 def _run(data, out, flux, *extra):
-    cmd = [sys.executable, "-m", "levelb.train_controlnet", "--data", str(data),
-           "--out", str(out), "--flux", flux, "--batch", "4", "--epochs", "1",
-           "--save-every", "2", "--eval-every", "2", "--eval-n", "4", "--device", "cpu",
-           "--num-double", "1", "--num-single", "1", *extra]
+    cmd = [
+        sys.executable,
+        "-m",
+        "levelb.train_controlnet",
+        "--data",
+        str(data),
+        "--out",
+        str(out),
+        "--flux",
+        flux,
+        "--batch",
+        "4",
+        "--epochs",
+        "1",
+        "--save-every",
+        "2",
+        "--eval-every",
+        "2",
+        "--eval-n",
+        "4",
+        "--device",
+        "cpu",
+        "--num-double",
+        "1",
+        "--num-single",
+        "1",
+        *extra,
+    ]
     return subprocess.run(cmd, check=True, capture_output=True, text=True)
 
 
@@ -113,7 +142,7 @@ def test_train_and_resume(tiny_flux, transformer, tmp_path):
     data, out = tmp_path / "data", tmp_path / "run"
     data.mkdir()
     _data(data, tiny_flux)
-    r = _run(data, out, tiny_flux, "--max-steps", "3")          # 20 train rows / 4 = 5 steps
+    r = _run(data, out, tiny_flux, "--max-steps", "3")  # 20 train rows / 4 = 5 steps
     assert "stopped at step 3/5" in r.stdout
     r = _run(data, out, tiny_flux)
     assert "[resume] step 3" in r.stdout and "finished 5 steps" in r.stdout
@@ -121,7 +150,7 @@ def test_train_and_resume(tiny_flux, transformer, tmp_path):
     final = torch.load(out / "final_controlnet.pt")
     init = build_controlnet(transformer, WIDTH).state_dict()
     moved = [k for k in final if not torch.equal(final[k].float(), init[k].float())]
-    assert any(k.startswith("controlnet_x_embedder") for k in moved)     # left zero init
+    assert any(k.startswith("controlnet_x_embedder") for k in moved)  # left zero init
     assert any(k.startswith("up_sampling_block") for k in moved)
     recs = [json.loads(line) for line in (out / "metrics.jsonl").read_text().splitlines()]
     vals = [r["heldout_flow_loss"] for r in recs if "heldout_flow_loss" in r]
@@ -139,8 +168,9 @@ def test_heldout_eval_does_not_touch_training_rng(tiny_flux, tmp_path, monkeypat
     states = []
     for every in ("1", "1000"):
         out = tmp_path / f"run{every}"
-        _run(data, out, tiny_flux, "--max-steps", "3", "--eval-every", every,
-             "--save-every", "1000")
+        _run(
+            data, out, tiny_flux, "--max-steps", "3", "--eval-every", every, "--save-every", "1000"
+        )
         states.append(torch.load(out / "ckpt.pt", weights_only=False)["controlnet"])
     a, b = states
     assert all(torch.equal(a[k], b[k]) for k in a)
