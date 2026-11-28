@@ -54,3 +54,36 @@ vision_denoising_type:  mar
   step 2250/39720 flow 1.4012 0.61 it/s
   step 2300/39720 flow 1.3966 0.62 it/s
   step 2350/39720 flow 1.3263 0.62 it/s
+  step 2400/39720 flow 1.2759 0.62 it/s
+  step 2450/39720 flow 1.2543 0.62 it/s
+  step 2500/39720 flow 1.2707 0.62 it/s
+  step 2550/39720 flow 1.1948 0.62 it/s
+  step 2600/39720 flow 1.1964 0.62 it/s
+  step 2650/39720 flow 1.1902 0.62 it/s
+  step 2700/39720 flow 1.1602 0.62 it/s
+  step 2750/39720 flow 1.1349 0.62 it/s
+  step 2800/39720 flow 1.1337 0.62 it/s
+  step 2850/39720 flow 1.1363 0.62 it/s
+  step 2900/39720 flow 1.1093 0.62 it/s
+  step 2950/39720 flow 1.1149 0.62 it/s
+  step 3000/39720 flow 1.0990 0.62 it/s
+  step 3050/39720 flow 1.0985 0.62 it/s
+  step 3100/39720 flow 1.0790 0.62 it/s
+  step 3150/39720 flow 1.0872 0.62 it/s
+  step 3200/39720 flow 1.0817 0.63 it/s
+  step 3250/39720 flow 1.0817 0.63 it/s
+  step 3300/39720 flow 1.0593 0.63 it/s
+  step 3350/39720 flow 1.0351 0.63 it/s
+  step 3400/39720 flow 1.0416 0.63 it/s
+  step 3450/39720 flow 1.0634 0.63 it/s
+  step 3500/39720 flow 1.0376 0.63 it/s
+  step 3550/39720 flow 1.0401 0.63 it/s
+  step 3600/39720 flow 1.0602 0.63 it/s
+  step 3650/39720 flow 1.0115 0.63 it/s
+  step 3700/39720 flow 1.0107 0.63 it/s
+  step 3750/39720 flow 1.0432 0.63 it/s
+  step 3800/39720 flow 1.0374 0.63 it/s
+  step 3850/39720 flow 1.0279 0.63 it/s
+  step 3900/39720 flow 1.0018 0.63 it/s
+  step 3950/39720 flow 0.9901 0.63 it/s
+slurmstepd-vhpc14: error: *** JOB 1508754 ON vhpc14 CANCELLED AT 2026-11-28T21:20:15 ***

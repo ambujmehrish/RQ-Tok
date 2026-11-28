@@ -53,22 +53,21 @@
     "1508757"
    ],
    "skipped": {}
+  },
+  "2026-11-28-cancel-anchor-flow": {
+   "at": "2026-11-28T21:20:14",
+   "jobs": [
+    "1508754",
+    "1508755"
+   ],
+   "skipped": {}
   }
  },
  "cluster": {
   "counts": {
-   "PENDING": 1,
-   "RUNNING": 1
+   "COMPLETING": 1
   },
   "ended_24h": [
-   {
-    "elapsed": "01:04:08",
-    "end": "2026-11-27T20:50:18",
-    "exit": "0:0",
-    "jobid": "1508671",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "01:20:16",
     "end": "2026-11-27T21:37:39",
@@ -310,6 +309,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:46:31",
+    "end": "2026-11-28T21:20:15",
+    "exit": "0:0",
+    "jobid": "1508754",
+    "name": "levelb-anchor",
+    "state": "CANCELLED"
+   },
+   {
     "elapsed": "00:05:12",
     "end": "2026-11-28T19:44:07",
     "exit": "0:0",
@@ -359,7 +366,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "completing"
    },
    {
     "gres": "gpu:h200:1",
@@ -406,23 +413,13 @@
   ],
   "squeue": [
    {
-    "elapsed": "0:00",
-    "jobid": "1508755",
-    "name": "levelb-anchor",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "1:06:04",
+    "elapsed": "1:46:31",
     "jobid": "1508754",
     "name": "levelb-anchor",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
     "start": "2026-11-28T19:33:44",
-    "state": "RUNNING",
+    "state": "COMPLETING",
     "time_limit": "1-00:00:00"
    }
   ]
@@ -4001,14 +3998,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-train-anchor-flow-p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-28T21:20:14",
+   "finished": "2026-11-28T21:20:14",
    "invalid": null,
    "jobid": "1508754",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T19:33:44",
@@ -4031,5 +4028,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-28T20:39:48"
+ "updated": "2026-11-28T21:20:14"
 }
