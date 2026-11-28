@@ -1176,3 +1176,28 @@ before any test scoring: anchor mix β = 0.25 (validation top-1 0.889, IS 273), 
 (0.889, 258). One seed each by the user's decision: they confirm where the settings land and
 support no claim. Compared with seed 0 of Bifrost-1 (16.99 / 28.27 / 270.2), Bifrost-1 +
 noise 0.66 (11.37 / 20.41 / 206.9) and guided AdaRQ-Flow (9.92 / 21.19 / 158.1).
+
+### Results 2026-11-28: seed-0 test confirmations (ADM reference; secondary scores and class accuracy still running)
+
+| arm (test protocol, seed 0) | FID | sFID | IS | P | R |
+|---|---|---|---|---|---|
+| Bifrost-1 | 16.99 | 28.27 | 270.2 | 0.939 | 0.242 |
+| anchor mix β 0.25 | 16.14 | 23.84 | 261.3 | 0.944 | 0.278 |
+| Bifrost-1 + guidance 2 + noise 0.33 | 14.70 | 23.38 | 260.5 | 0.927 | 0.330 |
+| anchor mix β 0.5 | 12.90 | 20.39 | 232.6 | 0.919 | 0.370 |
+| Bifrost-1 + noise 0.66 | 11.37 | 20.41 | 206.9 | 0.885 | 0.438 |
+| guided AdaRQ-Flow (β 1) | 9.92 | 21.19 | 158.1 | 0.833 | 0.526 |
+| AdaRQ-Flow F, unguided | 15.40 | 24.26 | 92.8 | 0.726 | 0.607 |
+
+One seed each; no claim. Reading:
+- **Validation IS carried over** (β 0.25: 273 → 261; β 0.5: 239 → 233; baseline: 258 → 261).
+- **The mix does not beat the simple baseline on test.** At equal IS (≈ 261), Bifrost-1 +
+  guidance + noise has the lower FID (14.70 vs 16.14) and the higher recall; the validation
+  hint that the mix keeps more IS at equal class accuracy did not become a test advantage.
+  β 0.5 (FID 12.90 at IS 233) lies on the line between the two noise baselines (≈ 12.97
+  there); only its sFID is better than that line (20.39 vs ≈ 21.8).
+- **All arms lie on roughly one IS–FID trade-off:** FID ≈ 17 at IS 270, ≈ 14.7 at 260, ≈ 12.9
+  at 233, ≈ 11.4 at 207, ≈ 9.9 at 158. No arm beats Bifrost-1 on FID, sFID and IS together,
+  and no arm of ours is clearly beyond the frontier that noise + guidance on Bifrost-1 traces.
+- The nearest thing to "better on FID and sFID at about the same IS" is the simple baseline:
+  FID −13%, sFID −17%, IS −3.6% against Bifrost-1 seed 0.
