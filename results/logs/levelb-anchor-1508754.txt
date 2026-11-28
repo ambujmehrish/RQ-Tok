@@ -13,3 +13,7 @@ vision_denoising_type:  mar
   step 200/39720 flow 1.6506 0.59 it/s
   step 250/39720 flow 1.5684 0.59 it/s
   step 300/39720 flow 1.5075 0.59 it/s
+  step 350/39720 flow 1.4313 0.59 it/s
+  step 400/39720 flow 1.3062 0.59 it/s
+  step 450/39720 flow 1.2599 0.59 it/s
+  step 500/39720 flow 1.2304 0.59 it/s

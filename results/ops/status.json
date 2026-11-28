@@ -62,14 +62,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "01:09:53",
-    "end": "2026-11-27T19:46:10",
-    "exit": "0:0",
-    "jobid": "1508668",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:09:25",
     "end": "2026-11-27T20:17:23",
     "exit": "0:0",
@@ -440,7 +432,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "10:23",
+    "elapsed": "15:34",
     "jobid": "1508754",
     "name": "levelb-anchor",
     "nodes": "1",
@@ -4010,14 +4002,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-train-anchor-codes-p2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-28T19:49:18",
+   "finished": "2026-11-28T19:49:18",
    "invalid": null,
    "jobid": "1508757",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T19:38:55",
@@ -4055,5 +4047,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-28T19:44:07"
+ "updated": "2026-11-28T19:49:18"
 }
