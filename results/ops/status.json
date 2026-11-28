@@ -49,7 +49,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 7,
+   "PENDING": 6,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -326,6 +326,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "06:32:28",
+    "end": "2026-11-28T16:11:20",
+    "exit": "0:0",
+    "jobid": "1508723",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:25:05",
     "end": "2026-11-28T16:02:40",
     "exit": "0:0",
@@ -423,7 +431,7 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1508725",
+    "jobid": "1508728",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
@@ -434,16 +442,6 @@
    {
     "elapsed": "0:00",
     "jobid": "1508729",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508728",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
@@ -492,7 +490,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "3:01",
+    "elapsed": "13:14",
     "jobid": "1508726",
     "name": "adm-score",
     "nodes": "1",
@@ -502,14 +500,14 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "6:26:49",
-    "jobid": "1508723",
-    "name": "levelb-sample",
+    "elapsed": "4:34",
+    "jobid": "1508725",
+    "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2026-11-28T09:38:52",
+    "start": "2026-11-28T16:11:20",
     "state": "RUNNING",
-    "time_limit": "1-00:00:00"
+    "time_limit": "12:00:00"
    }
   ]
  },
@@ -3948,14 +3946,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-test-sample-mix_b050-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-28T16:15:53",
+   "finished": "2026-11-28T16:15:53",
    "invalid": null,
    "jobid": "1508723",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T08:56:18",
@@ -3985,7 +3983,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T08:56:18",
@@ -4053,5 +4051,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-28T16:05:41"
+ "updated": "2026-11-28T16:15:53"
 }
