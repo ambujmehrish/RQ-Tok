@@ -2859,3 +2859,6 @@ heartbeat push failed (retried next hour): TimeoutExpired: Command '['bash', 'sc
 2026-11-28T21:10:09 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1 RUNNING=1
 2026-11-28T21:15:12 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=1 RUNNING=1
 2026-11-28T21:20:14 submitted=0 finished=1 collected=1 invalid=0 | cluster: COMPLETING=1
+2026-11-28T21:25:26 submitted=0 finished=1 collected=1 invalid=0 | cluster: none
+2026-11-28T21:30:36 submitted=0 finished=0 collected=0 invalid=0 | cluster: none
+2026-11-28T21:35:38 submitted=0 finished=0 collected=0 invalid=0 | cluster: none
