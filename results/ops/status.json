@@ -97,22 +97,6 @@
   "counts": {},
   "ended_24h": [
    {
-    "elapsed": "00:46:22",
-    "end": "2026-11-28T23:47:52",
-    "exit": "0:0",
-    "jobid": "1508765",
-    "name": "oracle-render",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:42:43",
-    "end": "2026-11-28T23:44:14",
-    "exit": "0:0",
-    "jobid": "1508766",
-    "name": "oracle-render",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:45:40",
     "end": "2026-11-29T00:44:16",
     "exit": "0:0",
@@ -175,22 +159,6 @@
     "jobid": "1508774",
     "name": "oracle-render",
     "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:12:20",
-    "end": "2026-11-29T00:00:12",
-    "exit": "0:0",
-    "jobid": "1508775",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:14:22",
-    "end": "2026-11-28T23:58:36",
-    "exit": "0:0",
-    "jobid": "1508776",
-    "name": "adm-score",
-    "state": "COMPLETED"
    },
    {
     "elapsed": "00:00:00",
@@ -4507,5 +4475,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-29T23:15:44"
+ "updated": "2026-11-30T00:16:17"
 }
