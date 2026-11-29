@@ -97,14 +97,6 @@
   "counts": {},
   "ended_24h": [
    {
-    "elapsed": "01:46:31",
-    "end": "2026-11-28T21:20:15",
-    "exit": "0:0",
-    "jobid": "1508754",
-    "name": "levelb-anchor",
-    "state": "CANCELLED"
-   },
-   {
     "elapsed": "00:46:22",
     "end": "2026-11-28T23:47:52",
     "exit": "0:0",
@@ -4515,5 +4507,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-29T21:14:38"
+ "updated": "2026-11-29T22:15:11"
 }
