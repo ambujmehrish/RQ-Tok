@@ -97,30 +97,6 @@
   "counts": {},
   "ended_24h": [
    {
-    "elapsed": "06:41:17",
-    "end": "2026-11-28T15:37:35",
-    "exit": "0:0",
-    "jobid": "1508722",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "06:32:28",
-    "end": "2026-11-28T16:11:20",
-    "exit": "0:0",
-    "jobid": "1508723",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:25:05",
-    "end": "2026-11-28T16:02:40",
-    "exit": "0:0",
-    "jobid": "1508724",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:28:15",
     "end": "2026-11-28T17:39:35",
     "exit": "0:0",
@@ -4611,5 +4587,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-29T15:11:16"
+ "updated": "2026-11-29T16:11:51"
 }
