@@ -1,0 +1,21 @@
+{
+ "id": "2026-11-29-train-adarq_ft_sem1-p1",
+ "what": "FINE-TUNE AdaRQ-Flow flow head only from the 16-epoch run, 10,000 steps: semantic loss weight 1 x balanced (part 1)",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "INIT_FROM": "${LEVELB_ROOT}/branch_adarq",
+  "TRAIN_ONLY": "flow",
+  "SEM_PROBE": "${LEVELB_ROOT}/sem_probe/probe.pt",
+  "SEM_WEIGHT_FROM": "results/levelb/sem_diag_branch_adarq.json",
+  "SEM_WEIGHT_MULT": "1",
+  "TOTAL_STEPS": "10000",
+  "LR": "1e-4",
+  "WARMUP": "500",
+  "OUT": "${LEVELB_ROOT}/adarq_ft_sem1"
+ },
+ "after": [
+  "2026-11-29-semdiag-branch_adarq"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

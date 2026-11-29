@@ -168,6 +168,14 @@ def test_flow_only_finetune_with_sem_and_diag(tiny_vlm, tmp_path):  # noqa: F811
     recs = [json.loads(x) for x in (ft / "metrics.jsonl").read_text().splitlines()]
     assert any("heldout_sem" in rec for rec in recs)
 
+    # the weight from the diagnostic's balance rule
+    ft2 = tmp_path / "ft2"
+    r = _run(data, tok, ft2, tiny_vlm, "--init-from", str(base), "--train-only", "flow",
+             "--sem-probe", str(probe), "--sem-weight-from", str(res_json),
+             "--sem-weight-mult", "4", "--max-steps", "1")  # fmt: skip
+    cfg2 = json.loads((ft2 / "config.json").read_text())
+    assert abs(cfg2["sem_weight"] - 4 * lc["balanced_sem_weight"]) < 1e-9 * cfg2["sem_weight"]
+
     # guards
     bad = subprocess.run([sys.executable, "-m", "levelb.train_adarq", "--data", str(data),
                           "--tok", str(tok), "--out", str(tmp_path / "x"), "--vlm", tiny_vlm,

@@ -71,6 +71,8 @@ FT=()
 [ -n "${TRAIN_ONLY:-}" ] && FT+=(--train-only "$TRAIN_ONLY")
 [ -n "${SEM_PROBE:-}" ] && FT+=(--sem-probe "$SEM_PROBE")
 [ -n "${SEM_WEIGHT:-}" ] && FT+=(--sem-weight "$SEM_WEIGHT")
+# SEM_WEIGHT_FROM=<sem_diag JSON> + SEM_WEIGHT_MULT=<k>: weight = k x its balanced weight
+[ -n "${SEM_WEIGHT_FROM:-}" ] && FT+=(--sem-weight-from "$SEM_WEIGHT_FROM" --sem-weight-mult "${SEM_WEIGHT_MULT:-1}")
 [ -n "${LR:-}" ] && FT+=(--lr "$LR")
 [ -n "${WARMUP:-}" ] && FT+=(--warmup "$WARMUP")
 python -m levelb.train_adarq --data "$DATA" --tok "$TOK" --out "$OUT" --micro-batch "${MICRO:-32}" \

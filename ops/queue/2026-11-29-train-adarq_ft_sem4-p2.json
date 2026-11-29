@@ -1,0 +1,22 @@
+{
+ "id": "2026-11-29-train-adarq_ft_sem4-p2",
+ "what": "FINE-TUNE adarq_ft_sem4: resume if part 1 hit the 24 h limit (exits at once if it finished)",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "INIT_FROM": "${LEVELB_ROOT}/branch_adarq",
+  "TRAIN_ONLY": "flow",
+  "SEM_PROBE": "${LEVELB_ROOT}/sem_probe/probe.pt",
+  "SEM_WEIGHT_FROM": "results/levelb/sem_diag_branch_adarq.json",
+  "SEM_WEIGHT_MULT": "4",
+  "TOTAL_STEPS": "10000",
+  "LR": "1e-4",
+  "WARMUP": "500",
+  "OUT": "${LEVELB_ROOT}/adarq_ft_sem4"
+ },
+ "after": [
+  "2026-11-29-train-adarq_ft_sem4-p1"
+ ],
+ "after_mode": "afterany",
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

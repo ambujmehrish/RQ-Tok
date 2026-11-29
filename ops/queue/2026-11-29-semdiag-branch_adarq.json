@@ -1,0 +1,11 @@
+{
+ "id": "2026-11-29-semdiag-branch_adarq",
+ "what": "DIAGNOSTIC (validation, no training): linear class probe saved; teacher-forced class evidence of true vs predicted codes and flow residuals (AdaRQ-Flow 16 ep)",
+ "script": "scripts/levelb/sem_diag.sbatch",
+ "env": {
+  "RUN": "branch_adarq",
+  "N": "2000"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

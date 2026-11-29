@@ -1347,3 +1347,9 @@ rollout errors.
 The rate-limited-bridge direction is dropped (user, 2026-11-29): its pending checks were
 cancelled (`ops/cancel/2026-11-29-cancel-rate-limited-checks.json`); the 6 completed renders
 stay on record but are not pursued.
+
+**Queued 2026-11-29 (user's OK): Step A and Step B.** `2026-11-29-semdiag-branch_adarq`, then
+`2026-11-29-train-adarq_ft_sem{0,1,4}-p1/p2` (after the diagnostic; part 2 resumes if part 1
+hits the 24 h limit). The weight is read from the diagnostic's JSON by the fixed rule
+(`--sem-weight-from`, multiplier 0 / 1 / 4). The fine-tunes run whatever the diagnostic shows
+(the user's decision); Step C pilots are queued after they finish, with the user's OK.

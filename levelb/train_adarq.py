@@ -178,6 +178,13 @@ def main() -> None:
     )
     ap.add_argument("--sem-weight", type=float, default=0.0)
     ap.add_argument(
+        "--sem-weight-from",
+        default=None,
+        help="a levelb.sem_diag JSON: the weight becomes --sem-weight-mult x its "
+        "balanced_sem_weight (L_flow / L_sem at the starting checkpoint); a scale rule",
+    )
+    ap.add_argument("--sem-weight-mult", type=float, default=1.0)
+    ap.add_argument(
         "--total-steps",
         type=int,
         default=None,
@@ -228,6 +235,16 @@ def main() -> None:
             named[n].data.copy_(w.to(named[n].dtype))
         heads.load_state_dict(
             torch.load(pathlib.Path(args.init_from) / "final_heads.pt", map_location="cpu")
+        )
+    if args.sem_weight_from:
+        diag = json.loads(pathlib.Path(args.sem_weight_from).read_text())
+        args.sem_weight = args.sem_weight_mult * float(
+            diag["loss_at_checkpoint"]["balanced_sem_weight"]
+        )
+        print(
+            f"[adarq] semantic loss weight {args.sem_weight:.6g} "
+            f"({args.sem_weight_mult} x balanced, from {args.sem_weight_from})",
+            flush=True,
         )
     if args.train_only == "flow" and not args.init_from:
         raise SystemExit("--train-only flow fine-tunes a finished run: pass --init-from")
