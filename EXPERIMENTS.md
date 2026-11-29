@@ -1343,3 +1343,7 @@ training probe), plus Step A's diagnostic per run. Success: higher top-1 and IS 
 λ = 0 control with no loss of recall; then test seed 0 against Bifrost-1 and the noise line.
 Limitation (stated by the user): this targets the residual; it cannot repair wrong codes or
 rollout errors.
+
+The rate-limited-bridge direction is dropped (user, 2026-11-29): its pending checks were
+cancelled (`ops/cancel/2026-11-29-cancel-rate-limited-checks.json`); the 6 completed renders
+stay on record but are not pursued.

@@ -1,0 +1,30 @@
+{
+ "id": "2026-11-29-cancel-rate-limited-checks",
+ "what": "cancel the rate-limited-bridge checks: the user dropped that direction to improve AdaRQ-Flow itself",
+ "requests": [
+  "2026-11-28-chk-classacc-oracle_anc00_p1",
+  "2026-11-28-chk-classacc-oracle_anc02_p1",
+  "2026-11-28-chk-classacc-oracle_anc04_p1",
+  "2026-11-28-chk-classacc-oracle_anc08_p1",
+  "2026-11-28-chk-classacc-oracle_anc08_p3",
+  "2026-11-28-chk-classacc-oracle_anc16_p1",
+  "2026-11-28-chk-classacc-oracle_dev_cov_b05",
+  "2026-11-28-chk-classacc-oracle_dev_cov_b10",
+  "2026-11-28-chk-classacc-oracle_dev_pca32",
+  "2026-11-28-chk-classacc-oracle_dev_real_b05",
+  "2026-11-28-chk-render-oracle_anc08_p3",
+  "2026-11-28-chk-render-oracle_anc16_p1",
+  "2026-11-28-chk-render-oracle_dev_cov_b05",
+  "2026-11-28-chk-render-oracle_dev_cov_b10",
+  "2026-11-28-chk-render-oracle_dev_pca32",
+  "2026-11-28-chk-render-oracle_dev_real_b05",
+  "2026-11-28-chk-score-oracle_anc04_p1",
+  "2026-11-28-chk-score-oracle_anc08_p1",
+  "2026-11-28-chk-score-oracle_anc08_p3",
+  "2026-11-28-chk-score-oracle_anc16_p1",
+  "2026-11-28-chk-score-oracle_dev_cov_b05",
+  "2026-11-28-chk-score-oracle_dev_cov_b10",
+  "2026-11-28-chk-score-oracle_dev_pca32",
+  "2026-11-28-chk-score-oracle_dev_real_b05"
+ ]
+}
