@@ -61,12 +61,40 @@
     "1508755"
    ],
    "skipped": {}
+  },
+  "2026-11-29-cancel-rate-limited-checks": {
+   "at": "2026-11-29T09:07:43",
+   "jobs": [
+    "1508785",
+    "1508786",
+    "1508787",
+    "1508788",
+    "1508789",
+    "1508790",
+    "1508791",
+    "1508792",
+    "1508793",
+    "1508794",
+    "1508769",
+    "1508770",
+    "1508771",
+    "1508772",
+    "1508773",
+    "1508774",
+    "1508777",
+    "1508778",
+    "1508779",
+    "1508780",
+    "1508781",
+    "1508782",
+    "1508783",
+    "1508784"
+   ],
+   "skipped": {}
   }
  },
  "cluster": {
-  "counts": {
-   "PENDING": 24
-  },
+  "counts": {},
   "ended_24h": [
    {
     "elapsed": "05:12:15",
@@ -213,6 +241,54 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:00:00",
+    "end": "2026-11-29T09:07:43",
+    "exit": "0:0",
+    "jobid": "1508769",
+    "name": "oracle-render",
+    "state": "CANCELLED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-11-29T09:07:43",
+    "exit": "0:0",
+    "jobid": "1508770",
+    "name": "oracle-render",
+    "state": "CANCELLED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-11-29T09:07:43",
+    "exit": "0:0",
+    "jobid": "1508771",
+    "name": "oracle-render",
+    "state": "CANCELLED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-11-29T09:07:43",
+    "exit": "0:0",
+    "jobid": "1508772",
+    "name": "oracle-render",
+    "state": "CANCELLED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-11-29T09:07:43",
+    "exit": "0:0",
+    "jobid": "1508773",
+    "name": "oracle-render",
+    "state": "CANCELLED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-11-29T09:07:43",
+    "exit": "0:0",
+    "jobid": "1508774",
+    "name": "oracle-render",
+    "state": "CANCELLED"
+   },
+   {
     "elapsed": "00:12:20",
     "end": "2026-11-29T00:00:12",
     "exit": "0:0",
@@ -227,6 +303,38 @@
     "jobid": "1508776",
     "name": "adm-score",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-11-29T09:07:43",
+    "exit": "0:0",
+    "jobid": "1508777",
+    "name": "adm-score",
+    "state": "CANCELLED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-11-29T09:07:43",
+    "exit": "0:0",
+    "jobid": "1508778",
+    "name": "adm-score",
+    "state": "CANCELLED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-11-29T09:07:43",
+    "exit": "0:0",
+    "jobid": "1508785",
+    "name": "class-acc",
+    "state": "CANCELLED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-11-29T09:07:43",
+    "exit": "0:0",
+    "jobid": "1508786",
+    "name": "class-acc",
+    "state": "CANCELLED"
    }
   ],
   "gpu_nodes": [
@@ -315,248 +423,7 @@
     "state": "drained"
    }
   ],
-  "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1508774",
-    "name": "oracle-render",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "6:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508773",
-    "name": "oracle-render",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "6:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508772",
-    "name": "oracle-render",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "6:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508771",
-    "name": "oracle-render",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "6:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508770",
-    "name": "oracle-render",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "6:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508769",
-    "name": "oracle-render",
-    "nodes": "1",
-    "reason_or_nodelist": "(Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "6:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508778",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508777",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508786",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508785",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508784",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508783",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508782",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508781",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508780",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508779",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508794",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508793",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508792",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508791",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508790",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508789",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508788",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508787",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   }
-  ]
+  "squeue": []
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -3952,14 +3819,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-classacc-oracle_anc00_p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:07:43",
+   "finished": "2026-11-29T09:07:43",
    "invalid": null,
    "jobid": "1508785",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4012,14 +3879,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-classacc-oracle_anc08_p3": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:07:43",
+   "finished": "2026-11-29T09:07:43",
    "invalid": null,
    "jobid": "1508789",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4042,14 +3909,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-classacc-oracle_dev_cov_b05": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:07:43",
+   "finished": "2026-11-29T09:07:43",
    "invalid": null,
    "jobid": "1508791",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4057,14 +3924,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-classacc-oracle_dev_cov_b10": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:07:43",
+   "finished": "2026-11-29T09:07:43",
    "invalid": null,
    "jobid": "1508792",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4072,14 +3939,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-classacc-oracle_dev_pca32": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:07:43",
+   "finished": "2026-11-29T09:07:43",
    "invalid": null,
    "jobid": "1508793",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4087,14 +3954,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-classacc-oracle_dev_real_b05": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:07:43",
+   "finished": "2026-11-29T09:07:43",
    "invalid": null,
    "jobid": "1508794",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4162,14 +4029,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-render-oracle_anc08_p3": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:07:43",
+   "finished": "2026-11-29T09:07:43",
    "invalid": null,
    "jobid": "1508769",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4642,5 +4509,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-29T08:07:08"
+ "updated": "2026-11-29T09:07:43"
 }
