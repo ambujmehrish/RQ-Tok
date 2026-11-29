@@ -105,26 +105,10 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:25:08",
-    "end": "2026-11-28T16:27:48",
-    "exit": "0:0",
-    "jobid": "1508726",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:38:38",
     "end": "2026-11-28T18:32:07",
     "exit": "0:0",
     "jobid": "1508727",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:25:39",
-    "end": "2026-11-28T16:53:28",
-    "exit": "0:0",
-    "jobid": "1508728",
     "name": "adm-score",
     "state": "COMPLETED"
    },
@@ -4587,5 +4571,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-29T16:11:51"
+ "updated": "2026-11-29T17:12:24"
 }
