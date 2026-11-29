@@ -680,7 +680,14 @@
   "2026-11-28-train-anchor-codes-p1",
   "2026-11-28-train-anchor-codes-p2",
   "2026-11-28-train-anchor-flow-p1",
-  "2026-11-28-train-anchor-flow-p2"
+  "2026-11-28-train-anchor-flow-p2",
+  "2026-11-29-semdiag-branch_adarq",
+  "2026-11-29-train-adarq_ft_sem0-p1",
+  "2026-11-29-train-adarq_ft_sem0-p2",
+  "2026-11-29-train-adarq_ft_sem1-p1",
+  "2026-11-29-train-adarq_ft_sem1-p2",
+  "2026-11-29-train-adarq_ft_sem4-p1",
+  "2026-11-29-train-adarq_ft_sem4-p2"
  ],
  "requests": {
   "2026-11-18-watch-flux1024": {
@@ -3834,14 +3841,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-classacc-oracle_anc02_p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508786",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -3849,14 +3856,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-classacc-oracle_anc04_p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508787",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -3864,14 +3871,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-classacc-oracle_anc08_p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508788",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -3894,14 +3901,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-classacc-oracle_anc16_p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508790",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4044,14 +4051,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-render-oracle_anc16_p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508770",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4059,14 +4066,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-render-oracle_dev_cov_b05": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508771",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4074,14 +4081,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-render-oracle_dev_cov_b10": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508772",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4089,14 +4096,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-render-oracle_dev_pca32": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508773",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4104,14 +4111,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-render-oracle_dev_real_b05": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508774",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4149,14 +4156,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-score-oracle_anc04_p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508777",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4164,14 +4171,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-score-oracle_anc08_p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508778",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4179,14 +4186,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-score-oracle_anc08_p3": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508779",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4194,14 +4201,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-score-oracle_anc16_p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508780",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4209,14 +4216,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-score-oracle_dev_cov_b05": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508781",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4224,14 +4231,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-score-oracle_dev_cov_b10": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508782",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4239,14 +4246,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-score-oracle_dev_pca32": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508783",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4254,14 +4261,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-28-chk-score-oracle_dev_real_b05": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-29T09:12:58",
+   "finished": "2026-11-29T09:12:58",
    "invalid": null,
    "jobid": "1508784",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-11-28T23:01:30",
@@ -4507,7 +4514,110 @@
    "submitted": "2026-11-28T19:33:44",
    "waiting_for": null,
    "waiting_for_nodes": null
+  },
+  "2026-11-29-semdiag-branch_adarq": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": null,
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": null,
+   "waiting_for": null,
+   "waiting_for_nodes": "gpu:h200: no node in service"
+  },
+  "2026-11-29-train-adarq_ft_sem0-p1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": null,
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": null,
+   "waiting_for": [
+    "2026-11-29-semdiag-branch_adarq"
+   ],
+   "waiting_for_nodes": null
+  },
+  "2026-11-29-train-adarq_ft_sem0-p2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": null,
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": null,
+   "waiting_for": [
+    "2026-11-29-train-adarq_ft_sem0-p1"
+   ],
+   "waiting_for_nodes": null
+  },
+  "2026-11-29-train-adarq_ft_sem1-p1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": null,
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": null,
+   "waiting_for": [
+    "2026-11-29-semdiag-branch_adarq"
+   ],
+   "waiting_for_nodes": null
+  },
+  "2026-11-29-train-adarq_ft_sem1-p2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": null,
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": null,
+   "waiting_for": [
+    "2026-11-29-train-adarq_ft_sem1-p1"
+   ],
+   "waiting_for_nodes": null
+  },
+  "2026-11-29-train-adarq_ft_sem4-p1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": null,
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": null,
+   "waiting_for": [
+    "2026-11-29-semdiag-branch_adarq"
+   ],
+   "waiting_for_nodes": null
+  },
+  "2026-11-29-train-adarq_ft_sem4-p2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": null,
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": null,
+   "waiting_for": [
+    "2026-11-29-train-adarq_ft_sem4-p1"
+   ],
+   "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-29T09:07:43"
+ "updated": "2026-11-29T09:12:58"
 }
