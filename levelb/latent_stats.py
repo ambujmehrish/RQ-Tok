@@ -56,9 +56,12 @@ def spectrum(cov: torch.Tensor) -> dict:
     }
 
 
-def linear_probe(xtr, ytr, xte, yte, classes: int, epochs: int, seed: int) -> dict:
+def linear_probe(
+    xtr, ytr, xte, yte, classes: int, epochs: int, seed: int, return_params: bool = False
+) -> dict:
     """Multinomial logistic regression on standardised features; one recipe for every
-    variant, so the numbers are comparable with each other (not tuned)."""
+    variant, so the numbers are comparable with each other (not tuned). ``return_params``
+    adds the fitted probe: logits = W ((x - mu) / sd) + b, W [classes, d]."""
     g = torch.Generator(device="cpu").manual_seed(seed)
     mu, sd = xtr.mean(0, keepdim=True), xtr.std(0, keepdim=True).clamp_min(1e-6)
     xtr, xte = (xtr - mu) / sd, (xte - mu) / sd
@@ -78,7 +81,15 @@ def linear_probe(xtr, ytr, xte, yte, classes: int, epochs: int, seed: int) -> di
     with torch.no_grad():
         top = (xte @ w + b).topk(5, dim=-1).indices
         hit = top == yte[:, None]
-    return {"top1": float(hit[:, 0].float().mean()), "top5": float(hit.any(-1).float().mean())}
+    res = {"top1": float(hit[:, 0].float().mean()), "top5": float(hit.any(-1).float().mean())}
+    if return_params:
+        res["params"] = {
+            "W": w.detach().t().contiguous().cpu(),
+            "b": b.detach().cpu(),
+            "mu": mu[0].cpu(),
+            "sd": sd[0].cpu(),
+        }
+    return res
 
 
 @torch.no_grad()

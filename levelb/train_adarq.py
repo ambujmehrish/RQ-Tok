@@ -51,40 +51,44 @@ class CodedData(LatentData):
         return prompts, lat, torch.from_numpy(np.asarray(self.codes[idx], dtype=np.int64))
 
 
-def _step_loss(model, heads, conv, prompts, lat, codes, mask, device, totals=None):
+def _step_loss(
+    model, heads, conv, prompts, lat, codes, mask, device, totals=None, sem=None, frozen=False
+):
+    """``frozen``: the branch is not trained, so its forward runs without gradients."""
     flow = {
         k: v.to(device, non_blocking=True) if torch.is_tensor(v) else v
         for k, v in bb.t2i_flow(conv, prompts, lat, mask).items()
     }
     with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
-        h = branch_hidden(model, flow, len(prompts))
+        with torch.set_grad_enabled(torch.is_grad_enabled() and not frozen):
+            h = branch_hidden(model, flow, len(prompts))
         return heads.loss(
-            h, lat.to(device), codes.to(device), mask.to(device).bool(), totals=totals
+            h, lat.to(device), codes.to(device), mask.to(device).bool(), totals=totals, sem=sem
         )
 
 
 @torch.no_grad()
-def evaluate(model, heads, conv, data, n, batch, device):
+def evaluate(model, heads, conv, data, n, batch, device, sem=None):
     """Held-out losses on a FIXED subset with FIXED masks and flow noise; ``batch`` is the
     micro-batch. Runs on its own RNG stream, so the training stream is untouched."""
     with isolated_rng(device):
         torch.manual_seed(1234)
-        return _evaluate(model, heads, conv, data, n, batch, device)
+        return _evaluate(model, heads, conv, data, n, batch, device, sem)
 
 
-def _evaluate(model, heads, conv, data, n, batch, device):
+def _evaluate(model, heads, conv, data, n, batch, device, sem=None):
     model.eval()
     heads.eval()
     rng = np.random.default_rng(1234)
-    tot = {"loss": 0.0, "code_ce": 0.0, "code_ce_hard": 0.0, "flow": 0.0}
+    tot: dict[str, float] = {}
     cnt = 0
     for s in range(0, n, batch):
         part = data.heldout[s : min(s + batch, n)]
         prompts, lat, codes = data.batch(part)
         mask = bb.sample_mar_mask(len(part), bb.NUM_TOKENS, rng)
-        out = _step_loss(model, heads, conv, prompts, lat, codes, mask, device)
-        for k in tot:
-            tot[k] += float(out[k]) * len(part)
+        out = _step_loss(model, heads, conv, prompts, lat, codes, mask, device, sem=sem)
+        for k, v in out.items():
+            tot[k] = tot.get(k, 0.0) + float(v) * len(part)
         cnt += len(part)
     model.train()
     heads.train()
@@ -154,6 +158,26 @@ def main() -> None:
         help="train images used to measure T_k (fixed seed)",
     )
     ap.add_argument(
+        "--init-from",
+        default=None,
+        help="a finished run dir (final_trainable.pt, final_heads.pt, config.json): start "
+        "from its weights with a fresh optimiser (a fine-tune)",
+    )
+    ap.add_argument(
+        "--train-only",
+        choices=["all", "flow"],
+        default="all",
+        help="flow: train only the residual flow head (flow + res_cond); the branch, code "
+        "head and codebooks are frozen",
+    )
+    ap.add_argument(
+        "--sem-probe",
+        default=None,
+        help="levelb.sem_diag probe.pt: add --sem-weight x the class-logit error of the "
+        "flow's implied clean latent (AdaRQHeads.loss, 'sem')",
+    )
+    ap.add_argument("--sem-weight", type=float, default=0.0)
+    ap.add_argument(
         "--total-steps",
         type=int,
         default=None,
@@ -182,8 +206,39 @@ def main() -> None:
     # seed BEFORE building: upstream initialises the mask token, position embedding and
     # linear head randomly (and AdaRQ its heads), so --seed must fix the initial weights
     torch.manual_seed(args.seed)
+    init_trainable = None
+    if args.init_from:
+        src = pathlib.Path(args.init_from)
+        src_cfg = json.loads((src / "config.json").read_text())
+        src_flow = (int(src_cfg["flow_width"]), int(src_cfg["flow_depth"]))
+        if src_flow != (args.flow_width, args.flow_depth):
+            raise SystemExit(
+                f"--init-from has flow {src_flow}; pass the same --flow-width/--flow-depth"
+            )
+        if bool(src_cfg.get("soft_temps")) != args.soft_targets:
+            raise SystemExit("--soft-targets must match the --init-from run")
+        init_trainable = torch.load(src / "final_trainable.pt", map_location="cpu")
     model = bb.build_model(args.vlm, inner_dim=data.width).to(device)
     heads = AdaRQHeads(data.width, books, res_rms, args.flow_width, args.flow_depth).to(device)
+    if init_trainable is not None:
+        named = dict(model.named_parameters())
+        for n, w in init_trainable.items():
+            if n not in named:
+                raise KeyError(f"{args.init_from}: unknown parameter {n}")
+            named[n].data.copy_(w.to(named[n].dtype))
+        heads.load_state_dict(
+            torch.load(pathlib.Path(args.init_from) / "final_heads.pt", map_location="cpu")
+        )
+    if args.train_only == "flow" and not args.init_from:
+        raise SystemExit("--train-only flow fine-tunes a finished run: pass --init-from")
+    sem = None
+    if args.sem_probe:
+        probe = torch.load(args.sem_probe, map_location="cpu")
+        if probe["W"].shape[1] != data.width:
+            raise SystemExit(f"probe width {probe['W'].shape[1]} != latent width {data.width}")
+        sem = (probe["W"] / probe["sd"][None]).float().to(device)  # logits per latent unit
+    elif args.sem_weight:
+        raise SystemExit("--sem-weight needs --sem-probe")
     soft_temps = None
     if args.soft_targets:
         soft_temps = soft_temperatures(
@@ -197,8 +252,24 @@ def main() -> None:
     if device.type == "cpu":
         model, heads = model.float(), heads.float()
     counts = set_trainable_adarq(model, heads)
+    frozen = args.train_only == "flow"
+    if frozen:
+        for p in model.parameters():
+            p.requires_grad_(False)
+        for name, p in heads.named_parameters():
+            p.requires_grad_(name.startswith(("flow.", "res_cond.")))
+        n_on = sum(p.numel() for p in heads.parameters() if p.requires_grad)
+        counts = {
+            "trainable": n_on,
+            "frozen": sum(p.numel() for p in model.parameters())
+            + sum(p.numel() for p in heads.parameters() if not p.requires_grad),
+            "adarq_heads": n_on,
+            "bifrost_linear_head": counts["bifrost_linear_head"],
+        }
     conv = bb.make_conversation(args.processor)
-    params = [p for p in model.parameters() if p.requires_grad] + list(heads.parameters())
+    params = [p for p in model.parameters() if p.requires_grad] + [
+        p for p in heads.parameters() if p.requires_grad
+    ]
     opt = torch.optim.AdamW(params, lr=args.lr, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: lr_lambda(s, args.warmup, total))
 
@@ -275,11 +346,25 @@ def main() -> None:
         micro = args.micro_batch or len(part)
         opt.zero_grad(set_to_none=True)
         acc = {"loss": 0.0, "code_ce": 0.0, "code_ce_hard": 0.0, "flow": 0.0}
+        if sem is not None:
+            acc["sem"] = 0.0
         for s in range(0, len(part), micro):
             prompts, lat, codes = data.batch(part[s : s + micro])
             sub_res = _step_loss(
-                model, heads, conv, prompts, lat, codes, mask[s : s + micro], device, totals=totals
+                model,
+                heads,
+                conv,
+                prompts,
+                lat,
+                codes,
+                mask[s : s + micro],
+                device,
+                totals=totals,
+                sem=sem,
+                frozen=frozen,
             )
+            if sem is not None:
+                sub_res["loss"] = sub_res["loss"] + args.sem_weight * sub_res["sem"]
             if not torch.isfinite(sub_res["loss"]):
                 raise FloatingPointError(f"non-finite loss at step {step}")
             sub_res["loss"].backward()
@@ -300,6 +385,7 @@ def main() -> None:
                 "code_ce": float(res["code_ce"]),
                 "flow": float(res["flow"]),
                 "code_ce_hard": float(res["code_ce_hard"]),
+                **({"sem": float(res["sem"])} if "sem" in res else {}),
                 "grad_norm": float(gnorm),
                 "lr": sched.get_last_lr()[0],
                 "steps_per_s": rate,
@@ -313,7 +399,7 @@ def main() -> None:
             )
         if step % args.eval_every == 0 or step == total:
             val = evaluate(
-                model, heads, conv, data, args.eval_n, args.micro_batch or args.batch, device
+                model, heads, conv, data, args.eval_n, args.micro_batch or args.batch, device, sem
             )
             log.write(json.dumps({"step": step, **val}) + "\n")
             log.flush()
@@ -324,10 +410,12 @@ def main() -> None:
             break
     save()
     if step >= total:
-        torch.save(
-            {n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad},
-            out / "final_trainable.pt",
-        )
+        named = dict(model.named_parameters())
+        if frozen and init_trainable is not None:  # untrained: hand on the starting weights
+            trained = {n: named[n].detach().cpu() for n in init_trainable}
+        else:
+            trained = {n: p.detach().cpu() for n, p in named.items() if p.requires_grad}
+        torch.save(trained, out / "final_trainable.pt")
         torch.save(heads.state_dict(), out / "final_heads.pt")
         print(f"[adarq] finished {total} steps -> {out}", flush=True)
     else:

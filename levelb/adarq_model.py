@@ -145,13 +145,14 @@ class AdaRQHeads(nn.Module):
         codes: torch.Tensor,
         masked: torch.Tensor,
         flow_reps: int = 4,
-    ) -> tuple[int, int]:
-        """(code targets, flow elements) in a batch: the denominators of its mean losses,
-        so a batch split into micro-batches optimises exactly the full-batch objective."""
+    ) -> tuple[int, int, int]:
+        """(code targets, flow elements, flow patch draws) in a batch: the denominators of
+        its mean losses, so a batch split into micro-batches optimises exactly the
+        full-batch objective."""
         depth = (codes[masked] != self.K).sum(-1)
         n_ce = int(torch.clamp(depth + 1, max=self.D).sum())
-        n_flow = int(masked.sum()) * flow_reps * self.books.shape[-1]
-        return n_ce, n_flow
+        n_draws = int(masked.sum()) * flow_reps
+        return n_ce, n_draws * self.books.shape[-1], n_draws
 
     def loss(
         self,
@@ -160,11 +161,23 @@ class AdaRQHeads(nn.Module):
         codes: torch.Tensor,
         masked: torch.Tensor,
         flow_reps: int = 4,
-        totals: tuple[int, int] | None = None,
+        totals: tuple[int, ...] | None = None,
+        sem: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
         """h, z: [B, N, d]; codes: [B, N, D]; masked: [B, N] bool (positions to learn).
         ``totals`` (from ``counts`` on the whole batch) normalises the sums when this is one
-        micro-batch of a larger batch; without it the means are over this call only."""
+        micro-batch of a larger batch; without it the means are over this call only.
+
+        ``sem`` [C, d]: a frozen linear class probe on latents (already divided by the
+        probe's feature scale). Adds ``sem`` = mean over patch draws of
+        ||sem (z_pred - z)||^2 / C, with z_pred = zhat + s * (rho_t + (1 - t) v) the clean
+        latent implied by the predicted velocity. Since rho_t + (1 - t)(rho - eps) = rho,
+        this is s^2 (1 - t)^2 ||sem (v - (rho - eps))||^2 / C: a positive semi-definite
+        reweighting of the velocity error, so with ``flow`` kept the unrestricted optimum
+        (the conditional mean velocity) is unchanged; only how capacity is spent changes.
+        It is applied per patch: the probe reads the mean-pooled latent, so ``sem`` maps a
+        patch's error to that patch's exact contribution to the image logits (x 64), with
+        no cancellation between patches. Not added to ``loss``: the caller weights it."""
         h, z, codes = h[masked], z[masked].float(), codes[masked].long()
         pre = self.prefixes(codes)  # [M, D+1, d]
         depth = (codes != self.K).sum(-1)  # [M]
@@ -205,12 +218,18 @@ class AdaRQHeads(nn.Module):
         v = self.flow(x_t.to(h.dtype), t, cond).float()
         sq = (v - (rho - eps)).pow(2).sum()
         l_flow = sq / (totals[1] if totals else (v.numel()))
-        return {
+        out = {
             "loss": l_code + l_flow,
             "code_ce": l_code.detach(),
             "flow": l_flow.detach(),
             "code_ce_hard": (ce_hard / denom).detach(),
         }
+        if sem is not None:
+            rho_hat = x_t + (1 - t)[:, None] * v  # clean residual implied by v
+            logit_err = (self.res_rms * (rho_hat - rho)) @ sem.float().t()  # [draws, C]
+            n_draws = totals[2] if totals else len(rho)
+            out["sem"] = logit_err.pow(2).sum() / sem.shape[0] / n_draws
+        return out
 
     # -- sampling ---------------------------------------------------------------------
     def sample_level(
@@ -321,9 +340,27 @@ class AdaRQHeads(nn.Module):
             codes[:, lvl] = q
             zhat = zhat + self.books[lvl][q.clamp_max(self.K - 1)] * alive[:, None]
         w_flow = cfg_weight if flow_cfg_weight is None else flow_cfg_weight
+        latent = self.residual(h_c, zhat, h_u, w_flow, residual_scale, flow_steps, gr)
+        return latent, (codes != self.K).sum(-1)
+
+    @torch.no_grad()
+    def residual(
+        self,
+        h_c: torch.Tensor,
+        zhat: torch.Tensor,
+        h_u: torch.Tensor | None = None,
+        w_flow: float = 1.0,
+        residual_scale: float = 1.0,
+        flow_steps: int = 32,
+        generator: torch.Generator | None = None,
+    ) -> torch.Tensor:
+        """Latents [M, d] = zhat + s * rho_hat, rho_hat by Euler integration of the (guided)
+        flow velocity from residual_scale x N(0, I), given the codes' sum ``zhat``."""
+        h_c = h_c.float()
+        m, dev = h_c.shape[0], h_c.device
         cond_c = h_c + self.res_cond(zhat.to(h_c.dtype))
-        cond_u = None if h_u is None else h_u + self.res_cond(zhat.to(h_u.dtype))
-        x = residual_scale * torch.randn(m, zhat.shape[-1], device=dev, generator=gr)
+        cond_u = None if h_u is None else h_u.float() + self.res_cond(zhat.to(h_c.dtype))
+        x = residual_scale * torch.randn(m, zhat.shape[-1], device=dev, generator=generator)
         for i in range(flow_steps):
             t = torch.full((m,), i / flow_steps, device=dev)
             v = self.flow(x.to(h_c.dtype), t, cond_c).float()
@@ -331,8 +368,7 @@ class AdaRQHeads(nn.Module):
                 vu = self.flow(x.to(h_c.dtype), t, cond_u).float()
                 v = vu + w_flow * (v - vu)
             x = x + v / flow_steps
-        latent = zhat.float() + self.res_rms * x
-        return latent, (codes != self.K).sum(-1)
+        return zhat.float() + self.res_rms * x
 
 
 def branch_hidden(model, flow: dict, batch_size: int) -> torch.Tensor:

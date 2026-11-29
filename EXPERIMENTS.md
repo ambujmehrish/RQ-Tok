@@ -1295,3 +1295,51 @@ between oracle rows only. References: true latent 0.762 / IS 179; Bifrost-1 gene
   0.5. Question: at equal energy, is real or covariance-shaped variation better than the
   isotropic noise line? (The true-latent row already says full real deviation, 0.762 / 179,
   beats isotropic noise of the same RMS, 0.667 / 121.)
+
+## Back to AdaRQ-Flow (2026-11-29): a semantic loss on the flow residual
+
+User's decision: Bifrost-1 stays the baseline to beat, and the fix should improve AdaRQ-Flow
+itself, with no substantial architecture change. Proposal (the user's): keep codes, depth,
+flow architecture, sampler and renderer; add one auxiliary loss that weights flow errors by
+how much they change class evidence. Motivation on record: the residual left by the codes
+probes at 0.732 top-1 (true latent 0.746, codes 0.660), and the flow loss weights all 2,048
+coordinates equally.
+
+**Loss** (`AdaRQHeads.loss`, key `sem`). With `ρ_t = (1−t)ε + tρ` and velocity `v`, the
+implied clean residual is `ρ̂ = ρ_t + (1−t)v` and the clean latent `z_pred = ẑ + s·ρ̂`. With
+a frozen linear probe `W` (logits = `W((x − μ_p)/σ_p) + b` on the mean-pooled latent),
+
+    L_sem = (1/C) ‖W_eff (z_pred − z)‖²,   W_eff = W / σ_p,   C = 1000
+    L     = L_code + L_flow + λ·L_sem
+
+Since `ρ_t + (1−t)(ρ − ε) = ρ`, `L_sem = s²(1−t)²‖W_eff(v − (ρ−ε))‖²/C`: a positive semi-
+definite reweighting of the velocity error. With `L_flow` kept, the unrestricted optimum
+(the conditional mean velocity) is unchanged; only how finite capacity is spent changes.
+Applied per patch: because the probe reads the mean-pooled latent, `W_eff·e_i` is patch i's
+exact contribution (×64) to the image-logit change. Pooling errors before squaring would let
+patches cancel and would couple patches, losing the unchanged-optimum property for a
+per-patch head. (Verified in `levelb/tests/test_sem_loss.py` by replaying the draws.)
+
+**Step A: diagnostic, no training** (`levelb/sem_diag.py`). Fits and saves the probe (the
+`latent_stats` recipe), then teacher-forces 2,000 held-out images (fixed MAR masks; visible
+patches real, masked patches replaced) and reads probe top-1 for: true latent; true codes
+alone; true codes + flow residual (noise 1 / 0.6 / 0); the head's own codes + residual
+(greedy at 0.6; sampled at 1). Also the held-out `L_flow`, `L_sem` and their ratio.
+Decision: let G = top1(true) − top1(true codes) and R = top1(true codes + flow, noise 0.6) −
+top1(true codes). If R ≥ 0.8·G the flow already restores the class evidence and this loss has
+little room (the loss would then sit in the codes or the rollout, which it cannot fix).
+
+**Step B: fine-tunes, only if Step A leaves room.** From `branch_adarq` (16 epochs), flow head
+only (`--train-only flow`: flow + res_cond trained; branch, code head, codebooks frozen),
+10,000 steps (≈ 1 epoch), batch 128, lr 1e-4, warmup 500, linear decay; identical data
+and seed. Three runs: λ = 0 (equal-length control), λ = λ_bal, λ = 4·λ_bal, with
+λ_bal = L_flow/L_sem at the starting checkpoint (from Step A; a scale rule, not tuning).
+Run dirs `adarq_ft_sem0/1/4`.
+
+**Step C: validation pilots** for each run with the best existing sampler (greedy codes,
+residual noise 0.6, random-class guidance 2; 2,000 class-balanced, seed 100), scored on the
+held-out reference with ResNet-50 class accuracy (the independent evaluator, never the
+training probe), plus Step A's diagnostic per run. Success: higher top-1 and IS than the
+λ = 0 control with no loss of recall; then test seed 0 against Bifrost-1 and the noise line.
+Limitation (stated by the user): this targets the residual; it cannot repair wrong codes or
+rollout errors.

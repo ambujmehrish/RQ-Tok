@@ -19,7 +19,7 @@ copy() {   # $1 = source file, $2 = destination dir; skip missing files
 }
 
 echo "== Level B runs"
-for run in controlnet branch_bifrost branch_adarq branch_adarq_tuned branch_adarq_soft anchor_dev anchor_codes; do
+for run in controlnet branch_bifrost branch_adarq branch_adarq_tuned branch_adarq_soft anchor_dev anchor_codes adarq_ft_sem0 adarq_ft_sem1 adarq_ft_sem4; do
   for f in config.json metrics.jsonl; do copy "$LEVELB_ROOT/$run/$f" "$D/levelb/$run"; done
   copy "$LEVELB_ROOT/$run/diag/overfit_diag.json" "$D/levelb/$run"
 done

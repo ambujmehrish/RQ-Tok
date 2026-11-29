@@ -64,8 +64,17 @@ fi
 # ("CUDA driver error: operation not supported", jobs 1506492/1506493)
 # TOTAL_STEPS: training budget in steps (default: 16 epochs, the pre-registered run)
 # SOFT=1: distance-based soft code targets (the declared soft-target variant)
+# fine-tune options (semantic flow loss, EXPERIMENTS.md): INIT_FROM=<run dir>,
+# TRAIN_ONLY=flow, SEM_PROBE=<probe.pt>, SEM_WEIGHT=<lambda>, LR, WARMUP
+FT=()
+[ -n "${INIT_FROM:-}" ] && FT+=(--init-from "$INIT_FROM")
+[ -n "${TRAIN_ONLY:-}" ] && FT+=(--train-only "$TRAIN_ONLY")
+[ -n "${SEM_PROBE:-}" ] && FT+=(--sem-probe "$SEM_PROBE")
+[ -n "${SEM_WEIGHT:-}" ] && FT+=(--sem-weight "$SEM_WEIGHT")
+[ -n "${LR:-}" ] && FT+=(--lr "$LR")
+[ -n "${WARMUP:-}" ] && FT+=(--warmup "$WARMUP")
 python -m levelb.train_adarq --data "$DATA" --tok "$TOK" --out "$OUT" --micro-batch "${MICRO:-32}" \
-    ${TOTAL_STEPS:+--total-steps "$TOTAL_STEPS"} ${SOFT:+--soft-targets} &
+    ${TOTAL_STEPS:+--total-steps "$TOTAL_STEPS"} ${SOFT:+--soft-targets} "${FT[@]+"${FT[@]}"}" &
 PID=$!
 trap 'echo "### USR1: asking trainer to checkpoint"; kill -USR1 "$PID"' USR1
 set +e

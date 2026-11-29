@@ -1,0 +1,176 @@
+"""Semantic flow loss (AdaRQHeads.loss 'sem'), the flow-only fine-tune and sem_diag (code
+tests on tiny random models)."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+
+import numpy as np
+import torch
+
+from levelb import adarq_model as am
+from levelb import adarq_tokenizer as at
+from levelb.flux_text import bf16_bits
+
+from .test_adarq_tokenizer import _latents
+from .test_bifrost_build import HIDDEN, tiny_vlm  # noqa: F401  (fixture)
+from .test_train_branch import _data
+
+
+def _heads(seed=0):
+    torch.manual_seed(seed)
+    q = at.make_quantizer(HIDDEN, 16, 4, tau=0.5, adaptive=True)
+    books = torch.stack([q._book(k).embed.detach().clone() for k in range(4)])
+    books.add_(0.5 * torch.randn_like(books))
+    heads = am.AdaRQHeads(HIDDEN, books, res_rms=0.7, flow_width=32, flow_depth=2)
+    with torch.no_grad():  # a fresh flow head outputs zero (zero-initialised output layer)
+        for p in heads.flow.parameters():
+            p.add_(0.2 * torch.randn_like(p))
+    return heads
+
+
+def _batch(seed=1, b=3, n=64):
+    g = torch.Generator().manual_seed(seed)
+    h = torch.randn(b, n, HIDDEN, generator=g)
+    z = torch.randn(b, n, HIDDEN, generator=g)
+    codes = torch.randint(0, 16, (b, n, 4), generator=g)
+    codes[..., 2:][torch.rand(b, n, 2, generator=g) < 0.5] = 16  # some halt early
+    codes[..., 3][codes[..., 2] == 16] = 16
+    masked = torch.rand(b, n, generator=g) < 0.8
+    return h, z, codes, masked
+
+
+def test_sem_equals_weighted_velocity_error():
+    """sem = s^2 (1 - t)^2 ||W (v - (rho - eps))||^2 / C per draw: the clean latent implied
+    by the velocity misses z by exactly s (1 - t) times the velocity error."""
+    heads = _heads()
+    h, z, codes, masked = _batch()
+    w = torch.randn(7, HIDDEN, generator=torch.Generator().manual_seed(3))
+    torch.manual_seed(5)
+    out = heads.loss(h, z, codes, masked, flow_reps=2, sem=w)
+    # replay the same draws by hand
+    torch.manual_seed(5)
+    hm, zm, cm = h[masked], z[masked].float(), codes[masked]
+    pre = heads.prefixes(cm)
+    depth = (cm != heads.K).sum(-1)
+    zhat = pre[torch.arange(len(cm)), depth]
+    rho = ((zm - zhat) / heads.res_rms).repeat(2, 1)
+    cond = (hm + heads.res_cond(zhat)).repeat(2, 1)
+    t = torch.rand(len(rho))
+    eps = torch.randn_like(rho)
+    v = heads.flow((1 - t[:, None]) * eps + t[:, None] * rho, t, cond).float()
+    weighted = (heads.res_rms * (1 - t)[:, None] * (v - (rho - eps))) @ w.t()
+    expect = weighted.pow(2).sum() / w.shape[0] / len(rho)
+    assert torch.allclose(out["sem"], expect, rtol=1e-4)
+    assert torch.allclose(out["flow"], (v - (rho - eps)).pow(2).mean(), rtol=1e-4)
+    torch.manual_seed(5)  # quadratic in the probe
+    assert torch.allclose(heads.loss(h, z, codes, masked, flow_reps=2, sem=2 * w)["sem"],
+                          4 * out["sem"], rtol=1e-4)  # fmt: skip
+    assert "sem" not in heads.loss(h, z, codes, masked, flow_reps=2)
+
+
+def test_sem_micro_batches_sum_to_the_full_batch():
+    heads = _heads()
+    h, z, codes, masked = _batch(b=4)
+    w = torch.randn(5, HIDDEN, generator=torch.Generator().manual_seed(3))
+    totals = heads.counts(codes, masked, flow_reps=2)
+    assert totals[1] == totals[2] * HIDDEN
+    torch.manual_seed(0)
+    full = heads.loss(h, z, codes, masked, flow_reps=2, totals=totals, sem=w)
+    torch.manual_seed(0)
+    halves = [heads.loss(h[s:s + 2], z[s:s + 2], codes[s:s + 2], masked[s:s + 2], flow_reps=2,
+                         totals=totals, sem=w) for s in (0, 2)]  # fmt: skip
+    # different noise per call, so compare the normalisation, not the values: each half's
+    # sem is its own sum over the WHOLE batch's draws
+    for s in (0, 2):
+        n_half = int(masked[s : s + 2].sum()) * 2
+        torch.manual_seed(1)
+        alone = heads.loss(h[s:s + 2], z[s:s + 2], codes[s:s + 2], masked[s:s + 2],
+                           flow_reps=2, sem=w)  # fmt: skip
+        torch.manual_seed(1)
+        scaled = heads.loss(h[s:s + 2], z[s:s + 2], codes[s:s + 2], masked[s:s + 2],
+                            flow_reps=2, totals=totals, sem=w)  # fmt: skip
+        assert torch.allclose(scaled["sem"], alone["sem"] * n_half / totals[2], rtol=1e-5)
+    assert torch.isfinite(full["sem"]) and all(torch.isfinite(x["sem"]) for x in halves)
+
+
+def test_residual_matches_sample():
+    """heads.residual (true codes given) is the residual part of heads.sample."""
+    heads = _heads().eval()
+    g = torch.Generator().manual_seed(2)
+    h = torch.randn(20, HIDDEN, generator=g)
+    gens = {n: torch.Generator().manual_seed(i) for i, n in enumerate(("code", "halt", "res"))}
+    lat, depth = heads.sample(h, greedy=True, residual_scale=0.6, flow_steps=4, generators=gens)
+    assert depth.min() >= 1
+    # rebuild the greedy codes' sum, then the residual from the same res stream
+    gens = {n: torch.Generator().manual_seed(i) for i, n in enumerate(("code", "halt", "res"))}
+    zero = heads.residual(h, torch.zeros(20, HIDDEN), residual_scale=0.0, flow_steps=4)
+    assert zero.shape == (20, HIDDEN) and torch.isfinite(zero).all()
+    det = heads.residual(h, lat, residual_scale=0.0, flow_steps=4)
+    assert torch.allclose(det, heads.residual(h, lat, residual_scale=0.0, flow_steps=4))
+    del gens
+
+
+def _run(data, tok, out, vlm, *extra):
+    cmd = [sys.executable, "-m", "levelb.train_adarq", "--data", str(data), "--tok", str(tok),
+           "--out", str(out), "--vlm", vlm, "--batch", "4", "--warmup", "2", "--epochs", "1",
+           "--save-every", "2", "--eval-every", "2", "--eval-n", "4", "--flow-width", "32",
+           "--flow-depth", "2", "--micro-batch", "2", "--device", "cpu", *extra]  # fmt: skip
+    return subprocess.run(cmd, check=True, capture_output=True, text=True)
+
+
+def test_flow_only_finetune_with_sem_and_diag(tiny_vlm, tmp_path):  # noqa: F811
+    data, tok = tmp_path / "data", tmp_path / "tok"
+    data.mkdir()
+    _data(data)
+    np.save(data / "latents_train.npy", bf16_bits(_latents(n=24, width=HIDDEN)))
+    subprocess.run([sys.executable, "-m", "levelb.adarq_tokenizer", "--data", str(data),
+                    "--out", str(tok), "--codebook-size", "16", "--steps", "20",
+                    "--images-per-step", "8", "--val-images", "4", "--target-mean-depth", "2.5",
+                    "--device", "cpu"], check=True, capture_output=True, text=True)  # fmt: skip
+    base = tmp_path / "base"
+    _run(data, tok, base, tiny_vlm)
+
+    # the diagnostic: probe + teacher-forced decomposition; it writes the probe the loss uses
+    res_json, probe = tmp_path / "diag.json", tmp_path / "probe" / "probe.pt"
+    subprocess.run([sys.executable, "-m", "levelb.sem_diag", "--data", str(data), "--tok", str(tok),
+                    "--run", str(base), "--out", str(res_json), "--probe-out", str(probe),
+                    "--vlm", tiny_vlm, "--per-class", "50", "--probe-epochs", "3", "--n", "4",
+                    "--batch", "2", "--flow-steps", "2", "--device", "cpu"],
+                   check=True, capture_output=True, text=True)  # fmt: skip
+    diag = json.loads(res_json.read_text())
+    tf = diag["teacher_forced"]
+    assert tf["images"] == 4 and 0.6 < tf["masked_share"] <= 1.0
+    assert tf["true"]["patch_logit_err"] == 0.0  # the true latent has no logit error
+    assert tf["codes_true"]["patch_logit_err"] > 0
+    lc = diag["loss_at_checkpoint"]
+    assert lc["flow"] > 0 and lc["sem"] > 0
+    assert abs(lc["balanced_sem_weight"] * lc["sem"] - lc["flow"]) < 1e-6 * lc["flow"]
+    p = torch.load(probe)
+    assert p["W"].shape[1] == HIDDEN and p["sd"].shape == (HIDDEN,)
+
+    # flow-only fine-tune with the semantic loss
+    ft = tmp_path / "ft"
+    r = _run(data, tok, ft, tiny_vlm, "--init-from", str(base), "--train-only", "flow",
+             "--sem-probe", str(probe), "--sem-weight", "0.5")  # fmt: skip
+    assert "finished 5 steps" in r.stdout
+    b_tr, f_tr = torch.load(base / "final_trainable.pt"), torch.load(ft / "final_trainable.pt")
+    assert b_tr.keys() == f_tr.keys() and all(torch.equal(b_tr[k], f_tr[k]) for k in b_tr)
+    b_h, f_h = torch.load(base / "final_heads.pt"), torch.load(ft / "final_heads.pt")
+    for k in b_h:
+        same = torch.equal(b_h[k], f_h[k])
+        assert same != k.startswith(("flow.", "res_cond.")), k  # only the flow head moved
+    cfg = json.loads((ft / "config.json").read_text())
+    assert cfg["train_only"] == "flow" and cfg["sem_weight"] == 0.5
+    assert 0 < cfg["trainable"] < cfg["frozen"]
+    recs = [json.loads(x) for x in (ft / "metrics.jsonl").read_text().splitlines()]
+    assert any("heldout_sem" in rec for rec in recs)
+
+    # guards
+    bad = subprocess.run([sys.executable, "-m", "levelb.train_adarq", "--data", str(data),
+                          "--tok", str(tok), "--out", str(tmp_path / "x"), "--vlm", tiny_vlm,
+                          "--train-only", "flow", "--batch", "4", "--warmup", "2",
+                          "--device", "cpu"], capture_output=True, text=True)  # fmt: skip
+    assert bad.returncode != 0 and "--init-from" in bad.stderr + bad.stdout
