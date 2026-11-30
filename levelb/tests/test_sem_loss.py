@@ -16,6 +16,7 @@ from levelb.flux_text import bf16_bits
 
 from .test_adarq_tokenizer import _latents
 from .test_bifrost_build import HIDDEN, tiny_vlm  # noqa: F401  (fixture)
+from .test_controlnet import tiny_flux, transformer  # noqa: F401  (fixtures)
 from .test_train_branch import _data
 
 
@@ -182,3 +183,31 @@ def test_flow_only_finetune_with_sem_and_diag(tiny_vlm, tmp_path):  # noqa: F811
                           "--train-only", "flow", "--batch", "4", "--warmup", "2",
                           "--device", "cpu"], capture_output=True, text=True)  # fmt: skip
     assert bad.returncode != 0 and "--init-from" in bad.stderr + bad.stdout
+
+
+def test_rollout_probe_cli(tiny_vlm, tiny_flux, transformer, tmp_path):  # noqa: F811
+    from .test_sample import _adarq_setup, _setup
+
+    data, branch, _ = _setup(tmp_path, tiny_vlm, tiny_flux, transformer)
+    tok, run = _adarq_setup(tmp_path, tiny_vlm)
+    n_rows = 1000
+    lat = torch.randn(n_rows, 64, HIDDEN, generator=torch.Generator().manual_seed(0))
+    np.save(data / "latents_train.npy", bf16_bits(lat.to(torch.bfloat16).float()))
+    np.save(data / "labels_train.npy", np.arange(n_rows).astype(np.int16))
+    np.savez(data / "split_seed0.npz", train=np.arange(0), heldout=np.arange(n_rows))
+    (data / "meta.json").write_text(json.dumps({"rows": n_rows, "latent_width": HIDDEN}))
+    g = torch.Generator().manual_seed(1)
+    probe = tmp_path / "probe.pt"
+    torch.save({"W": torch.randn(1000, HIDDEN, generator=g), "b": torch.zeros(1000),
+                "mu": torch.zeros(HIDDEN), "sd": torch.ones(HIDDEN)}, probe)  # fmt: skip
+    out = tmp_path / "rollout.json"
+    subprocess.run([sys.executable, "-m", "levelb.rollout_probe", "--data", str(data),
+                    "--tok", str(tok), "--run", str(run), "--probe", str(probe),
+                    "--bifrost-branch", str(branch), "--out", str(out), "--vlm", tiny_vlm,
+                    "--n", "1000", "--batch", "500", "--flow-steps", "2", "--device", "cpu"],
+                   check=True, capture_output=True, text=True)  # fmt: skip
+    r = json.loads(out.read_text())
+    assert set(r["rollout"]) == {"adarq_F", "adarq_F_g2", "bifrost"}
+    for arm in (r["true_latents"], *r["rollout"].values()):
+        assert 0 <= arm["top1"] <= arm["top5"] <= 1 and 0 < arm["p_requested"] < 1
+    assert 1.0 <= r["rollout"]["adarq_F"]["mean_depth"] <= 4.0

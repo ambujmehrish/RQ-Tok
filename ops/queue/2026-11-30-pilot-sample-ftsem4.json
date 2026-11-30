@@ -1,0 +1,22 @@
+{
+ "id": "2026-11-30-pilot-sample-ftsem4",
+ "what": "VALIDATION pilot (2,000 class-balanced, seed 100): adarq_ft_sem4, greedy codes, residual noise 0.6, random-class guidance 2",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "adarq_ft_sem4",
+  "SEED": "100",
+  "N": "2000",
+  "BALANCED": "1",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "0.6",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "TAG": "pilot_ftsem4_gF_w20"
+ },
+ "after": [
+  "2026-11-29-train-adarq_ft_sem4-p2"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

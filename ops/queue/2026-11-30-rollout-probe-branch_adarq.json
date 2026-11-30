@@ -1,0 +1,11 @@
+{
+ "id": "2026-11-30-rollout-probe-branch_adarq",
+ "what": "DIAGNOSTIC (validation, no training): probe accuracy of fully generated latents (AdaRQ-Flow F unguided/guided, Bifrost-1) vs true latents",
+ "script": "scripts/levelb/rollout_probe.sbatch",
+ "env": {
+  "RUN": "branch_adarq",
+  "N": "2000"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

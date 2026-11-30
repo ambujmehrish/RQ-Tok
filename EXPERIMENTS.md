@@ -1383,3 +1383,14 @@ generated context) and/or the renderer. Fine-tunes ran anyway (the user's decisi
 λ = 0 control after 10,000 steps: held-out L_flow 1.1258, L_sem 4.420 (start 1.127 / 4.426);
 λ = λ_bal at 5,000 steps: L_flow 1.145 (+1.6%), L_sem 4.126 (−6.8%). Speed 0.73–0.75 steps/s
 (10,000 steps ≈ 3.8 h).
+
+**Queued 2026-11-30 (user's OK): Step C pilots and the rollout probe.**
+- `2026-11-30-pilot-*-ftsem{0,1,4}`: each fine-tune sampled with the best existing sampler
+  (greedy codes, residual noise 0.6, random-class guidance 2; 2,000 class-balanced, seed 100),
+  scored on the held-out reference with ResNet-50 class accuracy (the independent
+  evaluator). The λ = 4 pilot waits for its fine-tune.
+- `2026-11-30-rollout-probe-branch_adarq` (`levelb/rollout_probe.py`): the sem_diag probe
+  reads latents from the FULL 64-step rollout from the class prompt alone (sampler F,
+  unguided and guided 2; Bifrost-1's own decoding), for the classes of 2,000 held-out
+  images, against those images' true latents. Teacher-forced AdaRQ-Flow reached 0.774; a
+  large drop here places the class loss in the rollout; no drop, in the renderer.
