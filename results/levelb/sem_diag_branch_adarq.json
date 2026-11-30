@@ -1,0 +1,73 @@
+{
+ "run": "/home/ambuj.mehrish/work/levelb/branch_adarq",
+ "checkpoint": "final, step 158880",
+ "probe": {
+  "top1": 0.7464999556541443,
+  "top5": 0.9164999723434448,
+  "train_images": 50000,
+  "classes": 1000,
+  "path": "/home/ambuj.mehrish/work/levelb/sem_probe/probe.pt"
+ },
+ "teacher_forced": {
+  "images": 2000,
+  "masked_patches": 111930,
+  "masked_share": 0.874453125,
+  "true": {
+   "top1": 0.7525,
+   "top5": 0.9125,
+   "patch_logit_err": 0.0
+  },
+  "codes_true": {
+   "top1": 0.6285,
+   "top5": 0.861,
+   "patch_logit_err": 20.814108043252478
+  },
+  "codes_true+flow_a1": {
+   "top1": 0.7755,
+   "top5": 0.9245,
+   "patch_logit_err": 23.52593688228692
+  },
+  "codes_true+flow_a06": {
+   "top1": 0.7605,
+   "top5": 0.919,
+   "patch_logit_err": 16.119145231673816
+  },
+  "codes_true+flow_a0": {
+   "top1": 0.7225,
+   "top5": 0.904,
+   "patch_logit_err": 17.924151237799293
+  },
+  "codes_greedy+flow_a06": {
+   "top1": 0.774,
+   "top5": 0.929,
+   "patch_logit_err": 30.28359847882047
+  },
+  "codes_sampled+flow_a1": {
+   "top1": 0.7725,
+   "top5": 0.9255,
+   "patch_logit_err": 39.44650095204592
+  }
+ },
+ "loss_at_checkpoint": {
+  "flow": 1.1265674304962159,
+  "sem": 4.425985820770264,
+  "sem_over_flow": 3.9287358226047444,
+  "balanced_sem_weight": 0.2545348033447059
+ },
+ "args": {
+  "data": "/home/ambuj.mehrish/work/levelb/imagenet256",
+  "tok": "/home/ambuj.mehrish/work/levelb/adarq_tok",
+  "run": "/home/ambuj.mehrish/work/levelb/branch_adarq",
+  "out": "results/levelb/sem_diag_branch_adarq.json",
+  "probe_out": "/home/ambuj.mehrish/work/levelb/sem_probe/probe.pt",
+  "vlm": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "processor": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "per_class": 50,
+  "probe_epochs": 40,
+  "n": 2000,
+  "batch": 32,
+  "flow_steps": 32,
+  "seed": 0,
+  "device": "cuda"
+ }
+}

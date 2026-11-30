@@ -1,0 +1,83 @@
+/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+2026-11-30 13:40:30 PID=8930 __init__.py:49 setup_logging() INFO → 'standard' logger initialized.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.37s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.04s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.09s/it]
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/adarq_diag.py:64: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  trainable = torch.load(run / "final_trainable.pt", map_location="cpu")
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/adarq_diag.py:65: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  heads.load_state_dict(torch.load(run / "final_heads.pt", map_location="cpu"))
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+vision_denoising_type:  mar
+  32/2000 held-out images
+  64/2000 held-out images
+  96/2000 held-out images
+  128/2000 held-out images
+  160/2000 held-out images
+  192/2000 held-out images
+  224/2000 held-out images
+  256/2000 held-out images
+  288/2000 held-out images
+  320/2000 held-out images
+  352/2000 held-out images
+  384/2000 held-out images
+  416/2000 held-out images
+  448/2000 held-out images
+  480/2000 held-out images
+  512/2000 held-out images
+  544/2000 held-out images
+  576/2000 held-out images
+  608/2000 held-out images
+  640/2000 held-out images
+  672/2000 held-out images
+  704/2000 held-out images
+  736/2000 held-out images
+  768/2000 held-out images
+  800/2000 held-out images
+  832/2000 held-out images
+  864/2000 held-out images
+  896/2000 held-out images
+  928/2000 held-out images
+  960/2000 held-out images
+  992/2000 held-out images
+  1024/2000 held-out images
+  1056/2000 held-out images
+  1088/2000 held-out images
+  1120/2000 held-out images
+  1152/2000 held-out images
+  1184/2000 held-out images
+  1216/2000 held-out images
+  1248/2000 held-out images
+  1280/2000 held-out images
+  1312/2000 held-out images
+  1344/2000 held-out images
+  1376/2000 held-out images
+  1408/2000 held-out images
+  1440/2000 held-out images
+  1472/2000 held-out images
+  1504/2000 held-out images
+  1536/2000 held-out images
+  1568/2000 held-out images
+  1600/2000 held-out images
+  1632/2000 held-out images
+  1664/2000 held-out images
+  1696/2000 held-out images
+  1728/2000 held-out images
+  1760/2000 held-out images
+  1792/2000 held-out images
+  1824/2000 held-out images
+  1856/2000 held-out images
+  1888/2000 held-out images
+  1920/2000 held-out images
+  1952/2000 held-out images
+  1984/2000 held-out images
+  2000/2000 held-out images
+  true                     top-1 0.7525 top-5 0.9125 logit err 0.0000
+  codes_true               top-1 0.6285 top-5 0.8610 logit err 20.8141
+  codes_true+flow_a1       top-1 0.7755 top-5 0.9245 logit err 23.5259
+  codes_true+flow_a06      top-1 0.7605 top-5 0.9190 logit err 16.1191
+  codes_true+flow_a0       top-1 0.7225 top-5 0.9040 logit err 17.9242
+  codes_greedy+flow_a06    top-1 0.7740 top-5 0.9290 logit err 30.2836
+  codes_sampled+flow_a1    top-1 0.7725 top-5 0.9255 logit err 39.4465
+  probe on true held-out latents: top-1 0.7465; flow 1.1266 sem 4.4260 -> balanced weight 0.2545
+wrote results/levelb/sem_diag_branch_adarq.json
+=== sem_diag done: results/levelb/sem_diag_branch_adarq.json ===
