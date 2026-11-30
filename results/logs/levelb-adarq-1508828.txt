@@ -199,3 +199,21 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
   step 9200/10000 loss 6.9838 (ce 1.8405 flow 1.1640) 0.73 it/s
   step 9250/10000 loss 7.1381 (ce 1.8958 flow 1.1876) 0.73 it/s
   step 9300/10000 loss 7.1341 (ce 1.8443 flow 1.1927) 0.73 it/s
+  step 9350/10000 loss 6.9545 (ce 1.8615 flow 1.1671) 0.73 it/s
+  step 9400/10000 loss 7.0693 (ce 1.8652 flow 1.1860) 0.73 it/s
+  step 9450/10000 loss 6.9960 (ce 1.7889 flow 1.1846) 0.73 it/s
+  step 9500/10000 loss 7.1530 (ce 1.8336 flow 1.1972) 0.73 it/s
+  step 9550/10000 loss 6.9809 (ce 1.8282 flow 1.1647) 0.73 it/s
+  step 9600/10000 loss 6.8774 (ce 1.8734 flow 1.1573) 0.73 it/s
+  step 9650/10000 loss 7.0424 (ce 1.8825 flow 1.1679) 0.73 it/s
+  step 9700/10000 loss 6.9081 (ce 1.8704 flow 1.1480) 0.73 it/s
+  step 9750/10000 loss 7.0374 (ce 1.8330 flow 1.1705) 0.73 it/s
+  step 9800/10000 loss 6.9651 (ce 1.8037 flow 1.1756) 0.73 it/s
+  step 9850/10000 loss 6.8889 (ce 1.8165 flow 1.1602) 0.73 it/s
+  step 9900/10000 loss 7.2504 (ce 1.9583 flow 1.1826) 0.73 it/s
+  step 9950/10000 loss 6.8406 (ce 1.7968 flow 1.1654) 0.74 it/s
+  step 10000/10000 loss 7.0427 (ce 1.8342 flow 1.1736) 0.74 it/s
+  [heldout] step 10000 {'heldout_loss': 3.756644319742918, 'heldout_code_ce': 2.5781520195305347, 'heldout_flow': 1.1784923002123833, 'heldout_code_ce_hard': 2.5781520195305347, 'heldout_sem': 3.9683564975857735}
+[adarq] finished 10000 steps -> /home/ambuj.mehrish/work/levelb/adarq_ft_sem4
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/adarq_ft_sem4 ===
