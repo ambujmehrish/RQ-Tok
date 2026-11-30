@@ -256,9 +256,19 @@
     "name": "rollout-probe",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-01T19:34:11",
     "state": "PENDING",
     "time_limit": "8:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1508895",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-01T19:15:37",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
@@ -266,17 +276,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508895",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-01T19:15:37",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -4698,5 +4698,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-30T23:06:25"
+ "updated": "2026-12-01T00:07:03"
 }
