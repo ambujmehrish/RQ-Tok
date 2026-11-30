@@ -95,7 +95,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 3,
+   "PENDING": 2,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -105,6 +105,14 @@
     "exit": "0:0",
     "jobid": "1508823",
     "name": "sem-diag",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "03:44:03",
+    "end": "2026-11-30T17:26:53",
+    "exit": "0:0",
+    "jobid": "1508824",
+    "name": "levelb-adarq",
     "state": "COMPLETED"
    }
   ],
@@ -216,17 +224,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1508825",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "52:54",
+    "elapsed": "1:43:28",
     "jobid": "1508828",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -236,17 +234,17 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:53:44",
-    "jobid": "1508824",
+    "elapsed": "0:15",
+    "jobid": "1508825",
     "name": "levelb-adarq",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-11-30T13:42:50",
+    "start": "2026-11-30T17:26:53",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:53:44",
+    "elapsed": "3:44:18",
     "jobid": "1508826",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -4363,14 +4361,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-29-train-adarq_ft_sem0-p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-11-30T17:27:08",
+   "finished": "2026-11-30T17:27:08",
    "invalid": null,
    "jobid": "1508824",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-11-30T13:34:31",
@@ -4385,7 +4383,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-11-30T13:34:31",
@@ -4453,5 +4451,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-30T16:36:34"
+ "updated": "2026-11-30T17:27:08"
 }
