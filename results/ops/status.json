@@ -292,6 +292,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1508829",
+    "name": "levelb-adarq",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1508901",
     "name": "class-acc",
     "nodes": "1",
@@ -326,16 +336,6 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1508829",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
@@ -4698,5 +4698,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-30T19:39:10"
+ "updated": "2026-11-30T20:04:32"
 }
