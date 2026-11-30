@@ -95,88 +95,7 @@
  },
  "cluster": {
   "counts": {},
-  "ended_24h": [
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-11-29T09:07:43",
-    "exit": "0:0",
-    "jobid": "1508769",
-    "name": "oracle-render",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-11-29T09:07:43",
-    "exit": "0:0",
-    "jobid": "1508770",
-    "name": "oracle-render",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-11-29T09:07:43",
-    "exit": "0:0",
-    "jobid": "1508771",
-    "name": "oracle-render",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-11-29T09:07:43",
-    "exit": "0:0",
-    "jobid": "1508772",
-    "name": "oracle-render",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-11-29T09:07:43",
-    "exit": "0:0",
-    "jobid": "1508773",
-    "name": "oracle-render",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-11-29T09:07:43",
-    "exit": "0:0",
-    "jobid": "1508774",
-    "name": "oracle-render",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-11-29T09:07:43",
-    "exit": "0:0",
-    "jobid": "1508777",
-    "name": "adm-score",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-11-29T09:07:43",
-    "exit": "0:0",
-    "jobid": "1508778",
-    "name": "adm-score",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-11-29T09:07:43",
-    "exit": "0:0",
-    "jobid": "1508785",
-    "name": "class-acc",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-11-29T09:07:43",
-    "exit": "0:0",
-    "jobid": "1508786",
-    "name": "class-acc",
-    "state": "CANCELLED"
-   }
-  ],
+  "ended_24h": [],
   "gpu_nodes": [
    {
     "gres": "gpu:tesla:2",
@@ -230,7 +149,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": false,
     "node": "vhpc23",
-    "state": "drained"
+    "state": "drained*"
    },
    {
     "gres": "gpu:a40:3",
@@ -4459,5 +4378,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-30T08:20:44"
+ "updated": "2026-11-30T09:21:20"
 }
