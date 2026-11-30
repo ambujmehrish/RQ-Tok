@@ -106,3 +106,26 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
   step 4600/10000 loss 7.0146 (ce 1.7647 flow 1.1807) 0.70 it/s
   step 4650/10000 loss 7.1299 (ce 1.9766 flow 1.1666) 0.70 it/s
   step 4700/10000 loss 7.1351 (ce 1.8711 flow 1.1658) 0.70 it/s
+  step 4750/10000 loss 7.2008 (ce 1.9143 flow 1.1652) 0.71 it/s
+  step 4800/10000 loss 7.0568 (ce 1.8258 flow 1.1636) 0.71 it/s
+  step 4850/10000 loss 6.9264 (ce 1.8285 flow 1.1618) 0.71 it/s
+  step 4900/10000 loss 6.9599 (ce 1.7718 flow 1.1621) 0.71 it/s
+  step 4950/10000 loss 7.0309 (ce 1.7633 flow 1.1662) 0.71 it/s
+  step 5000/10000 loss 7.3274 (ce 1.9289 flow 1.1797) 0.71 it/s
+  [heldout] step 5000 {'heldout_loss': 3.752716902643442, 'heldout_code_ce': 2.5781520195305347, 'heldout_flow': 1.1745648831129074, 'heldout_code_ce_hard': 2.5781520195305347, 'heldout_sem': 4.045534484088421}
+  step 5050/10000 loss 6.9351 (ce 1.8176 flow 1.1635) 0.71 it/s
+  step 5100/10000 loss 7.2413 (ce 1.9096 flow 1.1801) 0.71 it/s
+  step 5150/10000 loss 7.1564 (ce 1.8300 flow 1.1873) 0.71 it/s
+  step 5200/10000 loss 6.9250 (ce 1.7702 flow 1.1560) 0.71 it/s
+  step 5250/10000 loss 6.8398 (ce 1.7921 flow 1.1452) 0.71 it/s
+  step 5300/10000 loss 6.9795 (ce 1.8020 flow 1.1595) 0.71 it/s
+  step 5350/10000 loss 7.1511 (ce 1.9090 flow 1.1746) 0.71 it/s
+  step 5400/10000 loss 7.0745 (ce 1.8575 flow 1.1620) 0.71 it/s
+  step 5450/10000 loss 7.1119 (ce 1.8880 flow 1.1717) 0.71 it/s
+  step 5500/10000 loss 7.0416 (ce 1.8076 flow 1.1729) 0.71 it/s
+  step 5550/10000 loss 7.1336 (ce 1.8239 flow 1.1748) 0.71 it/s
+  step 5600/10000 loss 6.9507 (ce 1.8030 flow 1.1633) 0.71 it/s
+  step 5650/10000 loss 6.9352 (ce 1.7854 flow 1.1515) 0.71 it/s
+  step 5700/10000 loss 7.0324 (ce 1.8200 flow 1.1741) 0.71 it/s
+  step 5750/10000 loss 7.0596 (ce 1.7663 flow 1.1775) 0.71 it/s
+  step 5800/10000 loss 7.1239 (ce 1.8594 flow 1.1686) 0.71 it/s
