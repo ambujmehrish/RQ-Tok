@@ -1353,3 +1353,33 @@ stay on record but are not pursued.
 hits the 24 h limit). The weight is read from the diagnostic's JSON by the fixed rule
 (`--sem-weight-from`, multiplier 0 / 1 / 4). The fine-tunes run whatever the diagnostic shows
 (the user's decision); Step C pilots are queued after they finish, with the user's OK.
+
+### Step A result (2026-11-30): the flow head already restores the class evidence
+
+`results/levelb/sem_diag_branch_adarq.json` (job 1508823; 16-epoch checkpoint; 2,000 held-out
+images, fixed MAR masks, 87.4% of patches masked). Probe on true held-out latents: top-1
+0.7465 (the `latent_stats` value, reproduced). Teacher-forced probe top-1 (visible patches
+real, masked patches replaced):
+
+| masked patches replaced by | top-1 | top-5 | logit error per patch |
+|---|---|---|---|
+| true latent | 0.7525 | 0.9125 | 0 |
+| true codes alone | 0.6285 | 0.8610 | 20.8 |
+| true codes + flow, noise 1 | 0.7755 | 0.9245 | 23.5 |
+| true codes + flow, noise 0.6 | 0.7605 | 0.9190 | 16.1 |
+| true codes + flow, noise 0 | 0.7225 | 0.9040 | 17.9 |
+| own greedy codes + flow, noise 0.6 (sampler F) | 0.7740 | 0.9290 | 30.3 |
+| own sampled codes + flow, noise 1 | 0.7725 | 0.9255 | 39.4 |
+
+G = 0.7525 − 0.6285 = 0.124; R (noise 0.6) = 0.7605 − 0.6285 = 0.132 ≥ 0.8·G. **By the rule
+fixed in advance, the semantic loss has little room:** given true context, the flow head
+restores all of the class evidence the codes leave, and the head's own codes + flow are as
+class-informative as the true latent. Held-out losses at the checkpoint: L_flow 1.127,
+L_sem 4.426 → λ_bal = 0.2545.
+
+Reading: the class loss seen in generated images (ResNet top-1 0.57–0.64 for sampler F) is
+not in one-step prediction from real context; it is in the rollout (64 steps on self-
+generated context) and/or the renderer. Fine-tunes ran anyway (the user's decision):
+λ = 0 control after 10,000 steps: held-out L_flow 1.1258, L_sem 4.420 (start 1.127 / 4.426);
+λ = λ_bal at 5,000 steps: L_flow 1.145 (+1.6%), L_sem 4.126 (−6.8%). Speed 0.73–0.75 steps/s
+(10,000 steps ≈ 3.8 h).
