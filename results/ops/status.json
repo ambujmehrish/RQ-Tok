@@ -113,7 +113,7 @@
     "gres": "gpu:tesla:2",
     "in_service": true,
     "node": "vhpc2",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:1",
@@ -161,7 +161,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -236,7 +236,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "52:27",
+    "elapsed": "1:53:06",
     "jobid": "1508824",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -246,7 +246,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "52:27",
+    "elapsed": "1:53:06",
     "jobid": "1508826",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -4453,5 +4453,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-11-30T14:35:17"
+ "updated": "2026-11-30T15:35:56"
 }
