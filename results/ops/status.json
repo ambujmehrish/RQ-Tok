@@ -94,9 +94,7 @@
   }
  },
  "cluster": {
-  "counts": {
-   "RUNNING": 1
-  },
+  "counts": {},
   "ended_24h": [
    {
     "elapsed": "00:02:12",
@@ -257,6 +255,14 @@
     "jobid": "1509111",
     "name": "class-acc",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:16",
+    "end": "2026-12-01T23:26:22",
+    "exit": "0:0",
+    "jobid": "1509112",
+    "name": "class-acc",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -294,7 +300,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -345,18 +351,7 @@
     "state": "mixed"
    }
   ],
-  "squeue": [
-   {
-    "elapsed": "0:02",
-    "jobid": "1509112",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-01T23:26:06",
-    "state": "RUNNING",
-    "time_limit": "2:00:00"
-   }
-  ]
+  "squeue": []
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -4771,14 +4766,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-01-tf-classacc-own_greedy_g2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-01T23:31:22",
+   "finished": "2026-12-01T23:31:22",
    "invalid": null,
    "jobid": "1509112",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
@@ -4906,5 +4901,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-01T23:26:07"
+ "updated": "2026-12-01T23:31:22"
 }
