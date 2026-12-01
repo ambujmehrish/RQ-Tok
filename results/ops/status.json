@@ -97,14 +97,6 @@
   "counts": {},
   "ended_24h": [
    {
-    "elapsed": "03:50:31",
-    "end": "2026-11-30T19:34:11",
-    "exit": "0:0",
-    "jobid": "1508828",
-    "name": "levelb-adarq",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:02:12",
     "end": "2026-12-01T06:54:57",
     "exit": "0:0",
@@ -4621,5 +4613,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-01T19:20:43"
+ "updated": "2026-12-01T20:21:18"
 }
