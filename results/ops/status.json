@@ -113,22 +113,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "01:12:06",
-    "end": "2026-11-30T19:15:04",
-    "exit": "0:0",
-    "jobid": "1508892",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "01:12:39",
-    "end": "2026-11-30T19:15:37",
-    "exit": "0:0",
-    "jobid": "1508893",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:10:27",
     "end": "2026-12-01T08:05:44",
     "exit": "0:0",
@@ -210,7 +194,7 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc4",
-    "state": "allocated"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -4637,5 +4621,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-01T18:20:07"
+ "updated": "2026-12-01T19:20:43"
 }
