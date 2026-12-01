@@ -1,0 +1,45 @@
+{
+ "true_latents": {
+  "top1": 0.7465000152587891,
+  "top5": 0.9200000166893005,
+  "p_requested": 0.696012556552887,
+  "entropy": 0.6634191274642944
+ },
+ "rollout": {
+  "adarq_F": {
+   "top1": 0.7820000648498535,
+   "top5": 0.9600000381469727,
+   "p_requested": 0.6807081699371338,
+   "entropy": 1.0019738674163818,
+   "mean_depth": 1.8974765625
+  },
+  "adarq_F_g2": {
+   "top1": 0.9410000443458557,
+   "top5": 0.9980000257492065,
+   "p_requested": 0.888830840587616,
+   "entropy": 0.3170013129711151,
+   "mean_depth": 2.000265625
+  },
+  "bifrost": {
+   "top1": 0.9855000376701355,
+   "top5": 1.0,
+   "p_requested": 0.971791684627533,
+   "entropy": 0.06315927952528
+  }
+ },
+ "args": {
+  "data": "/home/ambuj.mehrish/work/levelb/imagenet256",
+  "tok": "/home/ambuj.mehrish/work/levelb/adarq_tok",
+  "run": "/home/ambuj.mehrish/work/levelb/branch_adarq",
+  "probe": "/home/ambuj.mehrish/work/levelb/sem_probe/probe.pt",
+  "out": "results/levelb/rollout_probe_branch_adarq.json",
+  "bifrost_branch": "/home/ambuj.mehrish/work/levelb/branch_bifrost/final_trainable.pt",
+  "vlm": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "processor": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "n": 2000,
+  "batch": 32,
+  "flow_steps": 32,
+  "seed": 100,
+  "device": "cuda"
+ }
+}

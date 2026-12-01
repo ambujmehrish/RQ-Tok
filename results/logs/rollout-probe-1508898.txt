@@ -157,3 +157,55 @@ vision_denoising_type:  mar
   bifrost: 384/2000
   bifrost: 416/2000
   bifrost: 448/2000
+  bifrost: 480/2000
+  bifrost: 512/2000
+  bifrost: 544/2000
+  bifrost: 576/2000
+  bifrost: 608/2000
+  bifrost: 640/2000
+  bifrost: 672/2000
+  bifrost: 704/2000
+  bifrost: 736/2000
+  bifrost: 768/2000
+  bifrost: 800/2000
+  bifrost: 832/2000
+  bifrost: 864/2000
+  bifrost: 896/2000
+  bifrost: 928/2000
+  bifrost: 960/2000
+  bifrost: 992/2000
+  bifrost: 1024/2000
+  bifrost: 1056/2000
+  bifrost: 1088/2000
+  bifrost: 1120/2000
+  bifrost: 1152/2000
+  bifrost: 1184/2000
+  bifrost: 1216/2000
+  bifrost: 1248/2000
+  bifrost: 1280/2000
+  bifrost: 1312/2000
+  bifrost: 1344/2000
+  bifrost: 1376/2000
+  bifrost: 1408/2000
+  bifrost: 1440/2000
+  bifrost: 1472/2000
+  bifrost: 1504/2000
+  bifrost: 1536/2000
+  bifrost: 1568/2000
+  bifrost: 1600/2000
+  bifrost: 1632/2000
+  bifrost: 1664/2000
+  bifrost: 1696/2000
+  bifrost: 1728/2000
+  bifrost: 1760/2000
+  bifrost: 1792/2000
+  bifrost: 1824/2000
+  bifrost: 1856/2000
+  bifrost: 1888/2000
+  bifrost: 1920/2000
+  bifrost: 1952/2000
+  bifrost: 1984/2000
+  bifrost: 2000/2000
+  bifrost: {'top1': 0.9855000376701355, 'top5': 1.0, 'p_requested': 0.971791684627533, 'entropy': 0.06315927952528}
+wrote results/levelb/rollout_probe_branch_adarq.json
+=== rollout probe done: results/levelb/rollout_probe_branch_adarq.json ===

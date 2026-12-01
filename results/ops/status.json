@@ -96,7 +96,7 @@
  "cluster": {
   "counts": {
    "PENDING": 2,
-   "RUNNING": 2
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -185,6 +185,14 @@
     "exit": "0:0",
     "jobid": "1508896",
     "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:12:23",
+    "end": "2026-12-01T07:53:50",
+    "exit": "0:0",
+    "jobid": "1508898",
+    "name": "rollout-probe",
     "state": "COMPLETED"
    },
    {
@@ -312,17 +320,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "56:17",
-    "jobid": "1508898",
-    "name": "rollout-probe",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-01T06:41:27",
-    "state": "RUNNING",
-    "time_limit": "8:00:00"
-   },
-   {
-    "elapsed": "42:27",
+    "elapsed": "1:02:47",
     "jobid": "1508894",
     "name": "levelb-sample",
     "nodes": "1",
@@ -4674,14 +4672,14 @@
    "waiting_for_nodes": null
   },
   "2026-11-30-rollout-probe-branch_adarq": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-01T07:58:04",
+   "finished": "2026-12-01T07:58:04",
    "invalid": null,
    "jobid": "1508898",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-11-30T18:02:58",
@@ -4689,5 +4687,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-01T07:37:43"
+ "updated": "2026-12-01T07:58:04"
 }
