@@ -20,3 +20,30 @@ vision_denoising_type:  mar
   adarq_F: 224/2000
   adarq_F: 256/2000
   adarq_F: 288/2000
+  adarq_F: 320/2000
+  adarq_F: 352/2000
+  adarq_F: 384/2000
+  adarq_F: 416/2000
+  adarq_F: 448/2000
+  adarq_F: 480/2000
+  adarq_F: 512/2000
+  adarq_F: 544/2000
+  adarq_F: 576/2000
+  adarq_F: 608/2000
+  adarq_F: 640/2000
+  adarq_F: 672/2000
+  adarq_F: 704/2000
+  adarq_F: 736/2000
+  adarq_F: 768/2000
+  adarq_F: 800/2000
+  adarq_F: 832/2000
+  adarq_F: 864/2000
+  adarq_F: 896/2000
+  adarq_F: 928/2000
+  adarq_F: 960/2000
+  adarq_F: 992/2000
+  adarq_F: 1024/2000
+  adarq_F: 1056/2000
+  adarq_F: 1088/2000
+  adarq_F: 1120/2000
+  adarq_F: 1152/2000
