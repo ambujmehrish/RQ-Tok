@@ -95,8 +95,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 3,
-   "RUNNING": 2
+   "PENDING": 2,
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -204,6 +204,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:14:51",
+    "end": "2026-12-01T22:37:23",
+    "exit": "0:0",
+    "jobid": "1509106",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:09:36",
     "end": "2026-12-01T22:32:20",
     "exit": "0:0",
@@ -216,6 +224,14 @@
     "end": "2026-12-01T22:33:14",
     "exit": "0:0",
     "jobid": "1509109",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:24",
+    "end": "2026-12-01T22:37:48",
+    "exit": "0:0",
+    "jobid": "1509110",
     "name": "class-acc",
     "state": "COMPLETED"
    },
@@ -275,7 +291,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -336,27 +352,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1509110",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "12:00",
-    "jobid": "1509106",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-01T22:22:32",
-    "state": "RUNNING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "2:11",
+    "elapsed": "7:32",
     "jobid": "1509104",
     "name": "tf-render",
     "nodes": "1",
@@ -4750,14 +4746,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-01-tf-classacc-codes_flow": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-01T22:39:53",
+   "finished": "2026-12-01T22:39:53",
    "invalid": null,
    "jobid": "1509110",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
@@ -4870,14 +4866,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-01-tf-score-codes_flow": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-01T22:39:53",
+   "finished": "2026-12-01T22:39:53",
    "invalid": null,
    "jobid": "1509106",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
@@ -4915,5 +4911,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-01T22:34:32"
+ "updated": "2026-12-01T22:39:53"
 }
