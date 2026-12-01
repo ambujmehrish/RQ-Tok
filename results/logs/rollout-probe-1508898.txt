@@ -88,3 +88,72 @@ vision_denoising_type:  mar
   adarq_F_g2: 352/2000
   adarq_F_g2: 384/2000
   adarq_F_g2: 416/2000
+  adarq_F_g2: 448/2000
+  adarq_F_g2: 480/2000
+  adarq_F_g2: 512/2000
+  adarq_F_g2: 544/2000
+  adarq_F_g2: 576/2000
+  adarq_F_g2: 608/2000
+  adarq_F_g2: 640/2000
+  adarq_F_g2: 672/2000
+  adarq_F_g2: 704/2000
+  adarq_F_g2: 736/2000
+  adarq_F_g2: 768/2000
+  adarq_F_g2: 800/2000
+  adarq_F_g2: 832/2000
+  adarq_F_g2: 864/2000
+  adarq_F_g2: 896/2000
+  adarq_F_g2: 928/2000
+  adarq_F_g2: 960/2000
+  adarq_F_g2: 992/2000
+  adarq_F_g2: 1024/2000
+  adarq_F_g2: 1056/2000
+  adarq_F_g2: 1088/2000
+  adarq_F_g2: 1120/2000
+  adarq_F_g2: 1152/2000
+  adarq_F_g2: 1184/2000
+  adarq_F_g2: 1216/2000
+  adarq_F_g2: 1248/2000
+  adarq_F_g2: 1280/2000
+  adarq_F_g2: 1312/2000
+  adarq_F_g2: 1344/2000
+  adarq_F_g2: 1376/2000
+  adarq_F_g2: 1408/2000
+  adarq_F_g2: 1440/2000
+  adarq_F_g2: 1472/2000
+  adarq_F_g2: 1504/2000
+  adarq_F_g2: 1536/2000
+  adarq_F_g2: 1568/2000
+  adarq_F_g2: 1600/2000
+  adarq_F_g2: 1632/2000
+  adarq_F_g2: 1664/2000
+  adarq_F_g2: 1696/2000
+  adarq_F_g2: 1728/2000
+  adarq_F_g2: 1760/2000
+  adarq_F_g2: 1792/2000
+  adarq_F_g2: 1824/2000
+  adarq_F_g2: 1856/2000
+  adarq_F_g2: 1888/2000
+  adarq_F_g2: 1920/2000
+  adarq_F_g2: 1952/2000
+  adarq_F_g2: 1984/2000
+  adarq_F_g2: 2000/2000
+  adarq_F_g2: {'top1': 0.9410000443458557, 'top5': 0.9980000257492065, 'p_requested': 0.888830840587616, 'entropy': 0.3170013129711151, 'mean_depth': 2.000265625}
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  2.03it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.72it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.58it/s]
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/sample.py:370: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state = torch.load(ckpt, map_location="cpu")
+vision_denoising_type:  mar
+  bifrost: 32/2000
+  bifrost: 64/2000
+  bifrost: 96/2000
+  bifrost: 128/2000
+  bifrost: 160/2000
+  bifrost: 192/2000
+  bifrost: 224/2000
+  bifrost: 256/2000
+  bifrost: 288/2000
+  bifrost: 320/2000
+  bifrost: 352/2000
+  bifrost: 384/2000
+  bifrost: 416/2000
+  bifrost: 448/2000
