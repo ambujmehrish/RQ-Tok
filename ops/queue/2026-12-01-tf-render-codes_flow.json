@@ -1,0 +1,11 @@
+{
+ "id": "2026-12-01-tf-render-codes_flow",
+ "what": "DIAGNOSTIC (validation, no training): 2,000 held-out images, masked patches = true codes + flow residual (noise 0.6), one step from real context, unchanged renderer",
+ "script": "scripts/levelb/tf_render.sbatch",
+ "env": {
+  "VARIANT": "codes_flow",
+  "N": "2000"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

@@ -1,0 +1,11 @@
+{
+ "id": "2026-12-01-tf-render-own_greedy",
+ "what": "DIAGNOSTIC (validation, no training): 2,000 held-out images, masked patches = own greedy codes + flow residual (noise 0.6), one step from real context, unchanged renderer",
+ "script": "scripts/levelb/tf_render.sbatch",
+ "env": {
+  "VARIANT": "own_greedy",
+  "N": "2000"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

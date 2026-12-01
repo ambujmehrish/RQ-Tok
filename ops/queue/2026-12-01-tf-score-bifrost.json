@@ -1,0 +1,15 @@
+{
+ "id": "2026-12-01-tf-score-bifrost",
+ "what": "DIAGNOSTIC tf_bifrost: FID/sFID/IS/P/R vs held-out reference (2,000)",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/tf_bifrost_seed100",
+  "REF": "heldout",
+  "NSAMPLES": "2000"
+ },
+ "after": [
+  "2026-12-01-tf-render-bifrost"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

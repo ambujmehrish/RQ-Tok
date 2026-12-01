@@ -1430,3 +1430,23 @@ Hypotheses: (a) the ControlNet, trained only on real latents, misreads AdaRQ-Flo
 (a train/inference gap: pre-registered claim C4, "training the renderer on the code space
 removes a real train/inference gap"); (b) the per-patch residual is spatially incoherent,
 which a probe on the pooled latent cannot see. The semantic loss acts on (b) only weakly.
+
+### Queued 2026-12-01 (user's OK): why the renderer loses AdaRQ-Flow's class information
+
+Recipe constraint (user): Bifrost-1's published recipe is followed exactly; the ControlNet
+(trained once on real latents) is never fine-tuned for either arm; only the bridge head and
+its sampler are ours. `levelb/tf_render.py`, requests `2026-12-01-tf-*`: 2,000 class-balanced
+held-out images, fixed MAR masks (87% masked), visible patches real, masked patches replaced
+by a ONE-STEP prediction from real context, rendered by the unchanged ControlNet, scored on
+the held-out reference with ResNet-50 class accuracy. Four renders (true latent 0.762 and
+true codes 0.589 already exist):
+
+| render | isolates |
+|---|---|
+| true codes + flow residual (noise 0.6) | the residual's form |
+| own greedy codes + residual | the head's code choices |
+| own greedy codes + residual, guidance 2 | guidance |
+| Bifrost-1's regression prediction | the baseline under the same conditions |
+
+Against the full rollout's images (0.774 guided), these isolate spatial coherence; each JSON
+also records 4-neighbour patch coherence of the variant vs the true latents.
