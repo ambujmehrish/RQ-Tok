@@ -1394,3 +1394,39 @@ generated context) and/or the renderer. Fine-tunes ran anyway (the user's decisi
   unguided and guided 2; Bifrost-1's own decoding), for the classes of 2,000 held-out
   images, against those images' true latents. Teacher-forced AdaRQ-Flow reached 0.774; a
   large drop here places the class loss in the rollout; no drop, in the renderer.
+
+### Results 2026-12-01: semantic-loss pilots and the rollout probe
+
+**Step C pilots** (validation, 2,000 class-balanced, seed 100; greedy codes, residual noise
+0.6, random-class guidance 2; ResNet-50 class accuracy, s.e. ≈ 0.009):
+
+| flow head | top-1 | top-5 | IS | P | R | FID | sFID |
+|---|---|---|---|---|---|---|---|
+| 16-epoch checkpoint (earlier pilot) | 0.774 | 0.942 | 154.2 | 0.836 | 0.702 | 25.47 | 109.38 |
+| + 10k steps, λ = 0 (control) | 0.767 | 0.953 | 165.7 | 0.854 | 0.703 | 25.39 | 109.58 |
+| + 10k steps, λ = 1 × balanced | 0.768 | 0.958 | 172.7 | 0.846 | 0.714 | 25.07 | 109.03 |
+| + 10k steps, λ = 4 × balanced | **0.788** | 0.956 | **178.1** | 0.844 | **0.719** | **24.65** | 109.63 |
+
+Against the equal-length control, the semantic loss gives a monotone gain in IS (165.7 →
+172.7 → 178.1, +7.5% at λ = 4), recall (0.703 → 0.719) and FID (25.39 → 24.65); top-1 +0.021
+at λ = 4 (≈ 2 s.e.), flat at λ = 1. Real but modest; single seed; far from Bifrost-1 (0.888 /
+280.7).
+
+**Rollout probe** (`results/levelb/rollout_probe_branch_adarq.json`; the same linear probe on
+mean-pooled latents of the full 64-step rollout from the class prompt, no renderer):
+
+| latents | probe top-1 | top-5 | p(requested) | entropy | image ResNet top-1 (pilot) |
+|---|---|---|---|---|---|
+| true latents of the 2,000 images | 0.747 | 0.920 | 0.696 | 0.66 | 0.762 (renders) |
+| AdaRQ-Flow F rollout, unguided | 0.782 | 0.960 | 0.681 | 1.00 | 0.641 |
+| AdaRQ-Flow F rollout, guidance 2 | 0.941 | 0.998 | 0.889 | 0.32 | 0.774 |
+| Bifrost-1 rollout | 0.986 | 1.000 | 0.972 | 0.06 | 0.888 |
+
+**The rollout does not lose class information:** AdaRQ-Flow's self-generated latents are at
+least as class-identifiable as real latents (0.782 vs 0.747), and guided ones far more
+(0.941). The loss is between latent and image: guided AdaRQ-Flow drops from 0.941 (latent) to
+0.774 (image), Bifrost-1 from 0.986 to 0.888, real latents gain slightly (0.747 → 0.762).
+Hypotheses: (a) the ControlNet, trained only on real latents, misreads AdaRQ-Flow's latents
+(a train/inference gap: pre-registered claim C4, "training the renderer on the code space
+removes a real train/inference gap"); (b) the per-patch residual is spatially incoherent,
+which a probe on the pooled latent cannot see. The semantic loss acts on (b) only weakly.
