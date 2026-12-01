@@ -37,6 +37,7 @@ from .sample import (
     mar_decode_adarq,
     random_other_classes,
 )
+from .tf_render import coherence
 from .upstream import require_official_model
 
 ADARQ_ARMS = {
@@ -90,10 +91,24 @@ def main() -> None:
     lat = np.load(root / "latents_train.npy", mmap_mode="r")
     probe = torch.load(args.probe, map_location="cpu")
     y = torch.from_numpy(labels).to(dev)
-    true_feats = torch.cat(
-        [read_latents(lat[rows[s : s + 256]]).float().mean(1) for s in range(0, len(rows), 256)]
-    ).to(dev)
-    res: dict = {"true_latents": probe_scores(true_feats, y, probe)}
+    cg = torch.Generator(device=dev).manual_seed(args.seed + 3)
+
+    def add_coh(acc: dict, z: torch.Tensor) -> None:
+        for k, v in coherence(z.to(dev), cg).items():
+            acc[k] = acc.get(k, 0.0) + v * len(z)
+
+    feats, coh_true = [], {}
+    for s in range(0, len(rows), 256):
+        z = read_latents(lat[rows[s : s + 256]]).float()
+        feats.append(z.mean(1))
+        add_coh(coh_true, z)
+    true_feats = torch.cat(feats).to(dev)
+    res: dict = {
+        "true_latents": {
+            **probe_scores(true_feats, y, probe),
+            **{k: v / len(rows) for k, v in coh_true.items()},
+        }
+    }
     print(f"  true latents: {res['true_latents']}", flush=True)
 
     conv = bb.make_conversation(args.processor)
@@ -112,7 +127,7 @@ def main() -> None:
     model = model.to(torch.bfloat16) if dev.type == "cuda" else model.float()
     arms: dict = {}
     for arm, opt in ADARQ_ARMS.items():
-        feats, depth_sum, depth_n = [], 0, 0
+        feats, depth_sum, depth_n, coh = [], 0, 0, {}
         for s in range(0, len(rows), args.batch):
             lab = labels[s : s + args.batch]
             bseed = args.seed * 1_000_003 + s
@@ -140,10 +155,15 @@ def main() -> None:
             if set(revealed) != {1}:
                 raise RuntimeError(f"MAR revealed {sorted(set(revealed))} tokens per step")
             feats.append(tokens.float().mean(1))
+            add_coh(coh, tokens.float())
             depth_sum += int(depth.sum())
             depth_n += depth.numel()
             print(f"  {arm}: {s + len(lab)}/{len(rows)}", flush=True)
-        arms[arm] = {**probe_scores(torch.cat(feats), y, probe), "mean_depth": depth_sum / depth_n}
+        arms[arm] = {
+            **probe_scores(torch.cat(feats), y, probe),
+            "mean_depth": depth_sum / depth_n,
+            **{k: v / len(rows) for k, v in coh.items()},
+        }
         print(f"  {arm}: {arms[arm]}", flush=True)
     del model, heads
     if dev.type == "cuda":
@@ -152,15 +172,19 @@ def main() -> None:
     if args.bifrost_branch:
         model_b = load_bifrost_branch(args.vlm, width, args.bifrost_branch, dev)
         model_b = model_b.to(torch.bfloat16) if dev.type == "cuda" else model_b.float()
-        feats = []
+        feats, coh = [], {}
         for s in range(0, len(rows), args.batch):
             lab = labels[s : s + args.batch]
             tokens, _ = mar_decode(
                 model_b, conv, [names[int(c)] for c in lab], np_seed=args.seed * 1_000_003 + s
             )
             feats.append(tokens.float().mean(1))
+            add_coh(coh, tokens.float())
             print(f"  bifrost: {s + len(lab)}/{len(rows)}", flush=True)
-        arms["bifrost"] = probe_scores(torch.cat(feats), y, probe)
+        arms["bifrost"] = {
+            **probe_scores(torch.cat(feats), y, probe),
+            **{k: v / len(rows) for k, v in coh.items()},
+        }
         print(f"  bifrost: {arms['bifrost']}", flush=True)
 
     res["rollout"] = arms

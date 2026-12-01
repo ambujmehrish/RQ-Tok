@@ -211,3 +211,69 @@ def test_rollout_probe_cli(tiny_vlm, tiny_flux, transformer, tmp_path):  # noqa:
     for arm in (r["true_latents"], *r["rollout"].values()):
         assert 0 <= arm["top1"] <= arm["top5"] <= 1 and 0 < arm["p_requested"] < 1
     assert 1.0 <= r["rollout"]["adarq_F"]["mean_depth"] <= 4.0
+
+
+def test_coherence_measure():
+    from levelb.tf_render import coherence
+
+    g = torch.Generator().manual_seed(0)
+    smooth = torch.randn(4, 1, HIDDEN, generator=g).expand(4, 64, HIDDEN).clone()
+    smooth += 0.1 * torch.randn(4, 64, HIDDEN, generator=g)
+    noisy = torch.randn(4, 64, HIDDEN, generator=g)
+    a = coherence(smooth, torch.Generator().manual_seed(1))
+    b = coherence(noisy, torch.Generator().manual_seed(1))
+    assert a["neighbour_cos"] > 0.9 and abs(b["neighbour_cos"]) < 0.1
+    assert abs(a["coherence"]) < 0.05  # uniform image: neighbours no closer than random pairs
+    # a spatial gradient makes neighbours closer than random pairs
+    ramp = torch.linspace(0, 6.28, 8)
+    grid = torch.stack(torch.meshgrid(ramp, ramp, indexing="ij"), -1).reshape(64, 2)
+    w = torch.randn(2, HIDDEN, generator=g)
+    spatial = (torch.cat([grid.sin(), grid.cos()], -1)[:, :2] @ w)[None].repeat(2, 1, 1)
+    assert coherence(spatial, torch.Generator().manual_seed(2))["coherence"] > 0.1
+
+
+def test_tf_render_cli(tiny_vlm, tiny_flux, transformer, tmp_path):  # noqa: F811
+    from .test_sample import _setup
+
+    data, branch, cn = _setup(tmp_path, tiny_vlm, tiny_flux, transformer)
+    n_rows = 1010
+    np.save(data / "latents_train.npy", bf16_bits(_latents(n=n_rows, width=HIDDEN)))
+    np.save(data / "labels_train.npy", (np.arange(n_rows) % 1000).astype(np.int16))
+    np.savez(data / "split_seed0.npz", train=np.arange(1000, n_rows), heldout=np.arange(1000))
+    (data / "meta.json").write_text(json.dumps({"rows": n_rows, "latent_width": HIDDEN}))
+    tok = tmp_path / "tok"
+    subprocess.run([sys.executable, "-m", "levelb.adarq_tokenizer", "--data", str(data),
+                    "--out", str(tok), "--codebook-size", "16", "--steps", "20",
+                    "--images-per-step", "8", "--val-images", "8", "--target-mean-depth", "2.5",
+                    "--device", "cpu"], check=True, capture_output=True, text=True)  # fmt: skip
+    run = tmp_path / "run"
+    subprocess.run([sys.executable, "-m", "levelb.train_adarq", "--data", str(data),
+                    "--tok", str(tok), "--out", str(run), "--vlm", tiny_vlm, "--batch", "4",
+                    "--warmup", "1", "--total-steps", "2", "--flow-width", "32",
+                    "--flow-depth", "2", "--eval-every", "100", "--eval-n", "4",
+                    "--device", "cpu"],
+                   check=True, capture_output=True, text=True)  # fmt: skip
+    metas = {}
+    for variant in ("true", "codes_true", "codes_flow", "own_greedy", "own_greedy_g2",
+                    "bifrost"):  # fmt: skip
+        out = tmp_path / variant
+        cmd = [sys.executable, "-m", "levelb.tf_render", "--variant", variant,
+               "--data", str(data), "--tok", str(tok), "--run", str(run),
+               "--bifrost-branch", str(branch), "--controlnet", str(cn), "--vlm", tiny_vlm,
+               "--flux", tiny_flux, "--n", "1000", "--batch", "500", "--steps", "1",
+               "--flow-steps", "2", "--res", "32", "--device", "cpu",
+               "--out", str(out)]  # fmt: skip
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
+        z = np.load(out / "shard00of01.npz")
+        assert z["arr_0"].shape == (1000, 32, 32, 3) and z["labels"][:3].tolist() == [0, 1, 2]
+        metas[variant] = json.loads((out / "shard00of01.json").read_text())
+    assert metas["true"]["masked_energy_unexplained"] == 0.0
+    assert 0.6 < metas["true"]["masked_share"] <= 1.0
+    for v in metas:  # same masks and images for every variant
+        assert metas[v]["masked_share"] == metas["true"]["masked_share"]
+        assert metas[v]["latent_stats_true"] == metas["true"]["latent_stats_true"]
+    assert metas["codes_true"]["masked_energy_unexplained"] > 0
+    assert (
+        metas["own_greedy_g2"]["latent_stats_variant"]
+        != metas["own_greedy"]["latent_stats_variant"]
+    )
