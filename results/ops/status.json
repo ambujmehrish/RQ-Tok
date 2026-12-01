@@ -314,7 +314,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "15:35",
+    "elapsed": "30:53",
     "jobid": "1508898",
     "name": "rollout-probe",
     "nodes": "1",
@@ -324,7 +324,7 @@
     "time_limit": "8:00:00"
    },
    {
-    "elapsed": "1:45",
+    "elapsed": "17:03",
     "jobid": "1508894",
     "name": "levelb-sample",
     "nodes": "1",
@@ -4691,5 +4691,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-01T06:57:02"
+ "updated": "2026-12-01T07:12:20"
 }

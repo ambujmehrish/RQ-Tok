@@ -47,3 +47,44 @@ vision_denoising_type:  mar
   adarq_F: 1088/2000
   adarq_F: 1120/2000
   adarq_F: 1152/2000
+  adarq_F: 1184/2000
+  adarq_F: 1216/2000
+  adarq_F: 1248/2000
+  adarq_F: 1280/2000
+  adarq_F: 1312/2000
+  adarq_F: 1344/2000
+  adarq_F: 1376/2000
+  adarq_F: 1408/2000
+  adarq_F: 1440/2000
+  adarq_F: 1472/2000
+  adarq_F: 1504/2000
+  adarq_F: 1536/2000
+  adarq_F: 1568/2000
+  adarq_F: 1600/2000
+  adarq_F: 1632/2000
+  adarq_F: 1664/2000
+  adarq_F: 1696/2000
+  adarq_F: 1728/2000
+  adarq_F: 1760/2000
+  adarq_F: 1792/2000
+  adarq_F: 1824/2000
+  adarq_F: 1856/2000
+  adarq_F: 1888/2000
+  adarq_F: 1920/2000
+  adarq_F: 1952/2000
+  adarq_F: 1984/2000
+  adarq_F: 2000/2000
+  adarq_F: {'top1': 0.7820000648498535, 'top5': 0.9600000381469727, 'p_requested': 0.6807081699371338, 'entropy': 1.0019738674163818, 'mean_depth': 1.8974765625}
+  adarq_F_g2: 32/2000
+  adarq_F_g2: 64/2000
+  adarq_F_g2: 96/2000
+  adarq_F_g2: 128/2000
+  adarq_F_g2: 160/2000
+  adarq_F_g2: 192/2000
+  adarq_F_g2: 224/2000
+  adarq_F_g2: 256/2000
+  adarq_F_g2: 288/2000
+  adarq_F_g2: 320/2000
+  adarq_F_g2: 352/2000
+  adarq_F_g2: 384/2000
+  adarq_F_g2: 416/2000
