@@ -95,7 +95,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 12
+   "PENDING": 6,
+   "RUNNING": 3
   },
   "ended_24h": [
    {
@@ -169,6 +170,30 @@
     "jobid": "1508901",
     "name": "class-acc",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:47:10",
+    "end": "2026-12-01T22:19:19",
+    "exit": "0:0",
+    "jobid": "1509101",
+    "name": "tf-render",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:50:22",
+    "end": "2026-12-01T22:22:31",
+    "exit": "0:0",
+    "jobid": "1509102",
+    "name": "tf-render",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:50:03",
+    "end": "2026-12-01T22:22:44",
+    "exit": "0:0",
+    "jobid": "1509103",
+    "name": "tf-render",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -212,13 +237,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -270,33 +295,13 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1509107",
-    "name": "adm-score",
+    "jobid": "1509104",
+    "name": "tf-render",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-02T10:19:20",
     "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509106",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509105",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
+    "time_limit": "8:00:00"
    },
    {
     "elapsed": "0:00",
@@ -339,44 +344,34 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1509104",
-    "name": "tf-render",
+    "elapsed": "1:19",
+    "jobid": "1509107",
+    "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(None)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "8:00:00"
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-01T22:22:44",
+    "state": "RUNNING",
+    "time_limit": "12:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1509103",
-    "name": "tf-render",
+    "elapsed": "1:31",
+    "jobid": "1509106",
+    "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(None)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "8:00:00"
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-01T22:22:32",
+    "state": "RUNNING",
+    "time_limit": "12:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1509102",
-    "name": "tf-render",
+    "elapsed": "4:43",
+    "jobid": "1509105",
+    "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(None)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "8:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509101",
-    "name": "tf-render",
-    "nodes": "1",
-    "reason_or_nodelist": "(None)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "8:00:00"
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-01T22:19:20",
+    "state": "RUNNING",
+    "time_limit": "12:00:00"
    }
   ]
  },
@@ -4754,7 +4749,9 @@
    "jobid": "1509109",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
    "waiting_for": null,
@@ -4767,7 +4764,9 @@
    "jobid": "1509110",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
    "waiting_for": null,
@@ -4780,7 +4779,9 @@
    "jobid": "1509111",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
    "waiting_for": null,
@@ -4793,46 +4794,54 @@
    "jobid": "1509112",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
    "waiting_for": null,
    "waiting_for_nodes": null
   },
   "2026-12-01-tf-render-bifrost": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-01T22:24:03",
+   "finished": "2026-12-01T22:24:03",
    "invalid": null,
    "jobid": "1509101",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "COMPLETED"
+   ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
    "waiting_for": null,
    "waiting_for_nodes": null
   },
   "2026-12-01-tf-render-codes_flow": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-01T22:24:03",
+   "finished": "2026-12-01T22:24:03",
    "invalid": null,
    "jobid": "1509102",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "COMPLETED"
+   ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
    "waiting_for": null,
    "waiting_for_nodes": null
   },
   "2026-12-01-tf-render-own_greedy": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-01T22:24:03",
+   "finished": "2026-12-01T22:24:03",
    "invalid": null,
    "jobid": "1509103",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "COMPLETED"
+   ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
    "waiting_for": null,
@@ -4845,7 +4854,9 @@
    "jobid": "1509104",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
    "waiting_for": null,
@@ -4858,7 +4869,9 @@
    "jobid": "1509105",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "RUNNING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
    "waiting_for": null,
@@ -4871,7 +4884,9 @@
    "jobid": "1509106",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "RUNNING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
    "waiting_for": null,
@@ -4884,7 +4899,9 @@
    "jobid": "1509107",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "RUNNING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
    "waiting_for": null,
@@ -4897,12 +4914,14 @@
    "jobid": "1509108",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-01T21:32:08",
    "waiting_for": null,
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-01T21:32:08"
+ "updated": "2026-12-01T22:24:03"
 }
