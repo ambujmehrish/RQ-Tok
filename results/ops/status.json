@@ -94,7 +94,9 @@
   }
  },
  "cluster": {
-  "counts": {},
+  "counts": {
+   "PENDING": 12
+  },
   "ended_24h": [
    {
     "elapsed": "00:02:12",
@@ -255,7 +257,128 @@
     "state": "mixed"
    }
   ],
-  "squeue": []
+  "squeue": [
+   {
+    "elapsed": "0:00",
+    "jobid": "1509108",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509107",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509106",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509105",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509112",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509111",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509110",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509109",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509104",
+    "name": "tf-render",
+    "nodes": "1",
+    "reason_or_nodelist": "(None)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "8:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509103",
+    "name": "tf-render",
+    "nodes": "1",
+    "reason_or_nodelist": "(None)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "8:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509102",
+    "name": "tf-render",
+    "nodes": "1",
+    "reason_or_nodelist": "(None)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "8:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509101",
+    "name": "tf-render",
+    "nodes": "1",
+    "reason_or_nodelist": "(None)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "8:00:00"
+   }
+  ]
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -529,7 +652,19 @@
   "2026-11-30-pilot-score-ftsem0",
   "2026-11-30-pilot-score-ftsem1",
   "2026-11-30-pilot-score-ftsem4",
-  "2026-11-30-rollout-probe-branch_adarq"
+  "2026-11-30-rollout-probe-branch_adarq",
+  "2026-12-01-tf-classacc-bifrost",
+  "2026-12-01-tf-classacc-codes_flow",
+  "2026-12-01-tf-classacc-own_greedy",
+  "2026-12-01-tf-classacc-own_greedy_g2",
+  "2026-12-01-tf-render-bifrost",
+  "2026-12-01-tf-render-codes_flow",
+  "2026-12-01-tf-render-own_greedy",
+  "2026-12-01-tf-render-own_greedy_g2",
+  "2026-12-01-tf-score-bifrost",
+  "2026-12-01-tf-score-codes_flow",
+  "2026-12-01-tf-score-own_greedy",
+  "2026-12-01-tf-score-own_greedy_g2"
  ],
  "requests": {
   "2026-11-18-watch-flux1024": {
@@ -4611,7 +4746,163 @@
    "submitted": "2026-11-30T18:02:58",
    "waiting_for": null,
    "waiting_for_nodes": null
+  },
+  "2026-12-01-tf-classacc-bifrost": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509109",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-01T21:32:08",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-01-tf-classacc-codes_flow": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509110",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-01T21:32:08",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-01-tf-classacc-own_greedy": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509111",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-01T21:32:08",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-01-tf-classacc-own_greedy_g2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509112",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-01T21:32:08",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-01-tf-render-bifrost": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509101",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-01T21:32:08",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-01-tf-render-codes_flow": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509102",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-01T21:32:08",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-01-tf-render-own_greedy": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509103",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-01T21:32:08",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-01-tf-render-own_greedy_g2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509104",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-01T21:32:08",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-01-tf-score-bifrost": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509105",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-01T21:32:08",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-01-tf-score-codes_flow": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509106",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-01T21:32:08",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-01-tf-score-own_greedy": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509107",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-01T21:32:08",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-01-tf-score-own_greedy_g2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509108",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-01T21:32:08",
+   "waiting_for": null,
+   "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-01T21:21:54"
+ "updated": "2026-12-01T21:32:08"
 }
