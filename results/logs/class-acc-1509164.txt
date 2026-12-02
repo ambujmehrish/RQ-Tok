@@ -1,0 +1,1 @@
+top-1 0.8035  top-5 0.9585  (2000 images) -> /home/ambuj.mehrish/work/levelb/samples/pilot_nd_ftsem4_gF_w20_seed100/samples_2000.cls.metrics.json

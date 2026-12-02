@@ -1,0 +1,7 @@
+{
+  "top1": 0.7325,
+  "top5": 0.9245,
+  "n": 2000,
+  "classifier": "torchvision resnet50 IMAGENET1K_V2",
+  "source": "/home/ambuj.mehrish/work/levelb/samples/tf_own_greedy_g2_nd_seed100/samples_2000.npz"
+}
