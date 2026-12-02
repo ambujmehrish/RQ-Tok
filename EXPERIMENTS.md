@@ -1450,3 +1450,34 @@ true codes 0.589 already exist):
 
 Against the full rollout's images (0.774 guided), these isolate spatial coherence; each JSON
 also records 4-neighbour patch coherence of the variant vs the true latents.
+
+### Results 2026-12-02: teacher-forced renders (one step from real context, unchanged renderer)
+
+2,000 held-out images, 87.6% of patches replaced, ResNet-50 class accuracy (s.e. ≈ 0.01).
+Coherence = mean cosine of 4-neighbour patches minus that of random patch pairs; true
+latents: neighbour 0.529, random 0.403, coherence 0.126, norm 84.1.
+
+| masked patches replaced by | top-1 | IS | FID | P | R | neighbour cos | random-pair cos | norm |
+|---|---|---|---|---|---|---|---|---|
+| true codes + flow residual | 0.673 | 136.7 | 24.65 | 0.845 | 0.770 | 0.472 | 0.380 | 76.3 |
+| own greedy codes + residual | 0.706 | 154.3 | 24.32 | 0.844 | 0.775 | 0.521 | 0.405 | 78.6 |
+| own greedy codes + residual, guidance 2 | **0.726** | **162.5** | **23.81** | 0.847 | 0.780 | 0.532 | 0.421 | 87.1 |
+| Bifrost-1 prediction | 0.718 | 161.7 | 23.95 | 0.862 | 0.776 | 0.808 | 0.652 | 67.0 |
+
+References (all 64 patches): true latents 0.762 / IS 178.9; true codes only 0.589 / 97.6.
+
+1. **One step from real context, AdaRQ-Flow and Bifrost-1 render equally well** (0.726 / 162.5
+   vs 0.718 / 161.7, FID 23.81 vs 23.95). The per-step bridge is not worse.
+2. **The gap appears only in the full 64-step rollout:** Bifrost-1 goes 0.718 → 0.888 (IS 281),
+   AdaRQ-Flow 0.726 → 0.774 (IS 154–178). Bifrost-1's predictions are conditional means:
+   smoother (neighbour cos 0.81 vs 0.53) and more alike across the image (random pair 0.65 vs
+   0.40) than real latents, and iterating them over 64 steps compounds this into prototypes
+   (rollout probe 0.986).
+3. **AdaRQ-Flow's images already reach the real-latent level** through this renderer: best
+   pilot (semantic loss λ = 4) top-1 0.788 / IS 178.1 vs real latents 0.762 / 178.9. Bifrost-1
+   exceeds what real images' own latents achieve (0.888 / 281) because its latents are means,
+   at the cost of diversity (test recall 0.25). A faithful sampler of real latents cannot pass
+   that ceiling by being more faithful.
+4. The residual's form costs some fidelity on its own (true codes + sampled residual 0.673 vs
+   true latent 0.762; patches less coherent, norm lower), and own greedy codes do better than
+   true codes with the same residual.
