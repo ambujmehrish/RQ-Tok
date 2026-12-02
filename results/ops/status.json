@@ -117,30 +117,6 @@
   "counts": {},
   "ended_24h": [
    {
-    "elapsed": "00:47:10",
-    "end": "2026-12-01T22:19:19",
-    "exit": "0:0",
-    "jobid": "1509101",
-    "name": "tf-render",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:50:22",
-    "end": "2026-12-01T22:22:31",
-    "exit": "0:0",
-    "jobid": "1509102",
-    "name": "tf-render",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:50:03",
-    "end": "2026-12-01T22:22:44",
-    "exit": "0:0",
-    "jobid": "1509103",
-    "name": "tf-render",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:43:24",
     "end": "2026-12-01T23:15:45",
     "exit": "0:0",
@@ -6249,5 +6225,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-02T21:25:11"
+ "updated": "2026-12-02T22:25:48"
 }
