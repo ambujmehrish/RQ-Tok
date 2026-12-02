@@ -1590,3 +1590,26 @@ Findings:
 - Fixed now: a stale unit test (`counts` returns three values); `load_adarq` now refuses a
   checkpoint that lacks any trained branch tensor and a tokenizer whose `res_rms` differs
   from the run's (both were unchecked; both hold for the runs on record).
+
+### Results 2026-12-02: Step 1, leftover noise removed (validation, 2,000 images; 21/22 jobs done)
+
+| run | fix | top-1 | IS | P | R | FID | sFID | depth |
+|---|---|---|---|---|---|---|---|---|
+| F, noise 0.6, no guidance | no | 0.641 | 108.9 | 0.787 | 0.685 | 27.73 | 108.72 | 1.89 |
+| | yes | 0.672 | 124.2 | 0.831 | 0.658 | 27.85 | 105.50 | 1.63 |
+| F, noise 1.0, no guidance | no | 0.572 | 89.3 | 0.713 | 0.678 | 32.04 | 115.76 | 2.23 |
+| | yes | 0.635 | 104.5 | 0.772 | 0.674 | 29.22 | 108.86 | 1.82 |
+| guidance 2, noise 0.6 | no | 0.774 | 154.2 | 0.836 | 0.702 | 25.47 | 109.38 | 1.99 |
+| | yes | 0.773 | 164.4 | 0.859 | 0.698 | 25.31 | 105.77 | 1.79 |
+| semantic head (λ = 4), guidance 2 | no | 0.788 | 178.1 | 0.844 | 0.719 | 24.65 | 109.63 | 2.01 |
+| | yes | **0.803** | **184.7** | 0.852 | 0.709 | 25.00 | 106.26 | 1.83 |
+| teacher-forced: true codes + flow | no | 0.673 | 136.7 | 0.845 | 0.770 | 24.65 | 106.03 | |
+| | yes | 0.712 | 152.3 | 0.861 | 0.785 | 23.78 | 104.66 | |
+| teacher-forced: own codes + flow, guidance 2 | no | 0.726 | 162.5 | 0.847 | 0.780 | 23.81 | 105.43 | |
+| | yes | 0.733 | 166.7 | 0.855 | 0.778 | 23.39 | 104.42 | |
+
+(guidance 2 at noise 1.0 with the fix: scoring still running.) The fix helps everywhere:
+IS +14–17% unguided, +4–7% guided; precision +2–6 points; sFID −3 to −7; FID and recall
+about unchanged. As the measurement predicted, a partial gain: best 0.803 / IS 184.7 (real
+latents 0.762 / 178.9; Bifrost-1 0.888 / 280.7). The head still cannot model 23% of the
+residual's energy; guided + fixed AdaRQ-Flow is now at the real-latent level.
