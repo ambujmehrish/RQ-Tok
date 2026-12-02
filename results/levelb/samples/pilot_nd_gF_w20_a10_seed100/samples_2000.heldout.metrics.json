@@ -1,0 +1,13 @@
+{
+  "IS": 143.51467895507812,
+  "FID": 25.53907052584691,
+  "sFID": 110.08324498375998,
+  "Precision": 0.8205,
+  "Recall": 0.7036,
+  "node": {
+    "host": "vhpc13",
+    "cpu": "Intel(R) Xeon(R) 6760P",
+    "threads": 8,
+    "openblas_core": "SkylakeX"
+  }
+}

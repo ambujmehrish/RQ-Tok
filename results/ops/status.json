@@ -114,10 +114,7 @@
   }
  },
  "cluster": {
-  "counts": {
-   "PENDING": 1,
-   "RUNNING": 1
-  },
+  "counts": {},
   "ended_24h": [
    {
     "elapsed": "00:47:10",
@@ -376,6 +373,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:12:18",
+    "end": "2026-12-02T18:00:09",
+    "exit": "0:0",
+    "jobid": "1509159",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:15:07",
     "end": "2026-12-02T15:31:45",
     "exit": "0:0",
@@ -420,6 +425,14 @@
     "end": "2026-12-02T17:18:59",
     "exit": "0:0",
     "jobid": "1509165",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:19",
+    "end": "2026-12-02T18:00:28",
+    "exit": "0:0",
+    "jobid": "1509166",
     "name": "class-acc",
     "state": "COMPLETED"
    },
@@ -491,7 +504,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -515,7 +528,7 @@
     "gres": "gpu:a40:3",
     "in_service": true,
     "node": "vhpc24",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -542,28 +555,7 @@
     "state": "mixed"
    }
   ],
-  "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1509166",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "3:02",
-    "jobid": "1509159",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-02T17:47:51",
-    "state": "RUNNING",
-    "time_limit": "12:00:00"
-   }
-  ]
+  "squeue": []
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -5547,14 +5539,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-02-nd2-classacc-pilot_nd_gF_w20_a10": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-02T18:01:10",
+   "finished": "2026-12-02T18:01:10",
    "invalid": null,
    "jobid": "1509166",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-02T14:31:41",
@@ -5772,14 +5764,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-02-nd2-score-pilot_nd_gF_w20_a10": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-02T18:01:10",
+   "finished": "2026-12-02T18:01:10",
    "invalid": null,
    "jobid": "1509159",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-02T14:31:41",
@@ -5817,5 +5809,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-02T17:50:52"
+ "updated": "2026-12-02T18:01:10"
 }
