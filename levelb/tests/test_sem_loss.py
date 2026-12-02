@@ -335,3 +335,42 @@ def test_flow_null_diag_cli(tiny_vlm, tmp_path):  # noqa: F811
     assert s["noise1.0_null_denoise"]["var_per_dir_unreachable"] < 1e-6
     assert s["noise1.0_null_denoise"]["mse_to_real_per_dim"] < s["noise1.0"]["mse_to_real_per_dim"]
     assert r["real_residual"]["var_per_dir_all"] > 0
+
+
+class _PullToCond(torch.nn.Module):
+    """A flow whose velocity is exactly cond - x: the optimal field when the residual is the
+    deterministic value ``cond``, so the conditional mean is ``cond``."""
+
+    def forward(self, x, t, cond):
+        return cond - x
+
+
+def test_residual_temperature_endpoints_and_mean():
+    heads = _heads().eval()
+    g = torch.Generator().manual_seed(4)
+    h, h_u = torch.randn(30, HIDDEN, generator=g), torch.randn(30, HIDDEN, generator=g)
+    zhat = torch.randn(30, HIDDEN, generator=g)
+
+    def run(beta, hu=None, w=1.0, nd=False, draws=4):
+        gen = torch.Generator().manual_seed(11)
+        return heads.residual(h, zhat, hu, w, 1.0, 8, gen, null_denoise=nd, mean_beta=beta,
+                              mean_draws=draws)  # fmt: skip
+
+    for hu, w, nd in ((None, 1.0, False), (h_u, 2.0, True)):
+        plain = run(None, hu, w, nd)
+        assert torch.allclose(run(1.0, hu, w, nd), plain, atol=1e-4)  # beta 1: the plain sample
+        mu, half = run(0.0, hu, w, nd), run(0.5, hu, w, nd)
+        assert not torch.allclose(mu, plain, atol=1e-2)
+        assert torch.allclose(half - mu, 0.5 * (plain - mu), atol=1e-4)  # linear in beta
+        assert torch.equal(mu, run(0.0, hu, w, nd))  # seeded
+    # with null_denoise the mean has no component of its own outside the reachable directions
+    comp = torch.linalg.svd(heads.flow.out.weight.detach().double())[0][:, 32:].float()
+    b_perp = heads.flow.out.bias.detach() @ comp
+    mu = (run(0.0, nd=True) - zhat) / heads.res_rms
+    assert torch.allclose(mu @ comp, b_perp.expand(30, -1), atol=1e-4)
+    # on a field whose conditional mean is known, the estimate is exact for any draw count
+    heads.flow = _PullToCond()
+    cond = h + heads.res_cond(zhat)
+    for draws in (1, 4):
+        got = run(0.0, draws=draws)
+        assert torch.allclose(got, zhat + heads.res_rms * cond, atol=1e-4)

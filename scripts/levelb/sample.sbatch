@@ -91,6 +91,8 @@ if [ "$ARM" != "flux" ]; then EXTRA+=(--branch "$BRANCH" --controlnet "$CN"); fi
 [ "${NO_GUIDE_HALT:-0}" = 1 ] && EXTRA+=(--no-guide-halt)
 # NULL_DENOISE=1: remove the initial noise left where the flow head cannot write
 [ "${NULL_DENOISE:-0}" = 1 ] && EXTRA+=(--null-denoise)
+# RES_BETA=<b>: residual temperature, mean + b * (sample - mean), mean from the flow head
+[ -n "${RES_BETA:-}" ] && EXTRA+=(--res-beta "$RES_BETA" --res-mean-draws "${RES_MEAN_DRAWS:-4}")
 if [ -n "${ANCHOR_BETA:-}" ]; then
   AB="$LEVELB_ROOT/branch_bifrost/final_trainable.pt"
   [ -f "$AB" ] || die "$AB missing: the Bifrost-1 branch has not finished"

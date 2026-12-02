@@ -290,6 +290,8 @@ class AdaRQHeads(nn.Module):
         flow_cfg_weight: float | None = None,
         guide_halt: bool = True,
         null_denoise: bool = False,
+        mean_beta: float | None = None,
+        mean_draws: int = 4,
     ):
         """One latent per row of h: codes depth by depth (guided logits, gated halting, see
         ``sample_level``), then the residual by Euler integration of the guided velocity from
@@ -342,7 +344,16 @@ class AdaRQHeads(nn.Module):
             zhat = zhat + self.books[lvl][q.clamp_max(self.K - 1)] * alive[:, None]
         w_flow = cfg_weight if flow_cfg_weight is None else flow_cfg_weight
         latent = self.residual(
-            h_c, zhat, h_u, w_flow, residual_scale, flow_steps, gr, null_denoise=null_denoise
+            h_c,
+            zhat,
+            h_u,
+            w_flow,
+            residual_scale,
+            flow_steps,
+            gr,
+            null_denoise=null_denoise,
+            mean_beta=mean_beta,
+            mean_draws=mean_draws,
         )
         return latent, (codes != self.K).sum(-1)
 
@@ -357,6 +368,8 @@ class AdaRQHeads(nn.Module):
         flow_steps: int = 32,
         generator: torch.Generator | None = None,
         null_denoise: bool = False,
+        mean_beta: float | None = None,
+        mean_draws: int = 4,
     ) -> torch.Tensor:
         """Latents [M, d] = zhat + s * rho_hat, rho_hat by Euler integration of the (guided)
         flow velocity from residual_scale x N(0, I), given the codes' sum ``zhat``.
@@ -365,23 +378,47 @@ class AdaRQHeads(nn.Module):
         narrower than the token (width < d) the directions orthogonal to ``col(W_out)`` keep
         the initial noise untouched. With this option that leftover (and nothing else) is
         removed after the integration: the trajectory the head sees is unchanged, and those
-        directions end at the head's constant ``b`` instead of ``residual_scale * eps``."""
+        directions end at the head's constant ``b`` instead of ``residual_scale * eps``.
+
+        ``mean_beta`` (a temperature on the residual): the result is
+        ``mu + mean_beta * (sample - mu)``, where ``mu`` is the head's own estimate of the
+        conditional mean residual, ``E_eps[eps + v(eps, t=0)]`` over ``mean_draws`` draws
+        (at t = 0 the input is pure noise, independent of the data, so the optimal velocity
+        there is ``E[rho | cond] - eps``). 1 is the plain sample; 0 is the mean given the
+        sampled codes, and then the Euler integration is skipped (one flow evaluation)."""
         h_c = h_c.float()
         m, dev = h_c.shape[0], h_c.device
         cond_c = h_c + self.res_cond(zhat.to(h_c.dtype))
         cond_u = None if h_u is None else h_u.float() + self.res_cond(zhat.to(h_c.dtype))
         x = residual_scale * torch.randn(m, zhat.shape[-1], device=dev, generator=generator)
         x0 = x
-        for i in range(flow_steps):
-            t = torch.full((m,), i / flow_steps, device=dev)
-            v = self.flow(x.to(h_c.dtype), t, cond_c).float()
+        q = self.reach_basis().to(x.dtype) if null_denoise else None
+
+        def velocity(xx, tt, reps=1):
+            cc = cond_c.repeat(reps, 1)
+            v = self.flow(xx.to(h_c.dtype), tt, cc).float()
             if cond_u is not None:
-                vu = self.flow(x.to(h_c.dtype), t, cond_u).float()
+                vu = self.flow(xx.to(h_c.dtype), tt, cond_u.repeat(reps, 1)).float()
                 v = vu + w_flow * (v - vu)
-            x = x + v / flow_steps
-        if null_denoise:
-            q = self.reach_basis().to(x.dtype)
+            return v
+
+        mu = None
+        if mean_beta is not None:
+            if mean_draws < 1:
+                raise ValueError("mean_draws must be >= 1")
+            eps = torch.randn(mean_draws * m, zhat.shape[-1], device=dev, generator=generator)
+            one = eps + velocity(eps, torch.zeros(len(eps), device=dev), mean_draws)
+            if q is not None:
+                one = one - (eps - (eps @ q) @ q.t())
+            mu = one.reshape(mean_draws, m, -1).mean(0)
+            if mean_beta == 0:
+                return zhat.float() + self.res_rms * mu
+        for i in range(flow_steps):
+            x = x + velocity(x, torch.full((m,), i / flow_steps, device=dev)) / flow_steps
+        if q is not None:
             x = x - (x0 - (x0 @ q) @ q.t())  # the initial noise outside col(W_out)
+        if mu is not None:
+            x = mu + mean_beta * (x - mu)
         return zhat.float() + self.res_rms * x
 
     @torch.no_grad()

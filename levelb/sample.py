@@ -160,6 +160,8 @@ def mar_decode_adarq(
     guide_halt: bool = True,
     anchor=None,
     null_denoise: bool = False,
+    mean_beta: float | None = None,
+    mean_draws: int = 4,
 ):
     """The same MAR loop as ``mar_decode`` (unconditional + conditional halves, random
     order, one token per step, cosine schedule); the revealed patch is produced by the
@@ -236,6 +238,8 @@ def mar_decode_adarq(
             flow_cfg_weight=flow_cfg_weight,
             guide_halt=guide_halt,
             null_denoise=null_denoise,
+            mean_beta=mean_beta,
+            mean_draws=mean_draws,
         )
         if info is not None:
             info.append(stats)
@@ -507,6 +511,14 @@ def main() -> None:
         "write (AdaRQHeads.residual); the head's computation is unchanged",
     )
     ap.add_argument(
+        "--res-beta",
+        type=float,
+        default=None,
+        help="adarq: residual temperature: mean + beta * (sample - mean), the mean being the "
+        "flow head's own one-evaluation estimate (0 = mean given the codes; 1 = plain sample)",
+    )
+    ap.add_argument("--res-mean-draws", type=int, default=4)
+    ap.add_argument(
         "--no-guide-halt",
         action="store_true",
         help="adarq: decide halting from the unguided conditional logits",
@@ -704,6 +716,8 @@ def main() -> None:
                 flow_cfg_weight=args.flow_cfg_weight,
                 guide_halt=not args.no_guide_halt,
                 null_denoise=args.null_denoise,
+                mean_beta=args.res_beta,
+                mean_draws=args.res_mean_draws,
                 anchor=None if anchor_model is None else (anchor_model, args.anchor_beta),
             )
             for k_step, st in enumerate(info_steps):

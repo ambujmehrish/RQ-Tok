@@ -1613,3 +1613,22 @@ IS +14–17% unguided, +4–7% guided; precision +2–6 points; sFID −3 to −
 about unchanged. As the measurement predicted, a partial gain: best 0.803 / IS 184.7 (real
 latents 0.762 / 178.9; Bifrost-1 0.888 / 280.7). The head still cannot model 23% of the
 residual's energy; guided + fixed AdaRQ-Flow is now at the real-latent level.
+
+### Queued 2026-12-02 (user's OK): a residual temperature from the flow head's own mean
+
+Aim: raise IS with our own head, one model, no training. `AdaRQHeads.residual(mean_beta=β)`:
+`ρ̂ = μ + β·(ρ_sample − μ)`, with `μ = E_ε[ε + v(ε, t=0)]` (4 draws): at t = 0 the input is
+pure noise, so the optimal velocity is `E[ρ | h, codes] − ε` and `ε + v` estimates the
+conditional mean residual. β = 1 is the plain sample (tested: identical), β = 0 is the mean
+given the sampled codes, with one flow evaluation instead of 32 (tested exact on a field
+with a known mean). It replaces the earlier `residual_scale`, which only shrank the initial
+noise and so moved the head off its training inputs. Diversity at β = 0 comes from the codes.
+Earlier evidence for the mechanism: the two-model anchor mix (Bifrost-1's mean + 0.25 × our
+deviation) reached top-1 0.889 / IS 273 on validation and IS 261 on test.
+
+Requests `2026-12-02-rt-*` (validation, 2,000 class-balanced, seed 100; greedy codes,
+leftover noise removed, sampled part at noise 1.0): semantic-loss head with guidance 2 at
+β = 0 / 0.25 / 0.5 (β = 1 control: 0.803 / IS 184.7 at noise 0.6); the same head without
+guidance at β = 0 / 0.25; the 16-epoch head with guidance 2 at β = 0. Targets: Bifrost-1
+0.888 / 280.7; real latents 0.762 / 178.9. Risk stated in advance: our mean is constant in
+the 1,024 directions the head cannot write, so it may be less informative than Bifrost-1's.

@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-02-rt-sample-pilot_rt_base_g2_b000",
+ "what": "VALIDATION pilot, greedy codes, leftover noise removed: 16-epoch head, guidance 2, residual temperature 0",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "SEED": "100",
+  "N": "2000",
+  "BALANCED": "1",
+  "GREEDY": "1",
+  "NULL_DENOISE": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "RUN": "branch_adarq",
+  "RES_BETA": "0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "TAG": "pilot_rt_base_g2_b000"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

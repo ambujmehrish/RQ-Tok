@@ -371,3 +371,21 @@ def test_anchor_mix_endpoints(tiny_vlm, tmp_path):  # noqa: F811
     assert torch.allclose(run((model_b, 0.0)), bifrost, atol=1e-4)
     mid = run((model_b, 0.5))
     assert not torch.allclose(mid, own, atol=1e-3) and not torch.allclose(mid, bifrost, atol=1e-3)
+
+
+def test_adarq_residual_temperature_cli(tiny_vlm, tiny_flux, transformer, tmp_path):  # noqa: F811
+    data, _, cn = _setup(tmp_path, tiny_vlm, tiny_flux, transformer)
+    tok, run = _adarq_setup(tmp_path, tiny_vlm)
+    for beta in ("0", "0.5"):
+        out = tmp_path / f"t{beta}"
+        cmd = [sys.executable, "-m", "levelb.sample", "--arm", "adarq",
+               "--branch", str(run / "final_trainable.pt"), "--heads", str(run / "final_heads.pt"),
+               "--tok", str(tok), "--controlnet", str(cn), "--data", str(data), "--vlm", tiny_vlm,
+               "--flux", tiny_flux, "--n", "2", "--seed", "0", "--batch", "2", "--steps", "2",
+               "--flow-steps", "2", "--res", "32", "--device", "cpu", "--out", str(out),
+               "--greedy-codes", "--null-denoise", "--res-beta", beta,
+               "--neg-prompt", "random-class", "--cfg-weight", "2.0"]  # fmt: skip
+        subprocess.run(cmd, check=True, capture_output=True, text=True)
+        meta = json.loads((out / "shard00of01.json").read_text())
+        assert meta["res_beta"] == float(beta) and meta["null_denoise"] is True
+        assert np.load(out / "shard00of01.npz")["arr_0"].shape == (2, 32, 32, 3)
