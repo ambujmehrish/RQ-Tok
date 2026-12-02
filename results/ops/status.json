@@ -115,8 +115,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 12,
-   "RUNNING": 3
+   "PENDING": 11,
+   "RUNNING": 4
   },
   "ended_24h": [
    {
@@ -312,6 +312,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:09:15",
+    "end": "2026-12-02T16:37:04",
+    "exit": "0:0",
+    "jobid": "1509151",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:13:02",
     "end": "2026-12-02T15:55:59",
     "exit": "0:0",
@@ -334,6 +342,14 @@
     "jobid": "1509161",
     "name": "adm-score",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-02T16:09:49",
+    "exit": "0:53",
+    "jobid": "1509175",
+    "name": "ma_setup",
+    "state": "FAILED"
    }
   ],
   "gpu_nodes": [
@@ -425,13 +441,13 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1509154",
-    "name": "levelb-sample",
+    "jobid": "1509156",
+    "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-03T15:27:49",
+    "start": "2026-12-03T15:31:46",
     "state": "PENDING",
-    "time_limit": "1-00:00:00"
+    "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
@@ -465,21 +481,11 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1509156",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1509168",
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-03T15:31:46",
+    "start": "2026-12-03T16:37:04",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -490,6 +496,16 @@
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "2026-12-03T15:56:00",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509162",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -534,17 +550,17 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1509162",
-    "name": "class-acc",
+    "elapsed": "2:11",
+    "jobid": "1509154",
+    "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-02T16:37:04",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "7:45",
+    "elapsed": "43:15",
     "jobid": "1509153",
     "name": "levelb-sample",
     "nodes": "1",
@@ -554,7 +570,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "31:59",
+    "elapsed": "1:07:29",
     "jobid": "1509152",
     "name": "levelb-sample",
     "nodes": "1",
@@ -564,14 +580,14 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "35:56",
-    "jobid": "1509151",
-    "name": "levelb-sample",
+    "elapsed": "28:03",
+    "jobid": "1509176",
+    "name": "ma_setup",
     "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-02T15:27:49",
+    "reason_or_nodelist": "vhpc5",
+    "start": "2026-12-02T16:11:12",
     "state": "RUNNING",
-    "time_limit": "1-00:00:00"
+    "time_limit": "12:00:00"
    }
   ]
  },
@@ -5662,14 +5678,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-02-nd2-sample-pilot_nd_F_a10": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-02T16:39:15",
+   "finished": "2026-12-02T16:39:15",
    "invalid": null,
    "jobid": "1509151",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-02T14:31:41",
@@ -5714,7 +5730,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-02T14:31:41",
@@ -5827,5 +5843,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-02T16:03:44"
+ "updated": "2026-12-02T16:39:15"
 }
