@@ -115,7 +115,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 2,
+   "PENDING": 1,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -336,6 +336,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:10:46",
+    "end": "2026-12-02T17:47:50",
+    "exit": "0:0",
+    "jobid": "1509154",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:13:02",
     "end": "2026-12-02T15:55:59",
     "exit": "0:0",
@@ -483,7 +491,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -495,7 +503,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -537,16 +545,6 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1509159",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1509166",
     "name": "class-acc",
     "nodes": "1",
@@ -556,14 +554,14 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "43:23",
-    "jobid": "1509154",
-    "name": "levelb-sample",
+    "elapsed": "3:02",
+    "jobid": "1509159",
+    "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-02T16:37:04",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-02T17:47:51",
     "state": "RUNNING",
-    "time_limit": "1-00:00:00"
+    "time_limit": "12:00:00"
    }
   ]
  },
@@ -5699,14 +5697,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-02-nd2-sample-pilot_nd_gF_w20_a10": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-02T17:50:52",
+   "finished": "2026-12-02T17:50:52",
    "invalid": null,
    "jobid": "1509154",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-02T14:31:41",
@@ -5781,7 +5779,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-02T14:31:41",
@@ -5819,5 +5817,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-02T17:20:26"
+ "updated": "2026-12-02T17:50:52"
 }
