@@ -1531,3 +1531,32 @@ cluster sends is invalid or expired; the morning's jobs with the same scripts ra
 of ours was reached. Dependents cancelled; to be requeued unchanged once the token works.
 Requeued unchanged as `2026-12-02-nd2-*` after both models loaded again from the login node
 (Hugging Face answered normally; no token change was needed, so the 401 was transient).
+
+### Measurement 2026-12-02: what the flow head leaves in the directions it cannot write
+
+`results/levelb/flow_null_diag_branch_adarq.json` (job 1509147; trained 16-epoch head; 512
+held-out images, 28,691 masked patches, real context, true codes). Output layer rank 1024 of
+2048. Variance per direction, in units of the normalised residual:
+
+| residual | reachable 1,024 | unreachable 1,024 | energy share unreachable | MSE to real, per dim |
+|---|---|---|---|---|
+| real | 1.547 | **0.468** | 23.2% | — |
+| sampled, noise 1.0 | 1.369 | 1.000 | 42.2% | 1.588 |
+| sampled, noise 1.0, leftover removed | 1.369 | 0 | 0 | 1.088 |
+| sampled, noise 0.6 | 0.761 | 0.360 | 32.1% | 1.004 |
+| sampled, noise 0.6, leftover removed | 0.761 | 0 | 0 | 0.823 |
+
+Correction to the estimate above: the real residual is NOT small in the unreachable
+directions (0.468 per direction, 23% of its energy; the guess was ≤ 0.1). So:
+- the head can never model 23% of the residual's energy (≈ 11% of the latent's), whatever its
+  training; in its place the sampler puts noise that is unrelated to the image: 2.1× the real
+  variance at noise 1.0, 0.77× at noise 0.6 (which is why 0.6 looked best: it roughly matches
+  the variance there);
+- removing the leftover (Step 1) replaces noise by a constant: closer to the real residual
+  (MSE −18% at 0.6, −31% at 1.0) but it does not restore the missing 23%. Only a head that
+  can write all directions does (Step 2);
+- in the reachable directions the samples are under-dispersed at noise 0.6 (0.761 vs 1.547)
+  and close at 1.0 (1.369).
+Teacher-forced latents with the leftover removed are smoother than real ones (neighbour
+cosine 0.586 / 0.623 vs 0.529 real; before: 0.472 / 0.532) with a lower norm (70.8 / 82.4 vs
+84.1): scores pending.
