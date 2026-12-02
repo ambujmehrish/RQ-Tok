@@ -113,14 +113,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:12:39",
-    "end": "2026-12-01T06:28:33",
-    "exit": "0:0",
-    "jobid": "1508895",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:12:52",
     "end": "2026-12-01T06:41:26",
     "exit": "0:0",
@@ -4901,5 +4893,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-02T05:40:45"
+ "updated": "2026-12-02T06:41:20"
 }
