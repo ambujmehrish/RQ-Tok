@@ -477,6 +477,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1509154",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1509168",
     "name": "class-acc",
     "nodes": "1",
@@ -546,17 +556,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1509154",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "3:47",
+    "elapsed": "29:08",
     "jobid": "1509150",
     "name": "levelb-sample",
     "nodes": "1",
@@ -566,7 +566,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "5:13",
+    "elapsed": "30:34",
     "jobid": "1509148",
     "name": "tf-render",
     "nodes": "1",
@@ -576,7 +576,7 @@
     "time_limit": "8:00:00"
    },
    {
-    "elapsed": "5:13",
+    "elapsed": "30:34",
     "jobid": "1509149",
     "name": "tf-render",
     "nodes": "1",
@@ -5839,5 +5839,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-02T14:36:53"
+ "updated": "2026-12-02T15:02:15"
 }
