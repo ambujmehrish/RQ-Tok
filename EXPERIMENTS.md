@@ -1529,3 +1529,5 @@ jobs stopped within ~1 minute at the processor load: `401 Unauthorized` from
 huggingface.co for `Qwen/Qwen2.5-VL-3B-Instruct` (a public repository, so the token the
 cluster sends is invalid or expired; the morning's jobs with the same scripts ran). No code
 of ours was reached. Dependents cancelled; to be requeued unchanged once the token works.
+Requeued unchanged as `2026-12-02-nd2-*` after both models loaded again from the login node
+(Hugging Face answered normally; no token change was needed, so the 401 was transient).

@@ -1,0 +1,20 @@
+{
+ "id": "2026-12-02-nd2-sample-pilot_nd_ftsem4_gF_w20",
+ "what": "VALIDATION pilot, leftover noise removed: semantic-loss head (4x), noise 0.6, guidance 2 (control pilot_ftsem4_gF_w20)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "SEED": "100",
+  "N": "2000",
+  "BALANCED": "1",
+  "GREEDY": "1",
+  "NULL_DENOISE": "1",
+  "RESIDUAL_SCALE": "0.6",
+  "RUN": "adarq_ft_sem4",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "TAG": "pilot_nd_ftsem4_gF_w20"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

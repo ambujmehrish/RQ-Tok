@@ -1,0 +1,12 @@
+{
+ "id": "2026-12-02-nd2-render-tf_codes_flow_nd",
+ "what": "DIAGNOSTIC teacher-forced render codes_flow, leftover noise removed (control tf_codes_flow)",
+ "script": "scripts/levelb/tf_render.sbatch",
+ "env": {
+  "VARIANT": "codes_flow",
+  "N": "2000",
+  "NULL_DENOISE": "1"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

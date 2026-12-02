@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-02-nd2-classacc-tf_own_greedy_g2_nd",
+ "what": "VALIDATION tf_own_greedy_g2_nd: requested-class top-1/top-5 (ResNet-50)",
+ "script": "scripts/levelb/class_accuracy.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/tf_own_greedy_g2_nd_seed100/samples_2000.npz"
+ },
+ "after": [
+  "2026-12-02-nd2-score-tf_own_greedy_g2_nd"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
