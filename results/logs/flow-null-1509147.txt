@@ -1,0 +1,41 @@
+/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+2026-12-02 14:31:51 PID=259622 __init__.py:49 setup_logging() INFO → 'standard' logger initialized.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  5.37it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.02it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  5.91it/s]
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/adarq_diag.py:64: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  trainable = torch.load(run / "final_trainable.pt", map_location="cpu")
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/adarq_diag.py:65: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  heads.load_state_dict(torch.load(run / "final_heads.pt", map_location="cpu"))
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+vision_denoising_type:  mar
+  32/512 images
+  64/512 images
+  96/512 images
+  128/512 images
+  160/512 images
+  192/512 images
+  224/512 images
+  256/512 images
+  288/512 images
+  320/512 images
+  352/512 images
+  384/512 images
+  416/512 images
+  448/512 images
+  480/512 images
+  512/512 images
+{
+ "reachable_rank": 1024,
+ "real_residual": {
+  "var_per_dir_reachable": 1.5466100395852138,
+  "var_per_dir_unreachable": 0.4675484293938548,
+  "energy_share_unreachable": 0.23213090558403016,
+  "var_per_dir_all": 1.0070792344895343
+ }
+}
+  noise1.0: {'var_per_dir_reachable': 1.3685736373875061, 'var_per_dir_unreachable': 1.0002923803623227, 'energy_share_unreachable': 0.422266338774404, 'var_per_dir_all': 1.1844330088749144, 'mse_to_real_per_dim': 1.5882822108710473}
+  noise1.0_null_denoise: {'var_per_dir_reachable': 1.368573637824434, 'var_per_dir_unreachable': 3.073598211421809e-13, 'energy_share_unreachable': 2.2459811788166917e-13, 'var_per_dir_all': 0.6842868189123708, 'mse_to_real_per_dim': 1.0880126081929515}
+  noise0.6: {'var_per_dir_reachable': 0.7608100779530225, 'var_per_dir_unreachable': 0.3601052858928743, 'energy_share_unreachable': 0.321260014366599, 'var_per_dir_all': 0.5604576819229483, 'mse_to_real_per_dim': 1.0035041761048547}
+  noise0.6_null_denoise: {'var_per_dir_reachable': 0.7608100784546891, 'var_per_dir_unreachable': 1.3808368202303424e-13, 'energy_share_unreachable': 1.815214645262131e-13, 'var_per_dir_all': 0.3804050392274136, 'mse_to_real_per_dim': 0.8233815650909743}
+wrote results/levelb/flow_null_diag_branch_adarq.json
+=== flow null diag done: results/levelb/flow_null_diag_branch_adarq.json ===
