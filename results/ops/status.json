@@ -91,12 +91,30 @@
     "1508784"
    ],
    "skipped": {}
+  },
+  "2026-12-02-cancel-nd-dependents": {
+   "at": "2026-12-02T14:26:28",
+   "jobs": [
+    "1509140",
+    "1509141",
+    "1509142",
+    "1509143",
+    "1509144",
+    "1509145",
+    "1509146",
+    "1509133",
+    "1509134",
+    "1509135",
+    "1509136",
+    "1509137",
+    "1509138",
+    "1509139"
+   ],
+   "skipped": {}
   }
  },
  "cluster": {
-  "counts": {
-   "PENDING": 14
-  },
+  "counts": {},
   "ended_24h": [
    {
     "elapsed": "00:47:10",
@@ -345,148 +363,7 @@
     "state": "mixed"
    }
   ],
-  "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1509139",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(DependencyNeverSatisfied)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509138",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(DependencyNeverSatisfied)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509137",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(DependencyNeverSatisfied)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509136",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(DependencyNeverSatisfied)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509135",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(DependencyNeverSatisfied)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509134",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(DependencyNeverSatisfied)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509133",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(DependencyNeverSatisfied)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509146",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509145",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509144",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509143",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509142",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509141",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509140",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   }
-  ]
+  "squeue": []
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -5088,14 +4965,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-02-nd-classacc-pilot_nd_ftsem4_gF_w20": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-02T14:26:28",
+   "finished": "2026-12-02T14:26:28",
    "invalid": null,
    "jobid": "1509142",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-02T14:00:55",
@@ -5388,5 +5265,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-02T14:06:07"
+ "updated": "2026-12-02T14:26:28"
 }
