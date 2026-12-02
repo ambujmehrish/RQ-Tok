@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-02-nd-sample-pilot_nd_gF_w20_a10",
+ "what": "VALIDATION pilot, leftover noise removed: greedy codes, noise 1, guidance 2",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "SEED": "100",
+  "N": "2000",
+  "BALANCED": "1",
+  "GREEDY": "1",
+  "NULL_DENOISE": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "TAG": "pilot_nd_gF_w20_a10"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

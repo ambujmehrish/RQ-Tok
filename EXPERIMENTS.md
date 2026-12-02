@@ -1510,3 +1510,16 @@ of a mean-pooled probe (÷8 in std over 64 patches) but not out of the renderer'
 (iii) true codes + sampled residual render at 0.673 against 0.762 for the true latent, with
 lower patch-to-patch cosine; (iv) Bifrost-1's linear head writes all 2,048 dimensions and
 adds no noise. This is a defect of our head, not a property of sampling.
+
+**Step 1 queued 2026-12-02 (user's OK): exact removal of the leftover noise, no training.**
+`AdaRQHeads.residual(null_denoise=True)`: after the integration, subtract the initial noise's
+component orthogonal to `col(W_out)`; the head's inputs and outputs are unchanged, and the
+unreachable directions end at the head's constant `b_⊥` (tested: only those directions
+change). Requests `2026-12-02-nd-*`, validation, 2,000 class-balanced images, seed 100:
+- `flow_null_diag`: with the trained head, real vs sampled residual variance inside and
+  outside the reachable subspace (replaces the rough estimate above).
+- Rollout pilots with the fix, each against an existing control: sampler F at noise 0.6
+  (0.641 / IS 108.9) and 1.0 (0.572 / 89.3); guided 2 at noise 0.6 (0.774 / 154.2) and 1.0;
+  the semantic-loss head (λ = 4) guided 2 (0.788 / 178.1).
+- Teacher-forced renders with the fix: true codes + flow (0.673 / 136.7) and own greedy
+  codes + flow, guided 2 (0.726 / 162.5).

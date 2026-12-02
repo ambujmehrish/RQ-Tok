@@ -159,6 +159,7 @@ def mar_decode_adarq(
     flow_cfg_weight: float | None = None,
     guide_halt: bool = True,
     anchor=None,
+    null_denoise: bool = False,
 ):
     """The same MAR loop as ``mar_decode`` (unconditional + conditional halves, random
     order, one token per step, cosine schedule); the revealed patch is produced by the
@@ -234,6 +235,7 @@ def mar_decode_adarq(
             stats=stats,
             flow_cfg_weight=flow_cfg_weight,
             guide_halt=guide_halt,
+            null_denoise=null_denoise,
         )
         if info is not None:
             info.append(stats)
@@ -481,6 +483,12 @@ def main() -> None:
         help="adarq: guidance weight of the residual flow (default: --cfg-weight)",
     )
     ap.add_argument(
+        "--null-denoise",
+        action="store_true",
+        help="adarq: remove the initial noise left in the directions the flow head cannot "
+        "write (AdaRQHeads.residual); the head's computation is unchanged",
+    )
+    ap.add_argument(
         "--no-guide-halt",
         action="store_true",
         help="adarq: decide halting from the unguided conditional logits",
@@ -677,6 +685,7 @@ def main() -> None:
                 info=info_steps,
                 flow_cfg_weight=args.flow_cfg_weight,
                 guide_halt=not args.no_guide_halt,
+                null_denoise=args.null_denoise,
                 anchor=None if anchor_model is None else (anchor_model, args.anchor_beta),
             )
             for k_step, st in enumerate(info_steps):

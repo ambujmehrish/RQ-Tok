@@ -89,6 +89,8 @@ if [ "$ARM" != "flux" ]; then EXTRA+=(--branch "$BRANCH" --controlnet "$CN"); fi
 # the anchor mix with the Bifrost-1 branch (tokens = mu + ANCHOR_BETA * (sample - mu))
 [ -n "${FLOW_CFG_WEIGHT:-}" ] && EXTRA+=(--flow-cfg-weight "$FLOW_CFG_WEIGHT")
 [ "${NO_GUIDE_HALT:-0}" = 1 ] && EXTRA+=(--no-guide-halt)
+# NULL_DENOISE=1: remove the initial noise left where the flow head cannot write
+[ "${NULL_DENOISE:-0}" = 1 ] && EXTRA+=(--null-denoise)
 if [ -n "${ANCHOR_BETA:-}" ]; then
   AB="$LEVELB_ROOT/branch_bifrost/final_trainable.pt"
   [ -f "$AB" ] || die "$AB missing: the Bifrost-1 branch has not finished"

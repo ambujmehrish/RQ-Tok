@@ -29,7 +29,9 @@ BIFROST_ROOT="${BIFROST_ROOT:-$HOME/work/bifrost1}"
 RUN="${RUN:-branch_adarq}"
 CN="$LEVELB_ROOT/controlnet/final_controlnet.pt"
 BB="$LEVELB_ROOT/branch_bifrost/final_trainable.pt"
-OUT="${OUT:-$LEVELB_ROOT/samples/tf_${VARIANT}_seed100}"
+ND=(); SUF=""
+[ "${NULL_DENOISE:-0}" = 1 ] && { ND=(--null-denoise); SUF="_nd"; }
+OUT="${OUT:-$LEVELB_ROOT/samples/tf_${VARIANT}${SUF}_seed100}"
 [ -f "$CN" ] || die "$CN missing"
 [ -f "$LEVELB_ROOT/$RUN/final_heads.pt" ] || die "$LEVELB_ROOT/$RUN has not finished"
 # shellcheck disable=SC1091
@@ -43,5 +45,5 @@ gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 ||
 export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
 python -m levelb.tf_render --variant "$VARIANT" --data "$LEVELB_ROOT/imagenet256" \
     --tok "$LEVELB_ROOT/adarq_tok" --run "$LEVELB_ROOT/$RUN" --bifrost-branch "$BB" \
-    --controlnet "$CN" --n "${N:-2000}" --out "$OUT"
+    --controlnet "$CN" --n "${N:-2000}" --out "$OUT" "${ND[@]+"${ND[@]}"}"
 echo "=== teacher-forced render $VARIANT done: $OUT ==="

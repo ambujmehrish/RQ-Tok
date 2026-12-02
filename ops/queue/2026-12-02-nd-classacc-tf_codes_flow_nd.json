@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-02-nd-classacc-tf_codes_flow_nd",
+ "what": "VALIDATION tf_codes_flow_nd: requested-class top-1/top-5 (ResNet-50)",
+ "script": "scripts/levelb/class_accuracy.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/tf_codes_flow_nd_seed100/samples_2000.npz"
+ },
+ "after": [
+  "2026-12-02-nd-score-tf_codes_flow_nd"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

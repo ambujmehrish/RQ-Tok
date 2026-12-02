@@ -277,3 +277,61 @@ def test_tf_render_cli(tiny_vlm, tiny_flux, transformer, tmp_path):  # noqa: F81
         metas["own_greedy_g2"]["latent_stats_variant"]
         != metas["own_greedy"]["latent_stats_variant"]
     )
+
+
+def test_null_denoise_removes_only_the_untouched_noise():
+    """The flow head (width 32 < token width 64) cannot write 32 directions: there the
+    sample is the initial noise + a constant. null_denoise removes exactly that noise and
+    leaves the reachable directions bit-for-bit as they were."""
+    heads = _heads().eval()
+    q = heads.reach_basis().float()
+    assert q.shape == (HIDDEN, 32) and torch.allclose(q.t() @ q, torch.eye(32), atol=1e-5)
+    comp = torch.linalg.svd(heads.flow.out.weight.detach().double())[0][:, 32:].float()
+    g = torch.Generator().manual_seed(2)
+    h, h_u = torch.randn(50, HIDDEN, generator=g), torch.randn(50, HIDDEN, generator=g)
+    zhat = torch.randn(50, HIDDEN, generator=g)
+    b_perp = heads.flow.out.bias.detach() @ comp
+    for alpha, hu, w in ((1.0, None, 1.0), (0.6, h_u, 2.0)):
+
+        def run(nd, hu=hu, w=w, alpha=alpha):
+            gen = torch.Generator().manual_seed(9)
+            out = heads.residual(h, zhat, hu, w, alpha, 8, gen, null_denoise=nd)
+            return (out - zhat) / heads.res_rms
+
+        eps = torch.randn(50, HIDDEN, generator=torch.Generator().manual_seed(9))
+        raw, clean = run(False), run(True)
+        assert torch.allclose(raw @ comp, alpha * eps @ comp + b_perp, atol=1e-4)  # the leak
+        assert torch.allclose(clean @ comp, b_perp.expand(50, -1), atol=1e-4)  # removed
+        assert torch.allclose(clean @ q, raw @ q, atol=1e-4)  # nothing else changed
+    # sample() passes the option through
+    gens = {n: torch.Generator().manual_seed(i) for i, n in enumerate(("code", "halt", "res"))}
+    a = heads.sample(h, greedy=True, flow_steps=4, generators=gens, null_denoise=True)[0]
+    gens = {n: torch.Generator().manual_seed(i) for i, n in enumerate(("code", "halt", "res"))}
+    b = heads.sample(h, greedy=True, flow_steps=4, generators=gens)[0]
+    assert not torch.allclose(a, b, atol=1e-3)
+    assert torch.allclose((a - b) @ q, torch.zeros(50, 32), atol=1e-3)
+
+
+def test_flow_null_diag_cli(tiny_vlm, tmp_path):  # noqa: F811
+    data, tok, run = tmp_path / "data", tmp_path / "tok", tmp_path / "run"
+    data.mkdir()
+    _data(data)
+    np.save(data / "latents_train.npy", bf16_bits(_latents(n=24, width=HIDDEN)))
+    subprocess.run([sys.executable, "-m", "levelb.adarq_tokenizer", "--data", str(data),
+                    "--out", str(tok), "--codebook-size", "16", "--steps", "20",
+                    "--images-per-step", "8", "--val-images", "4", "--target-mean-depth", "2.5",
+                    "--device", "cpu"], check=True, capture_output=True, text=True)  # fmt: skip
+    _run(data, tok, run, tiny_vlm)
+    out = tmp_path / "null.json"
+    subprocess.run([sys.executable, "-m", "levelb.flow_null_diag", "--data", str(data),
+                    "--tok", str(tok), "--run", str(run), "--out", str(out), "--vlm", tiny_vlm,
+                    "--n", "4", "--batch", "2", "--flow-steps", "2", "--device", "cpu"],
+                   check=True, capture_output=True, text=True)  # fmt: skip
+    r = json.loads(out.read_text())
+    assert r["token_width"] == HIDDEN and r["reachable_rank"] <= r["flow_width"] == 32
+    s = r["sampled_residual"]
+    assert abs(s["noise1.0"]["var_per_dir_unreachable"] - 1.0) < 0.15  # untouched unit noise
+    assert abs(s["noise0.6"]["var_per_dir_unreachable"] - 0.36) < 0.06
+    assert s["noise1.0_null_denoise"]["var_per_dir_unreachable"] < 1e-6
+    assert s["noise1.0_null_denoise"]["mse_to_real_per_dim"] < s["noise1.0"]["mse_to_real_per_dim"]
+    assert r["real_residual"]["var_per_dir_all"] > 0

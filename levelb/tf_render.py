@@ -82,7 +82,7 @@ def _hidden(model, conv, prompts, lat, mask, dev):
 
 @torch.no_grad()
 def predict(variant: str, models: dict, conv, names, prompts, labels, lat, codes, mask, dev,
-            seed: int, flow_steps: int) -> torch.Tensor:  # fmt: skip
+            seed: int, flow_steps: int, null_denoise: bool = False) -> torch.Tensor:  # fmt: skip
     """The masked patches' latents [M, d] for ``variant`` (visible patches stay real)."""
     sel = mask.to(dev).bool()
     z = lat.to(dev).float()
@@ -105,17 +105,18 @@ def predict(variant: str, models: dict, conv, names, prompts, labels, lat, codes
     h = _hidden(model, conv, prompts, lat, mask, dev)[sel].float()
     if variant == "codes_flow":
         return heads.residual(h, zhat_true, residual_scale=0.6, flow_steps=flow_steps,
-                              generator=gen(1))  # fmt: skip
+                              generator=gen(1), null_denoise=null_denoise)  # fmt: skip
     gens = {n: gen(10 + i) for i, n in enumerate(("code", "halt", "res"))}
     if variant == "own_greedy":
         return heads.sample(h, greedy=True, residual_scale=0.6, flow_steps=flow_steps,
-                            generators=gens)[0]  # fmt: skip
+                            generators=gens, null_denoise=null_denoise)[0]  # fmt: skip
     if variant == "own_greedy_g2":
         rng = np.random.default_rng(seed * 7 + 5)
         neg = random_other_classes(names, labels, rng)
         h_u = _hidden(model, conv, neg, lat, mask, dev)[sel].float()
         return heads.sample(h, h_u, cfg_weight=2.0, greedy=True, residual_scale=0.6,
-                            flow_steps=flow_steps, generators=gens)[0]  # fmt: skip
+                            flow_steps=flow_steps, generators=gens,
+                            null_denoise=null_denoise)[0]  # fmt: skip
     raise ValueError(f"unknown variant {variant!r}")
 
 
@@ -135,6 +136,11 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=100)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--flow-steps", type=int, default=32)
+    ap.add_argument(
+        "--null-denoise",
+        action="store_true",
+        help="remove the noise left where the flow head cannot write",
+    )
     ap.add_argument("--steps", type=int, default=28)
     ap.add_argument("--cn-scale", type=float, default=0.7)
     ap.add_argument("--guidance", type=float, default=3.5)
@@ -193,7 +199,8 @@ def main() -> None:
         z = lat.to(dev).float()
         bridge = z.clone()
         bridge[sel] = predict(args.variant, models, conv, data.names, prompts, lab, lat, codes,
-                              mask, dev, args.seed + s, args.flow_steps).float()  # fmt: skip
+                              mask, dev, args.seed + s, args.flow_steps,
+                              args.null_denoise).float()  # fmt: skip
         err_sq += float((bridge - z)[sel].pow(2).sum())
         z_sq += float(z[sel].pow(2).sum())
         n_masked += int(sel.sum())

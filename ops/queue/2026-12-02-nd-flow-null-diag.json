@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-02-nd-flow-null-diag",
+ "what": "DIAGNOSTIC (no training): real vs sampled residual variance inside/outside the flow head's reachable subspace (trained 16-epoch head)",
+ "script": "scripts/levelb/flow_null_diag.sbatch",
+ "env": {
+  "RUN": "branch_adarq"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

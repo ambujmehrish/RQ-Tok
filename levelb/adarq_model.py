@@ -289,6 +289,7 @@ class AdaRQHeads(nn.Module):
         stats: dict | None = None,
         flow_cfg_weight: float | None = None,
         guide_halt: bool = True,
+        null_denoise: bool = False,
     ):
         """One latent per row of h: codes depth by depth (guided logits, gated halting, see
         ``sample_level``), then the residual by Euler integration of the guided velocity from
@@ -340,7 +341,9 @@ class AdaRQHeads(nn.Module):
             codes[:, lvl] = q
             zhat = zhat + self.books[lvl][q.clamp_max(self.K - 1)] * alive[:, None]
         w_flow = cfg_weight if flow_cfg_weight is None else flow_cfg_weight
-        latent = self.residual(h_c, zhat, h_u, w_flow, residual_scale, flow_steps, gr)
+        latent = self.residual(
+            h_c, zhat, h_u, w_flow, residual_scale, flow_steps, gr, null_denoise=null_denoise
+        )
         return latent, (codes != self.K).sum(-1)
 
     @torch.no_grad()
@@ -353,14 +356,22 @@ class AdaRQHeads(nn.Module):
         residual_scale: float = 1.0,
         flow_steps: int = 32,
         generator: torch.Generator | None = None,
+        null_denoise: bool = False,
     ) -> torch.Tensor:
         """Latents [M, d] = zhat + s * rho_hat, rho_hat by Euler integration of the (guided)
-        flow velocity from residual_scale x N(0, I), given the codes' sum ``zhat``."""
+        flow velocity from residual_scale x N(0, I), given the codes' sum ``zhat``.
+
+        ``null_denoise``: every velocity lies in ``b + col(W_out)``, so when the head is
+        narrower than the token (width < d) the directions orthogonal to ``col(W_out)`` keep
+        the initial noise untouched. With this option that leftover (and nothing else) is
+        removed after the integration: the trajectory the head sees is unchanged, and those
+        directions end at the head's constant ``b`` instead of ``residual_scale * eps``."""
         h_c = h_c.float()
         m, dev = h_c.shape[0], h_c.device
         cond_c = h_c + self.res_cond(zhat.to(h_c.dtype))
         cond_u = None if h_u is None else h_u.float() + self.res_cond(zhat.to(h_c.dtype))
         x = residual_scale * torch.randn(m, zhat.shape[-1], device=dev, generator=generator)
+        x0 = x
         for i in range(flow_steps):
             t = torch.full((m,), i / flow_steps, device=dev)
             v = self.flow(x.to(h_c.dtype), t, cond_c).float()
@@ -368,7 +379,22 @@ class AdaRQHeads(nn.Module):
                 vu = self.flow(x.to(h_c.dtype), t, cond_u).float()
                 v = vu + w_flow * (v - vu)
             x = x + v / flow_steps
+        if null_denoise:
+            q = self.reach_basis().to(x.dtype)
+            x = x - (x0 - (x0 @ q) @ q.t())  # the initial noise outside col(W_out)
         return zhat.float() + self.res_rms * x
+
+    @torch.no_grad()
+    def reach_basis(self) -> torch.Tensor:
+        """Orthonormal basis [d, r] of ``col(W_out)``: the only directions the flow head's
+        velocity can move a sample in (r <= flow width). Cached per weight version."""
+        w = self.flow.out.weight
+        key = (w._version, w.device)
+        if getattr(self, "_reach_key", None) != key:
+            u, s, _ = torch.linalg.svd(w.detach().double(), full_matrices=False)
+            self._reach_q = u[:, s > 1e-10 * s[0]].contiguous() if s[0] > 0 else u[:, :0]
+            self._reach_key = key
+        return self._reach_q
 
 
 def branch_hidden(model, flow: dict, batch_size: int) -> torch.Tensor:

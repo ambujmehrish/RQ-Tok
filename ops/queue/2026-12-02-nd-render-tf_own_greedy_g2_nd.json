@@ -1,0 +1,12 @@
+{
+ "id": "2026-12-02-nd-render-tf_own_greedy_g2_nd",
+ "what": "DIAGNOSTIC teacher-forced render own_greedy_g2, leftover noise removed (control tf_own_greedy_g2)",
+ "script": "scripts/levelb/tf_render.sbatch",
+ "env": {
+  "VARIANT": "own_greedy_g2",
+  "N": "2000",
+  "NULL_DENOISE": "1"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
