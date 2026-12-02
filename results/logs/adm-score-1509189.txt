@@ -1,0 +1,3 @@
+  node vhpc14 | Intel(R) Xeon(R) 6760P | 8 threads | OpenBLAS core SkylakeX
+  merged 1 shard(s) -> /home/ambuj.mehrish/work/levelb/samples/pilot_rt_sem4_g2_b000_seed100/samples_2000.npz
+  2000 samples at 256 px
