@@ -116,7 +116,7 @@
  "cluster": {
   "counts": {
    "PENDING": 16,
-   "RUNNING": 3
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -302,6 +302,14 @@
     "jobid": "1509149",
     "name": "tf-render",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:13:06",
+    "end": "2026-12-02T15:27:48",
+    "exit": "0:0",
+    "jobid": "1509161",
+    "name": "adm-score",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -351,7 +359,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -552,7 +560,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:53",
+    "elapsed": "11:10",
     "jobid": "1509160",
     "name": "adm-score",
     "nodes": "1",
@@ -562,17 +570,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "2:49",
-    "jobid": "1509161",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-02T15:14:42",
-    "state": "RUNNING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "44:24",
+    "elapsed": "54:41",
     "jobid": "1509150",
     "name": "levelb-sample",
     "nodes": "1",
@@ -5820,14 +5818,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-02-nd2-score-tf_own_greedy_g2_nd": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-02T15:27:48",
+   "finished": "2026-12-02T15:27:48",
    "invalid": null,
    "jobid": "1509161",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-02T14:31:41",
@@ -5835,5 +5833,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-02T15:17:31"
+ "updated": "2026-12-02T15:27:48"
 }
