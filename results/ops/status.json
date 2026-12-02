@@ -479,7 +479,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-03T15:56:00",
+    "start": "2026-12-03T15:31:46",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -489,7 +489,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-03T15:31:46",
+    "start": "2026-12-03T15:56:00",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -544,7 +544,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:31",
+    "elapsed": "7:45",
     "jobid": "1509153",
     "name": "levelb-sample",
     "nodes": "1",
@@ -554,7 +554,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "26:45",
+    "elapsed": "31:59",
     "jobid": "1509152",
     "name": "levelb-sample",
     "nodes": "1",
@@ -564,7 +564,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "30:42",
+    "elapsed": "35:56",
     "jobid": "1509151",
     "name": "levelb-sample",
     "nodes": "1",
@@ -5827,5 +5827,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-02T15:58:31"
+ "updated": "2026-12-02T16:03:44"
 }
