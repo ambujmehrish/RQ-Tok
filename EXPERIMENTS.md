@@ -1523,3 +1523,9 @@ change). Requests `2026-12-02-nd-*`, validation, 2,000 class-balanced images, se
   the semantic-loss head (λ = 4) guided 2 (0.788 / 178.1).
 - Teacher-forced renders with the fix: true codes + flow (0.673 / 136.7) and own greedy
   codes + flow, guided 2 (0.726 / 162.5).
+
+**Step 1, first submission failed (2026-12-02, jobs 1509125–1509132), no result.** All 8 GPU
+jobs stopped within ~1 minute at the processor load: `401 Unauthorized` from
+huggingface.co for `Qwen/Qwen2.5-VL-3B-Instruct` (a public repository, so the token the
+cluster sends is invalid or expired; the morning's jobs with the same scripts ran). No code
+of ours was reached. Dependents cancelled; to be requeued unchanged once the token works.

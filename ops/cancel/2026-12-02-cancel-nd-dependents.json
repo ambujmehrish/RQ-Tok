@@ -1,0 +1,20 @@
+{
+ "id": "2026-12-02-cancel-nd-dependents",
+ "what": "cancel the 14 scoring/class-accuracy jobs whose sampling jobs failed on a Hugging Face 401 (cluster token); to be requeued once the token is fixed",
+ "requests": [
+  "2026-12-02-nd-classacc-pilot_nd_F_a06",
+  "2026-12-02-nd-classacc-pilot_nd_F_a10",
+  "2026-12-02-nd-classacc-pilot_nd_ftsem4_gF_w20",
+  "2026-12-02-nd-classacc-pilot_nd_gF_w20_a06",
+  "2026-12-02-nd-classacc-pilot_nd_gF_w20_a10",
+  "2026-12-02-nd-classacc-tf_codes_flow_nd",
+  "2026-12-02-nd-classacc-tf_own_greedy_g2_nd",
+  "2026-12-02-nd-score-pilot_nd_F_a06",
+  "2026-12-02-nd-score-pilot_nd_F_a10",
+  "2026-12-02-nd-score-pilot_nd_ftsem4_gF_w20",
+  "2026-12-02-nd-score-pilot_nd_gF_w20_a06",
+  "2026-12-02-nd-score-pilot_nd_gF_w20_a10",
+  "2026-12-02-nd-score-tf_codes_flow_nd",
+  "2026-12-02-nd-score-tf_own_greedy_g2_nd"
+ ]
+}
