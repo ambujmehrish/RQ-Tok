@@ -55,7 +55,8 @@ def test_adarq_normalisation_matches_full_batch():
     masked = torch.rand(4, 64) < 0.8
     totals = heads.counts(codes, masked)
     parts = [heads.counts(codes[s : s + 2], masked[s : s + 2]) for s in (0, 2)]
-    assert totals == (parts[0][0] + parts[1][0], parts[0][1] + parts[1][1])
+    assert totals == tuple(a + b for a, b in zip(parts[0], parts[1], strict=True))
+    assert len(totals) == 3 and totals[1] == totals[2] * HIDDEN  # flow elements, patch draws
     full = heads.loss(h, z, codes, masked)["code_ce"]
     split = sum(
         heads.loss(h[s : s + 2], z[s : s + 2], codes[s : s + 2], masked[s : s + 2], totals=totals)[

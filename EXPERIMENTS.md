@@ -1560,3 +1560,33 @@ directions (0.468 per direction, 23% of its energy; the guess was ≤ 0.1). So:
 Teacher-forced latents with the leftover removed are smoother than real ones (neighbour
 cosine 0.586 / 0.623 vs 0.529 real; before: 0.472 / 0.532) with a lower norm (70.8 / 82.4 vs
 84.1): scores pending.
+
+### Code audit of the AdaRQ-Flow path (2026-12-02; own pass + an independent reviewer)
+
+Question: is the IS gap an implementation mistake? **No wiring bug found.** Checked and
+consistent between training and sampling: level indexing and halt targets; prefix and flow
+conditioning; residual scaling, flow direction, time convention; hidden states (the real
+`mar_decode_adarq` reproduces `branch_hidden` bitwise at all 64 steps; no double position
+embedding); guidance arithmetic and the conditional/negative halves; gated halting; codes vs
+the tokenizer (`prefixes()` = quantizer `zhat` to 1e-8; stored-code agreement 0.99999 on
+real data); micro-batch normalisation; class → prompt → FLUX-embedding indexing; data
+alignment. A toy with a known law, trained with `loss` and sampled with `sample`, is
+recovered (mode shares, depths, residual mean and std). On real weights an independent loader
+reproduces the training log's held-out flow loss (1.1266 vs 1.1258) and `res_rms` matches
+between tokenizer and run config.
+
+Findings:
+- **Flow-head width (known), larger than stated:** in the 1,024 unreachable directions the
+  best prediction is a constant, loss 1 + 0.468 = 1.468 per direction, i.e. 0.734 of the
+  1.127 held-out flow loss: 65% of the flow loss is an architectural floor.
+- **Untested regime (reviewer):** training masks ≥ 70% of tokens (0–19 visible, mean 8); the
+  rollout generates tokens 21–64 from 20–63 visible tokens, never trained, and every
+  teacher-forced diagnostic so far used the training mask law. Shared with Bifrost-1, but a
+  categorical + flow head may degrade differently there. Test (not queued): held-out code
+  CE / flow loss / MSE and probe accuracy at mask ratios 0.5, 0.25, 1/64 with real context,
+  both arms.
+- Design choices that may cost quality: no EMA of head weights; one scalar normalises a
+  residual whose variance differs 3.3× between the two halves; no prompt dropout.
+- Fixed now: a stale unit test (`counts` returns three values); `load_adarq` now refuses a
+  checkpoint that lacks any trained branch tensor and a tokenizer whose `res_rms` differs
+  from the run's (both were unchecked; both hold for the runs on record).

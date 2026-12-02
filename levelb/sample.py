@@ -361,7 +361,25 @@ def load_adarq(
         if n not in named:
             raise KeyError(f"{branch_ckpt}: unknown parameter {n}")
         named[n].data.copy_(t.to(named[n].dtype))
+    # every tensor this arm trains must come from the checkpoint (as load_bifrost_branch
+    # checks): a missing one would silently stay at its MLLM-copy / random initialisation
+    expect = {
+        n
+        for n in named
+        if "vision_branch_" in n or n.startswith(("mask_token", "learnable_pos_emb"))
+    }
+    if set(state) != expect:
+        missing, extra = sorted(expect - set(state))[:3], sorted(set(state) - expect)[:3]
+        raise KeyError(f"{branch_ckpt}: not the AdaRQ branch tensors (missing {missing}, "
+                       f"unexpected {extra})")  # fmt: skip
     books, res_rms, _, _ = load_books(str(pathlib.Path(tok_dir) / "tokenizer.pt"))
+    # the run's own record of the residual scale must match the tokenizer being read
+    run_cfg = json.loads((pathlib.Path(heads_ckpt).parent / "config.json").read_text())
+    if "res_rms" in run_cfg and abs(run_cfg["res_rms"] - res_rms) > 1e-6 * res_rms:
+        raise ValueError(
+            f"{tok_dir}: res_rms {res_rms} != the run's {run_cfg['res_rms']} "
+            "(a different Stage-0 tokenizer than the heads were trained with)"
+        )
     heads = AdaRQHeads(width, books, res_rms, flow_width, flow_depth)
     heads.load_state_dict(torch.load(heads_ckpt, map_location="cpu"))
     return model.to(device).eval(), heads.to(device).eval()
