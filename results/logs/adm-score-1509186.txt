@@ -12,3 +12,18 @@ computing reference batch activations...
 computing/reading reference batch statistics...
 computing sample batch activations...
   0%|          | 0/32 [00:00<?, ?it/s]  3%|▎         | 1/32 [00:03<01:43,  3.35s/it]  6%|▋         | 2/32 [00:06<01:45,  3.52s/it]  9%|▉         | 3/32 [00:10<01:38,  3.41s/it] 12%|█▎        | 4/32 [00:13<01:35,  3.41s/it] 16%|█▌        | 5/32 [00:17<01:37,  3.62s/it] 19%|█▉        | 6/32 [00:20<01:30,  3.50s/it] 22%|██▏       | 7/32 [00:24<01:25,  3.43s/it] 25%|██▌       | 8/32 [00:27<01:21,  3.39s/it] 28%|██▊       | 9/32 [00:30<01:17,  3.37s/it] 31%|███▏      | 10/32 [00:34<01:13,  3.36s/it] 34%|███▍      | 11/32 [00:37<01:10,  3.34s/it] 38%|███▊      | 12/32 [00:40<01:06,  3.31s/it] 41%|████      | 13/32 [00:44<01:05,  3.46s/it] 44%|████▍     | 14/32 [00:47<01:01,  3.42s/it] 47%|████▋     | 15/32 [00:51<00:57,  3.41s/it] 50%|█████     | 16/32 [00:54<00:54,  3.39s/it] 53%|█████▎    | 17/32 [00:57<00:50,  3.39s/it] 56%|█████▋    | 18/32 [01:01<00:49,  3.51s/it] 59%|█████▉    | 19/32 [01:05<00:45,  3.48s/it] 62%|██████▎   | 20/32 [01:08<00:41,  3.43s/it] 66%|██████▌   | 21/32 [01:11<00:37,  3.40s/it] 69%|██████▉   | 22/32 [01:15<00:33,  3.40s/it] 72%|███████▏  | 23/32 [01:19<00:32,  3.60s/it] 75%|███████▌  | 24/32 [01:23<00:29,  3.63s/it] 78%|███████▊  | 25/32 [01:26<00:24,  3.52s/it] 81%|████████▏ | 26/32 [01:29<00:20,  3.46s/it] 84%|████████▍ | 27/32 [01:32<00:16,  3.35s/it] 88%|████████▊ | 28/32 [01:35<00:13,  3.31s/it] 91%|█████████ | 29/32 [01:38<00:09,  3.24s/it] 94%|█████████▍| 30/32 [01:42<00:06,  3.20s/it] 97%|█████████▋| 31/32 [01:45<00:03,  3.19s/it]100%|██████████| 32/32 [01:46<00:00,  2.49s/it]100%|██████████| 32/32 [01:46<00:00,  3.32s/it]
+/home/ambuj.mehrish/work/bench/adm/guided-diffusion/evaluations/evaluator.py:343: DeprecationWarning: `np.bool` is a deprecated alias for the builtin `bool`. To silence this warning, use `bool` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.bool_` here.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  features_1_status = np.zeros([len(features_1), radii_2.shape[1]], dtype=np.bool)
+/home/ambuj.mehrish/work/bench/adm/guided-diffusion/evaluations/evaluator.py:344: DeprecationWarning: `np.bool` is a deprecated alias for the builtin `bool`. To silence this warning, use `bool` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.bool_` here.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  features_2_status = np.zeros([len(features_2), radii_1.shape[1]], dtype=np.bool)
+computing/reading sample batch statistics...
+Computing evaluations...
+Inception Score: 201.02459716796875
+FID: 25.485448199075506
+sFID: 105.08488823810819
+Precision: 0.888
+Recall: 0.704
+  IS 201.0246  FID 25.4854  sFID 105.0849  Precision 0.8880  Recall 0.7040
+=== metrics: /home/ambuj.mehrish/work/levelb/samples/pilot_rt_base_g2_b000_seed100/samples_2000.heldout.metrics.json ===
