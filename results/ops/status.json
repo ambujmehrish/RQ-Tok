@@ -97,27 +97,11 @@
   "counts": {},
   "ended_24h": [
    {
-    "elapsed": "00:02:12",
-    "end": "2026-12-01T06:54:57",
-    "exit": "0:0",
-    "jobid": "1508829",
-    "name": "levelb-adarq",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:10:27",
     "end": "2026-12-01T08:05:44",
     "exit": "0:0",
     "jobid": "1508894",
     "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:12:52",
-    "end": "2026-12-01T06:41:26",
-    "exit": "0:0",
-    "jobid": "1508896",
-    "name": "adm-score",
     "state": "COMPLETED"
    },
    {
@@ -134,22 +118,6 @@
     "exit": "0:0",
     "jobid": "1508898",
     "name": "rollout-probe",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:19",
-    "end": "2026-12-01T06:55:16",
-    "exit": "0:0",
-    "jobid": "1508899",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:29",
-    "end": "2026-12-01T07:37:15",
-    "exit": "0:0",
-    "jobid": "1508900",
-    "name": "class-acc",
     "state": "COMPLETED"
    },
    {
@@ -4893,5 +4861,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-02T06:41:20"
+ "updated": "2026-12-02T07:41:59"
 }
