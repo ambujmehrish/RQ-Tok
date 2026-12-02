@@ -1,0 +1,81 @@
+/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+2026-12-02 14:03:42 PID=226274 __init__.py:49 setup_logging() INFO → 'standard' logger initialized.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  5.58it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.22it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.11it/s]
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/sample.py:358: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state = torch.load(branch_ckpt, map_location="cpu")
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/sample.py:366: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  heads.load_state_dict(torch.load(heads_ckpt, map_location="cpu"))
+Traceback (most recent call last):
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 409, in hf_raise_for_status
+    response.raise_for_status()
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/requests/models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/resolve/main/processor_config.json
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/utils/hub.py", line 342, in cached_file
+    resolved_file = hf_hub_download(
+                    ^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 961, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1068, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1596, in _raise_on_head_call_error
+    raise head_call_error
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1484, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1401, in get_hf_file_metadata
+    r = _request_wrapper(
+        ^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 285, in _request_wrapper
+    response = _request_wrapper(
+               ^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 309, in _request_wrapper
+    hf_raise_for_status(response)
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 459, in hf_raise_for_status
+    raise _format(RepositoryNotFoundError, message, response) from e
+huggingface_hub.errors.RepositoryNotFoundError: 401 Client Error. (Request ID: Root=1-6b101755-6ef64eb7783402f539ea4f1f;5a22e89f-e0b9-4b64-be79-445ce92e8303)
+
+Repository Not Found for url: https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/resolve/main/processor_config.json.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or gated repo, make sure you are authenticated. For more details, see https://huggingface.co/docs/huggingface_hub/authentication
+OAuth token has expired: "exp" claim timestamp check failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/sample.py", line 757, in <module>
+    main()
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/sample.py", line 597, in main
+    conv = bb.make_conversation(args.processor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/bifrost_build.py", line 218, in make_conversation
+    return Conversation(
+           ^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/work/bifrost1/code/bifrost/conversation.py", line 21, in __init__
+    self.processor = AutoProcessor.from_pretrained(self.processor_name_or_path)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/models/auto/processing_auto.py", line 260, in from_pretrained
+    processor_config_file = get_file_from_repo(
+                            ^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/utils/hub.py", line 496, in get_file_from_repo
+    return cached_file(
+           ^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/utils/hub.py", line 365, in cached_file
+    raise EnvironmentError(
+OSError: Qwen/Qwen2.5-VL-3B-Instruct is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `huggingface-cli login` or by passing `token=<your_token>`
+vision_denoising_type:  mar
