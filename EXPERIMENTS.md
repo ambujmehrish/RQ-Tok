@@ -1481,3 +1481,32 @@ References (all 64 patches): true latents 0.762 / IS 178.9; true codes only 0.58
 4. The residual's form costs some fidelity on its own (true codes + sampled residual 0.673 vs
    true latent 0.762; patches less coherent, norm lower), and own greedy codes do better than
    true codes with the same residual.
+
+### Finding 2026-12-02: the flow head cannot write half of the residual's dimensions
+
+Re-reading the method (`levelb/adarq_model.py`). `FlowHead` is MAR's head (built for 16-dim
+tokens): `inp: Linear(2048 → 1024)`, 3 blocks of width 1024, `out: Linear(1024 → 2048)`. Every
+velocity it outputs lies in the affine subspace `b + col(W_out)` of dimension ≤ 1024, with or
+without guidance (a guided velocity is an affine combination of two such outputs). The
+sampler integrates `x ← x + v/K` from `x₀ = α·ε`, so in the 1,024 directions orthogonal to
+`col(W_out)` the sampled residual is exactly `α·ε_⊥ + b_⊥`: the initial Gaussian noise,
+untouched. Verified numerically on the real architecture (random weights; rank 1024,
+unreachable 1024 of 2048; `|sample − α·noise − bias|` there ≤ 2e-6 for α = 1, 0.6 and with
+guidance 2).
+
+Consequence: every generated patch carries i.i.d. noise of variance α² (in ρ units; std α·s =
+1.40α per latent element) in 1,024 directions, whatever the real residual's variance there.
+The latents' variance is concentrated (90% in 374 directions, 99% in 1,191), and the residual
+is normalised by one scalar, so real variance in the least-variable half is small (rough
+estimate ≤ 0.1 per direction against the injected 1.0, or 0.36 at α = 0.6; to be measured with
+the trained weights). This is off-manifold noise of isotropic-equivalent std ≈ 1.0 (α = 1) or
+≈ 0.5 (α = 0.6) per element; for scale, isotropic noise of std 0.66 on Bifrost-1's tokens cost
+it 81 IS points on validation and 1.31 cost 160.
+
+It accounts for results that had no single explanation: (i) less residual noise helps down to
+α = 0.6 and FID is best there; (ii) the pooled linear probe sees the class in generated
+latents (0.94) while the renderer loses it: noise that is i.i.d. across patches averages out
+of a mean-pooled probe (÷8 in std over 64 patches) but not out of the renderer's input;
+(iii) true codes + sampled residual render at 0.673 against 0.762 for the true latent, with
+lower patch-to-patch cosine; (iv) Bifrost-1's linear head writes all 2,048 dimensions and
+adds no noise. This is a defect of our head, not a property of sampling.
