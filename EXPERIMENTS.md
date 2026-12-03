@@ -1759,9 +1759,10 @@ job 1509272 (sampling 5 h 19 min), ADM score job 1509273. One seed: a confirmati
   test went from 112 points (158.1) to 60 (209.8); the validation gain (185 → 221) carried over.
 - The price, as on validation but larger on test: FID 9.92 → 12.17 and recall 0.526 → 0.414.
   sFID improved (21.19 → 19.64, the best of any arm so far).
-- **Honest position:** this point is statistically the same trade-off as the no-training
+- **Honest position:** this point is essentially the same trade-off as the no-training
   baseline "Bifrost-1 + noise 0.66" (FID 11.37 / IS 206.9 / R 0.438 vs our 12.17 / 209.8 /
-  0.414): we have moved along the IS–FID line all earlier variants lie on, not above it. A
+  0.414; ours is slightly worse on FID and recall, slightly better on IS, sFID and
+  precision): we have moved along the IS–FID line all earlier variants lie on, not above it. A
   claim over Bifrost-1 needs a point above that line, e.g. IS ≥ 260 at FID ≤ 14.7 (the
   Bifrost-1 + guidance + noise row). That is what the full-width head has to deliver.
 - ImageNet-val score (job 1509274) and ResNet-50 class accuracy (1509277) had not finished.
