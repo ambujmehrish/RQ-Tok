@@ -1729,3 +1729,12 @@ removed, residual temperature 0, random-class guidance on codes and flow.
   tested here: guiding the codes but not the halt at these weights.
 - The test-protocol run of the weight-2 setting (`2026-12-03-test-*`) was still sampling when
   this was written (10,000 images at about 30 per minute).
+
+**Queued 2026-12-03 (user's OK): training of the full-width clean-target flow head.**
+Requests `2026-12-03-train-adarq_xflow-p1/-p2` (H200 only; part 2 only resumes if part 1 hits
+the 24 h limit). Exactly the proposal above: `INIT_FROM=branch_adarq TRAIN_ONLY=flow
+FRESH_FLOW=1 FLOW_WIDTH=2048 FLOW_DEPTH=4 FLOW_PARAM=x EMA=0.9999`, semantic weight 4 ×
+balanced (1.018, from `sem_diag_branch_adarq.json`, the same rule as the best head), lr 5e-4,
+1,000 warmup steps, 30,000 steps, output `adarq_xflow`. Branch, code head and codebooks are
+frozen; ControlNet and FLUX untouched. Gates as stated above; no sampling is queued until the
+training result is read.
