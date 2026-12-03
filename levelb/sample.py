@@ -384,7 +384,10 @@ def load_adarq(
             f"{tok_dir}: res_rms {res_rms} != the run's {run_cfg['res_rms']} "
             "(a different Stage-0 tokenizer than the heads were trained with)"
         )
-    heads = AdaRQHeads(width, books, res_rms, flow_width, flow_depth)
+    # runs from before the clean-target option have no "flow_param": they are velocity heads
+    heads = AdaRQHeads(
+        width, books, res_rms, flow_width, flow_depth, run_cfg.get("flow_param", "v")
+    )
     heads.load_state_dict(torch.load(heads_ckpt, map_location="cpu"))
     return model.to(device).eval(), heads.to(device).eval()
 

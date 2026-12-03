@@ -14,6 +14,7 @@ AdaRQ heads (levelb.adarq_model) trained on Stage-0 codes + flow-matched residua
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import math
 import pathlib
@@ -36,6 +37,8 @@ from .train_branch import (
     set_rng_state,
 )
 from .upstream import require_official_model
+
+FLOW_PARTS = ("flow.", "res_cond.")  # the residual flow head's tensors in AdaRQHeads
 
 
 class CodedData(LatentData):
@@ -139,6 +142,27 @@ def main() -> None:
     )
     ap.add_argument("--flow-width", type=int, default=1024)
     ap.add_argument("--flow-depth", type=int, default=3)
+    ap.add_argument(
+        "--flow-param",
+        choices=["v", "x"],
+        default="v",
+        help="what the flow network outputs: the velocity (v), or the clean residual (x), "
+        "which removes the noise in every direction whatever the width",
+    )
+    ap.add_argument(
+        "--fresh-flow",
+        action="store_true",
+        help="with --init-from: take the branch and the code head from that run and "
+        "initialise a NEW flow head (flow + res_cond) of this run's --flow-width/-depth/-param",
+    )
+    ap.add_argument(
+        "--ema",
+        type=float,
+        default=0.0,
+        help="decay of an exponential moving average of the trained head weights "
+        "(--train-only flow); final_heads.pt then holds the average and "
+        "final_heads_raw.pt the last iterate",
+    )
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--save-every", type=int, default=2000)
     ap.add_argument("--eval-every", type=int, default=5000)
@@ -217,25 +241,49 @@ def main() -> None:
     if args.init_from:
         src = pathlib.Path(args.init_from)
         src_cfg = json.loads((src / "config.json").read_text())
-        src_flow = (int(src_cfg["flow_width"]), int(src_cfg["flow_depth"]))
-        if src_flow != (args.flow_width, args.flow_depth):
+        src_flow = (
+            int(src_cfg["flow_width"]),
+            int(src_cfg["flow_depth"]),
+            src_cfg.get("flow_param", "v"),
+        )
+        if not args.fresh_flow and src_flow != (
+            args.flow_width,
+            args.flow_depth,
+            args.flow_param,
+        ):
             raise SystemExit(
-                f"--init-from has flow {src_flow}; pass the same --flow-width/--flow-depth"
+                f"--init-from has flow {src_flow}; pass the same --flow-width/--flow-depth/"
+                "--flow-param, or --fresh-flow to train a new flow head"
             )
         if bool(src_cfg.get("soft_temps")) != args.soft_targets:
             raise SystemExit("--soft-targets must match the --init-from run")
         init_trainable = torch.load(src / "final_trainable.pt", map_location="cpu")
     model = bb.build_model(args.vlm, inner_dim=data.width).to(device)
-    heads = AdaRQHeads(data.width, books, res_rms, args.flow_width, args.flow_depth).to(device)
+    if args.fresh_flow and not args.init_from:
+        raise SystemExit("--fresh-flow replaces the flow head of a finished run: pass --init-from")
+    if args.ema and args.train_only != "flow":
+        raise SystemExit("--ema averages the head weights only: pass --train-only flow")
+    if not 0.0 <= args.ema < 1.0:
+        raise SystemExit(f"--ema must be in [0, 1), got {args.ema}")
+    heads = AdaRQHeads(
+        data.width, books, res_rms, args.flow_width, args.flow_depth, args.flow_param
+    ).to(device)
     if init_trainable is not None:
         named = dict(model.named_parameters())
         for n, w in init_trainable.items():
             if n not in named:
                 raise KeyError(f"{args.init_from}: unknown parameter {n}")
             named[n].data.copy_(w.to(named[n].dtype))
-        heads.load_state_dict(
-            torch.load(pathlib.Path(args.init_from) / "final_heads.pt", map_location="cpu")
-        )
+        src_heads = torch.load(pathlib.Path(args.init_from) / "final_heads.pt", map_location="cpu")
+        if args.fresh_flow:
+            kept = {k: v for k, v in src_heads.items() if not k.startswith(FLOW_PARTS)}
+            own = heads.state_dict()
+            if set(kept) != {k for k in own if not k.startswith(FLOW_PARTS)}:
+                raise KeyError(f"{args.init_from}: code-head tensors do not match this model")
+            own.update(kept)  # flow + res_cond keep this run's fresh initialisation
+            heads.load_state_dict(own)
+        else:
+            heads.load_state_dict(src_heads)
     if args.sem_weight_from:
         diag = json.loads(pathlib.Path(args.sem_weight_from).read_text())
         args.sem_weight = args.sem_weight_mult * float(
@@ -274,7 +322,7 @@ def main() -> None:
         for p in model.parameters():
             p.requires_grad_(False)
         for name, p in heads.named_parameters():
-            p.requires_grad_(name.startswith(("flow.", "res_cond.")))
+            p.requires_grad_(name.startswith(FLOW_PARTS))
         n_on = sum(p.numel() for p in heads.parameters() if p.requires_grad)
         counts = {
             "trainable": n_on,
@@ -290,6 +338,7 @@ def main() -> None:
     opt = torch.optim.AdamW(params, lr=args.lr, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: lr_lambda(s, args.warmup, total))
 
+    ema = copy.deepcopy(heads).requires_grad_(False) if args.ema else None
     rng = np.random.default_rng(args.seed)
     step, epoch, pos = 0, 0, 0
     ckpt = out / "ckpt.pt"
@@ -299,6 +348,8 @@ def main() -> None:
         for n, t in st["trainable"].items():
             named[n].data.copy_(t.to(named[n].dtype))
         heads.load_state_dict(st["heads"])
+        if ema is not None:
+            ema.load_state_dict(st["ema"])
         opt.load_state_dict(st["opt"])
         sched.load_state_dict(st["sched"])
         rng.bit_generator.state = st["rng"]
@@ -317,6 +368,7 @@ def main() -> None:
                     n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad
                 },
                 "heads": heads.state_dict(),
+                **({"ema": ema.state_dict()} if ema is not None else {}),
                 "opt": opt.state_dict(),
                 "sched": sched.state_dict(),
                 "rng": rng.bit_generator.state,
@@ -393,6 +445,12 @@ def main() -> None:
         opt.step()
         sched.step()
         step += 1
+        if ema is not None:
+            decay = min(args.ema, (1 + step) / (10 + step))
+            with torch.no_grad():
+                for pe, ph in zip(ema.parameters(), heads.parameters(), strict=True):
+                    if ph.requires_grad:
+                        pe.mul_(decay).add_(ph.detach(), alpha=1 - decay)
         if step % 50 == 0:
             rate = (step - started) / (time.time() - t0)
             rec = {
@@ -416,7 +474,14 @@ def main() -> None:
             )
         if step % args.eval_every == 0 or step == total:
             val = evaluate(
-                model, heads, conv, data, args.eval_n, args.micro_batch or args.batch, device, sem
+                model,
+                ema if ema is not None else heads,  # the weights that will be sampled from
+                conv,
+                data,
+                args.eval_n,
+                args.micro_batch or args.batch,
+                device,
+                sem,
             )
             log.write(json.dumps({"step": step, **val}) + "\n")
             log.flush()
@@ -433,7 +498,11 @@ def main() -> None:
         else:
             trained = {n: p.detach().cpu() for n, p in named.items() if p.requires_grad}
         torch.save(trained, out / "final_trainable.pt")
-        torch.save(heads.state_dict(), out / "final_heads.pt")
+        if ema is not None:
+            torch.save(ema.state_dict(), out / "final_heads.pt")
+            torch.save(heads.state_dict(), out / "final_heads_raw.pt")
+        else:
+            torch.save(heads.state_dict(), out / "final_heads.pt")
         print(f"[adarq] finished {total} steps -> {out}", flush=True)
     else:
         print(f"[adarq] stopped at step {step}/{total}; resubmit to continue", flush=True)

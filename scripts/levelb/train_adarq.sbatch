@@ -73,6 +73,14 @@ FT=()
 [ -n "${SEM_WEIGHT:-}" ] && FT+=(--sem-weight "$SEM_WEIGHT")
 # SEM_WEIGHT_FROM=<sem_diag JSON> + SEM_WEIGHT_MULT=<k>: weight = k x its balanced weight
 [ -n "${SEM_WEIGHT_FROM:-}" ] && FT+=(--sem-weight-from "$SEM_WEIGHT_FROM" --sem-weight-mult "${SEM_WEIGHT_MULT:-1}")
+# new flow head on a finished run (EXPERIMENTS.md, full-width flow head): FRESH_FLOW=1 with
+# INIT_FROM and TRAIN_ONLY=flow; FLOW_WIDTH, FLOW_DEPTH, FLOW_PARAM=x (clean-target
+# prediction), EMA=<decay> (final_heads.pt = the average)
+[ "${FRESH_FLOW:-0}" = 1 ] && FT+=(--fresh-flow)
+[ -n "${FLOW_WIDTH:-}" ] && FT+=(--flow-width "$FLOW_WIDTH")
+[ -n "${FLOW_DEPTH:-}" ] && FT+=(--flow-depth "$FLOW_DEPTH")
+[ -n "${FLOW_PARAM:-}" ] && FT+=(--flow-param "$FLOW_PARAM")
+[ -n "${EMA:-}" ] && FT+=(--ema "$EMA")
 [ -n "${LR:-}" ] && FT+=(--lr "$LR")
 [ -n "${WARMUP:-}" ] && FT+=(--warmup "$WARMUP")
 python -m levelb.train_adarq --data "$DATA" --tok "$TOK" --out "$OUT" --micro-batch "${MICRO:-32}" \

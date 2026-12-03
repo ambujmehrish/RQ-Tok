@@ -25,6 +25,8 @@ from torch import nn
 
 from . import bifrost_build as bb
 
+X_FLOOR = 0.05  # clean-target loss: floor of 1 - t in the velocity weighting
+
 
 class TimeEmbed(nn.Module):
     def __init__(self, dim: int, freq: int = 256) -> None:
@@ -56,8 +58,21 @@ class ResBlock(nn.Module):
 
 
 class FlowHead(nn.Module):
-    def __init__(self, dim: int, width: int = 1024, depth: int = 3) -> None:
+    """Velocity field of the residual flow. ``param``:
+
+    "v"  the network outputs the velocity (the original head). Its output layer maps
+         width -> dim, so with width < dim every velocity lies in a width-dimensional affine
+         subspace and the other directions keep their initial noise.
+    "x"  the network outputs the CLEAN residual rho_hat (clean-target prediction) and the
+         velocity is (rho_hat - x_t) / (1 - t). The noise is then removed exactly in every
+         direction by construction; a narrow output only truncates rho_hat to a subspace.
+    """
+
+    def __init__(self, dim: int, width: int = 1024, depth: int = 3, param: str = "v") -> None:
         super().__init__()
+        if param not in ("v", "x"):
+            raise ValueError(f"param must be 'v' or 'x', got {param!r}")
+        self.param = param
         self.inp = nn.Linear(dim, width)
         self.cond = nn.Linear(dim, width)
         self.time = TimeEmbed(width)
@@ -67,12 +82,20 @@ class FlowHead(nn.Module):
         nn.init.zeros_(self.out.weight)
         nn.init.zeros_(self.out.bias)
 
-    def forward(self, x_t, t, cond):
+    def net(self, x_t, t, cond):
         c = self.cond(cond) + self.time(t)
         x = self.inp(x_t)
         for b in self.blocks:
             x = b(x, c)
         return self.out(self.out_norm(x))
+
+    def forward(self, x_t, t, cond):
+        """The velocity at (x_t, t). For "x" the division by 1 - t is exact (callers
+        integrate on t <= 1 - 1/steps); the floor only guards t = 1."""
+        out = self.net(x_t, t, cond)
+        if self.param == "v":
+            return out
+        return (out - x_t) / (1 - t).clamp_min(1e-4)[:, None].to(out.dtype)
 
 
 class AdaRQHeads(nn.Module):
@@ -83,6 +106,7 @@ class AdaRQHeads(nn.Module):
         res_rms: float,
         flow_width: int = 1024,
         flow_depth: int = 3,
+        flow_param: str = "v",
     ) -> None:
         super().__init__()
         depth, k, d = codebooks.shape
@@ -96,7 +120,7 @@ class AdaRQHeads(nn.Module):
         self.norm = nn.LayerNorm(dim)
         self.code_out = nn.ModuleList(nn.Linear(dim, k + 1) for _ in range(depth))
         self.res_cond = nn.Linear(dim, dim)
-        self.flow = FlowHead(dim, flow_width, flow_depth)
+        self.flow = FlowHead(dim, flow_width, flow_depth, flow_param)
         # per-level temperatures for distance-based soft code targets (None = hard targets);
         # a training choice only: sampling is unchanged
         self.soft_temps: list[float] | None = None
@@ -215,9 +239,16 @@ class AdaRQHeads(nn.Module):
         t = torch.rand(len(rho), device=rho.device)
         eps = torch.randn_like(rho)
         x_t = (1 - t[:, None]) * eps + t[:, None] * rho
-        v = self.flow(x_t.to(h.dtype), t, cond).float()
-        sq = (v - (rho - eps)).pow(2).sum()
-        l_flow = sq / (totals[1] if totals else (v.numel()))
+        if self.flow.param == "x":
+            # clean-target prediction with the velocity loss: v - (rho - eps) equals
+            # (rho_hat - rho) / (1 - t); the weight is capped at 1 / X_FLOOR^2 near t = 1
+            rho_hat = self.flow.net(x_t.to(h.dtype), t, cond).float()
+            sq = ((rho_hat - rho) / (1 - t).clamp_min(X_FLOOR)[:, None]).pow(2).sum()
+        else:
+            v = self.flow(x_t.to(h.dtype), t, cond).float()
+            sq = (v - (rho - eps)).pow(2).sum()
+            rho_hat = x_t + (1 - t)[:, None] * v  # clean residual implied by v
+        l_flow = sq / (totals[1] if totals else rho.numel())
         out = {
             "loss": l_code + l_flow,
             "code_ce": l_code.detach(),
@@ -225,7 +256,6 @@ class AdaRQHeads(nn.Module):
             "code_ce_hard": (ce_hard / denom).detach(),
         }
         if sem is not None:
-            rho_hat = x_t + (1 - t)[:, None] * v  # clean residual implied by v
             logit_err = (self.res_rms * (rho_hat - rho)) @ sem.float().t()  # [draws, C]
             n_draws = totals[2] if totals else len(rho)
             out["sem"] = logit_err.pow(2).sum() / sem.shape[0] / n_draws
@@ -392,6 +422,10 @@ class AdaRQHeads(nn.Module):
         cond_u = None if h_u is None else h_u.float() + self.res_cond(zhat.to(h_c.dtype))
         x = residual_scale * torch.randn(m, zhat.shape[-1], device=dev, generator=generator)
         x0 = x
+        if null_denoise and self.flow.param == "x":
+            raise ValueError(
+                "null_denoise is for the velocity head; a clean-target head leaves no noise"
+            )
         q = self.reach_basis().to(x.dtype) if null_denoise else None
 
         def velocity(xx, tt, reps=1):

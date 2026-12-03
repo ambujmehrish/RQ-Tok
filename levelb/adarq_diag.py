@@ -59,7 +59,14 @@ def fixed_ratio_mask(bsz: int, ratio: float, rng: np.random.Generator) -> torch.
 def load_run(run: pathlib.Path, vlm: str, width: int, books, res_rms, device):
     cfg = json.loads((run / "config.json").read_text())
     model = bb.build_model(vlm, inner_dim=width)
-    heads = AdaRQHeads(width, books, res_rms, int(cfg["flow_width"]), int(cfg["flow_depth"]))
+    heads = AdaRQHeads(
+        width,
+        books,
+        res_rms,
+        int(cfg["flow_width"]),
+        int(cfg["flow_depth"]),
+        cfg.get("flow_param", "v"),  # absent in runs from before the clean-target option
+    )
     if (run / "final_trainable.pt").exists() and (run / "final_heads.pt").exists():
         trainable = torch.load(run / "final_trainable.pt", map_location="cpu")
         heads.load_state_dict(torch.load(run / "final_heads.pt", map_location="cpu"))

@@ -1668,3 +1668,42 @@ ADM reference, ImageNet val, class accuracy. One seed: a confirmation, not a cla
 References, seed 0: Bifrost-1 reproduction 16.99 / 28.27 / 270.2; guided AdaRQ-Flow before
 these fixes 9.92 / 21.19 / 158.1; Bifrost-1 + guidance + noise 0.33: 14.70 / 23.38 / 260.5.
 (2) Validation: guidance 2.5 and 3.0 at temperature 0 (`2026-12-03-rt-*`).
+
+### Built 2026-12-03: the full-width, clean-target flow head (code only; no job queued)
+
+The repair of the head's rank defect at its source, replacing the sampling-time patch
+(`null_denoise`). Two changes to `FlowHead`, both selectable so every earlier run still loads:
+
+1. **Clean-target prediction** (`--flow-param x`). The network outputs the clean residual
+   `ρ̂(ρ_t, t, c)`; the velocity is `v = (ρ̂ − ρ_t) / (1 − t)`. The `−ρ_t` term is exact, so
+   the initial noise is removed in every direction by construction: with Euler steps the
+   sample is the network's output at the last step. Loss: the same velocity loss,
+   `‖v − (ρ − ε)‖² = ‖ρ̂ − ρ‖² / (1 − t)²`, with `1 − t` floored at 0.05; the semantic term
+   `s²‖W(ρ̂ − ρ)‖²/C` is unchanged. So the objective is the one the current head was trained
+   with; only what the network is asked to output changes. (The velocity target `ρ − ε` is
+   full-rank noise that a 1,024-wide output cannot represent; the clean residual is the
+   low-dimensional quantity.)
+2. **Width ≥ latent width** (`--flow-width 2048`), so the clean prediction itself is not
+   truncated: with width 1,024 the old head could not write 23% of the real residual energy.
+
+Sizes (flow head only): 1024 × 3 = 23.4 M (current), 2048 × 3 = 80.3 M, 2048 × 4 = 101.2 M;
+the branch has 2.78 B. Also added: `--fresh-flow` (with `--init-from`: keep the trained
+branch and code head, initialise a new flow head), `--ema` (average of the head weights;
+`final_heads.pt` holds the average, `final_heads_raw.pt` the last iterate; held-out losses
+are logged for the average). `null_denoise` raises on a clean-target head (nothing to remove).
+The residual temperature needs no change: `μ = E_ε[ε + v(ε, 0)] = E_ε[ρ̂(ε, 0)]`, now with
+content in all 2,048 directions (before, half of them held only a constant).
+
+Tests (`levelb/tests/test_flow_head.py`): velocity identity; loss identity against the
+velocity loss; a narrow clean-target head leaves no noise outside `col(W_out)` for any seed
+while the velocity head keeps unit-variance noise there; the temperature-0 mean; a
+fresh-head training run with averaging, resume, and the loaders.
+
+**Proposed training (awaiting the user's OK).** New flow head 2048 × 4, clean-target, on the
+frozen 16-epoch branch and code head (`INIT_FROM=branch_adarq TRAIN_ONLY=flow FRESH_FLOW=1`),
+semantic weight 1.018 (the λ = 4 objective of the best head), lr 5e-4, 1,000 warmup steps,
+30,000 steps (~11 h on one H200), EMA 0.9999. Then validation at guidance 2 with temperature
+0 / 0.25 / 1, then test. Stated in advance: (a) held-out flow loss should fall clearly below
+the current 1.127, of which 0.734 is the old head's floor (the new loss floors `1 − t`, which
+lowers it slightly on its own; the gate is a drop of more than 0.3); (b) validation IS at
+temperature 0 above 221.0 and at temperature 1 above 184.7 without any noise patch.
