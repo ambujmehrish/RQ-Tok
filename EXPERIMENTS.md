@@ -1632,3 +1632,31 @@ leftover noise removed, sampled part at noise 1.0): semantic-loss head with guid
 guidance at β = 0 / 0.25; the 16-epoch head with guidance 2 at β = 0. Targets: Bifrost-1
 0.888 / 280.7; real latents 0.762 / 178.9. Risk stated in advance: our mean is constant in
 the 1,024 directions the head cannot write, so it may be less informative than Bifrost-1's.
+
+### Results 2026-12-03: residual temperature from the flow head's own mean (validation; 18/18 jobs)
+
+2,000 class-balanced images, seed 100; greedy codes, leftover noise removed; AdaRQ-Flow only
+(no Bifrost-1 component). ResNet-50 class accuracy s.e. ≈ 0.009.
+
+| head | guidance | β | top-1 | top-5 | IS | P | R | FID | sFID |
+|---|---|---|---|---|---|---|---|---|---|
+| semantic (λ = 4) | 2 | 1 (noise 0.6; control) | 0.803 | 0.959 | 184.7 | 0.852 | 0.709 | 25.00 | 106.26 |
+| semantic | 2 | 0.5 | 0.816 | 0.967 | 202.6 | 0.887 | 0.703 | 25.16 | 105.63 |
+| semantic | 2 | 0.25 | 0.827 | 0.970 | 207.9 | 0.895 | 0.693 | 25.63 | 105.18 |
+| semantic | 2 | **0** | **0.839** | 0.978 | **221.0** | 0.900 | 0.702 | 26.07 | 105.04 |
+| semantic | none | 0.25 | 0.778 | 0.960 | 186.5 | 0.912 | 0.669 | 26.73 | 105.45 |
+| semantic | none | 0 | 0.810 | 0.971 | 199.5 | 0.906 | 0.663 | 27.46 | 105.48 |
+| 16-epoch | 2 | 1 (noise 0.6; control) | 0.773 | 0.953 | 164.4 | 0.859 | 0.698 | 25.31 | 105.77 |
+| 16-epoch | 2 | 1 (noise 1.0) | 0.744 | 0.929 | 143.5 | 0.821 | 0.704 | 25.54 | 110.08 |
+| 16-epoch | 2 | 0 | 0.814 | 0.967 | 201.0 | 0.888 | 0.704 | 25.49 | 105.08 |
+| Bifrost-1 (reproduction) | — | — | 0.888 | 0.990 | 280.7 | 0.942 | 0.676 | 29.83 | 110.71 |
+
+- IS and class accuracy rise monotonically as β → 0: 184.7 → 221.0 (+20%) and 0.803 → 0.839
+  with guidance; recall stays at 0.70 (above Bifrost-1's 0.676) and precision reaches 0.90.
+  Diversity at β = 0 comes from the rollout order and code choices, not residual noise.
+- Without guidance, β = 0 gives 0.810 / IS 199.5: above every guided result before today,
+  with one flow evaluation per token instead of 32 and no negative MLLM pass needed.
+- The gap to the Bifrost-1 reproduction is now IS 221 vs 281 (was 185), top-1 0.839 vs 0.888.
+  Cumulative on this validation set: default sampler 53 → greedy codes 89 → guidance 154 →
+  semantic head 178 → leftover-noise fix 185 → residual temperature 221.
+- Validation FID moves 25.0 → 26.1 as β → 0 (Bifrost-1 29.8); FID is settled on test.
