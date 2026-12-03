@@ -120,14 +120,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:01:25",
-    "end": "2026-12-02T14:33:06",
-    "exit": "0:0",
-    "jobid": "1509147",
-    "name": "flow-null",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:44:57",
     "end": "2026-12-02T15:16:38",
     "exit": "0:0",
@@ -638,7 +630,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "7:36",
+    "elapsed": "43:04",
     "jobid": "1509272",
     "name": "levelb-sample",
     "nodes": "1",
@@ -6349,5 +6341,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-03T14:21:40"
+ "updated": "2026-12-03T14:57:08"
 }
