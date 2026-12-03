@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-03-rt-sample-pilot_rt_sem4_g30_b000",
+ "what": "VALIDATION pilot (2,000 class-balanced, seed 100): semantic head, greedy codes, guidance 3.0, residual temperature 0",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "adarq_ft_sem4",
+  "GREEDY": "1",
+  "NULL_DENOISE": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "RES_BETA": "0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "3.0",
+  "SEED": "100",
+  "N": "2000",
+  "BALANCED": "1",
+  "TAG": "pilot_rt_sem4_g30_b000"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

@@ -1660,3 +1660,11 @@ the 1,024 directions the head cannot write, so it may be less informative than B
   Cumulative on this validation set: default sampler 53 → greedy codes 89 → guidance 154 →
   semantic head 178 → leftover-noise fix 185 → residual temperature 221.
 - Validation FID moves 25.0 → 26.1 as β → 0 (Bifrost-1 29.8); FID is settled on test.
+
+**Queued 2026-12-03 (user's OK).** (1) Test protocol, seed 0, one setting fixed on validation
+before any test scoring: semantic-loss head, greedy codes, random-class guidance 2, residual
+temperature 0, leftover noise removed (`2026-12-03-test-*`, tag `adarq_rt_sem4_g2_b000`);
+ADM reference, ImageNet val, class accuracy. One seed: a confirmation, not a claim.
+References, seed 0: Bifrost-1 reproduction 16.99 / 28.27 / 270.2; guided AdaRQ-Flow before
+these fixes 9.92 / 21.19 / 158.1; Bifrost-1 + guidance + noise 0.33: 14.70 / 23.38 / 260.5.
+(2) Validation: guidance 2.5 and 3.0 at temperature 0 (`2026-12-03-rt-*`).
