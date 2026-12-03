@@ -120,30 +120,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:44:57",
-    "end": "2026-12-02T15:16:38",
-    "exit": "0:0",
-    "jobid": "1509148",
-    "name": "tf-render",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:43:00",
-    "end": "2026-12-02T15:14:41",
-    "exit": "0:0",
-    "jobid": "1509149",
-    "name": "tf-render",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "01:09:49",
-    "end": "2026-12-02T15:42:56",
-    "exit": "0:0",
-    "jobid": "1509150",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:09:15",
     "end": "2026-12-02T16:37:04",
     "exit": "0:0",
@@ -176,14 +152,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:13:02",
-    "end": "2026-12-02T15:55:59",
-    "exit": "0:0",
-    "jobid": "1509155",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:12:52",
     "end": "2026-12-02T16:54:26",
     "exit": "0:0",
@@ -212,22 +180,6 @@
     "end": "2026-12-02T18:00:09",
     "exit": "0:0",
     "jobid": "1509159",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:15:07",
-    "end": "2026-12-02T15:31:45",
-    "exit": "0:0",
-    "jobid": "1509160",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:13:06",
-    "end": "2026-12-02T15:27:48",
-    "exit": "0:0",
-    "jobid": "1509161",
     "name": "adm-score",
     "state": "COMPLETED"
    },
@@ -510,6 +462,14 @@
     "jobid": "1509278",
     "name": "ma_smoke_h200",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "00:05:37",
+    "end": "2026-12-03T15:11:03",
+    "exit": "0:0",
+    "jobid": "1509291",
+    "name": "ma_smoke_h200",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -547,7 +507,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -630,7 +590,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "43:04",
+    "elapsed": "1:43:43",
     "jobid": "1509272",
     "name": "levelb-sample",
     "nodes": "1",
@@ -6341,5 +6301,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-03T14:57:08"
+ "updated": "2026-12-03T15:57:47"
 }
