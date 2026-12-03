@@ -115,7 +115,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 9,
+   "PENDING": 7,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -526,6 +526,22 @@
     "jobid": "1509197",
     "name": "class-acc",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:03:59",
+    "end": "2026-12-03T13:59:11",
+    "exit": "0:0",
+    "jobid": "1509268",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:05:04",
+    "end": "2026-12-03T14:00:16",
+    "exit": "0:0",
+    "jobid": "1509269",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -581,7 +597,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:3",
@@ -617,13 +633,23 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1509278",
-    "name": "ma_smoke_h200",
+    "jobid": "1509272",
+    "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
+    "reason_or_nodelist": "(Priority)",
     "start": "2026-12-03T15:14:28",
     "state": "PENDING",
-    "time_limit": "1:00:00"
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509271",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-03T14:59:12",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
@@ -644,36 +670,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509271",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509270",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509272",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-03T16:14:00",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -706,24 +702,24 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:00:43",
-    "jobid": "1509268",
-    "name": "levelb-sample",
+    "elapsed": "1:56",
+    "jobid": "1509278",
+    "name": "ma_smoke_h200",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-03T12:55:12",
+    "start": "2026-12-03T13:59:12",
     "state": "RUNNING",
-    "time_limit": "1-00:00:00"
+    "time_limit": "1:00:00"
    },
    {
-    "elapsed": "1:00:43",
-    "jobid": "1509269",
-    "name": "levelb-sample",
+    "elapsed": "0:52",
+    "jobid": "1509270",
+    "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-03T12:55:12",
+    "start": "2026-12-03T14:00:16",
     "state": "RUNNING",
-    "time_limit": "1-00:00:00"
+    "time_limit": "12:00:00"
    }
   ]
  },
@@ -6307,14 +6303,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-03-rt-sample-pilot_rt_sem4_g25_b000": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-03T14:01:07",
+   "finished": "2026-12-03T14:01:07",
    "invalid": null,
    "jobid": "1509268",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-03T12:55:12",
@@ -6322,14 +6318,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-03-rt-sample-pilot_rt_sem4_g30_b000": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-03T14:01:07",
+   "finished": "2026-12-03T14:01:07",
    "invalid": null,
    "jobid": "1509269",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-03T12:55:12",
@@ -6344,7 +6340,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-03T12:55:12",
@@ -6427,5 +6423,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-03T13:55:55"
+ "updated": "2026-12-03T14:01:07"
 }
