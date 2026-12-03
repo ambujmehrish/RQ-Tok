@@ -115,8 +115,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 5,
-   "RUNNING": 2
+   "PENDING": 3,
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -488,6 +488,30 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:14:02",
+    "end": "2026-12-03T14:20:58",
+    "exit": "0:0",
+    "jobid": "1509271",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:18",
+    "end": "2026-12-03T14:21:17",
+    "exit": "0:0",
+    "jobid": "1509275",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:14",
+    "end": "2026-12-03T14:21:31",
+    "exit": "0:0",
+    "jobid": "1509276",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:07:43",
     "end": "2026-12-03T14:06:55",
     "exit": "1:0",
@@ -537,7 +561,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -549,7 +573,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -605,16 +629,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1509275",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-03T15:14:28",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1509277",
     "name": "class-acc",
     "nodes": "1",
@@ -624,27 +638,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1509276",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "9:30",
-    "jobid": "1509271",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-03T14:06:56",
-    "state": "RUNNING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "2:22",
+    "elapsed": "7:36",
     "jobid": "1509272",
     "name": "levelb-sample",
     "nodes": "1",
@@ -6205,14 +6199,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-03-rt-classacc-pilot_rt_sem4_g25_b000": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-03T14:21:40",
+   "finished": "2026-12-03T14:21:40",
    "invalid": null,
    "jobid": "1509275",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-03T12:55:12",
@@ -6220,14 +6214,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-03-rt-classacc-pilot_rt_sem4_g30_b000": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-03T14:21:40",
+   "finished": "2026-12-03T14:21:40",
    "invalid": null,
    "jobid": "1509276",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-03T12:55:12",
@@ -6280,14 +6274,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-03-rt-score-pilot_rt_sem4_g30_b000": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-03T14:21:40",
+   "finished": "2026-12-03T14:21:40",
    "invalid": null,
    "jobid": "1509271",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-03T12:55:12",
@@ -6355,5 +6349,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-03T14:16:26"
+ "updated": "2026-12-03T14:21:40"
 }

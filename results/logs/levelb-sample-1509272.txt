@@ -19,3 +19,14 @@ vision_denoising_type:  mar
 Loading pipeline components...:  57%|█████▋    | 4/7 [00:00<00:00,  5.62it/s]You set `add_prefix_space`. The tokenizer needs to be converted from the slow tokenizers
 Loading pipeline components...:  86%|████████▌ | 6/7 [00:01<00:00,  4.51it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  5.80it/s]
   16/10000 images
+  32/10000 images
+  48/10000 images
+  64/10000 images
+  80/10000 images
+  96/10000 images
+  112/10000 images
+  128/10000 images
+  144/10000 images
+  160/10000 images
+  176/10000 images
+  192/10000 images
