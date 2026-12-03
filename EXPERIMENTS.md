@@ -1707,3 +1707,25 @@ semantic weight 1.018 (the λ = 4 objective of the best head), lr 5e-4, 1,000 wa
 the current 1.127, of which 0.734 is the old head's floor (the new loss floors `1 − t`, which
 lowers it slightly on its own; the gate is a drop of more than 0.3); (b) validation IS at
 temperature 0 above 221.0 and at temperature 1 above 184.7 without any noise patch.
+
+### Results 2026-12-03: guidance weight at residual temperature 0 (validation; 6/6 jobs)
+
+2,000 class-balanced images, seed 100; semantic-loss head, greedy codes, leftover noise
+removed, residual temperature 0, random-class guidance on codes and flow.
+
+| guidance | top-1 | top-5 | IS | P | R | FID | sFID | mean depth |
+|---|---|---|---|---|---|---|---|---|
+| none | 0.810 | 0.971 | 199.5 | 0.906 | 0.663 | 27.46 | 105.48 | — |
+| **2.0** | **0.839** | 0.978 | **221.0** | 0.900 | 0.702 | 26.07 | 105.04 | 1.83 |
+| 2.5 | 0.832 | 0.972 | 206.7 | 0.881 | 0.712 | 25.26 | 105.24 | 2.01 |
+| 3.0 | 0.807 | 0.966 | 192.6 | 0.840 | 0.733 | 25.06 | 106.80 | 2.21 |
+| Bifrost-1 (reproduction) | 0.888 | 0.990 | 280.7 | 0.942 | 0.676 | 29.83 | 110.71 | — |
+
+- Stronger guidance does not help: IS and class accuracy peak at weight 2 and fall at 2.5 and
+  3 (3.0 is below the unguided run on both), while precision drops 0.90 → 0.84. Guidance
+  weight is settled at 2; it is not the lever for the remaining gap (221 vs 281).
+- Mean code depth grows with the weight (1.83 → 2.21): guidance pushes the halting decision
+  towards more codes, i.e. away from the depth distribution the head was trained on. Not
+  tested here: guiding the codes but not the halt at these weights.
+- The test-protocol run of the weight-2 setting (`2026-12-03-test-*`) was still sampling when
+  this was written (10,000 images at about 30 per minute).
