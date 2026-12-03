@@ -150,3 +150,16 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
   step 6750/30000 loss 6.7849 (ce 1.8956 flow 0.9242) 0.69 it/s
   step 6800/30000 loss 6.3906 (ce 1.8188 flow 0.8998) 0.69 it/s
   step 6850/30000 loss 6.6065 (ce 1.7513 flow 0.9428) 0.69 it/s
+  step 6900/30000 loss 6.9069 (ce 2.0359 flow 0.9164) 0.69 it/s
+  step 6950/30000 loss 6.4444 (ce 1.8143 flow 0.9134) 0.69 it/s
+  step 7000/30000 loss 6.5468 (ce 1.8593 flow 0.8961) 0.69 it/s
+  step 7050/30000 loss 6.8104 (ce 1.9969 flow 0.9038) 0.69 it/s
+  step 7100/30000 loss 6.2750 (ce 1.7062 flow 0.8983) 0.69 it/s
+  step 7150/30000 loss 6.4048 (ce 1.7505 flow 0.9068) 0.69 it/s
+  step 7200/30000 loss 6.7954 (ce 1.8540 flow 0.9431) 0.69 it/s
+  step 7250/30000 loss 6.3732 (ce 1.7888 flow 0.8938) 0.69 it/s
+  step 7300/30000 loss 6.8157 (ce 1.9585 flow 0.9232) 0.69 it/s
+  step 7350/30000 loss 6.5322 (ce 1.7987 flow 0.9098) 0.69 it/s
+  step 7400/30000 loss 6.5775 (ce 1.8870 flow 0.8920) 0.69 it/s
+  step 7450/30000 loss 6.7008 (ce 1.8665 flow 0.9334) 0.69 it/s
+  step 7500/30000 loss 6.6015 (ce 1.8526 flow 0.9046) 0.69 it/s

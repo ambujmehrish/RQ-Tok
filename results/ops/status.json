@@ -114,7 +114,10 @@
   }
  },
  "cluster": {
-  "counts": {},
+  "counts": {
+   "PENDING": 14,
+   "RUNNING": 3
+  },
   "ended_24h": [
    {
     "elapsed": "01:04:46",
@@ -2267,12 +2270,554 @@
     "jobid": "1509572",
     "name": "06_11_train_Ours_s2",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:01:30",
+    "exit": "1:0",
+    "jobid": "1509573",
+    "name": "06_00_train_OursV2_s0",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:01:30",
+    "exit": "1:0",
+    "jobid": "1509574",
+    "name": "06_01_train_GRPO_s0",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:01:30",
+    "exit": "1:0",
+    "jobid": "1509575",
+    "name": "06_02_train_MoT_s0",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:01:30",
+    "exit": "1:0",
+    "jobid": "1509576",
+    "name": "06_03_train_Ours_s0",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:01:30",
+    "exit": "1:0",
+    "jobid": "1509577",
+    "name": "06_04_train_OursV2_s1",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:01:30",
+    "exit": "1:0",
+    "jobid": "1509578",
+    "name": "06_05_train_GRPO_s1",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:01:30",
+    "exit": "1:0",
+    "jobid": "1509579",
+    "name": "06_06_train_MoT_s1",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:01:30",
+    "exit": "1:0",
+    "jobid": "1509580",
+    "name": "06_07_train_Ours_s1",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:01:30",
+    "exit": "1:0",
+    "jobid": "1509581",
+    "name": "06_08_train_OursV2_s2",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:01:30",
+    "exit": "1:0",
+    "jobid": "1509582",
+    "name": "06_09_train_GRPO_s2",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:01:30",
+    "exit": "1:0",
+    "jobid": "1509583",
+    "name": "06_10_train_MoT_s2",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:01:30",
+    "exit": "1:0",
+    "jobid": "1509584",
+    "name": "06_11_train_Ours_s2",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:06:33",
+    "exit": "1:0",
+    "jobid": "1509586",
+    "name": "06_00_train_OursV2_s0",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:06:33",
+    "exit": "1:0",
+    "jobid": "1509587",
+    "name": "06_01_train_GRPO_s0",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:06:33",
+    "exit": "1:0",
+    "jobid": "1509588",
+    "name": "06_02_train_MoT_s0",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:06:33",
+    "exit": "1:0",
+    "jobid": "1509589",
+    "name": "06_03_train_Ours_s0",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:06:33",
+    "exit": "1:0",
+    "jobid": "1509590",
+    "name": "06_04_train_OursV2_s1",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:06:33",
+    "exit": "1:0",
+    "jobid": "1509591",
+    "name": "06_05_train_GRPO_s1",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:06:34",
+    "exit": "1:0",
+    "jobid": "1509592",
+    "name": "06_06_train_MoT_s1",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:06:34",
+    "exit": "1:0",
+    "jobid": "1509593",
+    "name": "06_07_train_Ours_s1",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:06:34",
+    "exit": "1:0",
+    "jobid": "1509594",
+    "name": "06_08_train_OursV2_s2",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:06:34",
+    "exit": "1:0",
+    "jobid": "1509595",
+    "name": "06_09_train_GRPO_s2",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:06:34",
+    "exit": "1:0",
+    "jobid": "1509596",
+    "name": "06_10_train_MoT_s2",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:06:34",
+    "exit": "1:0",
+    "jobid": "1509597",
+    "name": "06_11_train_Ours_s2",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:11:37",
+    "exit": "1:0",
+    "jobid": "1509598",
+    "name": "06_00_train_OursV2_s0",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:11:37",
+    "exit": "1:0",
+    "jobid": "1509599",
+    "name": "06_01_train_GRPO_s0",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:11:37",
+    "exit": "1:0",
+    "jobid": "1509600",
+    "name": "06_02_train_MoT_s0",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:11:37",
+    "exit": "1:0",
+    "jobid": "1509601",
+    "name": "06_03_train_Ours_s0",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:11:37",
+    "exit": "1:0",
+    "jobid": "1509602",
+    "name": "06_04_train_OursV2_s1",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:11:37",
+    "exit": "1:0",
+    "jobid": "1509603",
+    "name": "06_05_train_GRPO_s1",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:11:37",
+    "exit": "1:0",
+    "jobid": "1509604",
+    "name": "06_06_train_MoT_s1",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:11:37",
+    "exit": "1:0",
+    "jobid": "1509605",
+    "name": "06_07_train_Ours_s1",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:11:37",
+    "exit": "1:0",
+    "jobid": "1509606",
+    "name": "06_08_train_OursV2_s2",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:11:37",
+    "exit": "1:0",
+    "jobid": "1509607",
+    "name": "06_09_train_GRPO_s2",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:11:37",
+    "exit": "1:0",
+    "jobid": "1509608",
+    "name": "06_10_train_MoT_s2",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:00",
+    "end": "2026-12-03T20:11:37",
+    "exit": "1:0",
+    "jobid": "1509609",
+    "name": "06_11_train_Ours_s2",
+    "state": "FAILED"
    }
   ],
-  "gpu_nodes": [],
-  "sinfo_error": "slurm_load_node: Unexpected message received\n",
-  "squeue": [],
-  "squeue_error": "slurm_load_jobs error: Unexpected message received\n"
+  "gpu_nodes": [
+   {
+    "gres": "gpu:tesla:2",
+    "in_service": true,
+    "node": "vhpc2",
+    "state": "idle"
+   },
+   {
+    "gres": "gpu:a40:1",
+    "in_service": true,
+    "node": "vhpc3",
+    "state": "mixed"
+   },
+   {
+    "gres": "gpu:a40:1",
+    "in_service": true,
+    "node": "vhpc4",
+    "state": "mixed"
+   },
+   {
+    "gres": "gpu:h200:1",
+    "in_service": true,
+    "node": "vhpc11",
+    "state": "allocated"
+   },
+   {
+    "gres": "gpu:h200:1",
+    "in_service": true,
+    "node": "vhpc12",
+    "state": "allocated"
+   },
+   {
+    "gres": "gpu:h200:1",
+    "in_service": true,
+    "node": "vhpc13",
+    "state": "mixed"
+   },
+   {
+    "gres": "gpu:h200:1",
+    "in_service": true,
+    "node": "vhpc14",
+    "state": "mixed"
+   },
+   {
+    "gres": "gpu:h200:1",
+    "in_service": true,
+    "node": "vhpc15",
+    "state": "mixed"
+   },
+   {
+    "gres": "gpu:rtx6000:2",
+    "in_service": true,
+    "node": "vhpc23",
+    "state": "mixed"
+   },
+   {
+    "gres": "gpu:a40:3",
+    "in_service": true,
+    "node": "vhpc24",
+    "state": "allocated"
+   },
+   {
+    "gres": "gpu:h200:1",
+    "in_service": true,
+    "node": "vhpc25",
+    "state": "mixed"
+   },
+   {
+    "gres": "gpu:h200:1",
+    "in_service": true,
+    "node": "vhpc26",
+    "state": "allocated"
+   },
+   {
+    "gres": "gpu:h200:1",
+    "in_service": true,
+    "node": "vhpc27",
+    "state": "idle"
+   },
+   {
+    "gres": "gpu:h200:1",
+    "in_service": true,
+    "node": "vhpc28",
+    "state": "idle"
+   }
+  ],
+  "squeue": [
+   {
+    "elapsed": "0:00",
+    "jobid": "1509323",
+    "name": "02_ref_memt_r3_B",
+    "nodes": "1",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509322",
+    "name": "02_ref_memt_r3_A",
+    "nodes": "1",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509321",
+    "name": "02_ref_memt_r2_B",
+    "nodes": "1",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509320",
+    "name": "02_ref_memt_r2_A",
+    "nodes": "1",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509319",
+    "name": "02_ref_memt_r1_B",
+    "nodes": "1",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509318",
+    "name": "02_ref_memt_r1_A",
+    "nodes": "1",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509317",
+    "name": "02_ref_base_r3_B",
+    "nodes": "1",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509316",
+    "name": "02_ref_base_r3_A",
+    "nodes": "1",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509315",
+    "name": "02_ref_base_r2_B",
+    "nodes": "1",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509314",
+    "name": "02_ref_base_r2_A",
+    "nodes": "1",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509313",
+    "name": "02_ref_base_r1_B",
+    "nodes": "1",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509312",
+    "name": "02_ref_base_r1_A",
+    "nodes": "1",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509277",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-04T07:57:16",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1509307",
+    "name": "levelb-adarq",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "1:52:16",
+    "jobid": "1509324",
+    "name": "03_hypermem_H0",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-03T18:24:22",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "19:22",
+    "jobid": "1509274",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-03T19:57:16",
+    "state": "RUNNING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "3:02:51",
+    "jobid": "1509306",
+    "name": "levelb-adarq",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-03T17:13:47",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   }
+  ]
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -8006,5 +8551,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-03T20:00:58"
+ "updated": "2026-12-03T20:16:38"
 }
