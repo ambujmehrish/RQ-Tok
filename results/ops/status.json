@@ -115,32 +115,16 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 3,
-   "RUNNING": 1
+   "PENDING": 4,
+   "RUNNING": 2
   },
   "ended_24h": [
-   {
-    "elapsed": "01:10:16",
-    "end": "2026-12-02T17:06:16",
-    "exit": "0:0",
-    "jobid": "1509153",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "01:10:46",
     "end": "2026-12-02T17:47:50",
     "exit": "0:0",
     "jobid": "1509154",
     "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:12:52",
-    "end": "2026-12-02T17:07:19",
-    "exit": "0:0",
-    "jobid": "1509157",
-    "name": "adm-score",
     "state": "COMPLETED"
    },
    {
@@ -160,30 +144,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:00:16",
-    "end": "2026-12-02T17:07:55",
-    "exit": "0:0",
-    "jobid": "1509162",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:17",
-    "end": "2026-12-02T17:08:12",
-    "exit": "0:0",
-    "jobid": "1509163",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:14",
-    "end": "2026-12-02T17:08:27",
-    "exit": "0:0",
-    "jobid": "1509164",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:00:17",
     "end": "2026-12-02T17:18:59",
     "exit": "0:0",
@@ -196,22 +156,6 @@
     "end": "2026-12-02T18:00:28",
     "exit": "0:0",
     "jobid": "1509166",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:18",
-    "end": "2026-12-02T17:07:38",
-    "exit": "0:0",
-    "jobid": "1509167",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:21",
-    "end": "2026-12-02T17:06:37",
-    "exit": "0:0",
-    "jobid": "1509168",
     "name": "class-acc",
     "state": "COMPLETED"
    },
@@ -446,6 +390,22 @@
     "jobid": "1509300",
     "name": "wrap",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:06:19",
+    "end": "2026-12-03T17:06:28",
+    "exit": "1:0",
+    "jobid": "1509301",
+    "name": "ma_smoke_h200",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:47",
+    "end": "2026-12-03T17:12:51",
+    "exit": "0:0",
+    "jobid": "1509305",
+    "name": "ma_nccl_check",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -489,7 +449,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -557,6 +517,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1509307",
+    "name": "levelb-adarq",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1509277",
     "name": "class-acc",
     "nodes": "1",
@@ -566,12 +536,22 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:44:24",
+    "elapsed": "2:59:44",
     "jobid": "1509272",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc15",
     "start": "2026-12-03T14:14:04",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:01",
+    "jobid": "1509306",
+    "name": "levelb-adarq",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-03T17:13:47",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -933,7 +913,9 @@
   "2026-12-03-test-classacc-adarq_rt_sem4_g2_b000-seed0",
   "2026-12-03-test-sample-adarq_rt_sem4_g2_b000-seed0",
   "2026-12-03-test-score-adarq_rt_sem4_g2_b000-seed0-adm",
-  "2026-12-03-test-score-adarq_rt_sem4_g2_b000-seed0-val"
+  "2026-12-03-test-score-adarq_rt_sem4_g2_b000-seed0-val",
+  "2026-12-03-train-adarq_xflow-p1",
+  "2026-12-03-train-adarq_xflow-p2"
  ],
  "requests": {
   "2026-11-18-watch-flux1024": {
@@ -6275,7 +6257,33 @@
    "submitted": "2026-12-03T12:55:12",
    "waiting_for": null,
    "waiting_for_nodes": null
+  },
+  "2026-12-03-train-adarq_xflow-p1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509306",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-03T17:13:47",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-03-train-adarq_xflow-p2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1509307",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-03T17:13:47",
+   "waiting_for": null,
+   "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-03T16:58:28"
+ "updated": "2026-12-03T17:13:47"
 }
