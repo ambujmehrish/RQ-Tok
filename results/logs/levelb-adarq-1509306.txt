@@ -216,3 +216,28 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
   [heldout] step 10000 {'heldout_loss': 3.419066943228245, 'heldout_code_ce': 2.5781520195305347, 'heldout_flow': 0.8409149199724197, 'heldout_code_ce_hard': 2.5781520195305347, 'heldout_sem': 3.5446912050247192}
   step 10050/30000 loss 6.3384 (ce 1.8807 flow 0.8455) 0.70 it/s
   step 10100/30000 loss 6.3481 (ce 1.8646 flow 0.8560) 0.70 it/s
+  step 10150/30000 loss 6.2500 (ce 1.7663 flow 0.8753) 0.70 it/s
+  step 10200/30000 loss 6.3141 (ce 1.8462 flow 0.8587) 0.70 it/s
+  step 10250/30000 loss 6.4971 (ce 1.9119 flow 0.8673) 0.70 it/s
+  step 10300/30000 loss 6.2972 (ce 1.8221 flow 0.8694) 0.70 it/s
+  step 10350/30000 loss 6.5820 (ce 1.9101 flow 0.8661) 0.70 it/s
+  step 10400/30000 loss 6.4572 (ce 1.8777 flow 0.8708) 0.70 it/s
+  step 10450/30000 loss 6.4923 (ce 1.8948 flow 0.8530) 0.70 it/s
+  step 10500/30000 loss 6.4860 (ce 1.8448 flow 0.8821) 0.70 it/s
+  step 10550/30000 loss 6.1823 (ce 1.8548 flow 0.8271) 0.70 it/s
+  step 10600/30000 loss 6.2548 (ce 1.7266 flow 0.8763) 0.70 it/s
+  step 10650/30000 loss 6.3998 (ce 1.8311 flow 0.8673) 0.70 it/s
+  step 10700/30000 loss 6.1660 (ce 1.7255 flow 0.8666) 0.70 it/s
+  step 10750/30000 loss 6.4191 (ce 1.8903 flow 0.8588) 0.70 it/s
+  step 10800/30000 loss 6.2620 (ce 1.7605 flow 0.8790) 0.70 it/s
+  step 10850/30000 loss 6.4130 (ce 1.8607 flow 0.8576) 0.70 it/s
+  step 10900/30000 loss 6.5786 (ce 1.8278 flow 0.8857) 0.70 it/s
+  step 10950/30000 loss 6.2353 (ce 1.8558 flow 0.8384) 0.70 it/s
+  step 11000/30000 loss 6.4402 (ce 1.8265 flow 0.8624) 0.71 it/s
+  step 11050/30000 loss 6.4807 (ce 1.7984 flow 0.8857) 0.71 it/s
+  step 11100/30000 loss 6.3926 (ce 1.8380 flow 0.8656) 0.71 it/s
+  step 11150/30000 loss 6.3322 (ce 1.8724 flow 0.8478) 0.71 it/s
+  step 11200/30000 loss 6.3184 (ce 1.7977 flow 0.8604) 0.71 it/s
+  step 11250/30000 loss 6.3359 (ce 1.8546 flow 0.8623) 0.71 it/s
+  step 11300/30000 loss 6.1454 (ce 1.7765 flow 0.8800) 0.71 it/s
+  step 11350/30000 loss 6.3083 (ce 1.8703 flow 0.8570) 0.71 it/s
