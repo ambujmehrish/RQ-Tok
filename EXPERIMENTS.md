@@ -1738,3 +1738,34 @@ balanced (1.018, from `sem_diag_branch_adarq.json`, the same rule as the best he
 1,000 warmup steps, 30,000 steps, output `adarq_xflow`. Branch, code head and codebooks are
 frozen; ControlNet and FLUX untouched. Gates as stated above; no sampling is queued until the
 training result is read.
+
+### Results 2026-12-03: TEST, seed 0, residual temperature 0 (ADM reference; val score and class accuracy pending)
+
+Test protocol (Bifrost-1's: 10,000 images, 64 MAR steps, FLUX 28 steps, ControlNet scale 0.7),
+one setting fixed on validation beforehand: semantic-loss head, greedy codes, random-class
+guidance 2, residual temperature 0, leftover noise removed. Tag `adarq_rt_sem4_g2_b000`,
+job 1509272 (sampling 5 h 19 min), ADM score job 1509273. One seed: a confirmation, not a claim.
+
+| arm (seed 0) | FID | sFID | IS | P | R |
+|---|---|---|---|---|---|
+| Bifrost-1 (reproduction) | 16.99 | 28.27 | 270.2 | 0.939 | 0.242 |
+| AdaRQ-Flow, guidance 2, noise 0.6 (before the fixes) | 9.92 | 21.19 | 158.1 | 0.833 | 0.526 |
+| **AdaRQ-Flow, guidance 2, residual temperature 0** | 12.17 | **19.64** | 209.8 | 0.899 | 0.414 |
+| Bifrost-1 + noise 0.66 (no training) | 11.37 | 20.41 | 206.9 | 0.885 | 0.438 |
+| Bifrost-1 + guidance 2 + noise 0.33 (no training) | 14.70 | 23.38 | 260.5 | 0.927 | 0.330 |
+
+- Against the Bifrost-1 reproduction: FID 12.17 vs 16.99, sFID 19.64 vs 28.27, recall 0.414 vs
+  0.242 (all better); IS 209.8 vs 270.2 and precision 0.899 vs 0.939 (worse). The IS gap on
+  test went from 112 points (158.1) to 60 (209.8); the validation gain (185 → 221) carried over.
+- The price, as on validation but larger on test: FID 9.92 → 12.17 and recall 0.526 → 0.414.
+  sFID improved (21.19 → 19.64, the best of any arm so far).
+- **Honest position:** this point is statistically the same trade-off as the no-training
+  baseline "Bifrost-1 + noise 0.66" (FID 11.37 / IS 206.9 / R 0.438 vs our 12.17 / 209.8 /
+  0.414): we have moved along the IS–FID line all earlier variants lie on, not above it. A
+  claim over Bifrost-1 needs a point above that line, e.g. IS ≥ 260 at FID ≤ 14.7 (the
+  Bifrost-1 + guidance + noise row). That is what the full-width head has to deliver.
+- ImageNet-val score (job 1509274) and ResNet-50 class accuracy (1509277) had not finished.
+
+Training of the full-width head (`adarq_xflow`, job 1509306) at step 7,500 / 30,000, 0.69
+steps/s: held-out flow loss 0.939 at step 5,000 (old head 1.127; gate < 0.827 at the end),
+held-out semantic term 3.76 (old checkpoint 4.43).
