@@ -1770,3 +1770,43 @@ job 1509272 (sampling 5 h 19 min), ADM score job 1509273. One seed: a confirmati
 Training of the full-width head (`adarq_xflow`, job 1509306) at step 7,500 / 30,000, 0.69
 steps/s: held-out flow loss 0.939 at step 5,000 (old head 1.127; gate < 0.827 at the end),
 held-out semantic term 3.76 (old checkpoint 4.43).
+
+### Results 2026-12-04: test seed 0 completed; full-width head trained (12/12 jobs of 2026-12-03)
+
+**Test, seed 0, residual temperature 0 (`adarq_rt_sem4_g2_b000`), remaining scores.**
+
+| arm (seed 0) | FID | sFID | IS | P | R | top-1 | FID vs ImageNet val |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 (reproduction) | 16.99 | 28.27 | 270.2 | 0.939 | 0.242 | 0.895 | 19.20 |
+| AdaRQ-Flow, guidance 2, noise 0.6 (before the fixes) | 9.92 | 21.19 | 158.1 | 0.833 | 0.526 | 0.763 | 9.99 |
+| **AdaRQ-Flow, guidance 2, residual temperature 0** | 12.17 | 19.64 | 209.8 | 0.899 | 0.414 | **0.833** | 13.46 |
+| Bifrost-1 + noise 0.66 (no training) | 11.37 | 20.41 | 206.9 | 0.885 | 0.438 | 0.826 | — |
+
+ResNet-50 top-1 0.833 (top-5 0.977), up from 0.763; Bifrost-1 0.895. Against ImageNet val:
+FID 13.46 / sFID 23.14 / P 0.840 / R 0.403. The conclusion of the previous entry stands: same
+trade-off as Bifrost-1 + noise 0.66, on the common IS–FID line.
+
+**Training of the full-width clean-target flow head (`adarq_xflow`, job 1509306, 11 h 32 min;
+part 2 exited at once).** 105.4 M trainable (flow head + its conditioning layer); branch, code
+head, codebooks frozen (held-out code loss identical, 2.5782). Held-out, 2,048 images, the
+averaged weights:
+
+| head | objective | steps | held-out flow loss | held-out semantic term |
+|---|---|---|---|---|
+| 16-epoch (1024 × 3, velocity) | flow | — | 1.127 | 4.43 |
+| semantic λ = 4 (1024 × 3, velocity; best so far) | flow + 1.018 × sem | 10,000 fine-tune | 1.178 | 3.97 |
+| **full-width (2048 × 4, clean-target)** | flow + 1.018 × sem | 30,000 from scratch | **0.772** | **3.32** |
+
+Trajectory of the new head (step 5k → 30k): flow 0.939, 0.841, 0.810, 0.791, 0.780, 0.772;
+semantic 3.76, 3.54, 3.45, 3.39, 3.35, 3.32.
+
+- Gate (a) passed: flow loss 0.772 < 0.827 (a drop of 0.355 from 1.127, 0.406 from the head
+  with the same objective). Caveat stated in advance: the new loss floors `1 − t` at 0.05,
+  which lowers it by itself on the 5% of draws with t > 0.95; the semantic term has the same
+  definition for all three heads and fell 16% (3.97 → 3.32), so the gain is not a loss artefact.
+- The old head's architectural floor (0.734 of 1.127) is gone, as designed. Both losses were
+  still falling slowly when the learning rate reached zero; a longer schedule would likely
+  give a little more.
+- This is a held-out loss, not image quality. Gate (b), validation IS at guidance 2 above
+  221.0 (temperature 0) and above 184.7 (temperature 1, no noise patch), is not yet tested:
+  the sampling runs are not queued (user's OK needed).
