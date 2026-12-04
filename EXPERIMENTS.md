@@ -1818,3 +1818,37 @@ at residual temperature 0, 0.25, and 1 (the plain flow sample at noise 1.0). Gat
 before the runs: IS above 221.0 at temperature 0 (semantic head: top-1 0.839), and above 184.7
 at temperature 1 (semantic head, noise 0.6 with the patch; at noise 1.0 the 16-epoch head had
 143.5). Reference: Bifrost-1 0.888 / IS 280.7.
+
+### Results 2026-12-04: full-width clean-target head on validation (9/9 jobs)
+
+2,000 class-balanced images, seed 100; `adarq_xflow`, greedy codes, random-class guidance 2,
+no noise patch. AdaRQ-Flow only (no Bifrost-1 component). ResNet-50 top-1 s.e. ≈ 0.007–0.009.
+
+| arm | residual temperature | top-1 | top-5 | IS | P | R | FID | sFID |
+|---|---|---|---|---|---|---|---|---|
+| semantic head 1024 × 3 (previous best) | 0 | 0.839 | 0.978 | 221.0 | 0.900 | 0.702 | 26.07 | 105.04 |
+| **full-width head** | **0** | 0.879 | 0.986 | **270.2** | 0.934 | 0.705 | 27.73 | 104.59 |
+| **full-width head** | **0.25** | **0.887** | 0.990 | 268.8 | 0.931 | 0.703 | 27.36 | 104.89 |
+| full-width head | 1 (plain sample, noise 1.0) | 0.814 | 0.961 | 190.2 | 0.853 | 0.710 | 25.05 | 109.42 |
+| semantic head, noise 0.6 + patch (old β = 1 control) | 1 | 0.803 | 0.959 | 184.7 | 0.852 | 0.709 | 25.00 | 106.26 |
+| 16-epoch head, noise 1.0 + patch | 1 | 0.744 | 0.929 | 143.5 | 0.821 | 0.704 | 25.54 | 110.08 |
+| Bifrost-1 (reproduction) | — | 0.888 | 0.990 | 280.7 | 0.942 | 0.676 | 29.83 | 110.71 |
+| Bifrost-1 + noise 0.33 (no training) | — | 0.882 | 0.987 | 254.7 | 0.931 | 0.693 | 27.55 | 108.20 |
+| Bifrost-1 + guidance 2 + noise 0.33 (no training) | — | 0.889 | 0.984 | 257.7 | 0.932 | 0.701 | 27.68 | 106.72 |
+| Bifrost-1 + noise 0.66 (no training) | — | 0.826 | 0.967 | 200.1 | 0.891 | 0.706 | 25.58 | 107.51 |
+
+- **Gate (b) passed on both counts.** Temperature 0: IS 270.2 (bar 221.0), +49 points from the
+  head alone. Temperature 1, plain sampling at full noise with no patch: 190.2 (bar 184.7; the
+  old architecture at the same noise level: 143.5).
+- **The validation gap to Bifrost-1 is essentially closed on class fidelity:** top-1 0.887 vs
+  0.888 (temperature 0.25), IS 269–270 vs 281, precision 0.93 vs 0.94; with higher recall
+  (0.70 vs 0.68) and lower FID (27.4 vs 29.8) and sFID (104.9 vs 110.7).
+- **Against the no-training line:** at the same FID and recall as Bifrost-1 + noise 0.33
+  (± guidance), IS is 269–270 vs 255–258 and sFID 104.6–104.9 vs 106.7–108.2. That is above
+  the line, by a margin (11–15 IS points on 2,000 images, one seed) that is suggestive, not
+  yet established. At temperature 1 the point (0.814 / 190 / 25.05) is on the line
+  (noise 0.66: 0.826 / 200 / 25.58).
+- Temperature 0.25 matches temperature 0 (IS equal within noise, top-1 0.887 vs 0.879), so
+  the result does not depend on switching sampling off.
+- Confirms the diagnosis of 2026-12-02: the 1,024-wide velocity head was the main cause of
+  the IS gap. Validation only; the claim is decided on test.
