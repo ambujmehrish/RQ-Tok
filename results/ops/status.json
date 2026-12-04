@@ -3352,7 +3352,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "6:24:07",
+    "elapsed": "7:24:49",
     "jobid": "1509711",
     "name": "01b_r4_A",
     "nodes": "1",
@@ -3372,7 +3372,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "10:07:52",
+    "elapsed": "11:08:34",
     "jobid": "1509306",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -9115,5 +9115,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-04T03:21:39"
+ "updated": "2026-12-04T04:22:21"
 }
