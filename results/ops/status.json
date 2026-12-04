@@ -3285,6 +3285,14 @@
     "jobid": "1509712",
     "name": "01b_r4_B",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:00:24",
+    "end": "2026-12-04T09:06:33",
+    "exit": "1:0",
+    "jobid": "1509733",
+    "name": "03b_hm_eval_llm",
+    "state": "FAILED"
    }
   ],
   "gpu_nodes": [
@@ -3334,13 +3342,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:3",
@@ -3375,7 +3383,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "19:10",
+    "elapsed": "1:19:52",
     "jobid": "1509732",
     "name": "03b_hm_bc_s0",
     "nodes": "1",
@@ -3385,12 +3393,12 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "19:10",
-    "jobid": "1509733",
-    "name": "03b_hm_eval_llm",
+    "elapsed": "14:02",
+    "jobid": "1509737",
+    "name": "04_ref_base_r1_A",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-04T08:06:09",
+    "start": "2026-12-04T09:11:59",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -9128,5 +9136,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-04T08:25:19"
+ "updated": "2026-12-04T09:26:01"
 }
