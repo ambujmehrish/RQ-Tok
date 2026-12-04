@@ -114,7 +114,9 @@
   }
  },
  "cluster": {
-  "counts": {},
+  "counts": {
+   "RUNNING": 2
+  },
   "ended_24h": [
    {
     "elapsed": "01:03:59",
@@ -3302,7 +3304,7 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc4",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -3320,25 +3322,25 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -3371,7 +3373,28 @@
     "state": "idle"
    }
   ],
-  "squeue": []
+  "squeue": [
+   {
+    "elapsed": "19:10",
+    "jobid": "1509732",
+    "name": "03b_hm_bc_s0",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-04T08:06:09",
+    "state": "RUNNING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "19:10",
+    "jobid": "1509733",
+    "name": "03b_hm_eval_llm",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-04T08:06:09",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   }
+  ]
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -9105,5 +9128,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-04T07:24:40"
+ "updated": "2026-12-04T08:25:19"
 }
