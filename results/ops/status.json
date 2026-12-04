@@ -299,13 +299,13 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc3",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc4",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -341,7 +341,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:3",
@@ -436,7 +436,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:29:51",
+    "elapsed": "3:30:36",
     "jobid": "1509821",
     "name": "levelb-sample",
     "nodes": "1",
@@ -446,7 +446,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "10:41:02",
+    "elapsed": "11:41:47",
     "jobid": "1509754",
     "name": "05a_hm_eval_llm_r2",
     "nodes": "1",
@@ -456,7 +456,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "11:22:02",
+    "elapsed": "12:22:47",
     "jobid": "1509753",
     "name": "05a_hm_eval_bc_s0",
     "nodes": "1",
@@ -6471,5 +6471,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-04T23:02:11"
+ "updated": "2026-12-05T00:02:55"
 }
