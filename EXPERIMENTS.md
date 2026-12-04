@@ -1852,3 +1852,13 @@ no noise patch. AdaRQ-Flow only (no Bifrost-1 component). ResNet-50 top-1 s.e. â
   the result does not depend on switching sampling off.
 - Confirms the diagnosis of 2026-12-02: the 1,024-wide velocity head was the main cause of
   the IS gap. Validation only; the claim is decided on test.
+
+**Queued 2026-12-04 (user's OK): TEST protocol, seed 0, full-width head.** Requests
+`2026-12-04-test-*` (8 jobs, H200 only). Two settings, both fixed from validation before any
+test scoring: `adarq_xflow`, greedy codes, random-class guidance 2, no noise patch, residual
+temperature 0.25 (tag `adarq_xf_g2_b025`; primary: real sampling, best validation top-1) and
+0 (tag `adarq_xf_g2_b000`; one flow evaluation per token). ADM reference (primary), ImageNet
+val, class accuracy. One seed each: a confirmation, not yet a claim. Numbers to beat, seed 0:
+Bifrost-1 reproduction 16.99 / 28.27 / 270.2 / R 0.242 / top-1 0.895; Bifrost-1 + guidance 2 +
+noise 0.33: 14.70 / 23.38 / 260.5 / R 0.330; Bifrost-1 + noise 0.66: 11.37 / 20.41 / 206.9 /
+R 0.438 / 0.826; previous AdaRQ-Flow best 12.17 / 19.64 / 209.8 / R 0.414 / 0.833.
