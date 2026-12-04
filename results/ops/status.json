@@ -116,7 +116,7 @@
  "cluster": {
   "counts": {
    "PENDING": 1,
-   "RUNNING": 3
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -3254,6 +3254,14 @@
     "jobid": "1509710",
     "name": "06_11_train_Ours_s2",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "02:27:44",
+    "end": "2026-12-04T02:59:36",
+    "exit": "0:0",
+    "jobid": "1509712",
+    "name": "01b_r4_B",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -3327,7 +3335,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc26",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -3344,22 +3352,12 @@
   ],
   "squeue": [
    {
-    "elapsed": "5:23:27",
+    "elapsed": "6:24:07",
     "jobid": "1509711",
     "name": "01b_r4_A",
     "nodes": "1",
     "reason_or_nodelist": "vhpc28",
     "start": "2026-12-03T20:57:32",
-    "state": "RUNNING",
-    "time_limit": "10-00:00:00"
-   },
-   {
-    "elapsed": "1:49:07",
-    "jobid": "1509712",
-    "name": "01b_r4_B",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc26",
-    "start": "2026-12-04T00:31:52",
     "state": "RUNNING",
     "time_limit": "10-00:00:00"
    },
@@ -3374,7 +3372,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "9:07:12",
+    "elapsed": "10:07:52",
     "jobid": "1509306",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -9117,5 +9115,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-04T02:20:58"
+ "updated": "2026-12-04T03:21:39"
 }
