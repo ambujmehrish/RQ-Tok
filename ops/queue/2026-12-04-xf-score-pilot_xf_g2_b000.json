@@ -1,0 +1,15 @@
+{
+ "id": "2026-12-04-xf-score-pilot_xf_g2_b000",
+ "what": "VALIDATION pilot_xf_g2_b000: FID/sFID/IS/P/R vs held-out reference (2,000)",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/pilot_xf_g2_b000_seed100",
+  "REF": "heldout",
+  "NSAMPLES": "2000"
+ },
+ "after": [
+  "2026-12-04-xf-sample-pilot_xf_g2_b000"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

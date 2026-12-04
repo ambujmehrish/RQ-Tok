@@ -1810,3 +1810,11 @@ semantic 3.76, 3.54, 3.45, 3.39, 3.35, 3.32.
 - This is a held-out loss, not image quality. Gate (b), validation IS at guidance 2 above
   221.0 (temperature 0) and above 184.7 (temperature 1, no noise patch), is not yet tested:
   the sampling runs are not queued (user's OK needed).
+
+**Queued 2026-12-04 (user's OK): validation of the full-width head.** Requests
+`2026-12-04-xf-*` (9 jobs, H200 only): `adarq_xflow`, 2,000 class-balanced images, seed 100,
+greedy codes, random-class guidance 2, no noise patch (`null_denoise` off: nothing to remove),
+at residual temperature 0, 0.25, and 1 (the plain flow sample at noise 1.0). Gate (b), fixed
+before the runs: IS above 221.0 at temperature 0 (semantic head: top-1 0.839), and above 184.7
+at temperature 1 (semantic head, noise 0.6 with the patch; at noise 1.0 the 16-epoch head had
+143.5). Reference: Bifrost-1 0.888 / IS 280.7.

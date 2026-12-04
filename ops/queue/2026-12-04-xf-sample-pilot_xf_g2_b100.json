@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-04-xf-sample-pilot_xf_g2_b100",
+ "what": "VALIDATION pilot (2,000 class-balanced, seed 100): full-width head, greedy codes, guidance 2, temperature 1 (plain flow sample, noise 1.0)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "adarq_xflow",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "SEED": "100",
+  "N": "2000",
+  "BALANCED": "1",
+  "TAG": "pilot_xf_g2_b100"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
