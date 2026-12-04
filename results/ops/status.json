@@ -120,22 +120,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "01:44:41",
-    "end": "2026-12-03T21:41:57",
-    "exit": "0:0",
-    "jobid": "1509274",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:37",
-    "end": "2026-12-03T21:42:34",
-    "exit": "0:0",
-    "jobid": "1509277",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "11:32:13",
     "end": "2026-12-04T04:46:00",
     "exit": "0:0",
@@ -397,7 +381,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-05T12:21:09",
+    "start": "2026-12-05T20:32:20",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -452,7 +436,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "28:24",
+    "elapsed": "1:29:09",
     "jobid": "1509821",
     "name": "levelb-sample",
     "nodes": "1",
@@ -462,7 +446,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "8:39:35",
+    "elapsed": "9:40:20",
     "jobid": "1509754",
     "name": "05a_hm_eval_llm_r2",
     "nodes": "1",
@@ -472,7 +456,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "9:20:35",
+    "elapsed": "10:21:20",
     "jobid": "1509753",
     "name": "05a_hm_eval_bc_s0",
     "nodes": "1",
@@ -6487,5 +6471,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-04T21:00:44"
+ "updated": "2026-12-04T22:01:28"
 }
