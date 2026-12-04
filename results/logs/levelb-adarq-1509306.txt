@@ -597,3 +597,27 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
   step 28900/30000 loss 5.6644 (ce 1.7119 flow 0.7517) 0.72 it/s
   step 28950/30000 loss 5.6821 (ce 1.7362 flow 0.7509) 0.72 it/s
   step 29000/30000 loss 6.2093 (ce 1.9371 flow 0.7719) 0.72 it/s
+  step 29050/30000 loss 5.9007 (ce 1.8053 flow 0.7687) 0.72 it/s
+  step 29100/30000 loss 5.9957 (ce 1.8907 flow 0.7652) 0.72 it/s
+  step 29150/30000 loss 5.7930 (ce 1.8264 flow 0.7491) 0.72 it/s
+  step 29200/30000 loss 5.9542 (ce 1.8945 flow 0.7664) 0.72 it/s
+  step 29250/30000 loss 5.8394 (ce 1.8530 flow 0.7469) 0.72 it/s
+  step 29300/30000 loss 6.0599 (ce 1.8616 flow 0.7732) 0.72 it/s
+  step 29350/30000 loss 5.8422 (ce 1.7851 flow 0.7584) 0.72 it/s
+  step 29400/30000 loss 5.8877 (ce 1.9440 flow 0.7397) 0.72 it/s
+  step 29450/30000 loss 5.8368 (ce 1.8094 flow 0.7534) 0.72 it/s
+  step 29500/30000 loss 5.7495 (ce 1.7756 flow 0.7579) 0.72 it/s
+  step 29550/30000 loss 5.8868 (ce 1.7782 flow 0.7704) 0.72 it/s
+  step 29600/30000 loss 5.8457 (ce 1.7878 flow 0.7582) 0.72 it/s
+  step 29650/30000 loss 5.9372 (ce 1.8151 flow 0.7736) 0.72 it/s
+  step 29700/30000 loss 5.9959 (ce 1.8574 flow 0.7716) 0.72 it/s
+  step 29750/30000 loss 5.9757 (ce 1.8363 flow 0.7778) 0.72 it/s
+  step 29800/30000 loss 6.0401 (ce 1.9033 flow 0.7643) 0.72 it/s
+  step 29850/30000 loss 5.9290 (ce 1.8294 flow 0.7744) 0.72 it/s
+  step 29900/30000 loss 5.9203 (ce 1.8779 flow 0.7545) 0.72 it/s
+  step 29950/30000 loss 6.0927 (ce 1.9019 flow 0.7697) 0.73 it/s
+  step 30000/30000 loss 5.9385 (ce 1.8419 flow 0.7610) 0.73 it/s
+  [heldout] step 30000 {'heldout_loss': 3.3503674380481243, 'heldout_code_ce': 2.5781520195305347, 'heldout_flow': 0.772215430624783, 'heldout_code_ce_hard': 2.5781520195305347, 'heldout_sem': 3.316027846187353}
+[adarq] finished 30000 steps -> /home/ambuj.mehrish/work/levelb/adarq_xflow
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/adarq_xflow ===
