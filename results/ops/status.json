@@ -3279,13 +3279,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "allocated"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "allocated"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -3344,7 +3344,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "4:22:47",
+    "elapsed": "5:23:27",
     "jobid": "1509711",
     "name": "01b_r4_A",
     "nodes": "1",
@@ -3354,7 +3354,7 @@
     "time_limit": "10-00:00:00"
    },
    {
-    "elapsed": "48:27",
+    "elapsed": "1:49:07",
     "jobid": "1509712",
     "name": "01b_r4_B",
     "nodes": "1",
@@ -3374,7 +3374,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "8:06:32",
+    "elapsed": "9:07:12",
     "jobid": "1509306",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -9117,5 +9117,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-04T01:20:19"
+ "updated": "2026-12-04T02:20:58"
 }
