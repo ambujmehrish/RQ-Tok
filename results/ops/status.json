@@ -115,7 +115,7 @@
  },
  "cluster": {
   "counts": {
-   "RUNNING": 2
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -3287,12 +3287,44 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:26:04",
+    "end": "2026-12-04T09:32:13",
+    "exit": "0:0",
+    "jobid": "1509732",
+    "name": "03b_hm_bc_s0",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "01:00:24",
     "end": "2026-12-04T09:06:33",
     "exit": "1:0",
     "jobid": "1509733",
     "name": "03b_hm_eval_llm",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "00:30:09",
+    "end": "2026-12-04T09:42:08",
+    "exit": "0:0",
+    "jobid": "1509737",
+    "name": "04_ref_base_r1_A",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:29:18",
+    "end": "2026-12-04T10:06:46",
+    "exit": "0:0",
+    "jobid": "1509738",
+    "name": "04_ref_base_r1_B",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:26:57",
+    "end": "2026-12-04T10:14:30",
+    "exit": "0:0",
+    "jobid": "1509739",
+    "name": "04_ref_memt_r1_A",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -3336,7 +3368,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -3383,22 +3415,12 @@
   ],
   "squeue": [
    {
-    "elapsed": "1:19:52",
-    "jobid": "1509732",
-    "name": "03b_hm_bc_s0",
+    "elapsed": "13:55",
+    "jobid": "1509740",
+    "name": "04_ref_memt_r1_B",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-04T08:06:09",
-    "state": "RUNNING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "14:02",
-    "jobid": "1509737",
-    "name": "04_ref_base_r1_A",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-04T09:11:59",
+    "start": "2026-12-04T10:12:48",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -9136,5 +9158,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-04T09:26:01"
+ "updated": "2026-12-04T10:26:42"
 }
