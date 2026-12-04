@@ -299,7 +299,7 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc3",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:1",
@@ -436,7 +436,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:29:09",
+    "elapsed": "2:29:51",
     "jobid": "1509821",
     "name": "levelb-sample",
     "nodes": "1",
@@ -446,7 +446,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "9:40:20",
+    "elapsed": "10:41:02",
     "jobid": "1509754",
     "name": "05a_hm_eval_llm_r2",
     "nodes": "1",
@@ -456,7 +456,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "10:21:20",
+    "elapsed": "11:22:02",
     "jobid": "1509753",
     "name": "05a_hm_eval_bc_s0",
     "nodes": "1",
@@ -6471,5 +6471,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-04T22:01:28"
+ "updated": "2026-12-04T23:02:11"
 }
