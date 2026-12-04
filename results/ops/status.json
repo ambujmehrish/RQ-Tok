@@ -115,7 +115,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 2,
+   "PENDING": 1,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -270,6 +270,14 @@
     "jobid": "1509311",
     "name": "01_r4_B",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "06:01:51",
+    "end": "2026-12-04T00:26:13",
+    "exit": "0:0",
+    "jobid": "1509324",
+    "name": "03_hypermem_H0",
+    "state": "COMPLETED"
    },
    {
     "elapsed": "00:00:00",
@@ -3289,13 +3297,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -3319,7 +3327,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc26",
-    "state": "allocated"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -3336,22 +3344,22 @@
   ],
   "squeue": [
    {
-    "elapsed": "0:00",
-    "jobid": "1509712",
-    "name": "01b_r4_B",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-07T20:15:26",
-    "state": "PENDING",
-    "time_limit": "10-00:00:00"
-   },
-   {
-    "elapsed": "3:22:05",
+    "elapsed": "4:22:47",
     "jobid": "1509711",
     "name": "01b_r4_A",
     "nodes": "1",
     "reason_or_nodelist": "vhpc28",
     "start": "2026-12-03T20:57:32",
+    "state": "RUNNING",
+    "time_limit": "10-00:00:00"
+   },
+   {
+    "elapsed": "48:27",
+    "jobid": "1509712",
+    "name": "01b_r4_B",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc26",
+    "start": "2026-12-04T00:31:52",
     "state": "RUNNING",
     "time_limit": "10-00:00:00"
    },
@@ -3366,17 +3374,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "5:55:15",
-    "jobid": "1509324",
-    "name": "03_hypermem_H0",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-03T18:24:22",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "7:05:50",
+    "elapsed": "8:06:32",
     "jobid": "1509306",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -9119,5 +9117,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-04T00:19:37"
+ "updated": "2026-12-04T01:20:19"
 }
