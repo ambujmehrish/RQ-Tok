@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-05-train-bifrost_headft",
+ "what": "CONTROL equal budget: Bifrost-1's linear head trained 30,000 more steps on its frozen 16-epoch branch (same schedule and averaging as AdaRQ-Flow's head)",
+ "script": "scripts/levelb/train_branch.sbatch",
+ "env": {
+  "INIT_FROM": "${LEVELB_ROOT}/branch_bifrost",
+  "TRAIN_ONLY": "head",
+  "TOTAL_STEPS": "30000",
+  "LR": "5e-4",
+  "WARMUP": "1000",
+  "EMA": "0.9999",
+  "OUT": "${LEVELB_ROOT}/bifrost_headft"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

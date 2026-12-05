@@ -107,3 +107,52 @@ def test_seeded_and_independent_of_evals(tiny_vlm, tmp_path, monkeypatch):  # no
         states.append(torch.load(tmp_path / name / "ckpt.pt", weights_only=False)["trainable"])
     for other in states[1:]:
         assert all(torch.equal(states[0][k], other[k]) for k in states[0])
+
+
+def test_head_only_continuation_with_average(tiny_vlm, tmp_path):  # noqa: F811
+    """The equal-budget control: a finished run's linear head trained on, everything else
+    handed on unchanged; the final file holds the averaged head."""
+    data = tmp_path / "data"
+    data.mkdir()
+    _data(data)
+    base = tmp_path / "base"
+    _run(data, base, tiny_vlm)
+    ctl = tmp_path / "ctl"
+    opts = ("--init-from", str(base), "--train-only", "head", "--total-steps", "6",
+            "--ema", "0.5")  # fmt: skip
+    r = _run(data, ctl, tiny_vlm, *opts, "--max-steps", "3")
+    assert "stopped at step 3/6" in r.stdout and not (ctl / "final_trainable.pt").exists()
+    r = _run(data, ctl, tiny_vlm, *opts)
+    assert "[resume] step 3" in r.stdout and "finished 6 steps" in r.stdout
+
+    b = torch.load(base / "final_trainable.pt")
+    avg, raw = torch.load(ctl / "final_trainable.pt"), torch.load(ctl / "final_trainable_raw.pt")
+    assert b.keys() == avg.keys() == raw.keys()  # loadable as a full Bifrost-1 branch
+    for k in b:
+        if k.startswith("vision_head."):
+            assert not torch.equal(raw[k], b[k]), k  # the head moved
+            assert not torch.equal(avg[k], raw[k]), k  # and the final file is an average
+        else:
+            assert torch.equal(avg[k], b[k]) and torch.equal(raw[k], b[k]), k
+    cfg = json.loads((ctl / "config.json").read_text())
+    assert cfg["steps_total"] == 6 and cfg["train_only"] == "head"
+    assert 0 < cfg["trainable"] < sum(v.numel() for v in b.values())
+    recs = [json.loads(x) for x in (ctl / "metrics.jsonl").read_text().splitlines()]
+    assert any("heldout_mse" in rec for rec in recs)
+
+    # one run of 6 steps equals 3 + resume (the average is checkpointed too)
+    one = tmp_path / "one"
+    _run(data, one, tiny_vlm, *opts)
+    again = torch.load(one / "final_trainable.pt")
+    assert all(torch.allclose(again[k], avg[k], atol=1e-6) for k in avg)
+
+    def fails(*extra):
+        cmd = [sys.executable, "-m", "levelb.train_branch", "--data", str(data), "--out",
+               str(tmp_path / "x"), "--vlm", tiny_vlm, "--batch", "4", "--warmup", "2",
+               "--device", "cpu", *extra]  # fmt: skip
+        bad = subprocess.run(cmd, capture_output=True, text=True)
+        assert bad.returncode != 0
+        return bad.stderr + bad.stdout
+
+    assert "--init-from" in fails("--train-only", "head")
+    assert "--train-only head" in fails("--ema", "0.9")

@@ -20,6 +20,7 @@ budget, the same rule for both arms.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import math
 import pathlib
@@ -88,8 +89,37 @@ def lr_lambda(step: int, warmup: int, total: int) -> float:
     return max(0.0, (total - step) / max(1, total - warmup))
 
 
+HEAD_PREFIX = "vision_head."  # upstream's linear regression head
+
+
+@contextlib.contextmanager
+def _swapped(live: dict, other: dict | None):
+    """Run a block with ``other``'s values in the ``live`` parameters (None: unchanged)."""
+    if other is None:
+        yield
+        return
+    kept = {n: p.detach().clone() for n, p in live.items()}
+    with torch.no_grad():
+        for n, p in live.items():
+            p.copy_(other[n])
+    try:
+        yield
+    finally:
+        with torch.no_grad():
+            for n, p in live.items():
+                p.copy_(kept[n])
+
+
 def _save(
-    out: pathlib.Path, model, opt, sched, step: int, rng: np.random.Generator, epoch: int, pos: int
+    out: pathlib.Path,
+    model,
+    opt,
+    sched,
+    step: int,
+    rng: np.random.Generator,
+    epoch: int,
+    pos: int,
+    ema: dict | None = None,
 ) -> None:
     trainable = {n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad}
     tmp = out / "ckpt.tmp"
@@ -99,6 +129,7 @@ def _save(
             "epoch": epoch,
             "pos": pos,
             "trainable": trainable,
+            **({"ema": {n: w.detach().cpu() for n, w in ema.items()}} if ema is not None else {}),
             "opt": opt.state_dict(),
             "sched": sched.state_dict(),
             "rng": rng.bit_generator.state,
@@ -170,7 +201,40 @@ def main() -> None:
         help="stop after this many steps in THIS run (resumable); the schedule "
         "still spans the full budget",
     )
+    ap.add_argument(
+        "--init-from",
+        default=None,
+        help="a finished run dir (final_trainable.pt): start from its weights with a fresh "
+        "optimiser (the equal-budget control of AdaRQ-Flow's head-only training)",
+    )
+    ap.add_argument(
+        "--train-only",
+        choices=["all", "head"],
+        default="all",
+        help="head: train only the linear vision head; branch, mask token and position "
+        "embedding stay at the --init-from weights",
+    )
+    ap.add_argument(
+        "--total-steps",
+        type=int,
+        default=None,
+        help="the training budget in steps (overrides --epochs)",
+    )
+    ap.add_argument(
+        "--ema",
+        type=float,
+        default=0.0,
+        help="decay of an exponential moving average of the trained head (--train-only "
+        "head); final_trainable.pt then holds the average, final_trainable_raw.pt the "
+        "last iterate, and held-out losses are those of the average",
+    )
     args = ap.parse_args()
+    if args.train_only == "head" and not args.init_from:
+        raise SystemExit("--train-only head continues a finished run: pass --init-from")
+    if args.ema and args.train_only != "head":
+        raise SystemExit("--ema averages the head weights only: pass --train-only head")
+    if not 0.0 <= args.ema < 1.0:
+        raise SystemExit(f"--ema must be in [0, 1), got {args.ema}")
     require_official_model(args.vlm)
     require_official_model(args.processor)
 
@@ -182,7 +246,13 @@ def main() -> None:
 
     data = LatentData(args.data)
     steps_per_epoch = len(data.train) // args.batch
-    total = int(math.ceil(args.epochs * steps_per_epoch))
+    total = (
+        args.total_steps
+        if args.total_steps is not None
+        else int(math.ceil(args.epochs * steps_per_epoch))
+    )
+    if total <= args.warmup:
+        raise SystemExit(f"budget {total} steps does not exceed the {args.warmup}-step warmup")
     # seed BEFORE building: upstream initialises the mask token, position embedding and
     # linear head randomly (and AdaRQ its heads), so --seed must fix the initial weights
     torch.manual_seed(args.seed)
@@ -190,8 +260,28 @@ def main() -> None:
     if device.type == "cpu":  # tests only: CPU has no bf16 autocast for these ops
         model = model.float()
     counts = bb.set_trainable(model)
+    handed_on = None  # with --init-from: every tensor of the source run, by name
+    if args.init_from:
+        src = torch.load(pathlib.Path(args.init_from) / "final_trainable.pt", map_location="cpu")
+        named = dict(model.named_parameters())
+        if set(src) != {n for n, p in named.items() if p.requires_grad}:
+            raise KeyError(f"{args.init_from}: not exactly this model's trainable tensors")
+        for n, w in src.items():
+            named[n].data.copy_(w.to(named[n].dtype))
+        handed_on = list(src)
+    if args.train_only == "head":
+        n_on = 0
+        for n, p in model.named_parameters():
+            p.requires_grad_(n.startswith(HEAD_PREFIX))
+            n_on += p.numel() if p.requires_grad else 0
+        n_all = sum(p.numel() for p in model.parameters())
+        counts = {"trainable": n_on, "frozen": n_all - n_on}
     conv = bb.make_conversation(args.processor)
     params = [p for p in model.parameters() if p.requires_grad]
+    head = {n: p for n, p in model.named_parameters() if p.requires_grad}
+    # the average is kept in float32 whatever the parameters' dtype: a 1e-4 update would
+    # be lost in bf16
+    ema = {n: p.detach().float().clone() for n, p in head.items()} if args.ema else None
     opt = torch.optim.AdamW(params, lr=args.lr, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: lr_lambda(s, args.warmup, total))
 
@@ -203,6 +293,9 @@ def main() -> None:
         named = dict(model.named_parameters())
         for n, t in state["trainable"].items():
             named[n].data.copy_(t.to(named[n].dtype))
+        if ema is not None:
+            for n in ema:
+                ema[n].copy_(state["ema"][n].to(ema[n]))
         opt.load_state_dict(state["opt"])
         sched.load_state_dict(state["sched"])
         rng.bit_generator.state = state["rng"]
@@ -253,6 +346,11 @@ def main() -> None:
         opt.step()
         sched.step()
         step += 1
+        if ema is not None:
+            decay = min(args.ema, (1 + step) / (10 + step))
+            with torch.no_grad():
+                for n, p in head.items():
+                    ema[n].mul_(decay).add_(p.detach().float(), alpha=1 - decay)
         if step % 50 == 0:
             rate = (step - started) / (time.time() - t0)
             rec = {
@@ -271,20 +369,26 @@ def main() -> None:
                 flush=True,
             )
         if step % args.eval_every == 0 or step == total:
-            val = evaluate(model, conv, data, args.eval_n, args.micro_batch or args.batch, device)
+            with _swapped(head, ema):  # the weights that will be sampled from
+                val = evaluate(
+                    model, conv, data, args.eval_n, args.micro_batch or args.batch, device
+                )
             log.write(json.dumps({"step": step, "heldout_mse": val}) + "\n")
             log.flush()
             print(f"  [heldout] step {step} mse {val:.5f}", flush=True)
         if step % args.save_every == 0 or step == total:
-            _save(out, model, opt, sched, step, rng, epoch, pos)
+            _save(out, model, opt, sched, step, rng, epoch, pos, ema)
         if args.max_steps is not None and step - started >= args.max_steps:
             break
-    _save(out, model, opt, sched, step, rng, epoch, pos)
+    _save(out, model, opt, sched, step, rng, epoch, pos, ema)
     if step >= total:
-        torch.save(
-            {n: p.detach().cpu() for n, p in model.named_parameters() if p.requires_grad},
-            out / "final_trainable.pt",
-        )
+        named = dict(model.named_parameters())
+        keep = handed_on or [n for n, p in named.items() if p.requires_grad]
+        final = {n: named[n].detach().cpu().clone() for n in keep}
+        if ema is not None:
+            torch.save(final, out / "final_trainable_raw.pt")
+            final = {**final, **{n: w.detach().cpu().clone() for n, w in ema.items()}}
+        torch.save(final, out / "final_trainable.pt")
         print(f"[branch] finished {total} steps -> {out / 'final_trainable.pt'}", flush=True)
     else:
         print(f"[branch] stopped at step {step}/{total}; resubmit to continue", flush=True)

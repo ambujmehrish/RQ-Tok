@@ -1894,3 +1894,33 @@ and 1509820 (temperature 0, 5 h 19 min); ADM scores 1509824 / 1509822. One seed 
 - Temperature 0.25 was declared primary before scoring; temperature 0 scored higher on IS.
   Both are reported; choosing between them on test numbers would be selection on test.
 - ImageNet-val score and ResNet-50 class accuracy (jobs 1509823/1509825–1509827) not finished.
+
+### Queued 2026-12-05 (user's OK): equal-budget control for the full-width head
+
+**Why.** The full-width head was trained for 30,000 head-only steps on top of the 16-epoch
+branch; Bifrost-1 stopped at 16 epochs. The control gives Bifrost-1 the same extra budget.
+
+**What.** `levelb.train_branch --init-from branch_bifrost --train-only head`: Bifrost-1's own
+linear head (4.2 M) trained 30,000 more steps on its frozen branch, mask token and position
+embedding, with the settings of our head run: batch 128, lr 5e-4, 1,000 warmup steps, linear
+decay, seed 0 (same data order and masks), weight average 0.9999; MSE as in the paper. The
+head starts from its trained weights (the favourable choice for the baseline). Output
+`bifrost_headft`; `final_trainable.pt` is a complete Bifrost-1 branch with the averaged head.
+Then the test protocol, seed 0, Bifrost-1's own decoding unchanged (tag `bifrost_headft`), ADM
+and ImageNet-val scores, class accuracy. Requests `2026-12-05-train-bifrost_headft`,
+`2026-12-05-test-*-bifrost_headft-*` (5 jobs, H200 only; about 12 h training + 6 h test).
+
+**Stated in advance.** A linear head on frozen features is a least-squares problem that 16
+epochs of joint training should already have nearly solved, so the expected change is small:
+held-out MSE 1.717 → about the same, test numbers within seed noise of 16.99 / 28.27 / 270.2.
+If instead it moves towards our numbers, part of our gain is extra training, and the claim
+shrinks accordingly.
+
+**What this control does not answer** (not queued): (a) capacity, i.e. whether a 105 M
+regression head on Bifrost-1's branch would do as well as codes + flow; (b) the method
+trained once from scratch for 16 epochs. Both are in `docs/icml_experiment_plan.md`.
+
+Code: `levelb/train_branch.py` (`--init-from`, `--train-only head`, `--total-steps`, `--ema`;
+the average is kept in float32 and checkpointed), `scripts/levelb/train_branch.sbatch`
+(`INIT_FROM TRAIN_ONLY TOTAL_STEPS LR WARMUP EMA`), test
+`test_head_only_continuation_with_average`.
