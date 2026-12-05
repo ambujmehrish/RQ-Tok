@@ -115,7 +115,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 1,
+   "PENDING": 2,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -426,7 +426,17 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:27",
+    "elapsed": "0:00",
+    "jobid": "1509944",
+    "name": "05b_ref_memt_r2_A",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-05T18:50:41",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "11:47",
     "jobid": "1509935",
     "name": "05b_ref_base_r3_B",
     "nodes": "1",
@@ -436,7 +446,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:08:57",
+    "elapsed": "1:19:17",
     "jobid": "1509825",
     "name": "adm-score",
     "nodes": "1",
@@ -6451,5 +6461,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-05T07:59:37"
+ "updated": "2026-12-05T08:09:58"
 }
