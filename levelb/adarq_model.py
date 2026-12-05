@@ -38,7 +38,8 @@ class TimeEmbed(nn.Module):
         half = self.freq // 2
         f = torch.exp(-math.log(10000.0) * torch.arange(half, device=t.device) / half)
         a = t.float()[:, None] * 1000.0 * f[None]
-        return self.mlp(torch.cat([a.cos(), a.sin()], dim=-1))
+        emb = torch.cat([a.cos(), a.sin()], dim=-1)
+        return self.mlp(emb.to(self.mlp[0].weight.dtype))  # no-op for float32 heads
 
 
 class ResBlock(nn.Module):

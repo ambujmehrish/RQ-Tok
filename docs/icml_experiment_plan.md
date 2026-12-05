@@ -34,6 +34,12 @@ the 16-epoch branch; Bifrost-1 got none. Two ways to close this:
   as the paper would describe it, with no two-stage history. It is the long pole, so it
   should start early if we want it.
 
+A2b. **Same-capacity control** (added 2026-12-05; code built, not queued). Bifrost-1's
+frozen branch with our flow-head network as a 105.4 M regression head (`levelb/wide_head.py`),
+30,000 head-only steps, then the test protocol plain and with guidance 2 + noise 0.33: about
+12 h training + 2 x 6 h. This is the control that separates "codes + flow" from "a bigger
+head"; if it matches our numbers, the method claim falls.
+
 A3. **Ablation table on test (seed 0).** Existing rows: default sampler, greedy codes,
 + guidance, narrow head at temperature 0, full-width head at temperature 0 / 0.25. Missing:
 - full-width head, no guidance; full-width head, plain sampling (temperature 1): 2 sampling

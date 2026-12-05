@@ -33,6 +33,7 @@ import torch
 from . import bifrost_build as bb
 from .precompute import read_latents
 from .upstream import require_official_model
+from .wide_head import install_wide_head
 
 _STOP = {"flag": False}
 
@@ -221,6 +222,15 @@ def main() -> None:
         help="the training budget in steps (overrides --epochs)",
     )
     ap.add_argument(
+        "--head",
+        choices=["linear", "wide"],
+        default="linear",
+        help="wide: the capacity control, upstream's linear head plus the AdaRQ flow-head "
+        "network used as a regression head (levelb.wide_head)",
+    )
+    ap.add_argument("--head-width", type=int, default=2048)
+    ap.add_argument("--head-depth", type=int, default=4)
+    ap.add_argument(
         "--ema",
         type=float,
         default=0.0,
@@ -269,6 +279,19 @@ def main() -> None:
         for n, w in src.items():
             named[n].data.copy_(w.to(named[n].dtype))
         handed_on = list(src)
+    if args.head == "wide":
+        # after --init-from, so the kept linear part carries the source run's trained head
+        install_wide_head(model, args.head_width, args.head_depth)
+        if device.type == "cpu":
+            model = model.float()
+        old = set(handed_on or [])
+        counts = bb.set_trainable(model)  # the new head's tensors are named vision_head.*
+        if handed_on is not None:
+            handed_on = [
+                n
+                for n, p in model.named_parameters()
+                if p.requires_grad and (n in old or n.startswith(HEAD_PREFIX))
+            ]
     if args.train_only == "head":
         n_on = 0
         for n, p in model.named_parameters():

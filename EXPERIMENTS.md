@@ -1936,3 +1936,32 @@ Code: `levelb/train_branch.py` (`--init-from`, `--train-only head`, `--total-ste
 the average is kept in float32 and checkpointed), `scripts/levelb/train_branch.sbatch`
 (`INIT_FROM TRAIN_ONLY TOTAL_STEPS LR WARMUP EMA`), test
 `test_head_only_continuation_with_average`.
+
+### Built 2026-12-05: same-capacity control for the Bifrost-1 arm (code only; nothing queued)
+
+**The objection.** AdaRQ-Flow's full-width head trains 105.4 M parameters; Bifrost-1's linear
+head has 4.2 M. The equal-budget control (queued above) keeps the linear head, so it does not
+tell a bigger head apart from codes + flow.
+
+**The control** (`levelb/wide_head.py`, `train_branch --head wide`). Bifrost-1's frozen
+16-epoch branch with the SAME network as our flow head used as a plain regression head:
+`ẑ = Linear(h) + FlowHead.net(h, t = 0, cond = h)`, MSE loss, Bifrost-1's decoding. `Linear`
+is its own trained head and the MLP's output layer starts at zero, so training starts exactly
+at Bifrost-1's prediction and can only add to it. At width 2,048 and depth 4 the head has
+105,435,136 parameters, exactly the number the AdaRQ arm trains (verified). Training settings
+would be those of our head run: 30,000 head-only steps, lr 5e-4, 1,000 warmup, weight average
+0.9999, seed 0. `load_bifrost_branch` reads the head type from the run's `config.json`.
+
+**What each outcome would mean.** If the wide regression head leaves Bifrost-1 where it is
+(FID about 17, recall about 0.24), capacity is not the explanation. If it reaches our numbers
+(FID about 14.3, sFID about 20.6, recall about 0.36 at IS about 260), the discrete codes and
+the flow add nothing over a larger regression head and the method claim falls. A regression
+head predicts a conditional mean, so the prior expectation is higher IS and precision with
+recall no better; it is a real test either way. The matched strengthened baseline (wide head
++ guidance 2 + noise 0.33) should be run alongside it.
+
+Also: the trainable totals are 2.78 B (Bifrost-1) vs 2.89 B (ours), a 3.8% difference; that
+is context for the paper, not a substitute for the control.
+
+Tests: `test_wide_head_capacity_control`. Shared code touched: `TimeEmbed` casts its input to
+its weights' dtype (no change for float32 heads; needed when the Bifrost model runs in bf16).

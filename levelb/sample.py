@@ -394,6 +394,14 @@ def load_adarq(
 
 def load_bifrost_branch(vlm: str, width: int, ckpt: str, device):
     model = bb.build_model(vlm, inner_dim=width)
+    # the run's own record says which head it trained (absent: upstream's linear head);
+    # the exact-tensor check below fails if the checkpoint and the record disagree
+    cfg_path = pathlib.Path(ckpt).parent / "config.json"
+    cfg = json.loads(cfg_path.read_text()) if cfg_path.exists() else {}
+    if cfg.get("head", "linear") == "wide":
+        from .wide_head import install_wide_head
+
+        install_wide_head(model, int(cfg["head_width"]), int(cfg["head_depth"]))
     state = torch.load(ckpt, map_location="cpu")
     named = dict(model.named_parameters())
     for n, t in state.items():

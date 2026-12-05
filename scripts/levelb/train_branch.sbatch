@@ -66,6 +66,11 @@ CTL=()
 [ -n "${LR:-}" ] && CTL+=(--lr "$LR")
 [ -n "${WARMUP:-}" ] && CTL+=(--warmup "$WARMUP")
 [ -n "${EMA:-}" ] && CTL+=(--ema "$EMA")
+# capacity control: HEAD=wide (HEAD_WIDTH, HEAD_DEPTH) adds the AdaRQ flow-head network to
+# the linear head as a regression head (levelb/wide_head.py)
+[ -n "${HEAD:-}" ] && CTL+=(--head "$HEAD")
+[ -n "${HEAD_WIDTH:-}" ] && CTL+=(--head-width "$HEAD_WIDTH")
+[ -n "${HEAD_DEPTH:-}" ] && CTL+=(--head-depth "$HEAD_DEPTH")
 python -m levelb.train_branch --data "$DATA" --out "$OUT" --micro-batch "${MICRO:-32}" \
     "${CTL[@]+"${CTL[@]}"}" &
 PID=$!

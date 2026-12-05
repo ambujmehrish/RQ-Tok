@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 import numpy as np
+import pytest
 import torch
 
 from levelb import bifrost_build as bb
@@ -156,3 +157,52 @@ def test_head_only_continuation_with_average(tiny_vlm, tmp_path):  # noqa: F811
 
     assert "--init-from" in fails("--train-only", "head")
     assert "--train-only head" in fails("--ema", "0.9")
+
+
+def test_wide_head_capacity_control(tiny_vlm, tmp_path):  # noqa: F811
+    """Bifrost-1's branch with the flow-head network as a regression head: starts at the
+    linear head's prediction, trains only the head, and loads back through the sampler."""
+    from torch import nn
+
+    from levelb.sample import load_bifrost_branch
+    from levelb.wide_head import WideRegressionHead
+
+    torch.manual_seed(0)
+    lin = nn.Linear(HIDDEN, HIDDEN)
+    head = WideRegressionHead(lin, 32, 2)
+    x = torch.randn(3, 64, HIDDEN)
+    assert torch.allclose(head(x), lin(x), atol=1e-6)  # zero-initialised MLP output
+    with torch.no_grad():
+        head.mlp.out.weight.add_(0.1 * torch.randn_like(head.mlp.out.weight))
+    assert head(x).shape == (3, 64, HIDDEN) and not torch.allclose(head(x), lin(x), atol=1e-3)
+    with pytest.raises(ValueError, match="hidden width"):
+        WideRegressionHead(nn.Linear(HIDDEN, HIDDEN + 1), 32, 2)
+
+    data = tmp_path / "data"
+    data.mkdir()
+    _data(data)
+    base = tmp_path / "base"
+    _run(data, base, tiny_vlm)
+    wide = tmp_path / "wide"
+    r = _run(data, wide, tiny_vlm, "--init-from", str(base), "--train-only", "head", "--head",
+             "wide", "--head-width", "32", "--head-depth", "2", "--total-steps", "5",
+             "--ema", "0.5")  # fmt: skip
+    assert "finished 5 steps" in r.stdout
+    b, w = torch.load(base / "final_trainable.pt"), torch.load(wide / "final_trainable.pt")
+    body = {k for k in b if not k.startswith("vision_head.")}
+    assert body == {k for k in w if not k.startswith("vision_head.")}
+    assert all(torch.equal(b[k], w[k]) for k in body)  # branch handed on unchanged
+    assert {"vision_head.linear.weight", "vision_head.mlp.out.weight"} <= set(w)
+    raw = torch.load(wide / "final_trainable_raw.pt")
+    assert raw["vision_head.mlp.out.weight"].abs().sum() > 0  # the MLP trained
+    assert not torch.equal(raw["vision_head.linear.weight"], b["vision_head.weight"])
+    cfg = json.loads((wide / "config.json").read_text())
+    assert (cfg["head"], cfg["head_width"], cfg["head_depth"]) == ("wide", 32, 2)
+    n_head = sum(v.numel() for k, v in w.items() if k.startswith("vision_head."))
+    assert cfg["trainable"] == n_head
+
+    model = load_bifrost_branch(tiny_vlm, HIDDEN, str(wide / "final_trainable.pt"), "cpu")
+    assert isinstance(model.vision_head, WideRegressionHead)
+    assert torch.equal(model.vision_head.mlp.out.weight, w["vision_head.mlp.out.weight"])
+    plain = load_bifrost_branch(tiny_vlm, HIDDEN, str(base / "final_trainable.pt"), "cpu")
+    assert isinstance(plain.vision_head, nn.Linear)
