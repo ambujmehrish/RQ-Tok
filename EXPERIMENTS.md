@@ -1888,12 +1888,24 @@ and 1509820 (temperature 0, 5 h 19 min); ADM scores 1509824 / 1509822. One seed 
   IS (+2.6) and recall (+0.025) and level on precision; temperature 0.25 is better on FID,
   sFID, recall, precision and 5 points lower on IS. Only the sFID margin is clearly outside
   seed noise (FID seed s.d. so far 0.1–0.3; IS a few points). On one seed this is "level
-  with or slightly above the line", not a established win over that baseline.
+  with or slightly above the line", not an established win over that baseline.
 - The validation picture carried over: the head change alone moved test IS 209.8 → 263.1 at
   temperature 0.
 - Temperature 0.25 was declared primary before scoring; temperature 0 scored higher on IS.
   Both are reported; choosing between them on test numbers would be selection on test.
-- ImageNet-val score and ResNet-50 class accuracy (jobs 1509823/1509825–1509827) not finished.
+- **Added 2026-12-05 (jobs 1509823/1509825–1509827), completing the entry (8/8 jobs):**
+
+  | arm (seed 0) | top-1 | top-5 | FID vs ImageNet val | sFID vs val | P / R vs val |
+  |---|---|---|---|---|---|
+  | Bifrost-1 (reproduction) | 0.895 | — | 19.20 | — | — |
+  | Bifrost-1 + noise 0.66 | 0.826 | 0.967 | 12.32 | — | — |
+  | AdaRQ-Flow, 1024-wide head, temperature 0 | 0.833 | 0.977 | 13.46 | 23.14 | 0.840 / 0.403 |
+  | AdaRQ-Flow, full-width head, temperature 0.25 | 0.883 | 0.989 | 16.65 | 23.99 | 0.887 / 0.344 |
+  | AdaRQ-Flow, full-width head, temperature 0 | **0.891** | 0.987 | 16.70 | 24.21 | 0.882 / 0.348 |
+
+  Requested-class accuracy is now level with Bifrost-1 on test (0.891 vs 0.895; s.e. ≈ 0.003
+  at 10,000 images), up from 0.833 with the narrow head. Against ImageNet val the FID is
+  16.65–16.70 vs Bifrost-1's 19.20.
 
 ### Queued 2026-12-05 (user's OK): equal-budget control for the full-width head
 
