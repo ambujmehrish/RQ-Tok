@@ -418,7 +418,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:56:48",
+    "elapsed": "2:57:37",
     "jobid": "1509958",
     "name": "05d_hm_train_C-edit_s0",
     "nodes": "1",
@@ -428,7 +428,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "9:02:19",
+    "elapsed": "10:03:08",
     "jobid": "1509946",
     "name": "levelb-branch",
     "nodes": "1",
@@ -6523,5 +6523,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-05T17:57:59"
+ "updated": "2026-12-05T18:58:48"
 }
