@@ -424,7 +424,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "16:45:59",
+    "elapsed": "17:46:45",
     "jobid": "1509754",
     "name": "05a_hm_eval_llm_r2",
     "nodes": "1",
@@ -434,7 +434,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "28:58",
+    "elapsed": "1:29:44",
     "jobid": "1509823",
     "name": "adm-score",
     "nodes": "1",
@@ -6449,5 +6449,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-05T05:07:08"
+ "updated": "2026-12-05T06:07:53"
 }
