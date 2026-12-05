@@ -144,14 +144,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "02:27:44",
-    "end": "2026-12-04T02:59:36",
-    "exit": "0:0",
-    "jobid": "1509712",
-    "name": "01b_r4_B",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:26:04",
     "end": "2026-12-04T09:32:13",
     "exit": "0:0",
@@ -272,6 +264,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "15:11:51",
+    "end": "2026-12-05T02:52:00",
+    "exit": "0:0",
+    "jobid": "1509753",
+    "name": "05a_hm_eval_bc_s0",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "05:19:25",
     "end": "2026-12-04T20:30:58",
     "exit": "0:0",
@@ -377,13 +377,13 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1509822",
-    "name": "adm-score",
+    "jobid": "1509914",
+    "name": "05b_ref_base_r2_A",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-05T11:40:09",
+    "start": "2026-12-05T12:21:09",
     "state": "PENDING",
-    "time_limit": "12:00:00"
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -391,7 +391,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-05T12:21:09",
+    "start": "2026-12-05T14:52:00",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -436,22 +436,22 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "14:18:50",
+    "elapsed": "13:23",
+    "jobid": "1509822",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-05T02:52:00",
+    "state": "RUNNING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "14:44:14",
     "jobid": "1509754",
     "name": "05a_hm_eval_llm_r2",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
     "start": "2026-12-04T12:21:09",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "14:59:50",
-    "jobid": "1509753",
-    "name": "05a_hm_eval_bc_s0",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-04T11:40:09",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -6273,7 +6273,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-04T14:55:57",
@@ -6461,5 +6461,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-05T02:39:59"
+ "updated": "2026-12-05T03:05:23"
 }
