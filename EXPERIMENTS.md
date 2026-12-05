@@ -1862,3 +1862,35 @@ val, class accuracy. One seed each: a confirmation, not yet a claim. Numbers to 
 Bifrost-1 reproduction 16.99 / 28.27 / 270.2 / R 0.242 / top-1 0.895; Bifrost-1 + guidance 2 +
 noise 0.33: 14.70 / 23.38 / 260.5 / R 0.330; Bifrost-1 + noise 0.66: 11.37 / 20.41 / 206.9 /
 R 0.438 / 0.826; previous AdaRQ-Flow best 12.17 / 19.64 / 209.8 / R 0.414 / 0.833.
+
+### Results 2026-12-05: TEST, seed 0, full-width head (ADM reference; val score and class accuracy pending)
+
+Test protocol (Bifrost-1's: 10,000 images, 64 MAR steps, FLUX 28 steps, ControlNet scale 0.7).
+Both settings fixed on validation before any test scoring: `adarq_xflow`, greedy codes,
+random-class guidance 2, no noise patch. Sampling jobs 1509821 (temperature 0.25, 6 h 03 min)
+and 1509820 (temperature 0, 5 h 19 min); ADM scores 1509824 / 1509822. One seed each.
+
+| arm (seed 0) | FID | sFID | IS | P | R |
+|---|---|---|---|---|---|
+| Bifrost-1 (reproduction) | 16.99 | 28.27 | 270.2 | 0.939 | 0.242 |
+| Bifrost-1 + guidance 2 + noise 0.33 (no training) | 14.70 | 23.38 | 260.5 | 0.927 | 0.330 |
+| Bifrost-1 + noise 0.66 (no training) | 11.37 | 20.41 | 206.9 | 0.885 | 0.438 |
+| AdaRQ-Flow, 1024-wide head, temperature 0 (2026-12-03) | 12.17 | 19.64 | 209.8 | 0.899 | 0.414 |
+| **AdaRQ-Flow, full-width head, temperature 0.25** (declared primary) | **14.29** | **20.50** | 255.3 | 0.930 | **0.357** |
+| **AdaRQ-Flow, full-width head, temperature 0** | 14.30 | 20.74 | **263.1** | 0.924 | 0.355 |
+
+- **Against the Bifrost-1 reproduction:** FID 14.3 vs 16.99 (−2.7), sFID 20.5–20.7 vs 28.27
+  (−7.5), recall 0.355–0.357 vs 0.242 (+0.11); IS 263.1 / 255.3 vs 270.2 (−2.6% / −5.5%;
+  Bifrost-1's 3-seed mean is 266.5), precision 0.924–0.930 vs 0.939. The IS gap on test went
+  112 → 60 → 7 points (temperature 0) with the FID, sFID and recall advantages kept.
+- **Against the strengthened no-training baseline** (Bifrost-1 + guidance 2 + noise 0.33;
+  14.70 / 23.38 / 260.5 / R 0.330): temperature 0 is better on FID (−0.40), sFID (−2.64),
+  IS (+2.6) and recall (+0.025) and level on precision; temperature 0.25 is better on FID,
+  sFID, recall, precision and 5 points lower on IS. Only the sFID margin is clearly outside
+  seed noise (FID seed s.d. so far 0.1–0.3; IS a few points). On one seed this is "level
+  with or slightly above the line", not a established win over that baseline.
+- The validation picture carried over: the head change alone moved test IS 209.8 → 263.1 at
+  temperature 0.
+- Temperature 0.25 was declared primary before scoring; temperature 0 scored higher on IS.
+  Both are reported; choosing between them on test numbers would be selection on test.
+- ImageNet-val score and ResNet-50 class accuracy (jobs 1509823/1509825–1509827) not finished.
