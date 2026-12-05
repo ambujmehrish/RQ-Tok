@@ -136,14 +136,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "05:19:25",
-    "end": "2026-12-04T20:30:58",
-    "exit": "0:0",
-    "jobid": "1509820",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "06:02:45",
     "end": "2026-12-05T02:35:05",
     "exit": "0:0",
@@ -377,6 +369,16 @@
   "squeue": [
    {
     "elapsed": "0:00",
+    "jobid": "1509947",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-06T10:24:10",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1509949",
     "name": "adm-score",
     "nodes": "1",
@@ -397,16 +399,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1509947",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-06T10:24:10",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1509950",
     "name": "class-acc",
     "nodes": "1",
@@ -416,7 +408,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "18:50",
+    "elapsed": "1:19:37",
     "jobid": "1509959",
     "name": "05d_hm_train_GRPO_s0",
     "nodes": "1",
@@ -426,7 +418,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "3:58:38",
+    "elapsed": "4:59:25",
     "jobid": "1509958",
     "name": "05d_hm_train_C-edit_s0",
     "nodes": "1",
@@ -6521,5 +6513,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-05T19:59:49"
+ "updated": "2026-12-05T21:00:35"
 }
