@@ -416,7 +416,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "3:29",
+    "elapsed": "18:50",
     "jobid": "1509959",
     "name": "05d_hm_train_GRPO_s0",
     "nodes": "1",
@@ -426,7 +426,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "3:43:17",
+    "elapsed": "3:58:38",
     "jobid": "1509958",
     "name": "05d_hm_train_C-edit_s0",
     "nodes": "1",
@@ -6521,5 +6521,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-05T19:44:28"
+ "updated": "2026-12-05T19:59:49"
 }
