@@ -115,7 +115,6 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 2,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -304,6 +303,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:00:35",
+    "end": "2026-12-05T08:28:35",
+    "exit": "0:0",
+    "jobid": "1509827",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:28:52",
     "end": "2026-12-05T03:45:43",
     "exit": "0:0",
@@ -325,6 +332,14 @@
     "exit": "0:0",
     "jobid": "1509916",
     "name": "05b_ref_base_r3_A",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:29:49",
+    "end": "2026-12-05T08:28:00",
+    "exit": "0:0",
+    "jobid": "1509935",
+    "name": "05b_ref_base_r3_B",
     "state": "COMPLETED"
    }
   ],
@@ -416,37 +431,17 @@
   ],
   "squeue": [
    {
-    "elapsed": "0:00",
-    "jobid": "1509827",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-05T18:35:05",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
+    "elapsed": "1:47",
     "jobid": "1509944",
     "name": "05b_ref_memt_r2_A",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-05T18:50:41",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "11:47",
-    "jobid": "1509935",
-    "name": "05b_ref_base_r3_B",
-    "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-05T07:58:11",
+    "start": "2026-12-05T08:28:35",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:19:17",
+    "elapsed": "1:39:41",
     "jobid": "1509825",
     "name": "adm-score",
     "nodes": "1",
@@ -6221,14 +6216,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-04-test-classacc-adarq_xf_g2_b025-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-05T08:30:21",
+   "finished": "2026-12-05T08:30:21",
    "invalid": null,
    "jobid": "1509827",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-04T14:55:57",
@@ -6461,5 +6456,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-05T08:09:58"
+ "updated": "2026-12-05T08:30:21"
 }
