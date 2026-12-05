@@ -115,7 +115,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 5,
+   "PENDING": 4,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -248,6 +248,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "10:45:19",
+    "end": "2026-12-05T19:40:59",
+    "exit": "0:0",
+    "jobid": "1509946",
+    "name": "levelb-branch",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:27:36",
     "end": "2026-12-05T09:32:36",
     "exit": "0:0",
@@ -333,7 +341,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:3",
@@ -369,16 +377,6 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1509959",
-    "name": "05d_hm_train_GRPO_s0",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-06T08:55:40",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1509949",
     "name": "adm-score",
     "nodes": "1",
@@ -399,6 +397,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1509947",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-06T10:24:10",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1509950",
     "name": "class-acc",
     "nodes": "1",
@@ -408,32 +416,22 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1509947",
-    "name": "levelb-sample",
+    "elapsed": "3:29",
+    "jobid": "1509959",
+    "name": "05d_hm_train_GRPO_s0",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-05T19:40:59",
+    "state": "RUNNING",
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:57:37",
+    "elapsed": "3:43:17",
     "jobid": "1509958",
     "name": "05d_hm_train_C-edit_s0",
     "nodes": "1",
     "reason_or_nodelist": "vhpc15",
     "start": "2026-12-05T16:01:11",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "10:03:08",
-    "jobid": "1509946",
-    "name": "levelb-branch",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-05T08:55:40",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -6508,14 +6506,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-05-train-bifrost_headft": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-05T19:44:28",
+   "finished": "2026-12-05T19:44:28",
    "invalid": null,
    "jobid": "1509946",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-05T08:51:02",
@@ -6523,5 +6521,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-05T18:58:48"
+ "updated": "2026-12-05T19:44:28"
 }
