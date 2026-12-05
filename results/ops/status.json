@@ -302,6 +302,14 @@
     "jobid": "1509915",
     "name": "05b_ref_base_r2_B",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:28:54",
+    "end": "2026-12-05T06:50:40",
+    "exit": "0:0",
+    "jobid": "1509916",
+    "name": "05b_ref_base_r3_A",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -309,7 +317,7 @@
     "gres": "gpu:tesla:2",
     "in_service": true,
     "node": "vhpc2",
-    "state": "idle"
+    "state": "allocated"
    },
    {
     "gres": "gpu:a40:1",
@@ -327,13 +335,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "allocated"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -375,31 +383,31 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc26",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc27",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc28",
-    "state": "idle"
+    "state": "mixed"
    }
   ],
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1509825",
-    "name": "adm-score",
+    "jobid": "1509935",
+    "name": "05b_ref_base_r3_B",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
     "start": "2026-12-05T12:21:09",
     "state": "PENDING",
-    "time_limit": "12:00:00"
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -417,22 +425,12 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-05T20:35:00",
+    "start": "2026-12-05T18:50:41",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:28",
-    "jobid": "1509916",
-    "name": "05b_ref_base_r3_A",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-05T06:21:46",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "18:02:05",
+    "elapsed": "18:47:45",
     "jobid": "1509754",
     "name": "05a_hm_eval_llm_r2",
     "nodes": "1",
@@ -440,6 +438,16 @@
     "start": "2026-12-04T12:21:09",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "18:13",
+    "jobid": "1509825",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-05T06:50:41",
+    "state": "RUNNING",
+    "time_limit": "12:00:00"
    }
   ]
  },
@@ -6304,7 +6312,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-04T14:55:57",
@@ -6447,5 +6455,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-05T06:23:14"
+ "updated": "2026-12-05T07:08:54"
 }
