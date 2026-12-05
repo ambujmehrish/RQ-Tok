@@ -295,6 +295,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:41:07",
+    "end": "2026-12-05T08:31:48",
+    "exit": "0:0",
+    "jobid": "1509825",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:52",
     "end": "2026-12-05T07:58:11",
     "exit": "0:0",
@@ -431,7 +439,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "1:47",
+    "elapsed": "7:04",
     "jobid": "1509944",
     "name": "05b_ref_memt_r2_A",
     "nodes": "1",
@@ -441,14 +449,14 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:39:41",
-    "jobid": "1509825",
-    "name": "adm-score",
+    "elapsed": "1:10",
+    "jobid": "1509945",
+    "name": "05b_ref_memt_r2_B",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-05T06:50:41",
+    "start": "2026-12-05T08:34:29",
     "state": "RUNNING",
-    "time_limit": "12:00:00"
+    "time_limit": "1-00:00:00"
    }
   ]
  },
@@ -6306,14 +6314,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-04-test-score-adarq_xf_g2_b025-seed0-val": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-05T08:35:38",
+   "finished": "2026-12-05T08:35:38",
    "invalid": null,
    "jobid": "1509825",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-04T14:55:57",
@@ -6456,5 +6464,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-05T08:30:21"
+ "updated": "2026-12-05T08:35:38"
 }
