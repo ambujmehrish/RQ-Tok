@@ -357,7 +357,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc27",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -428,7 +428,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "5:59:54",
+    "elapsed": "7:00:45",
     "jobid": "1509946",
     "name": "levelb-branch",
     "nodes": "1",
@@ -6523,5 +6523,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-05T14:55:34"
+ "updated": "2026-12-05T15:56:24"
 }
