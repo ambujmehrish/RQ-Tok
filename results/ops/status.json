@@ -115,7 +115,6 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 2,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -142,6 +141,22 @@
     "jobid": "1509948",
     "name": "adm-score",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:01:00",
+    "end": "2026-12-06T16:02:20",
+    "exit": "0:0",
+    "jobid": "1509950",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "1-00:00:07",
+    "end": "2026-12-06T16:01:18",
+    "exit": "0:0",
+    "jobid": "1509958",
+    "name": "05d_hm_train_C-edit_s0",
+    "state": "TIMEOUT"
    }
   ],
   "gpu_nodes": [
@@ -191,7 +206,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -232,27 +247,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "0:00",
-    "jobid": "1509949",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-06T15:50:16",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1509950",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-06T16:01:11",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "19:32:33",
+    "elapsed": "20:23:23",
     "jobid": "1509959",
     "name": "05d_hm_train_GRPO_s0",
     "nodes": "1",
@@ -262,14 +257,14 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "23:12:21",
-    "jobid": "1509958",
-    "name": "05d_hm_train_C-edit_s0",
+    "elapsed": "50:31",
+    "jobid": "1509949",
+    "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-05T16:01:11",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-06T15:13:51",
     "state": "RUNNING",
-    "time_limit": "1-00:00:00"
+    "time_limit": "12:00:00"
    }
   ]
  },
@@ -6282,14 +6277,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-05-test-classacc-bifrost_headft-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-06T16:04:22",
+   "finished": "2026-12-06T16:04:22",
    "invalid": null,
    "jobid": "1509950",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-05T08:51:02",
@@ -6334,7 +6329,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-05T08:51:02",
@@ -6357,5 +6352,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-06T15:13:31"
+ "updated": "2026-12-06T16:04:22"
 }
