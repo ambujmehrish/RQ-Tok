@@ -151,7 +151,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -246,7 +246,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "3:40:46",
+    "elapsed": "4:41:28",
     "jobid": "1509947",
     "name": "levelb-sample",
     "nodes": "1",
@@ -256,7 +256,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "17:30:52",
+    "elapsed": "18:31:34",
     "jobid": "1509959",
     "name": "05d_hm_train_GRPO_s0",
     "nodes": "1",
@@ -266,7 +266,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "21:10:40",
+    "elapsed": "22:11:22",
     "jobid": "1509958",
     "name": "05d_hm_train_C-edit_s0",
     "nodes": "1",
@@ -6361,5 +6361,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-06T13:11:51"
+ "updated": "2026-12-06T14:12:32"
 }
