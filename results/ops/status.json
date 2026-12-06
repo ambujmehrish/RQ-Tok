@@ -120,27 +120,11 @@
   },
   "ended_24h": [
    {
-    "elapsed": "19:36:10",
-    "end": "2026-12-05T07:57:19",
-    "exit": "0:0",
-    "jobid": "1509754",
-    "name": "05a_hm_eval_llm_r2",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:41:07",
     "end": "2026-12-05T08:31:48",
     "exit": "0:0",
     "jobid": "1509825",
     "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:52",
-    "end": "2026-12-05T07:58:11",
-    "exit": "0:0",
-    "jobid": "1509826",
-    "name": "class-acc",
     "state": "COMPLETED"
    },
    {
@@ -245,7 +229,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -281,25 +265,25 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc26",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc27",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc28",
-    "state": "idle"
+    "state": "mixed"
    }
   ],
   "squeue": [
@@ -344,7 +328,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "11:26:53",
+    "elapsed": "12:27:34",
     "jobid": "1509959",
     "name": "05d_hm_train_GRPO_s0",
     "nodes": "1",
@@ -354,7 +338,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "15:06:41",
+    "elapsed": "16:07:22",
     "jobid": "1509958",
     "name": "05d_hm_train_C-edit_s0",
     "nodes": "1",
@@ -6449,5 +6433,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-06T07:07:52"
+ "updated": "2026-12-06T08:08:33"
 }
