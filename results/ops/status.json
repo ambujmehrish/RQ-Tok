@@ -143,6 +143,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:47:53",
+    "end": "2026-12-06T17:01:44",
+    "exit": "0:0",
+    "jobid": "1509949",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:01:00",
     "end": "2026-12-06T16:02:20",
     "exit": "0:0",
@@ -164,6 +172,14 @@
     "exit": "1:0",
     "jobid": "1509998",
     "name": "05d_hm_train_C-edit_s0_c2",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:03:57",
+    "end": "2026-12-06T16:22:05",
+    "exit": "1:0",
+    "jobid": "1510000",
+    "name": "05d_hm_train_C-edit_s0_c3",
     "state": "FAILED"
    }
   ],
@@ -208,13 +224,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -255,7 +271,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "20:33:44",
+    "elapsed": "21:24:25",
     "jobid": "1509959",
     "name": "05d_hm_train_GRPO_s0",
     "nodes": "1",
@@ -265,14 +281,14 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:00:52",
-    "jobid": "1509949",
-    "name": "adm-score",
+    "elapsed": "37:04",
+    "jobid": "1510002",
+    "name": "05e_1_reader_MoT_s0",
     "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-06T15:13:51",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-06T16:28:20",
     "state": "RUNNING",
-    "time_limit": "12:00:00"
+    "time_limit": "1-00:00:00"
    }
   ]
  },
@@ -6330,14 +6346,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-05-test-score-bifrost_headft-seed0-val": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-06T17:05:23",
+   "finished": "2026-12-06T17:05:23",
    "invalid": null,
    "jobid": "1509949",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-05T08:51:02",
@@ -6360,5 +6376,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-06T16:14:42"
+ "updated": "2026-12-06T17:05:23"
 }
