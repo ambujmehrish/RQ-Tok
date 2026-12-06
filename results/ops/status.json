@@ -157,6 +157,14 @@
     "jobid": "1509958",
     "name": "05d_hm_train_C-edit_s0",
     "state": "TIMEOUT"
+   },
+   {
+    "elapsed": "00:03:54",
+    "end": "2026-12-06T16:11:43",
+    "exit": "1:0",
+    "jobid": "1509998",
+    "name": "05d_hm_train_C-edit_s0_c2",
+    "state": "FAILED"
    }
   ],
   "gpu_nodes": [
@@ -212,7 +220,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -247,7 +255,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "20:23:23",
+    "elapsed": "20:33:44",
     "jobid": "1509959",
     "name": "05d_hm_train_GRPO_s0",
     "nodes": "1",
@@ -257,7 +265,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "50:31",
+    "elapsed": "1:00:52",
     "jobid": "1509949",
     "name": "adm-score",
     "nodes": "1",
@@ -6352,5 +6360,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-06T16:04:22"
+ "updated": "2026-12-06T16:14:42"
 }
