@@ -120,27 +120,11 @@
   },
   "ended_24h": [
    {
-    "elapsed": "15:11:51",
-    "end": "2026-12-05T02:52:00",
-    "exit": "0:0",
-    "jobid": "1509753",
-    "name": "05a_hm_eval_bc_s0",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "19:36:10",
     "end": "2026-12-05T07:57:19",
     "exit": "0:0",
     "jobid": "1509754",
     "name": "05a_hm_eval_llm_r2",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "06:02:45",
-    "end": "2026-12-05T02:35:05",
-    "exit": "0:0",
-    "jobid": "1509821",
-    "name": "levelb-sample",
     "state": "COMPLETED"
    },
    {
@@ -408,7 +392,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "6:23:26",
+    "elapsed": "7:24:09",
     "jobid": "1509959",
     "name": "05d_hm_train_GRPO_s0",
     "nodes": "1",
@@ -418,7 +402,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "10:03:14",
+    "elapsed": "11:03:57",
     "jobid": "1509958",
     "name": "05d_hm_train_C-edit_s0",
     "nodes": "1",
@@ -6513,5 +6497,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-06T02:04:25"
+ "updated": "2026-12-06T03:05:08"
 }
