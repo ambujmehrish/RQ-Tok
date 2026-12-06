@@ -173,7 +173,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -203,31 +203,31 @@
     "gres": "gpu:a40:3",
     "in_service": true,
     "node": "vhpc24",
-    "state": "idle"
+    "state": "allocated"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc26",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc27",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc28",
-    "state": "mixed"
+    "state": "idle"
    }
   ],
   "squeue": [
@@ -262,7 +262,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "38:48",
+    "elapsed": "1:39:28",
     "jobid": "1509947",
     "name": "levelb-sample",
     "nodes": "1",
@@ -272,7 +272,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "14:28:54",
+    "elapsed": "15:29:34",
     "jobid": "1509959",
     "name": "05d_hm_train_GRPO_s0",
     "nodes": "1",
@@ -282,7 +282,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "18:08:42",
+    "elapsed": "19:09:22",
     "jobid": "1509958",
     "name": "05d_hm_train_C-edit_s0",
     "nodes": "1",
@@ -6377,5 +6377,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-06T10:09:53"
+ "updated": "2026-12-06T11:10:33"
 }
