@@ -1965,3 +1965,20 @@ is context for the paper, not a substitute for the control.
 
 Tests: `test_wide_head_capacity_control`. Shared code touched: `TimeEmbed` casts its input to
 its weights' dtype (no change for float32 heads; needed when the Bifrost model runs in bf16).
+
+### Results 2026-12-06: equal-budget control, training part (1/5 jobs; test run waiting for a node)
+
+`bifrost_headft` (job 1509946, 10 h 45 min): Bifrost-1's linear head trained 30,000 more
+steps on its frozen branch, same schedule, data order and weight average as our head run.
+Held-out MSE of the averaged head (2,048 images, fixed masks):
+
+| step | 0 (16-epoch run) | 5k | 10k | 15k | 20k | 25k | 30k |
+|---|---|---|---|---|---|---|---|
+| held-out MSE | 1.717 | 1.71704 | 1.71690 | 1.71686 | 1.71693 | 1.71698 | 1.71705 |
+
+As stated in advance: no change (differences in the fifth digit). The linear head was already
+at its optimum for the frozen branch, so 30,000 extra head-only steps give Bifrost-1 nothing.
+Over the same steps our head's held-out flow loss went 0.939 → 0.772. The extra training
+budget therefore does not explain the difference in loss; the test-protocol run of this
+checkpoint (job 1509947 and its scores) had been waiting for a free H200 since 19:41 cluster
+time on 2026-12-05 and is the confirmation on images.
