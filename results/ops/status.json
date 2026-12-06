@@ -115,8 +115,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 4,
-   "RUNNING": 2
+   "PENDING": 3,
+   "RUNNING": 3
   },
   "ended_24h": [
    {
@@ -125,22 +125,6 @@
     "exit": "0:0",
     "jobid": "1509946",
     "name": "levelb-branch",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:27:36",
-    "end": "2026-12-05T09:32:36",
-    "exit": "0:0",
-    "jobid": "1509951",
-    "name": "05b_ref_memt_r3_A",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:27:00",
-    "end": "2026-12-05T09:59:36",
-    "exit": "0:0",
-    "jobid": "1509952",
-    "name": "05b_ref_memt_r3_B",
     "state": "COMPLETED"
    },
    {
@@ -249,16 +233,6 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1509947",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-06T10:24:10",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1509949",
     "name": "adm-score",
     "nodes": "1",
@@ -288,7 +262,17 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "13:28:13",
+    "elapsed": "38:48",
+    "jobid": "1509947",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-06T09:31:05",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "14:28:54",
     "jobid": "1509959",
     "name": "05d_hm_train_GRPO_s0",
     "nodes": "1",
@@ -298,7 +282,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "17:08:01",
+    "elapsed": "18:08:42",
     "jobid": "1509958",
     "name": "05d_hm_train_C-edit_s0",
     "nodes": "1",
@@ -6340,7 +6324,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-05T08:51:02",
@@ -6393,5 +6377,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-06T09:09:12"
+ "updated": "2026-12-06T10:09:53"
 }
