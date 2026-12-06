@@ -271,7 +271,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "21:34:41",
+    "elapsed": "22:35:28",
     "jobid": "1509959",
     "name": "05d_hm_train_GRPO_s0",
     "nodes": "1",
@@ -281,7 +281,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "47:20",
+    "elapsed": "1:48:07",
     "jobid": "1510002",
     "name": "05e_1_reader_MoT_s0",
     "nodes": "1",
@@ -6376,5 +6376,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-06T17:15:40"
+ "updated": "2026-12-06T18:16:27"
 }
