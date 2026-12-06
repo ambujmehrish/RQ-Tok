@@ -287,7 +287,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "3:08:35",
+    "elapsed": "4:09:21",
     "jobid": "1510009",
     "name": "05e_2_reader_OursV2_s0",
     "nodes": "1",
@@ -297,7 +297,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "6:51:41",
+    "elapsed": "7:52:27",
     "jobid": "1510002",
     "name": "05e_1_reader_MoT_s0",
     "nodes": "1",
@@ -6392,5 +6392,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-06T23:20:01"
+ "updated": "2026-12-07T00:20:47"
 }
