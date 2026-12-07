@@ -1982,3 +1982,24 @@ Over the same steps our head's held-out flow loss went 0.939 → 0.772. The extr
 budget therefore does not explain the difference in loss; the test-protocol run of this
 checkpoint (job 1509947 and its scores) had been waiting for a free H200 since 19:41 cluster
 time on 2026-12-05 and is the confirmation on images.
+
+### Results 2026-12-07: equal-budget control on the TEST protocol (5/5 jobs)
+
+`bifrost_headft` seed 0 (sampling job 1509947, 5 h 14 min; scores 1509948–1509950): Bifrost-1
+with its linear head trained 30,000 more steps, its own decoding unchanged.
+
+| arm (seed 0) | FID | sFID | IS | P | R | top-1 | FID vs ImageNet val |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 (reproduction, 16 epochs) | 16.99 | 28.27 | 270.2 | 0.939 | 0.242 | 0.895 | 19.20 |
+| **Bifrost-1 + 30,000 head-only steps (equal budget)** | 16.96 | 28.30 | 269.5 | 0.939 | 0.248 | 0.892 | 19.21 |
+| AdaRQ-Flow, full-width head, temperature 0.25 | 14.29 | 20.50 | 255.3 | 0.930 | 0.357 | 0.883 | 16.65 |
+| AdaRQ-Flow, full-width head, temperature 0 | 14.30 | 20.74 | 263.1 | 0.924 | 0.355 | 0.891 | 16.70 |
+
+- As stated in advance: every metric is within seed noise of the original Bifrost-1 (FID
+  16.96 vs 16.99; Bifrost-1's 3-seed s.d. is 0.09). The extra 30,000 head-only steps give
+  Bifrost-1 nothing, on the loss (1.717 → 1.717) or on images.
+- The differences between the arms (FID −2.7, sFID −7.5, recall +0.11 for ours; IS −7 to
+  −15) are therefore not an effect of the extra training budget.
+- Still open, and not answered by this control: capacity (a 105.4 M regression head on
+  Bifrost-1's branch; code built 2026-12-05, not queued), seeds 1–2, and the from-scratch
+  16-epoch run.
