@@ -119,22 +119,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "05:13:47",
-    "end": "2026-12-06T14:44:52",
-    "exit": "0:0",
-    "jobid": "1509947",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:25:24",
-    "end": "2026-12-06T15:10:16",
-    "exit": "0:0",
-    "jobid": "1509948",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:47:53",
     "end": "2026-12-06T17:01:44",
     "exit": "0:0",
@@ -204,7 +188,7 @@
     "gres": "gpu:tesla:2",
     "in_service": true,
     "node": "vhpc2",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:1",
@@ -287,7 +271,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "18:19:43",
+    "elapsed": "19:20:28",
     "jobid": "1510009",
     "name": "05e_2_reader_OursV2_s0",
     "nodes": "1",
@@ -297,7 +281,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "22:02:49",
+    "elapsed": "23:03:34",
     "jobid": "1510002",
     "name": "05e_1_reader_MoT_s0",
     "nodes": "1",
@@ -6392,5 +6376,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-07T14:31:09"
+ "updated": "2026-12-07T15:31:54"
 }
