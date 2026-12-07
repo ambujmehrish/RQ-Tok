@@ -115,8 +115,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 9,
-   "RUNNING": 2
+   "PENDING": 8,
+   "RUNNING": 3
   },
   "ended_24h": [
    {
@@ -157,7 +157,7 @@
     "gres": "gpu:tesla:2",
     "in_service": true,
     "node": "vhpc2",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:1",
@@ -241,16 +241,6 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1510055",
-    "name": "05e_1_reader_MoT_s0_c2",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-07T20:11:26",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510051",
     "name": "adm-score",
     "nodes": "1",
@@ -330,7 +320,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "21:47:35",
+    "elapsed": "22:48:27",
     "jobid": "1510009",
     "name": "05e_2_reader_OursV2_s0",
     "nodes": "1",
@@ -340,7 +330,17 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:30:28",
+    "elapsed": "33:29",
+    "jobid": "1510055",
+    "name": "05e_1_reader_MoT_s0_c2",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-07T18:26:24",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "2:31:20",
     "jobid": "1510045",
     "name": "levelb-branch",
     "nodes": "1",
@@ -6579,5 +6579,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-07T17:59:00"
+ "updated": "2026-12-07T18:59:52"
 }
