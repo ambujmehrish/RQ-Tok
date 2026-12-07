@@ -252,7 +252,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -287,7 +287,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "15:17:12",
+    "elapsed": "16:18:09",
     "jobid": "1510009",
     "name": "05e_2_reader_OursV2_s0",
     "nodes": "1",
@@ -297,7 +297,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "19:00:18",
+    "elapsed": "20:01:15",
     "jobid": "1510002",
     "name": "05e_1_reader_MoT_s0",
     "nodes": "1",
@@ -6392,5 +6392,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-07T11:28:37"
+ "updated": "2026-12-07T12:29:34"
 }
