@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-07-test-score-bifrost_widehead-seed0-adm",
+ "what": "TEST: score bifrost_widehead seed 0 vs ADM reference (primary)",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/bifrost_widehead_seed0",
+  "REF": "adm"
+ },
+ "after": [
+  "2026-12-07-test-sample-bifrost_widehead-seed0"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

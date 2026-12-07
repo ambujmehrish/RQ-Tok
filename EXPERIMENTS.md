@@ -2003,3 +2003,23 @@ with its linear head trained 30,000 more steps, its own decoding unchanged.
 - Still open, and not answered by this control: capacity (a 105.4 M regression head on
   Bifrost-1's branch; code built 2026-12-05, not queued), seeds 1–2, and the from-scratch
   16-epoch run.
+
+### Queued 2026-12-07 (user's OK): same-capacity control
+
+Requests `2026-12-07-train-bifrost_widehead` and `2026-12-07-test-*-bifrost_widehead*` (9
+jobs, H200 only). Training: `train_branch --init-from branch_bifrost --train-only head --head
+wide --head-width 2048 --head-depth 4`, 30,000 steps, lr 5e-4, 1,000 warmup, weight average
+0.9999, seed 0, MSE; 105,435,136 trainable parameters, the number our arm trained; output
+`bifrost_widehead`. Then the test protocol, seed 0, twice: Bifrost-1's own decoding (tag
+`bifrost_widehead`) and the strengthened setting, random-class guidance 2 + token noise 0.33
+(tag `bifrost_widehead_g20_n033`), each with ADM score, ImageNet-val score, class accuracy.
+
+**Reading fixed in advance** (seed 0 references: Bifrost-1 16.99 / 28.27 / 270.2 / R 0.242;
+Bifrost-1 + guidance 2 + noise 0.33: 14.70 / 23.38 / 260.5 / R 0.330; ours 14.30 / 20.74 /
+263.1 / R 0.355 at temperature 0 and 14.29 / 20.50 / 255.3 / R 0.357 at 0.25):
+- the control stays near the linear-head rows → capacity is not the explanation;
+- the control reaches ours (FID ≤ 14.5, sFID ≤ 21, recall ≥ 0.35 at IS ≥ 255) in either
+  setting → a larger regression head does what codes + flow do, and the method claim falls;
+- in between → the claim shrinks to the part the control does not reach.
+Held-out MSE is logged every 5,000 steps (linear head: 1.717); a lower MSE alone does not
+decide anything, the test rows do.

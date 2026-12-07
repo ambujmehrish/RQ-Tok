@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-07-train-bifrost_widehead",
+ "what": "CONTROL same capacity: Bifrost-1's frozen branch with a 105.4M regression head (our flow-head network), 30,000 head-only steps, MSE, same schedule as our head run",
+ "script": "scripts/levelb/train_branch.sbatch",
+ "env": {
+  "INIT_FROM": "${LEVELB_ROOT}/branch_bifrost",
+  "TRAIN_ONLY": "head",
+  "HEAD": "wide",
+  "HEAD_WIDTH": "2048",
+  "HEAD_DEPTH": "4",
+  "TOTAL_STEPS": "30000",
+  "LR": "5e-4",
+  "WARMUP": "1000",
+  "EMA": "0.9999",
+  "OUT": "${LEVELB_ROOT}/bifrost_widehead"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

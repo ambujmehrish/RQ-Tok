@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-07-test-sample-bifrost_widehead_g20_n033-seed0",
+ "what": "TEST protocol (10,000 random-class, seed 0): Bifrost-1 with the same-capacity regression head, random-class guidance 2 + token noise 0.33",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "bifrost_widehead",
+  "SEED": "0",
+  "TAG": "bifrost_widehead_g20_n033",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "TOKEN_NOISE": "0.33"
+ },
+ "after": [
+  "2026-12-07-train-bifrost_widehead"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

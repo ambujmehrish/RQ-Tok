@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-07-test-sample-bifrost_widehead-seed0",
+ "what": "TEST protocol (10,000 random-class, seed 0): Bifrost-1 with the same-capacity regression head, its own decoding unchanged",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "bifrost_widehead",
+  "SEED": "0",
+  "TAG": "bifrost_widehead"
+ },
+ "after": [
+  "2026-12-07-train-bifrost_widehead"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
