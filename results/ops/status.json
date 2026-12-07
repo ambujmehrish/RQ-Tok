@@ -120,14 +120,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "01:47:53",
-    "end": "2026-12-06T17:01:44",
-    "exit": "0:0",
-    "jobid": "1509949",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "1-00:00:20",
     "end": "2026-12-06T19:41:19",
     "exit": "0:0",
@@ -165,7 +157,7 @@
     "gres": "gpu:tesla:2",
     "in_service": true,
     "node": "vhpc2",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:1",
@@ -189,7 +181,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "idle"
+    "state": "allocated"
    },
    {
     "gres": "gpu:h200:1",
@@ -237,13 +229,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc27",
-    "state": "idle"
+    "state": "allocated"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc28",
-    "state": "idle"
+    "state": "allocated"
    }
   ],
   "squeue": [
@@ -338,7 +330,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "20:46:47",
+    "elapsed": "21:47:35",
     "jobid": "1510009",
     "name": "05e_2_reader_OursV2_s0",
     "nodes": "1",
@@ -348,7 +340,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "29:40",
+    "elapsed": "1:30:28",
     "jobid": "1510045",
     "name": "levelb-branch",
     "nodes": "1",
@@ -6587,5 +6579,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-07T16:58:13"
+ "updated": "2026-12-07T17:59:00"
 }
