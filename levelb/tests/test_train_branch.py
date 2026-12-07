@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 import sys
 
@@ -206,3 +207,50 @@ def test_wide_head_capacity_control(tiny_vlm, tmp_path):  # noqa: F811
     assert torch.equal(model.vision_head.mlp.out.weight, w["vision_head.mlp.out.weight"])
     plain = load_bifrost_branch(tiny_vlm, HIDDEN, str(base / "final_trainable.pt"), "cpu")
     assert isinstance(plain.vision_head, nn.Linear)
+
+
+def test_wide_head_learns_a_small_nonlinear_signal():
+    """The capacity control must be able to win when there is something to win: with the
+    control's optimiser, the wide head picks up a nonlinear signal worth 2% of the error
+    that a linear head cannot represent (also under bf16 autocast, as on the GPU)."""
+    from torch import nn
+
+    from levelb.wide_head import WideRegressionHead
+
+    d, n_tok, s = 32, 1024, 0.3
+    torch.manual_seed(0)
+    a, b = torch.randn(d, d) / d**0.5, torch.randn(d, d) / d**0.5
+
+    def batch(g):
+        h = torch.randn(n_tok, d, generator=g)
+        z = h @ a.t() + s * ((h @ b.t()).abs() - 0.7979) + 1.3 * torch.randn(n_tok, d, generator=g)
+        return h, z
+
+    def heldout(kind, amp):
+        torch.manual_seed(1)
+        lin = nn.Linear(d, d)
+        with torch.no_grad():  # start at the best linear readout, as the control does
+            lin.weight.copy_(a)
+            lin.bias.zero_()
+        head = WideRegressionHead(lin, 128, 2) if kind == "wide" else lin
+        opt = torch.optim.AdamW(head.parameters(), lr=5e-4, weight_decay=0.0)
+        g = torch.Generator().manual_seed(2)
+        for _ in range(800):
+            h, z = batch(g)
+            with torch.autocast("cpu", dtype=torch.bfloat16, enabled=amp):
+                loss = torch.nn.functional.mse_loss(head(h).float(), z)
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+        ge, tot = torch.Generator().manual_seed(99), 0.0
+        with torch.no_grad():
+            for _ in range(10):
+                h, z = batch(ge)
+                tot += float(torch.nn.functional.mse_loss(head(h).float(), z))
+        return tot / 10
+
+    signal = s * s * (1 - 2 / math.pi)  # variance of the part only a nonlinear head can fit
+    lin = heldout("linear", False)
+    assert lin > 1.69 + 0.8 * signal
+    for amp in (False, True):
+        assert heldout("wide", amp) < lin - 0.5 * signal, amp

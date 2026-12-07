@@ -2023,3 +2023,32 @@ Bifrost-1 + guidance 2 + noise 0.33: 14.70 / 23.38 / 260.5 / R 0.330; ours 14.30
 - in between → the claim shrinks to the part the control does not reach.
 Held-out MSE is logged every 5,000 steps (linear head: 1.717); a lower MSE alone does not
 decide anything, the test rows do.
+
+### Status 2026-12-07, 21:00 cluster time: same-capacity control training (step 11,850 / 30,000)
+
+Job 1510045 on vhpc15, 105,435,136 trainable parameters, 0.73 steps/s; the two test runs and
+their scores wait behind it (jobs 1510046–1510053).
+
+| step | linear head, equal-budget control | wide head (105.4 M) |
+|---|---|---|
+| held-out MSE, 5,000 | 1.71704 | 1.71704 |
+| held-out MSE, 10,000 | 1.71690 | 1.71691 |
+| mean training loss, steps 8,000–12,000 (same batches) | 1.62100 | 1.62130 |
+
+The wide head has learned nothing so far: held-out MSE equals the linear head's to five
+digits and its training loss on the same batches is not lower (+0.0003, the size of the
+optimiser's noise in a head whose useful output is zero). Gradients reach it (gradient norm
+0.06 vs 0.011), so it is being trained.
+
+**Is the control able to win at all?** Checked locally, because a null from a broken control
+would be worthless: with the control's optimiser, on synthetic data with a nonlinear signal
+worth 2% of the error, the same head goes from the linear optimum to the noise floor in
+1,500 steps (held-out 1.724 → 1.696; floor 1.690), identically in float32 and under bf16
+autocast. Now a unit test (`test_wide_head_learns_a_small_nonlinear_signal`).
+
+**Reading so far (the test runs decide).** The residual `z − Linear(h)` of Bifrost-1's branch
+is not predictable from `h`: after 16 epochs the linear readout already gives the conditional
+mean the branch can express, and under MSE no head, whatever its size, can do better than a
+conditional mean. Our head's lower loss comes from an input a regression head does not have,
+the discrete codes of the target, which is the method. If the remaining 18,000 steps do not
+change this, the test rows will reproduce Bifrost-1's.
