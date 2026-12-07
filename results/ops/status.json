@@ -115,6 +115,7 @@
  },
  "cluster": {
   "counts": {
+   "PENDING": 9,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -271,7 +272,97 @@
   ],
   "squeue": [
    {
-    "elapsed": "19:20:28",
+    "elapsed": "0:00",
+    "jobid": "1510051",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510050",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510049",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510048",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510053",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510052",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510047",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510046",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510045",
+    "name": "levelb-branch",
+    "nodes": "1",
+    "reason_or_nodelist": "(None)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "19:45:58",
     "jobid": "1510009",
     "name": "05e_2_reader_OursV2_s0",
     "nodes": "1",
@@ -281,7 +372,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "23:03:34",
+    "elapsed": "23:29:04",
     "jobid": "1510002",
     "name": "05e_1_reader_MoT_s0",
     "nodes": "1",
@@ -672,7 +763,16 @@
   "2026-12-05-test-sample-bifrost_headft-seed0",
   "2026-12-05-test-score-bifrost_headft-seed0-adm",
   "2026-12-05-test-score-bifrost_headft-seed0-val",
-  "2026-12-05-train-bifrost_headft"
+  "2026-12-05-train-bifrost_headft",
+  "2026-12-07-test-classacc-bifrost_widehead-seed0",
+  "2026-12-07-test-classacc-bifrost_widehead_g20_n033-seed0",
+  "2026-12-07-test-sample-bifrost_widehead-seed0",
+  "2026-12-07-test-sample-bifrost_widehead_g20_n033-seed0",
+  "2026-12-07-test-score-bifrost_widehead-seed0-adm",
+  "2026-12-07-test-score-bifrost_widehead-seed0-val",
+  "2026-12-07-test-score-bifrost_widehead_g20_n033-seed0-adm",
+  "2026-12-07-test-score-bifrost_widehead_g20_n033-seed0-val",
+  "2026-12-07-train-bifrost_widehead"
  ],
  "requests": {
   "2026-11-18-watch-flux1024": {
@@ -6374,7 +6474,124 @@
    "submitted": "2026-12-05T08:51:02",
    "waiting_for": null,
    "waiting_for_nodes": null
+  },
+  "2026-12-07-test-classacc-bifrost_widehead-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510052",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-07T15:57:24",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-07-test-classacc-bifrost_widehead_g20_n033-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510053",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-07T15:57:24",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-07-test-sample-bifrost_widehead-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510046",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-07T15:57:24",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-07-test-sample-bifrost_widehead_g20_n033-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510047",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-07T15:57:24",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-07-test-score-bifrost_widehead-seed0-adm": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510048",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-07T15:57:24",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-07-test-score-bifrost_widehead-seed0-val": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510049",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-07T15:57:24",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-07-test-score-bifrost_widehead_g20_n033-seed0-adm": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510050",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-07T15:57:24",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-07-test-score-bifrost_widehead_g20_n033-seed0-val": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510051",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-07T15:57:24",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-07-train-bifrost_widehead": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510045",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-07T15:57:24",
+   "waiting_for": null,
+   "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-07T15:31:54"
+ "updated": "2026-12-07T15:57:24"
 }
