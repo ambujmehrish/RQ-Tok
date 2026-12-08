@@ -169,7 +169,7 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc4",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -235,7 +235,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc28",
-    "state": "allocated"
+    "state": "idle"
    }
   ],
   "squeue": [
@@ -300,7 +300,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "7:37:24",
+    "elapsed": "8:38:06",
     "jobid": "1510078",
     "name": "05e_2_reader_OursV2_s0_c2",
     "nodes": "1",
@@ -310,7 +310,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:57:07",
+    "elapsed": "2:57:49",
     "jobid": "1510047",
     "name": "levelb-sample",
     "nodes": "1",
@@ -320,7 +320,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "16:46:14",
+    "elapsed": "17:46:56",
     "jobid": "1510055",
     "name": "05e_1_reader_MoT_s0_c2",
     "nodes": "1",
@@ -6559,5 +6559,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-08T11:12:38"
+ "updated": "2026-12-08T12:13:20"
 }
