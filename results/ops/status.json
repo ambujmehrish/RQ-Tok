@@ -159,7 +159,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "mixed"
+    "state": "allocated"
    },
    {
     "gres": "gpu:h200:1",
@@ -314,7 +314,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "6:38:33",
+    "elapsed": "7:39:18",
     "jobid": "1510055",
     "name": "05e_1_reader_MoT_s0_c2",
     "nodes": "1",
@@ -324,7 +324,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "8:36:24",
+    "elapsed": "9:37:09",
     "jobid": "1510045",
     "name": "levelb-branch",
     "nodes": "1",
@@ -6563,5 +6563,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-08T01:04:56"
+ "updated": "2026-12-08T02:05:42"
 }
