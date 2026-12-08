@@ -116,7 +116,7 @@
  "cluster": {
   "counts": {
    "PENDING": 6,
-   "RUNNING": 3
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -148,6 +148,14 @@
     "end": "2026-12-08T09:15:31",
     "exit": "0:0",
     "jobid": "1510046",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "05:19:16",
+    "end": "2026-12-08T14:34:47",
+    "exit": "0:0",
+    "jobid": "1510047",
     "name": "levelb-sample",
     "state": "COMPLETED"
    }
@@ -244,6 +252,16 @@
     "jobid": "1510048",
     "name": "adm-score",
     "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-08T18:26:24",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510050",
+    "name": "adm-score",
+    "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "2026-12-09T03:35:14",
     "state": "PENDING",
@@ -252,16 +270,6 @@
    {
     "elapsed": "0:00",
     "jobid": "1510051",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510050",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
@@ -300,7 +308,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "10:39:32",
+    "elapsed": "10:59:52",
     "jobid": "1510078",
     "name": "05e_2_reader_OursV2_s0_c2",
     "nodes": "1",
@@ -310,17 +318,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:59:15",
-    "jobid": "1510047",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-08T09:15:31",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "19:48:22",
+    "elapsed": "20:08:42",
     "jobid": "1510055",
     "name": "05e_1_reader_MoT_s0_c2",
     "nodes": "1",
@@ -6469,14 +6467,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-07-test-sample-bifrost_widehead_g20_n033-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-08T14:35:06",
+   "finished": "2026-12-08T14:35:06",
    "invalid": null,
    "jobid": "1510047",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T15:57:24",
@@ -6559,5 +6557,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-08T14:14:45"
+ "updated": "2026-12-08T14:35:06"
 }
