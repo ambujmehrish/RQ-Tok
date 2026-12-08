@@ -181,7 +181,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "allocated"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -205,7 +205,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -244,7 +244,7 @@
     "jobid": "1510048",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
+    "reason_or_nodelist": "(Priority)",
     "start": "2026-12-08T18:26:24",
     "state": "PENDING",
     "time_limit": "12:00:00"
@@ -300,7 +300,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "5:41:01",
+    "elapsed": "6:36:41",
     "jobid": "1510078",
     "name": "05e_2_reader_OursV2_s0_c2",
     "nodes": "1",
@@ -310,7 +310,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:44",
+    "elapsed": "56:24",
     "jobid": "1510047",
     "name": "levelb-sample",
     "nodes": "1",
@@ -320,7 +320,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "14:49:51",
+    "elapsed": "15:45:31",
     "jobid": "1510055",
     "name": "05e_1_reader_MoT_s0_c2",
     "nodes": "1",
@@ -6559,5 +6559,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-08T09:16:15"
+ "updated": "2026-12-08T10:11:55"
 }
