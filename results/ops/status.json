@@ -300,7 +300,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "13:41:53",
+    "elapsed": "14:42:39",
     "jobid": "1510078",
     "name": "05e_2_reader_OursV2_s0_c2",
     "nodes": "1",
@@ -310,7 +310,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "22:50:43",
+    "elapsed": "23:51:29",
     "jobid": "1510055",
     "name": "05e_1_reader_MoT_s0_c2",
     "nodes": "1",
@@ -6549,5 +6549,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-08T17:17:06"
+ "updated": "2026-12-08T18:17:53"
 }
