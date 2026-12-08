@@ -115,7 +115,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 9,
+   "PENDING": 8,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -134,6 +134,14 @@
     "jobid": "1510009",
     "name": "05e_2_reader_OursV2_s0",
     "state": "TIMEOUT"
+   },
+   {
+    "elapsed": "11:06:41",
+    "end": "2026-12-08T03:35:14",
+    "exit": "0:0",
+    "jobid": "1510045",
+    "name": "levelb-branch",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -225,16 +233,6 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1510078",
-    "name": "05e_2_reader_OursV2_s0_c2",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-08T16:28:33",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510051",
     "name": "adm-score",
     "nodes": "1",
@@ -275,6 +273,26 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1510047",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-08T20:11:48",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510046",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-08T18:26:24",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510053",
     "name": "class-acc",
     "nodes": "1",
@@ -294,42 +312,22 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1510047",
-    "name": "levelb-sample",
+    "elapsed": "1:42",
+    "jobid": "1510078",
+    "name": "05e_2_reader_OursV2_s0_c2",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-08T03:35:14",
+    "state": "RUNNING",
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1510046",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "8:40:03",
+    "elapsed": "9:10:32",
     "jobid": "1510055",
     "name": "05e_1_reader_MoT_s0_c2",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
     "start": "2026-12-07T18:26:24",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "10:37:54",
-    "jobid": "1510045",
-    "name": "levelb-branch",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-07T16:28:33",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -6548,14 +6546,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-07-train-bifrost_widehead": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-08T03:36:56",
+   "finished": "2026-12-08T03:36:56",
    "invalid": null,
    "jobid": "1510045",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T15:57:24",
@@ -6563,5 +6561,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-08T03:06:26"
+ "updated": "2026-12-08T03:36:56"
 }
