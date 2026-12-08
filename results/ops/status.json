@@ -233,6 +233,16 @@
   "squeue": [
    {
     "elapsed": "0:00",
+    "jobid": "1510047",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-08T18:26:24",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510051",
     "name": "adm-score",
     "nodes": "1",
@@ -273,16 +283,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510047",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-08T18:26:24",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510053",
     "name": "class-acc",
     "nodes": "1",
@@ -302,7 +302,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "32:11",
+    "elapsed": "1:32:54",
     "jobid": "1510078",
     "name": "05e_2_reader_OursV2_s0_c2",
     "nodes": "1",
@@ -312,7 +312,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "9:41:01",
+    "elapsed": "10:41:44",
     "jobid": "1510055",
     "name": "05e_1_reader_MoT_s0_c2",
     "nodes": "1",
@@ -322,7 +322,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "10:42",
+    "elapsed": "1:11:25",
     "jobid": "1510046",
     "name": "levelb-sample",
     "nodes": "1",
@@ -6561,5 +6561,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-08T04:07:25"
+ "updated": "2026-12-08T05:08:08"
 }
