@@ -120,14 +120,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "1-00:00:08",
-    "end": "2026-12-07T16:28:28",
-    "exit": "0:0",
-    "jobid": "1510002",
-    "name": "05e_1_reader_MoT_s0",
-    "state": "TIMEOUT"
-   },
-   {
     "elapsed": "1-00:00:02",
     "end": "2026-12-07T20:11:28",
     "exit": "0:0",
@@ -213,7 +205,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -252,8 +244,8 @@
     "jobid": "1510048",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-08T18:26:24",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-09T03:35:14",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -263,7 +255,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-09T03:35:14",
+    "start": "2026-12-09T14:34:47",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -308,7 +300,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "12:41:07",
+    "elapsed": "13:41:53",
     "jobid": "1510078",
     "name": "05e_2_reader_OursV2_s0_c2",
     "nodes": "1",
@@ -318,7 +310,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "21:49:57",
+    "elapsed": "22:50:43",
     "jobid": "1510055",
     "name": "05e_1_reader_MoT_s0_c2",
     "nodes": "1",
@@ -6557,5 +6549,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-08T16:16:21"
+ "updated": "2026-12-08T17:17:06"
 }
