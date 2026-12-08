@@ -115,8 +115,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 6,
-   "RUNNING": 2
+   "PENDING": 7,
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -150,6 +150,14 @@
     "jobid": "1510047",
     "name": "levelb-sample",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "1-00:00:18",
+    "end": "2026-12-08T18:26:42",
+    "exit": "0:0",
+    "jobid": "1510055",
+    "name": "05e_1_reader_MoT_s0_c2",
+    "state": "TIMEOUT"
    }
   ],
   "gpu_nodes": [
@@ -217,7 +225,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -244,7 +252,7 @@
     "jobid": "1510048",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
+    "reason_or_nodelist": "(Resources)",
     "start": "2026-12-09T03:35:14",
     "state": "PENDING",
     "time_limit": "12:00:00"
@@ -258,6 +266,16 @@
     "start": "2026-12-09T14:34:47",
     "state": "PENDING",
     "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510112",
+    "name": "05e_1_reader_MoT_s0_c3",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-09T15:35:00",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -300,22 +318,12 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "14:42:39",
+    "elapsed": "15:43:27",
     "jobid": "1510078",
     "name": "05e_2_reader_OursV2_s0_c2",
     "nodes": "1",
     "reason_or_nodelist": "vhpc15",
     "start": "2026-12-08T03:35:14",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "23:51:29",
-    "jobid": "1510055",
-    "name": "05e_1_reader_MoT_s0_c2",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-07T18:26:24",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -6549,5 +6557,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-08T18:17:53"
+ "updated": "2026-12-08T19:18:40"
 }
