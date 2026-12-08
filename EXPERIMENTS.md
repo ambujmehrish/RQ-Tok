@@ -2052,3 +2052,23 @@ mean the branch can express, and under MSE no head, whatever its size, can do be
 conditional mean. Our head's lower loss comes from an input a regression head does not have,
 the discrete codes of the target, which is the method. If the remaining 18,000 steps do not
 change this, the test rows will reproduce Bifrost-1's.
+
+### Results 2026-12-08: same-capacity control, training part (1/9 jobs; test runs in progress)
+
+`bifrost_widehead` (job 1510045, 11 h 07 min): Bifrost-1's frozen branch with the 105.4 M
+regression head, 30,000 head-only steps. Held-out MSE of the averaged head (2,048 images,
+fixed masks), next to the linear-head control on the same schedule:
+
+| step | 5k | 10k | 15k | 20k | 25k | 30k |
+|---|---|---|---|---|---|---|
+| linear head (4.2 M) | 1.71704 | 1.71690 | 1.71686 | 1.71693 | 1.71698 | 1.71705 |
+| wide head (105.4 M) | 1.71704 | 1.71691 | 1.71686 | 1.71693 | 1.71698 | 1.71705 |
+
+Identical to five digits at every evaluation: 25 times the head parameters buy Bifrost-1
+nothing in held-out error. With the local check that this head does learn a nonlinear signal
+when one exists, this says the residual of Bifrost-1's prediction is not predictable from its
+hidden state, as expected for a regression (conditional-mean) model. The averaged wide head
+is therefore numerically the linear head plus an MLP whose output is near zero, and the test
+rows are expected to reproduce Bifrost-1's (16.99 / 28.27 / 270.2; with guidance 2 + noise
+0.33: 14.70 / 23.38 / 260.5). Test run 1 (job 1510046, plain decoding) was at 2,096 / 10,000
+images at 05:08 cluster time; run 2 (1510047) was waiting for a free H200.
