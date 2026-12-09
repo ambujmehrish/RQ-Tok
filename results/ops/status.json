@@ -115,7 +115,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 26,
+   "PENDING": 23,
    "RUNNING": 3
   },
   "ended_24h": [],
@@ -209,23 +209,53 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1510052",
-    "name": "class-acc",
+    "jobid": "1510122",
+    "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-09T17:20:28",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-10T07:02:04",
     "state": "PENDING",
-    "time_limit": "2:00:00"
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510053",
-    "name": "class-acc",
+    "jobid": "1510121",
+    "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-09T19:20:00",
+    "start": "2026-12-10T04:10:58",
     "state": "PENDING",
-    "time_limit": "2:00:00"
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510120",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-10T01:27:03",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510124",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510123",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -349,66 +379,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510121",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-10T04:10:58",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510120",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-10T01:27:03",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510119",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-09T21:20:00",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510124",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510123",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510122",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510142",
     "name": "class-acc",
     "nodes": "1",
@@ -468,7 +438,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "5:27:14",
+    "elapsed": "6:27:59",
     "jobid": "1510112",
     "name": "05e_1_reader_MoT_s0_c3",
     "nodes": "1",
@@ -478,22 +448,22 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:33:49",
-    "jobid": "1510051",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-09T05:20:28",
-    "state": "RUNNING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "2:43:19",
+    "elapsed": "3:44:04",
     "jobid": "1510118",
     "name": "05e_2_reader_OursV2_s0_c3",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
     "start": "2026-12-09T04:10:58",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "52:58",
+    "jobid": "1510119",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-09T07:02:04",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -7111,5 +7081,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-09T06:54:17"
+ "updated": "2026-12-09T07:55:02"
 }
