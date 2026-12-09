@@ -2106,3 +2106,15 @@ FID (−0.24 to −0.41) and absent on IS (263.1 vs 263.0 at temperature 0; −8
 defensible claim on one seed is therefore: clearly better than Bifrost-1 (FID −2.7, sFID
 −7.5, recall +0.11, IS −3%), and better than its strengthened version on sFID and recall
 only. Seeds 1–2 are needed to say more.
+
+### Queued 2026-12-09 (user's OK): seeds 1 and 2 on the TEST protocol
+
+Requests `2026-12-09-test-*` (24 jobs, H200 only): seeds 1 and 2 of three arms, settings
+unchanged from seed 0 — AdaRQ-Flow full-width head at residual temperature 0.25
+(`adarq_xf_g2_b025`, declared primary) and 0 (`adarq_xf_g2_b000`), and the strengthened
+baseline Bifrost-1 + guidance 2 + noise 0.33 (`bifrost_g20_n033`). Each with ADM score,
+ImageNet-val score, class accuracy. About 5.5–6 h of sampling per run, 34 GPU-hours in all.
+Bifrost-1 itself already has 3 seeds (16.98 ± 0.09 / 28.30 / 266.5). Question the seeds
+answer, fixed in advance: is the FID margin over the strengthened baseline (seed 0: −0.24 to
+−0.41) larger than the seed spread; the sFID (−2.6 to −2.9) and recall (+0.027) margins are
+expected to hold. Results are reported as mean ± s.d. over 3 seeds for all four arms.
