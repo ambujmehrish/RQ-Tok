@@ -115,8 +115,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 7,
-   "RUNNING": 1
+   "PENDING": 5,
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -141,6 +141,14 @@
     "exit": "0:0",
     "jobid": "1510047",
     "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:21:22",
+    "end": "2026-12-09T01:05:06",
+    "exit": "0:0",
+    "jobid": "1510048",
+    "name": "adm-score",
     "state": "COMPLETED"
    },
    {
@@ -241,33 +249,23 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1510048",
-    "name": "adm-score",
+    "jobid": "1510112",
+    "name": "05e_1_reader_MoT_s0_c3",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
     "start": "2026-12-09T03:35:14",
     "state": "PENDING",
-    "time_limit": "12:00:00"
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510050",
+    "jobid": "1510049",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-09T14:34:47",
+    "start": "2026-12-09T13:05:06",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510112",
-    "name": "05e_1_reader_MoT_s0_c3",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-09T15:35:00",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -281,13 +279,13 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510049",
-    "name": "adm-score",
+    "jobid": "1510052",
+    "name": "class-acc",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-09T14:34:47",
     "state": "PENDING",
-    "time_limit": "12:00:00"
+    "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
@@ -300,17 +298,17 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1510052",
-    "name": "class-acc",
+    "elapsed": "4:09",
+    "jobid": "1510050",
+    "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-09T01:05:06",
+    "state": "RUNNING",
+    "time_limit": "12:00:00"
    },
    {
-    "elapsed": "20:48:18",
+    "elapsed": "21:34:01",
     "jobid": "1510078",
     "name": "05e_2_reader_OursV2_s0_c2",
     "nodes": "1",
@@ -6474,14 +6472,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-07-test-score-bifrost_widehead-seed0-adm": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-09T01:09:15",
+   "finished": "2026-12-09T01:09:15",
    "invalid": null,
    "jobid": "1510048",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T15:57:24",
@@ -6511,7 +6509,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T15:57:24",
@@ -6549,5 +6547,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-09T00:23:32"
+ "updated": "2026-12-09T01:09:15"
 }
