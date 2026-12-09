@@ -115,7 +115,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 22,
+   "PENDING": 21,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -196,6 +196,14 @@
     "end": "2026-12-09T12:24:25",
     "exit": "0:0",
     "jobid": "1510119",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "05:22:33",
+    "end": "2026-12-09T15:40:09",
+    "exit": "0:0",
+    "jobid": "1510120",
     "name": "levelb-sample",
     "state": "COMPLETED"
    }
@@ -302,16 +310,6 @@
     "jobid": "1510123",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-10T10:17:36",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510122",
-    "name": "levelb-sample",
-    "nodes": "1",
     "reason_or_nodelist": "(Resources)",
     "start": "2026-12-10T01:27:03",
     "state": "PENDING",
@@ -323,7 +321,7 @@
     "name": "05e_2_reader_OursV2_s0_c4",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-10T15:40:09",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -432,7 +430,7 @@
     "jobid": "1510127",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
@@ -508,7 +506,17 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:36:11",
+    "elapsed": "1:03",
+    "jobid": "1510122",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-09T15:40:09",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "3:16:47",
     "jobid": "1510121",
     "name": "levelb-sample",
     "nodes": "1",
@@ -518,17 +526,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:43:00",
-    "jobid": "1510120",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-09T10:17:36",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "13:33:33",
+    "elapsed": "14:14:09",
     "jobid": "1510112",
     "name": "05e_1_reader_MoT_s0_c3",
     "nodes": "1",
@@ -6896,14 +6894,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-09-test-sample-adarq_xf_g2_b000-seed2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-09T15:41:12",
+   "finished": "2026-12-09T15:41:12",
    "invalid": null,
    "jobid": "1510120",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-09T05:53:32",
@@ -6933,7 +6931,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-09T05:53:32",
@@ -7151,5 +7149,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-09T15:00:35"
+ "updated": "2026-12-09T15:41:12"
 }
