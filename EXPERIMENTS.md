@@ -2072,3 +2072,37 @@ is therefore numerically the linear head plus an MLP whose output is near zero, 
 rows are expected to reproduce Bifrost-1's (16.99 / 28.27 / 270.2; with guidance 2 + noise
 0.33: 14.70 / 23.38 / 260.5). Test run 1 (job 1510046, plain decoding) was at 2,096 / 10,000
 images at 05:08 cluster time; run 2 (1510047) was waiting for a free H200.
+
+### Results 2026-12-09: same-capacity control on the TEST protocol (ADM scores; class accuracy pending)
+
+`bifrost_widehead` seed 0: Bifrost-1's frozen branch with the 105.4 M regression head (jobs
+1510046/1510047 sampling, 1510048/1510050 ADM scores, 1510049 val score). The scoring jobs
+waited about 10 h for a free H200.
+
+| arm (seed 0) | head params | FID | sFID | IS | P | R |
+|---|---|---|---|---|---|---|
+| Bifrost-1 (reproduction) | 4.2 M | 16.99 | 28.27 | 270.2 | 0.939 | 0.242 |
+| Bifrost-1, equal budget (+30k head steps) | 4.2 M | 16.96 | 28.30 | 269.5 | 0.939 | 0.248 |
+| **Bifrost-1, same capacity (wide head)** | 105.4 M | 17.10 | 28.33 | 269.7 | 0.942 | 0.243 |
+| Bifrost-1 + guidance 2 + noise 0.33 | 4.2 M | 14.70 | 23.38 | 260.5 | 0.927 | 0.330 |
+| **Bifrost-1, same capacity + guidance 2 + noise 0.33** | 105.4 M | 14.54 | 23.37 | 263.0 | 0.924 | 0.329 |
+| AdaRQ-Flow, full-width head, temperature 0.25 | 105.4 M | 14.29 | 20.50 | 255.3 | 0.930 | 0.357 |
+| AdaRQ-Flow, full-width head, temperature 0 | 105.4 M | 14.30 | 20.74 | 263.1 | 0.924 | 0.355 |
+
+Same-capacity control against ImageNet val (plain decoding): FID 19.37 (Bifrost-1 19.20).
+
+**Reading, as fixed in advance:** the control stays at the linear-head rows in both settings
+(plain: 17.10 / 28.33 / 269.7 vs 16.99 / 28.27 / 270.2; strengthened: 14.54 / 23.37 / 263.0 vs
+14.70 / 23.38 / 260.5) and does not reach ours on sFID (23.4 vs 20.5–20.7) or recall (0.329 vs
+0.355–0.357). **Capacity is not the explanation**: a regression head with exactly our number
+of parameters changes nothing for Bifrost-1, on the loss or on images.
+
+**What the control also shows, against us.** The two strengthened Bifrost-1 rows differ only
+by a head whose extra output is near zero, so their spread (FID 14.70 vs 14.54, IS 260.5 vs
+263.0) is a direct estimate of run-to-run noise for that baseline: about 0.2 FID and 2.5 IS.
+On that scale our advantage over the strengthened baseline is clear on sFID (−2.6 to −2.9)
+and recall (+0.026 to +0.028; the three plain Bifrost-1 rows agree within 0.006), marginal on
+FID (−0.24 to −0.41) and absent on IS (263.1 vs 263.0 at temperature 0; −8 at 0.25). The
+defensible claim on one seed is therefore: clearly better than Bifrost-1 (FID −2.7, sFID
+−7.5, recall +0.11, IS −3%), and better than its strengthened version on sFID and recall
+only. Seeds 1–2 are needed to say more.
