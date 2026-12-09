@@ -298,7 +298,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "4:09",
+    "elapsed": "19:33",
     "jobid": "1510050",
     "name": "adm-score",
     "nodes": "1",
@@ -308,7 +308,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "21:34:01",
+    "elapsed": "21:49:25",
     "jobid": "1510078",
     "name": "05e_2_reader_OursV2_s0_c2",
     "nodes": "1",
@@ -6547,5 +6547,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-09T01:09:15"
+ "updated": "2026-12-09T01:24:38"
 }
