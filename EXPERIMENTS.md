@@ -2091,6 +2091,21 @@ waited about 10 h for a free H200.
 
 Same-capacity control against ImageNet val (plain decoding): FID 19.37 (Bifrost-1 19.20).
 
+Added 2026-12-09 (jobs 1510051–1510053; the entry is now complete, 9/9 jobs). ResNet-50
+requested-class accuracy and ImageNet-val FID:
+
+| arm (seed 0) | top-1 | top-5 | FID vs ImageNet val |
+|---|---|---|---|
+| Bifrost-1 (reproduction) | 0.895 | — | 19.20 |
+| Bifrost-1, same capacity | 0.894 | 0.990 | 19.37 |
+| Bifrost-1 + guidance 2 + noise 0.33 | 0.890 | 0.986 | 16.96 |
+| Bifrost-1, same capacity + guidance 2 + noise 0.33 | 0.892 | 0.986 | 16.80 |
+| AdaRQ-Flow, full-width head, temperature 0 | 0.891 | 0.987 | 16.70 |
+| AdaRQ-Flow, full-width head, temperature 0.25 | 0.883 | 0.989 | 16.65 |
+
+Class accuracy is the same for every arm within noise (0.883–0.895); the wide head changes
+nothing here either.
+
 **Reading, as fixed in advance:** the control stays at the linear-head rows in both settings
 (plain: 17.10 / 28.33 / 269.7 vs 16.99 / 28.27 / 270.2; strengthened: 14.54 / 23.37 / 263.0 vs
 14.70 / 23.38 / 260.5) and does not reach ours on sFID (23.4 vs 20.5–20.7) or recall (0.329 vs
