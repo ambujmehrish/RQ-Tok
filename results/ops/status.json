@@ -518,7 +518,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "39:41",
+    "elapsed": "1:40:22",
     "jobid": "1510120",
     "name": "levelb-sample",
     "nodes": "1",
@@ -528,7 +528,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "9:30:14",
+    "elapsed": "10:30:55",
     "jobid": "1510112",
     "name": "05e_1_reader_MoT_s0_c3",
     "nodes": "1",
@@ -538,7 +538,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "3:55:13",
+    "elapsed": "4:55:54",
     "jobid": "1510119",
     "name": "levelb-sample",
     "nodes": "1",
@@ -7161,5 +7161,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-09T10:57:16"
+ "updated": "2026-12-09T11:57:57"
 }
