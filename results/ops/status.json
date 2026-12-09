@@ -115,7 +115,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 3,
+   "PENDING": 2,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -140,6 +140,14 @@
     "end": "2026-12-09T01:05:06",
     "exit": "0:0",
     "jobid": "1510048",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:44:48",
+    "end": "2026-12-09T05:20:08",
+    "exit": "0:0",
+    "jobid": "1510049",
     "name": "adm-score",
     "state": "COMPLETED"
    },
@@ -257,21 +265,11 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1510051",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-09T15:35:20",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510052",
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-10T03:35:00",
+    "start": "2026-12-09T17:20:28",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -281,12 +279,12 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-10T04:10:58",
+    "start": "2026-12-09T19:20:00",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "3:00:00",
+    "elapsed": "3:55:44",
     "jobid": "1510112",
     "name": "05e_1_reader_MoT_s0_c3",
     "nodes": "1",
@@ -296,7 +294,17 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "16:05",
+    "elapsed": "2:19",
+    "jobid": "1510051",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-09T05:20:28",
+    "state": "RUNNING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "1:11:49",
     "jobid": "1510118",
     "name": "05e_2_reader_OursV2_s0_c3",
     "nodes": "1",
@@ -304,16 +312,6 @@
     "start": "2026-12-09T04:10:58",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "51:43",
-    "jobid": "1510049",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-09T03:35:20",
-    "state": "RUNNING",
-    "time_limit": "12:00:00"
    }
   ]
  },
@@ -6485,14 +6483,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-07-test-score-bifrost_widehead-seed0-val": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-09T05:22:47",
+   "finished": "2026-12-09T05:22:47",
    "invalid": null,
    "jobid": "1510049",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T15:57:24",
@@ -6522,7 +6520,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-07T15:57:24",
@@ -6545,5 +6543,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-09T04:27:03"
+ "updated": "2026-12-09T05:22:47"
 }
