@@ -99,6 +99,20 @@ def _evaluate(model, heads, conv, data, n, batch, device, sem=None):
 
 
 @torch.no_grad()
+def latent_rms(data, n: int, seed: int = 11) -> float:
+    """RMS per element of the latents of ``n`` train images (fixed sample): the scale of the
+    flow's target when there are no codes (with codes it is the residual's RMS)."""
+    idx = np.sort(np.random.default_rng(seed).choice(data.train, n, replace=False))
+    sq, cnt = 0.0, 0
+    for s in range(0, n, 64):
+        _, lat, _ = data.batch(idx[s : s + 64])
+        x = lat.float()
+        sq += float(x.pow(2).sum())
+        cnt += x.numel()
+    return (sq / cnt) ** 0.5
+
+
+@torch.no_grad()
 def soft_temperatures(heads, data, n: int, device, seed: int = 11) -> list[float]:
     """T_k = median over train patches of d2^2 - d1^2 at level k (the two nearest
     codewords to the residual): the 2nd-nearest codeword then gets weight e^-1 relative to
@@ -154,6 +168,13 @@ def main() -> None:
         action="store_true",
         help="with --init-from: take the branch and the code head from that run and "
         "initialise a NEW flow head (flow + res_cond) of this run's --flow-width/-depth/-param",
+    )
+    ap.add_argument(
+        "--no-codes",
+        action="store_true",
+        help='the "why codes?" ablation (with --fresh-flow): the flow head models the whole '
+        "latent from the hidden state, no discrete codes; its scale is the latent RMS over "
+        "train patches (fixed sample) instead of the residual RMS",
     )
     ap.add_argument(
         "--ema",
@@ -265,9 +286,16 @@ def main() -> None:
         raise SystemExit("--ema averages the head weights only: pass --train-only flow")
     if not 0.0 <= args.ema < 1.0:
         raise SystemExit(f"--ema must be in [0, 1), got {args.ema}")
+    if args.no_codes and not (args.fresh_flow and args.train_only == "flow"):
+        raise SystemExit("--no-codes trains a new flow head only: pass --fresh-flow "
+                         "--train-only flow")  # fmt: skip
+    if args.no_codes:
+        res_rms = latent_rms(data, min(1024, len(data.train)))
+        print(f"[adarq] no codes: flow scale = latent RMS {res_rms:.6g}", flush=True)
     heads = AdaRQHeads(
         data.width, books, res_rms, args.flow_width, args.flow_depth, args.flow_param
     ).to(device)
+    heads.codes_off = args.no_codes
     if init_trainable is not None:
         named = dict(model.named_parameters())
         for n, w in init_trainable.items():
@@ -386,6 +414,7 @@ def main() -> None:
                 "steps_per_epoch": steps_per_epoch,
                 "tau": tau,
                 "res_rms": res_rms,
+                "codes_off": args.no_codes,
                 "soft_temps": soft_temps,
                 **counts,
             },

@@ -2196,3 +2196,31 @@ no-training variant (guidance + noise) on FID, sFID and recall at level IS, prec
 class accuracy. Neither the extra training budget (equal-budget control) nor head capacity
 (same-capacity control) explains the difference. Not yet covered: text-to-image benchmarks,
 decoding steps / cost, the single-stage 16-epoch run (see `docs/icml_experiment_plan.md`).
+
+### Queued 2026-12-10 (user's OK): the "why codes?" ablation
+
+**Question.** Do the discrete codes matter, or does the full-width flow head do the work by
+itself? Needed by the paper's framing (`docs/paper_outline.md`).
+
+**Arm.** `adarq_nocodes`: the same full-width clean-target flow head (2048 × 4), trained from
+scratch on the same frozen 16-epoch AdaRQ branch with exactly the settings of `adarq_xflow`
+(30,000 steps, lr 5e-4, 1,000 warmup, EMA 0.9999, semantic weight 4 × balanced = 1.018,
+seed 0), but with **no codes**: the flow models the whole latent from the hidden state
+(`--no-codes`: code sum fixed at 0, flow scale = latent RMS over 1,024 train images instead of
+the residual RMS). Sampling identical to ours (random-class guidance 2 on the flow, residual
+temperature as the mean-blend). Code: `AdaRQHeads.codes_off`, tests
+`test_no_codes_head_models_the_whole_latent`, `test_no_codes_training_run`.
+
+**Runs** (requests `2026-12-10-train-adarq_nocodes-*`, `2026-12-10-nc-*`, `2026-12-10-test-*`,
+15 jobs, H200 only): training (~11 h); validation at guidance 2 with temperature 0 / 0.25 / 1
+(same as the `pilot_xf_*` runs: ours 0.879 / IS 270.2, 0.887 / 268.8, 0.814 / 190.2); test
+seed 0 at temperature 0.25, our declared primary setting (ours seed 0: 14.29 / 20.50 / 255.3 /
+R 0.357; 3 seeds 14.22 / 20.59 / 256.9 / 0.357).
+
+**Reading fixed in advance.** Codes matter if the no-codes arm is clearly worse on test at the
+same setting (FID or sFID worse by more than our seed spread, about 0.2, or recall lower by
+more than 0.01, or IS lower by more than 5). If it matches ours, the codes are not what makes
+the method work and the paper's framing must change to "a full-rank generative head". Note
+in advance: at temperature 0 the no-codes head's output is its estimate of E[z | h], i.e. a
+regression prediction, so its temperature-0 validation row is a built-in check of the MSE
+ceiling.

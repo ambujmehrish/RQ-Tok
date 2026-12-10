@@ -1,0 +1,22 @@
+{
+ "id": "2026-12-10-nc-sample-pilot_nc_g2_b100",
+ "what": "VALIDATION pilot (2,000 class-balanced, seed 100): no-codes ablation head, guidance 2, temperature 1 (plain flow sample)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "adarq_nocodes",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "SEED": "100",
+  "N": "2000",
+  "BALANCED": "1",
+  "TAG": "pilot_nc_g2_b100"
+ },
+ "after": [
+  "2026-12-10-train-adarq_nocodes-p2"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

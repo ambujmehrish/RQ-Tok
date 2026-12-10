@@ -184,3 +184,62 @@ def test_fresh_full_width_flow_head_with_ema(tiny_vlm, tmp_path):  # noqa: F811
     assert "--train-only flow" in fails("--ema", "0.9")
     msg = fails("--init-from", str(base), "--train-only", "flow", "--flow-param", "x")
     assert "--fresh-flow" in msg  # a different head needs the explicit flag
+
+
+def test_no_codes_head_models_the_whole_latent():
+    """codes_off: the loss is the flow loss on rho = z / s with zhat = 0 and no code term;
+    sampling skips the codes (depth 0) and returns s x the flow's sample."""
+    heads = _heads("x")
+    heads.codes_off = True
+    h, z, codes, masked = _batch()
+    torch.manual_seed(5)
+    out = heads.loss(h, z, codes, masked, flow_reps=2)
+    assert float(out["code_ce"]) == 0.0
+    torch.manual_seed(5)
+    hm, zm = h[masked], z[masked].float()
+    rho = (zm / heads.res_rms).repeat(2, 1)
+    cond = (hm + heads.res_cond(torch.zeros_like(zm))).repeat(2, 1)
+    t = torch.rand(len(rho))
+    eps = torch.randn_like(rho)
+    x_t = (1 - t[:, None]) * eps + t[:, None] * rho
+    rho_hat = heads.flow.net(x_t, t, cond)
+    want = ((rho_hat - rho) / (1 - t).clamp_min(am.X_FLOOR)[:, None]).pow(2).mean()
+    assert torch.allclose(out["flow"], want, rtol=1e-4)
+    out["loss"].backward()
+    assert heads.code_out[0].weight.grad is None  # the code head takes no part
+
+    heads.eval()
+    g = torch.Generator().manual_seed(4)
+    hs = torch.randn(10, HIDDEN, generator=g)
+    lat, depth = heads.sample(hs, greedy=True, flow_steps=4,
+                              generators={k: torch.Generator().manual_seed(1)
+                                          for k in ("code", "halt", "res")})  # fmt: skip
+    assert lat.shape == (10, HIDDEN) and (depth == 0).all()
+    ref = heads.residual(hs, torch.zeros(10, HIDDEN), flow_steps=4,
+                         generator=torch.Generator().manual_seed(1))  # fmt: skip
+    assert torch.allclose(lat, ref, atol=1e-5)
+
+
+def test_no_codes_training_run(tiny_vlm, tmp_path):  # noqa: F811
+    data, tok = tmp_path / "data", tmp_path / "tok"
+    data.mkdir()
+    _data(data)
+    np.save(data / "latents_train.npy", bf16_bits(_latents(n=24, width=HIDDEN)))
+    subprocess.run([sys.executable, "-m", "levelb.adarq_tokenizer", "--data", str(data),
+                    "--out", str(tok), "--codebook-size", "16", "--steps", "20",
+                    "--images-per-step", "8", "--val-images", "4", "--target-mean-depth", "2.5",
+                    "--device", "cpu"], check=True, capture_output=True, text=True)  # fmt: skip
+    base = tmp_path / "base"
+    _run(data, tok, base, tiny_vlm)
+    new = tmp_path / "nocodes"
+    r = _run(data, tok, new, tiny_vlm, "--init-from", str(base), "--train-only", "flow",
+             "--fresh-flow", "--flow-param", "x", "--no-codes", "--ema", "0.5")  # fmt: skip
+    assert "latent RMS" in r.stdout and "finished 5 steps" in r.stdout
+    cfg = json.loads((new / "config.json").read_text())
+    _, tok_rms, _, _ = at.load_books(str(tok / "tokenizer.pt"))
+    assert cfg["codes_off"] is True and cfg["res_rms"] != tok_rms
+    books, _, _, _ = at.load_books(str(tok / "tokenizer.pt"))
+    _, heads, _, _ = load_run(new, tiny_vlm, HIDDEN, books, tok_rms, torch.device("cpu"))
+    assert heads.codes_off and heads.res_rms == cfg["res_rms"]
+    with pytest.raises(subprocess.CalledProcessError):  # needs a fresh, flow-only head
+        _run(data, tok, tmp_path / "bad", tiny_vlm, "--no-codes")

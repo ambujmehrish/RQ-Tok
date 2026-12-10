@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-10-train-adarq_nocodes-p1",
+ "what": "ABLATION why codes: the full-width clean-target flow head WITHOUT discrete codes on the frozen 16-epoch branch, settings identical to adarq_xflow (part 1)",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "INIT_FROM": "${LEVELB_ROOT}/branch_adarq",
+  "TRAIN_ONLY": "flow",
+  "FRESH_FLOW": "1",
+  "NO_CODES": "1",
+  "FLOW_WIDTH": "2048",
+  "FLOW_DEPTH": "4",
+  "FLOW_PARAM": "x",
+  "EMA": "0.9999",
+  "SEM_PROBE": "${LEVELB_ROOT}/sem_probe/probe.pt",
+  "SEM_WEIGHT_FROM": "results/levelb/sem_diag_branch_adarq.json",
+  "SEM_WEIGHT_MULT": "4",
+  "TOTAL_STEPS": "30000",
+  "LR": "5e-4",
+  "WARMUP": "1000",
+  "OUT": "${LEVELB_ROOT}/adarq_nocodes"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

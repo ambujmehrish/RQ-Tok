@@ -58,6 +58,8 @@ def fixed_ratio_mask(bsz: int, ratio: float, rng: np.random.Generator) -> torch.
 
 def load_run(run: pathlib.Path, vlm: str, width: int, books, res_rms, device):
     cfg = json.loads((run / "config.json").read_text())
+    if cfg.get("codes_off"):  # no-codes ablation: its flow scale is the latent RMS
+        res_rms = float(cfg["res_rms"])
     model = bb.build_model(vlm, inner_dim=width)
     heads = AdaRQHeads(
         width,
@@ -80,6 +82,7 @@ def load_run(run: pathlib.Path, vlm: str, width: int, books, res_rms, device):
         if n not in named:
             raise KeyError(f"unknown parameter {n}")
         named[n].data.copy_(t.to(named[n].dtype))
+    heads.codes_off = bool(cfg.get("codes_off", False))
     return model.to(device).eval(), heads.to(device).eval(), step, which
 
 

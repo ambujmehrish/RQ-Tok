@@ -81,6 +81,8 @@ FT=()
 [ -n "${FLOW_DEPTH:-}" ] && FT+=(--flow-depth "$FLOW_DEPTH")
 [ -n "${FLOW_PARAM:-}" ] && FT+=(--flow-param "$FLOW_PARAM")
 [ -n "${EMA:-}" ] && FT+=(--ema "$EMA")
+# NO_CODES=1: the "why codes?" ablation (flow head models the whole latent; needs FRESH_FLOW)
+[ "${NO_CODES:-0}" = 1 ] && FT+=(--no-codes)
 [ -n "${LR:-}" ] && FT+=(--lr "$LR")
 [ -n "${WARMUP:-}" ] && FT+=(--warmup "$WARMUP")
 python -m levelb.train_adarq --data "$DATA" --tok "$TOK" --out "$OUT" --micro-batch "${MICRO:-32}" \

@@ -379,7 +379,10 @@ def load_adarq(
     books, res_rms, _, _ = load_books(str(pathlib.Path(tok_dir) / "tokenizer.pt"))
     # the run's own record of the residual scale must match the tokenizer being read
     run_cfg = json.loads((pathlib.Path(heads_ckpt).parent / "config.json").read_text())
-    if "res_rms" in run_cfg and abs(run_cfg["res_rms"] - res_rms) > 1e-6 * res_rms:
+    codes_off = bool(run_cfg.get("codes_off", False))
+    if codes_off:  # no-codes ablation: its flow scale is the latent RMS it recorded
+        res_rms = float(run_cfg["res_rms"])
+    elif "res_rms" in run_cfg and abs(run_cfg["res_rms"] - res_rms) > 1e-6 * res_rms:
         raise ValueError(
             f"{tok_dir}: res_rms {res_rms} != the run's {run_cfg['res_rms']} "
             "(a different Stage-0 tokenizer than the heads were trained with)"
@@ -389,6 +392,7 @@ def load_adarq(
         width, books, res_rms, flow_width, flow_depth, run_cfg.get("flow_param", "v")
     )
     heads.load_state_dict(torch.load(heads_ckpt, map_location="cpu"))
+    heads.codes_off = codes_off
     return model.to(device).eval(), heads.to(device).eval()
 
 

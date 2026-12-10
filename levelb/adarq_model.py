@@ -125,6 +125,9 @@ class AdaRQHeads(nn.Module):
         # per-level temperatures for distance-based soft code targets (None = hard targets);
         # a training choice only: sampling is unchanged
         self.soft_temps: list[float] | None = None
+        # the "why codes?" ablation: no discrete codes; the flow models the whole latent
+        # (zhat = 0, scale res_rms = the latent's own RMS); the code head is unused
+        self.codes_off = False
 
     # -- codes ------------------------------------------------------------------------
     def prefixes(self, codes: torch.Tensor) -> torch.Tensor:
@@ -204,6 +207,9 @@ class AdaRQHeads(nn.Module):
         patch's error to that patch's exact contribution to the image logits (x 64), with
         no cancellation between patches. Not added to ``loss``: the caller weights it."""
         h, z, codes = h[masked], z[masked].float(), codes[masked].long()
+        if self.codes_off:
+            return self._flow_loss(h, z, torch.zeros_like(z), flow_reps, totals, sem,
+                                   h.new_zeros((), dtype=torch.float32))  # fmt: skip
         pre = self.prefixes(codes)  # [M, D+1, d]
         depth = (codes != self.K).sum(-1)  # [M]
         ce, n_ce = h.new_zeros((), dtype=torch.float32), 0
@@ -234,6 +240,12 @@ class AdaRQHeads(nn.Module):
         l_code = ce / denom
 
         zhat = pre[torch.arange(len(codes), device=codes.device), depth]
+        out = self._flow_loss(h, z, zhat, flow_reps, totals, sem, l_code)
+        out["code_ce_hard"] = (ce_hard / denom).detach()
+        return out
+
+    def _flow_loss(self, h, z, zhat, flow_reps, totals, sem, l_code):
+        """The residual flow's loss for target latents z [M, d] given their code sums zhat."""
         rho = (z - zhat) / self.res_rms
         cond = h + self.res_cond(zhat.to(h.dtype))
         cond, rho = cond.repeat(flow_reps, 1), rho.repeat(flow_reps, 1)
@@ -254,7 +266,7 @@ class AdaRQHeads(nn.Module):
             "loss": l_code + l_flow,
             "code_ce": l_code.detach(),
             "flow": l_flow.detach(),
-            "code_ce_hard": (ce_hard / denom).detach(),
+            "code_ce_hard": l_code.detach(),  # the caller overwrites it with the hard CE
         }
         if sem is not None:
             logit_err = (self.res_rms * (rho_hat - rho)) @ sem.float().t()  # [draws, C]
@@ -333,12 +345,21 @@ class AdaRQHeads(nn.Module):
         ``stats`` (needs ``h_u``): filled with per-level sums over live patches, in nats, over
         the K ordinary codes: ``kl`` = KL(conditional || negative branch), ``ent_cond`` and
         ``ent_used`` = entropy of the conditional and of the guided distribution, ``n``."""
+        g = generators if generators is not None else generator
+        if self.codes_off:  # no codes: the flow draws the whole latent
+            gr = g["res"] if isinstance(g, dict) else g
+            hc, hu = h_c.float(), None if h_u is None else h_u.float()
+            zero = torch.zeros(len(hc), self.books.shape[-1], device=hc.device)
+            w_flow = cfg_weight if flow_cfg_weight is None else flow_cfg_weight
+            latent = self.residual(hc, zero, hu, w_flow, residual_scale, flow_steps, gr,
+                                   null_denoise=null_denoise, mean_beta=mean_beta,
+                                   mean_draws=mean_draws)  # fmt: skip
+            return latent, torch.zeros(len(hc), dtype=torch.long, device=hc.device)
         temps = list(code_temps) if code_temps is not None else [temperature or 1.0] * self.D
         if len(temps) == 1:
             temps = temps * self.D
         if len(temps) != self.D:
             raise ValueError(f"code_temps needs {self.D} values (one per level), got {temps}")
-        g = generators if generators is not None else generator
         gc, gh, gr = (g["code"], g["halt"], g["res"]) if isinstance(g, dict) else (g, g, g)
         h_c = h_c.float()  # heads run in fp32 (backbone may be bf16)
         h_u = None if h_u is None else h_u.float()

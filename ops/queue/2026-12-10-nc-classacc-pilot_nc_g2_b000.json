@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-10-nc-classacc-pilot_nc_g2_b000",
+ "what": "VALIDATION pilot_nc_g2_b000: requested-class top-1/top-5 (ResNet-50)",
+ "script": "scripts/levelb/class_accuracy.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/pilot_nc_g2_b000_seed100/samples_2000.npz"
+ },
+ "after": [
+  "2026-12-10-nc-score-pilot_nc_g2_b000"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
