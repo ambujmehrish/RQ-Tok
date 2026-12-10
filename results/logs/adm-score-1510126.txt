@@ -1,0 +1,2 @@
+  node vhpc13 | Intel(R) Xeon(R) 6760P | 8 threads | OpenBLAS core SkylakeX
+  10000 samples at 256 px
