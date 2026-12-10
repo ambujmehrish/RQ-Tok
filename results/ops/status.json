@@ -128,14 +128,6 @@
     "state": "TIMEOUT"
    },
    {
-    "elapsed": "06:06:38",
-    "end": "2026-12-09T10:17:36",
-    "exit": "1:0",
-    "jobid": "1510118",
-    "name": "05e_2_reader_OursV2_s0_c3",
-    "state": "FAILED"
-   },
-   {
     "elapsed": "05:22:21",
     "end": "2026-12-09T12:24:25",
     "exit": "0:0",
@@ -436,7 +428,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "27:34",
+    "elapsed": "1:28:18",
     "jobid": "1510134",
     "name": "adm-score",
     "nodes": "1",
@@ -446,7 +438,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "7:28:41",
+    "elapsed": "8:29:25",
     "jobid": "1510229",
     "name": "05e_1_reader_MoT_s0_c4",
     "nodes": "1",
@@ -456,7 +448,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "8:17:10",
+    "elapsed": "9:17:54",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -7079,5 +7071,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T09:17:47"
+ "updated": "2026-12-10T10:18:30"
 }
