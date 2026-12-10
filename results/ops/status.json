@@ -127,14 +127,6 @@
     "state": "TIMEOUT"
    },
    {
-    "elapsed": "05:22:33",
-    "end": "2026-12-09T15:40:09",
-    "exit": "0:0",
-    "jobid": "1510120",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "05:52:09",
     "end": "2026-12-09T18:16:34",
     "exit": "0:0",
@@ -431,7 +423,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "1:39:06",
+    "elapsed": "2:39:55",
     "jobid": "1510247",
     "name": "05f_hm_train_C-edit_s0_c4",
     "nodes": "1",
@@ -441,7 +433,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "14:22:32",
+    "elapsed": "15:23:21",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -7064,5 +7056,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T15:23:09"
+ "updated": "2026-12-10T16:23:58"
 }
