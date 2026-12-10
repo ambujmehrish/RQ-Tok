@@ -2174,7 +2174,7 @@ Mean ± s.d. over 3 seeds, ADM reference, 10,000 images per run:
 | arm | FID | sFID | IS | P | R | top-1 | FID vs ImageNet val |
 |---|---|---|---|---|---|---|---|
 | Bifrost-1 (reproduction) | 16.98 ± 0.09 | 28.30 | 266.5 | 0.938 | 0.246 | 0.895 (s0) | 19.20 (s0) |
-| Bifrost-1 + guidance 2 + noise 0.33 | 14.66 ± 0.11 | 23.27 ± 0.09 | 259.4 ± 1.7 | 0.927 | 0.332 ± 0.006 | 0.886 ± 0.005 (2 seeds) | 16.96 (2 seeds) |
+| Bifrost-1 + guidance 2 + noise 0.33 | 14.66 ± 0.11 | 23.27 ± 0.09 | 259.4 ± 1.7 | 0.927 | 0.332 ± 0.006 | 0.886 ± 0.004 | 16.92 ± 0.07 |
 | **AdaRQ-Flow, temperature 0.25** (primary) | **14.22 ± 0.18** | **20.59 ± 0.11** | 256.9 ± 2.1 | 0.929 | **0.357 ± 0.002** | 0.882 ± 0.002 | **16.55 ± 0.23** |
 | AdaRQ-Flow, temperature 0 | 14.23 ± 0.07 | 20.86 ± 0.15 | 258.4 ± 5.2 | 0.927 | 0.353 ± 0.008 | 0.883 ± 0.007 | 16.60 ± 0.09 |
 
@@ -2183,10 +2183,10 @@ baseline larger than the seed spread?): yes.**
 - FID −0.45 (temperature 0.25) / −0.43 (temperature 0). Complete separation: all six of our
   seeds (14.01–14.35) lie below all three baseline seeds (14.54–14.74). Welch t ≈ 3.7 and
   5.9 on 3 + 3 seeds; with n = 3 this is evidence, not a precise p-value.
-- sFID −2.7 / −2.4 and recall +0.025 / +0.021, separated on every seed; ImageNet-val FID
-  −0.41 / −0.36 (baseline on 2 seeds).
-- IS −2.5 / −1.0, precision level, class accuracy −0.004 / −0.003: level within noise, not
-  better. The baseline's seed-2 class accuracy and val score were still running.
+- sFID −2.7 / −2.4 and recall +0.025 / +0.021, separated on every seed.
+- IS −2.5 / −1.0, precision level, class accuracy −0.005 / −0.004: level within noise, not
+  better. ImageNet-val FID −0.37 / −0.32 (3 seeds each; seed-2 baseline scores added
+  2026-12-10, jobs 1510136/1510142: top-1 0.888, val FID 16.84).
 - Against plain Bifrost-1: FID −2.76, sFID −7.7, recall +0.11, IS −3.6%, precision −0.009,
   top-1 −0.013.
 
