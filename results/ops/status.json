@@ -128,14 +128,6 @@
     "state": "TIMEOUT"
    },
    {
-    "elapsed": "05:50:21",
-    "end": "2026-12-09T21:30:30",
-    "exit": "0:0",
-    "jobid": "1510122",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "05:15:21",
     "end": "2026-12-09T23:31:55",
     "exit": "0:0",
@@ -572,7 +564,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:00:55",
+    "elapsed": "2:01:49",
     "jobid": "1510269",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -7435,5 +7427,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T21:02:45"
+ "updated": "2026-12-10T22:03:40"
 }
