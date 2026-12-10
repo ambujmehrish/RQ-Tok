@@ -345,13 +345,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc26",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -379,16 +379,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510132",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-11T01:00:37",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510137",
     "name": "class-acc",
     "nodes": "1",
@@ -396,6 +386,16 @@
     "start": "2026-12-11T01:49:06",
     "state": "PENDING",
     "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510132",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-11T01:00:37",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
@@ -439,16 +439,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510141",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510135",
     "name": "adm-score",
     "nodes": "1",
@@ -456,6 +446,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510141",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
@@ -478,7 +478,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:40",
+    "elapsed": "58:25",
     "jobid": "1510128",
     "name": "adm-score",
     "nodes": "1",
@@ -488,7 +488,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "2:29:34",
+    "elapsed": "3:25:19",
     "jobid": "1510229",
     "name": "05e_1_reader_MoT_s0_c4",
     "nodes": "1",
@@ -498,7 +498,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "3:18:03",
+    "elapsed": "4:13:48",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -7121,5 +7121,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T04:18:39"
+ "updated": "2026-12-10T05:14:24"
 }
