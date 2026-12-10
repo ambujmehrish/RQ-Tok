@@ -345,13 +345,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc26",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -433,7 +433,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-11T05:49:00",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -468,7 +468,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:37",
+    "elapsed": "28:01",
     "jobid": "1510130",
     "name": "adm-score",
     "nodes": "1",
@@ -478,7 +478,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "4:00:49",
+    "elapsed": "4:26:13",
     "jobid": "1510229",
     "name": "05e_1_reader_MoT_s0_c4",
     "nodes": "1",
@@ -488,7 +488,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:49:18",
+    "elapsed": "5:14:42",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -7111,5 +7111,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T05:49:55"
+ "updated": "2026-12-10T06:15:18"
 }
