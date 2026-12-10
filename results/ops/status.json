@@ -463,6 +463,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1510140",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510142",
     "name": "class-acc",
     "nodes": "1",
@@ -482,17 +492,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1510140",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "3:34:56",
+    "elapsed": "3:40:10",
     "jobid": "1510124",
     "name": "levelb-sample",
     "nodes": "1",
@@ -502,7 +502,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "23:38:23",
+    "elapsed": "23:43:37",
     "jobid": "1510112",
     "name": "05e_1_reader_MoT_s0_c3",
     "nodes": "1",
@@ -512,7 +512,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:49",
+    "elapsed": "10:03",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -7135,5 +7135,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T01:05:25"
+ "updated": "2026-12-10T01:10:40"
 }
