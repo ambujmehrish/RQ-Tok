@@ -2165,3 +2165,34 @@ Reading (interim; the baseline's third seed is pending):
 - Temperature 0's IS advantage over 0.25 on seed 0 (263 vs 255) did not hold up (258.4 ±
   5.2 vs 256.9 ± 2.1): the two settings are level on every metric, and 0.25, the declared
   primary, has the smaller spread.
+
+### Results 2026-12-10: 3 seeds on the TEST protocol, final ADM scores (9/9 runs)
+
+The strengthened baseline's seed 2 (job 1510131): 14.54 / 23.23 / 260.2 / P 0.928 / R 0.339.
+Mean ± s.d. over 3 seeds, ADM reference, 10,000 images per run:
+
+| arm | FID | sFID | IS | P | R | top-1 | FID vs ImageNet val |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 (reproduction) | 16.98 ± 0.09 | 28.30 | 266.5 | 0.938 | 0.246 | 0.895 (s0) | 19.20 (s0) |
+| Bifrost-1 + guidance 2 + noise 0.33 | 14.66 ± 0.11 | 23.27 ± 0.09 | 259.4 ± 1.7 | 0.927 | 0.332 ± 0.006 | 0.886 ± 0.005 (2 seeds) | 16.96 (2 seeds) |
+| **AdaRQ-Flow, temperature 0.25** (primary) | **14.22 ± 0.18** | **20.59 ± 0.11** | 256.9 ± 2.1 | 0.929 | **0.357 ± 0.002** | 0.882 ± 0.002 | **16.55 ± 0.23** |
+| AdaRQ-Flow, temperature 0 | 14.23 ± 0.07 | 20.86 ± 0.15 | 258.4 ± 5.2 | 0.927 | 0.353 ± 0.008 | 0.883 ± 0.007 | 16.60 ± 0.09 |
+
+**Reading, against the question fixed in advance (is the FID margin over the strengthened
+baseline larger than the seed spread?): yes.**
+- FID −0.45 (temperature 0.25) / −0.43 (temperature 0). Complete separation: all six of our
+  seeds (14.01–14.35) lie below all three baseline seeds (14.54–14.74). Welch t ≈ 3.7 and
+  5.9 on 3 + 3 seeds; with n = 3 this is evidence, not a precise p-value.
+- sFID −2.7 / −2.4 and recall +0.025 / +0.021, separated on every seed; ImageNet-val FID
+  −0.41 / −0.36 (baseline on 2 seeds).
+- IS −2.5 / −1.0, precision level, class accuracy −0.004 / −0.003: level within noise, not
+  better. The baseline's seed-2 class accuracy and val score were still running.
+- Against plain Bifrost-1: FID −2.76, sFID −7.7, recall +0.11, IS −3.6%, precision −0.009,
+  top-1 −0.013.
+
+**Claim supported on the ImageNet protocol (3 seeds, all controls in place):** AdaRQ-Flow
+beats Bifrost-1 on FID, sFID and recall at 3.6% lower IS, and beats Bifrost-1's strongest
+no-training variant (guidance + noise) on FID, sFID and recall at level IS, precision and
+class accuracy. Neither the extra training budget (equal-budget control) nor head capacity
+(same-capacity control) explains the difference. Not yet covered: text-to-image benchmarks,
+decoding steps / cost, the single-stage 16-epoch run (see `docs/icml_experiment_plan.md`).
