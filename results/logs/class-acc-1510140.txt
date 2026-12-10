@@ -1,0 +1,1 @@
+top-1 0.8797  top-5 0.9863  (10000 images) -> /home/ambuj.mehrish/work/levelb/samples/adarq_xf_g2_b025_seed2/samples_10000.cls.metrics.json
