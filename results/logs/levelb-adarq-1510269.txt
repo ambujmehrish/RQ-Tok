@@ -105,3 +105,52 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
   step 4500/30000 loss 6.6204 (ce 0.0000 flow 0.8581) 0.64 it/s
   step 4550/30000 loss 6.4478 (ce 0.0000 flow 0.8799) 0.64 it/s
   step 4600/30000 loss 6.5348 (ce 0.0000 flow 0.9268) 0.64 it/s
+  step 4650/30000 loss 6.4611 (ce 0.0000 flow 0.8904) 0.65 it/s
+  step 4700/30000 loss 6.6256 (ce 0.0000 flow 0.8698) 0.65 it/s
+  step 4750/30000 loss 6.5432 (ce 0.0000 flow 0.8520) 0.65 it/s
+  step 4800/30000 loss 6.4213 (ce 0.0000 flow 0.8364) 0.65 it/s
+  step 4850/30000 loss 6.2684 (ce 0.0000 flow 0.8651) 0.64 it/s
+  step 4900/30000 loss 6.4202 (ce 0.0000 flow 0.8568) 0.65 it/s
+  step 4950/30000 loss 6.5853 (ce 0.0000 flow 0.8744) 0.65 it/s
+  step 5000/30000 loss 6.6615 (ce 0.0000 flow 0.8458) 0.65 it/s
+  [heldout] step 5000 {'heldout_loss': 0.8177949823439121, 'heldout_code_ce': 0.0, 'heldout_flow': 0.8177949823439121, 'heldout_code_ce_hard': 0.0, 'heldout_sem': 5.380732491612434}
+  step 5050/30000 loss 6.2300 (ce 0.0000 flow 0.8462) 0.64 it/s
+  step 5100/30000 loss 6.5416 (ce 0.0000 flow 0.8589) 0.64 it/s
+  step 5150/30000 loss 6.6028 (ce 0.0000 flow 0.8898) 0.64 it/s
+  step 5200/30000 loss 6.4296 (ce 0.0000 flow 0.8382) 0.64 it/s
+  step 5250/30000 loss 6.2982 (ce 0.0000 flow 0.8360) 0.64 it/s
+  step 5300/30000 loss 6.3891 (ce 0.0000 flow 0.8338) 0.64 it/s
+  step 5350/30000 loss 6.5017 (ce 0.0000 flow 0.8640) 0.64 it/s
+  step 5400/30000 loss 6.4352 (ce 0.0000 flow 0.8350) 0.64 it/s
+  step 5450/30000 loss 6.4769 (ce 0.0000 flow 0.8433) 0.64 it/s
+  step 5500/30000 loss 6.4864 (ce 0.0000 flow 0.8401) 0.64 it/s
+  step 5550/30000 loss 6.5334 (ce 0.0000 flow 0.8224) 0.64 it/s
+  step 5600/30000 loss 6.3103 (ce 0.0000 flow 0.8406) 0.64 it/s
+  step 5650/30000 loss 6.1894 (ce 0.0000 flow 0.7959) 0.64 it/s
+  step 5700/30000 loss 6.3693 (ce 0.0000 flow 0.8239) 0.65 it/s
+  step 5750/30000 loss 6.3468 (ce 0.0000 flow 0.7967) 0.65 it/s
+  step 5800/30000 loss 6.4380 (ce 0.0000 flow 0.8221) 0.65 it/s
+  step 5850/30000 loss 6.5281 (ce 0.0000 flow 0.8075) 0.65 it/s
+  step 5900/30000 loss 6.4274 (ce 0.0000 flow 0.7973) 0.65 it/s
+  step 5950/30000 loss 6.3313 (ce 0.0000 flow 0.8065) 0.65 it/s
+  step 6000/30000 loss 6.2027 (ce 0.0000 flow 0.7773) 0.65 it/s
+  step 6050/30000 loss 6.3819 (ce 0.0000 flow 0.7754) 0.65 it/s
+  step 6100/30000 loss 6.2934 (ce 0.0000 flow 0.8284) 0.65 it/s
+  step 6150/30000 loss 6.3777 (ce 0.0000 flow 0.8091) 0.65 it/s
+  step 6200/30000 loss 6.2787 (ce 0.0000 flow 0.7891) 0.65 it/s
+  step 6250/30000 loss 6.4427 (ce 0.0000 flow 0.8149) 0.65 it/s
+  step 6300/30000 loss 6.3363 (ce 0.0000 flow 0.7966) 0.65 it/s
+  step 6350/30000 loss 6.2383 (ce 0.0000 flow 0.7569) 0.65 it/s
+  step 6400/30000 loss 6.2389 (ce 0.0000 flow 0.7929) 0.65 it/s
+  step 6450/30000 loss 6.2923 (ce 0.0000 flow 0.7802) 0.65 it/s
+  step 6500/30000 loss 6.2470 (ce 0.0000 flow 0.7935) 0.65 it/s
+  step 6550/30000 loss 6.3710 (ce 0.0000 flow 0.7783) 0.65 it/s
+  step 6600/30000 loss 6.3785 (ce 0.0000 flow 0.7892) 0.65 it/s
+  step 6650/30000 loss 6.1957 (ce 0.0000 flow 0.7643) 0.65 it/s
+  step 6700/30000 loss 6.5299 (ce 0.0000 flow 0.7924) 0.65 it/s
+  step 6750/30000 loss 6.4626 (ce 0.0000 flow 0.7870) 0.65 it/s
+  step 6800/30000 loss 6.0741 (ce 0.0000 flow 0.7701) 0.65 it/s
+  step 6850/30000 loss 6.4780 (ce 0.0000 flow 0.8265) 0.65 it/s
+  step 6900/30000 loss 6.4937 (ce 0.0000 flow 0.7699) 0.65 it/s
+  step 6950/30000 loss 6.0999 (ce 0.0000 flow 0.7865) 0.65 it/s
+  step 7000/30000 loss 6.2383 (ce 0.0000 flow 0.7643) 0.65 it/s
