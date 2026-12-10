@@ -325,6 +325,22 @@
     "jobid": "1510227",
     "name": "05e_2_reader_OursV2_s0_c5",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "11:35:56",
+    "end": "2026-12-10T13:25:02",
+    "exit": "1:0",
+    "jobid": "1510229",
+    "name": "05e_1_reader_MoT_s0_c4",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:03:11",
+    "end": "2026-12-10T13:37:07",
+    "exit": "1:0",
+    "jobid": "1510246",
+    "name": "05e_1_reader_MoT_s0_c5",
+    "state": "FAILED"
    }
   ],
   "gpu_nodes": [
@@ -362,13 +378,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -415,17 +431,17 @@
   ],
   "squeue": [
    {
-    "elapsed": "11:32:26",
-    "jobid": "1510229",
-    "name": "05e_1_reader_MoT_s0_c4",
+    "elapsed": "38:18",
+    "jobid": "1510247",
+    "name": "05f_hm_train_C-edit_s0_c4",
     "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-10T01:49:06",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-10T13:44:03",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "12:20:55",
+    "elapsed": "13:21:44",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -7048,5 +7064,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T13:21:32"
+ "updated": "2026-12-10T14:22:21"
 }
