@@ -128,27 +128,11 @@
     "state": "TIMEOUT"
    },
    {
-    "elapsed": "05:15:21",
-    "end": "2026-12-09T23:31:55",
-    "exit": "0:0",
-    "jobid": "1510123",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "05:16:12",
     "end": "2026-12-10T02:46:42",
     "exit": "0:0",
     "jobid": "1510124",
     "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:20:31",
-    "end": "2026-12-09T23:55:52",
-    "exit": "0:0",
-    "jobid": "1510125",
-    "name": "adm-score",
     "state": "COMPLETED"
    },
    {
@@ -286,14 +270,6 @@
     "jobid": "1510142",
     "name": "class-acc",
     "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:03:24",
-    "end": "2026-12-09T23:35:20",
-    "exit": "1:0",
-    "jobid": "1510152",
-    "name": "05e_2_reader_OursV2_s0_c4",
-    "state": "FAILED"
    },
    {
     "elapsed": "00:02:24",
@@ -564,7 +540,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "3:02:40",
+    "elapsed": "4:03:31",
     "jobid": "1510269",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -7427,5 +7403,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T23:04:30"
+ "updated": "2026-12-11T00:05:22"
 }
