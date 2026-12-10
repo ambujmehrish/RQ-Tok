@@ -2133,3 +2133,35 @@ Bifrost-1 itself already has 3 seeds (16.98 ± 0.09 / 28.30 / 266.5). Question t
 answer, fixed in advance: is the FID margin over the strengthened baseline (seed 0: −0.24 to
 −0.41) larger than the seed spread; the sFID (−2.6 to −2.9) and recall (+0.027) margins are
 expected to hold. Results are reported as mean ± s.d. over 3 seeds for all four arms.
+
+### Results 2026-12-10 (interim): seeds 1–2 on the TEST protocol, ADM scores 8 of 9 runs
+
+ADM reference, 10,000 images per run; mean ± s.d. over the seeds scored so far. Class
+accuracy and ImageNet-val scores of seeds 1–2, and the ADM score of the strengthened
+baseline's seed 2, were still queued (jobs 1510128–1510142).
+
+| arm | seeds | FID | sFID | IS | P | R |
+|---|---|---|---|---|---|---|
+| Bifrost-1 (reproduction) | 3 | 16.98 ± 0.09 | 28.30 | 266.5 | 0.938 | 0.246 |
+| Bifrost-1 + guidance 2 + noise 0.33 | 2 (s0, s1) | 14.72 ± 0.03 | 23.30 ± 0.12 | 259.0 ± 2.2 | 0.926 | 0.328 |
+| **AdaRQ-Flow, temperature 0.25** | 3 | **14.22 ± 0.18** | **20.59 ± 0.11** | 256.9 ± 2.1 | 0.929 | **0.357 ± 0.002** |
+| **AdaRQ-Flow, temperature 0** | 3 | 14.23 ± 0.07 | 20.86 ± 0.15 | 258.4 ± 5.2 | 0.927 | 0.353 ± 0.008 |
+
+Per seed (FID / sFID / IS / R): temperature 0.25 — s0 14.29 / 20.50 / 255.3 / 0.357, s1
+14.01 / 20.71 / 256.1 / 0.354, s2 14.35 / 20.57 / 259.2 / 0.358; temperature 0 — s0 14.30 /
+20.74 / 263.1 / 0.355, s1 14.23 / 21.03 / 252.8 / 0.344, s2 14.17 / 20.82 / 259.3 / 0.358;
+strengthened baseline — s0 14.70 / 23.38 / 260.5 / 0.330, s1 14.74 / 23.21 / 257.4 / 0.327.
+
+Reading (interim; the baseline's third seed is pending):
+- **Against Bifrost-1** (3 vs 3 seeds): FID −2.76, sFID −7.7, recall +0.11, IS −3.6%
+  (256.9 vs 266.5), precision −0.009. Every seed of ours is better than every seed of
+  Bifrost-1 on FID, sFID and recall.
+- **Against the strengthened baseline**, the question fixed in advance: the FID margin is
+  −0.50 (temperature 0.25) / −0.49 (temperature 0), and every one of our six seeds (14.01–
+  14.35) is below both baseline seeds (14.70, 14.74); the margin is several times either
+  arm's seed spread (0.03–0.18). sFID −2.4 to −2.7 and recall +0.025 to +0.029 hold on every
+  seed. IS is level within noise (256.9 / 258.4 vs 259.0, spreads 2–5). So on 3 seeds the
+  claim over the strengthened baseline extends to FID, provided its third seed agrees.
+- Temperature 0's IS advantage over 0.25 on seed 0 (263 vs 255) did not hold up (258.4 ±
+  5.2 vs 256.9 ± 2.1): the two settings are level on every metric, and 0.25, the declared
+  primary, has the smaller spread.
