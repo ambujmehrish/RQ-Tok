@@ -114,9 +114,7 @@
   }
  },
  "cluster": {
-  "counts": {
-   "RUNNING": 2
-  },
+  "counts": {},
   "ended_24h": [
    {
     "elapsed": "1-00:00:19",
@@ -311,6 +309,14 @@
     "state": "FAILED"
    },
    {
+    "elapsed": "18:07:49",
+    "end": "2026-12-10T19:08:26",
+    "exit": "0:0",
+    "jobid": "1510228",
+    "name": "05e_3_reader_GRPO_s0",
+    "state": "CANCELLED"
+   },
+   {
     "elapsed": "11:35:56",
     "end": "2026-12-10T13:25:02",
     "exit": "1:0",
@@ -325,6 +331,14 @@
     "jobid": "1510246",
     "name": "05e_1_reader_MoT_s0_c5",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "05:24:23",
+    "end": "2026-12-10T19:08:26",
+    "exit": "0:0",
+    "jobid": "1510247",
+    "name": "05f_hm_train_C-edit_s0_c4",
+    "state": "CANCELLED"
    }
   ],
   "gpu_nodes": [
@@ -362,7 +376,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -374,7 +388,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -413,28 +427,7 @@
     "state": "allocated"
    }
   ],
-  "squeue": [
-   {
-    "elapsed": "4:41:30",
-    "jobid": "1510247",
-    "name": "05f_hm_train_C-edit_s0_c4",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-10T13:44:03",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "17:24:56",
-    "jobid": "1510228",
-    "name": "05e_3_reader_GRPO_s0",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-10T01:00:37",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   }
-  ]
+  "squeue": []
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -7048,5 +7041,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T18:25:33"
+ "updated": "2026-12-10T19:26:20"
 }
