@@ -115,18 +115,10 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 11,
+   "PENDING": 10,
    "RUNNING": 3
   },
   "ended_24h": [
-   {
-    "elapsed": "01:44:48",
-    "end": "2026-12-09T05:20:08",
-    "exit": "0:0",
-    "jobid": "1510049",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "01:39:17",
     "end": "2026-12-09T06:59:45",
@@ -236,6 +228,14 @@
     "end": "2026-12-10T00:15:06",
     "exit": "0:0",
     "jobid": "1510127",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:31:17",
+    "end": "2026-12-10T05:47:17",
+    "exit": "0:0",
+    "jobid": "1510128",
     "name": "adm-score",
     "state": "COMPLETED"
    },
@@ -369,17 +369,27 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1510130",
+    "jobid": "1510137",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-11T01:00:37",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510132",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-10T16:16:00",
+    "start": "2026-12-10T17:47:18",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510137",
+    "jobid": "1510138",
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
@@ -389,17 +399,7 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510132",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-11T01:00:37",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510138",
+    "jobid": "1510139",
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
@@ -413,19 +413,9 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-11T04:16:00",
+    "start": "2026-12-11T03:00:00",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510139",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
@@ -433,7 +423,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-11T05:47:00",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -478,17 +468,17 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "58:25",
-    "jobid": "1510128",
+    "elapsed": "2:37",
+    "jobid": "1510130",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-10T04:16:00",
+    "start": "2026-12-10T05:47:18",
     "state": "RUNNING",
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "3:25:19",
+    "elapsed": "4:00:49",
     "jobid": "1510229",
     "name": "05e_1_reader_MoT_s0_c4",
     "nodes": "1",
@@ -498,7 +488,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:13:48",
+    "elapsed": "4:49:18",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -6986,14 +6976,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-09-test-score-adarq_xf_g2_b000-seed2-val": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-10T05:49:55",
+   "finished": "2026-12-10T05:49:55",
    "invalid": null,
    "jobid": "1510128",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-09T05:53:32",
@@ -7023,7 +7013,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-09T05:53:32",
@@ -7121,5 +7111,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T05:14:24"
+ "updated": "2026-12-10T05:49:55"
 }
