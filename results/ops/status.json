@@ -436,7 +436,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:11",
+    "elapsed": "27:34",
     "jobid": "1510134",
     "name": "adm-score",
     "nodes": "1",
@@ -446,7 +446,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "7:03:18",
+    "elapsed": "7:28:41",
     "jobid": "1510229",
     "name": "05e_1_reader_MoT_s0_c4",
     "nodes": "1",
@@ -456,7 +456,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "7:51:47",
+    "elapsed": "8:17:10",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -7079,5 +7079,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T08:52:24"
+ "updated": "2026-12-10T09:17:47"
 }
