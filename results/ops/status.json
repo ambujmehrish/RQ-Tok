@@ -120,30 +120,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "01:39:17",
-    "end": "2026-12-09T06:59:45",
-    "exit": "0:0",
-    "jobid": "1510051",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:45",
-    "end": "2026-12-09T07:00:30",
-    "exit": "0:0",
-    "jobid": "1510052",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:01:33",
-    "end": "2026-12-09T07:02:03",
-    "exit": "0:0",
-    "jobid": "1510053",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "1-00:00:19",
     "end": "2026-12-10T01:27:22",
     "exit": "0:0",
@@ -468,7 +444,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "28:01",
+    "elapsed": "1:28:43",
     "jobid": "1510130",
     "name": "adm-score",
     "nodes": "1",
@@ -478,7 +454,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "4:26:13",
+    "elapsed": "5:26:55",
     "jobid": "1510229",
     "name": "05e_1_reader_MoT_s0_c4",
     "nodes": "1",
@@ -488,7 +464,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "5:14:42",
+    "elapsed": "6:15:24",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -7111,5 +7087,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T06:15:18"
+ "updated": "2026-12-10T07:16:01"
 }
