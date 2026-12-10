@@ -361,7 +361,7 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc4",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -385,7 +385,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -572,7 +572,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:01",
+    "elapsed": "1:00:55",
     "jobid": "1510269",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -7216,7 +7216,9 @@
    "jobid": "1510280",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7229,7 +7231,9 @@
    "jobid": "1510281",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7242,7 +7246,9 @@
    "jobid": "1510282",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7255,7 +7261,9 @@
    "jobid": "1510271",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7268,7 +7276,9 @@
    "jobid": "1510272",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7281,7 +7291,9 @@
    "jobid": "1510273",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7294,7 +7306,9 @@
    "jobid": "1510274",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7307,7 +7321,9 @@
    "jobid": "1510275",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7320,7 +7336,9 @@
    "jobid": "1510276",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7333,7 +7351,9 @@
    "jobid": "1510283",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7346,7 +7366,9 @@
    "jobid": "1510277",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7359,7 +7381,9 @@
    "jobid": "1510278",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7372,7 +7396,9 @@
    "jobid": "1510279",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
@@ -7386,7 +7412,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
@@ -7400,12 +7426,14 @@
    "jobid": "1510270",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
    "waiting_for": null,
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T20:01:51"
+ "updated": "2026-12-10T21:02:45"
 }

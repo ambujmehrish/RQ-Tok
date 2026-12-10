@@ -1,0 +1,58 @@
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py:281: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  init_trainable = torch.load(src / "final_trainable.pt", map_location="cpu")
+/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+2026-12-10 20:03:02 PID=1257517 __init__.py:49 setup_logging() INFO → 'standard' logger initialized.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.91s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.57s/it]
+vision_denoising_type:  mar
+[adarq] no codes: flow scale = latent RMS 2.06756
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py:305: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  src_heads = torch.load(pathlib.Path(args.init_from) / "final_heads.pt", map_location="cpu")
+[adarq] semantic loss weight 1.01814 (4.0 x balanced, from results/levelb/sem_diag_branch_adarq.json)
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py:329: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  probe = torch.load(args.sem_probe, map_location="cpu")
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+[adarq] 105,435,136 trainable (heads 105,435,136 vs Bifrost-1 linear head 4,196,352) | 30000 steps
+  step 50/30000 loss 68.8940 (ce 0.0000 flow 32.0037) 0.56 it/s
+  step 100/30000 loss 50.3007 (ce 0.0000 flow 25.7681) 0.58 it/s
+  step 150/30000 loss 35.6663 (ce 0.0000 flow 18.4636) 0.59 it/s
+  step 200/30000 loss 26.1972 (ce 0.0000 flow 13.5688) 0.60 it/s
+  step 250/30000 loss 21.4824 (ce 0.0000 flow 10.5251) 0.61 it/s
+  step 300/30000 loss 19.4138 (ce 0.0000 flow 9.5044) 0.61 it/s
+  step 350/30000 loss 17.1226 (ce 0.0000 flow 7.7564) 0.61 it/s
+  step 400/30000 loss 13.6482 (ce 0.0000 flow 5.4993) 0.61 it/s
+  step 450/30000 loss 14.2276 (ce 0.0000 flow 5.9501) 0.61 it/s
+  step 500/30000 loss 12.7444 (ce 0.0000 flow 4.7630) 0.61 it/s
+  step 550/30000 loss 11.7639 (ce 0.0000 flow 4.2998) 0.61 it/s
+  step 600/30000 loss 10.8947 (ce 0.0000 flow 3.6753) 0.61 it/s
+  step 650/30000 loss 10.5847 (ce 0.0000 flow 3.4008) 0.61 it/s
+  step 700/30000 loss 10.1645 (ce 0.0000 flow 2.9567) 0.61 it/s
+  step 750/30000 loss 9.3590 (ce 0.0000 flow 2.5576) 0.61 it/s
+  step 800/30000 loss 9.4280 (ce 0.0000 flow 2.5719) 0.61 it/s
+  step 850/30000 loss 9.3196 (ce 0.0000 flow 2.5057) 0.61 it/s
+  step 900/30000 loss 9.0982 (ce 0.0000 flow 2.3028) 0.61 it/s
+  step 950/30000 loss 8.9898 (ce 0.0000 flow 2.2596) 0.61 it/s
+  step 1000/30000 loss 8.6784 (ce 0.0000 flow 1.8916) 0.61 it/s
+  step 1050/30000 loss 8.1848 (ce 0.0000 flow 1.7615) 0.61 it/s
+  step 1100/30000 loss 8.5543 (ce 0.0000 flow 1.9120) 0.61 it/s
+  step 1150/30000 loss 8.7314 (ce 0.0000 flow 1.9882) 0.61 it/s
+  step 1200/30000 loss 8.3874 (ce 0.0000 flow 1.7417) 0.61 it/s
+  step 1250/30000 loss 8.0713 (ce 0.0000 flow 1.8159) 0.61 it/s
+  step 1300/30000 loss 7.9157 (ce 0.0000 flow 1.7001) 0.61 it/s
+  step 1350/30000 loss 7.8621 (ce 0.0000 flow 1.6708) 0.61 it/s
+  step 1400/30000 loss 7.9350 (ce 0.0000 flow 1.5909) 0.61 it/s
+  step 1450/30000 loss 7.7991 (ce 0.0000 flow 1.5887) 0.61 it/s
+  step 1500/30000 loss 7.8128 (ce 0.0000 flow 1.5337) 0.62 it/s
+  step 1550/30000 loss 8.0896 (ce 0.0000 flow 1.6139) 0.62 it/s
+  step 1600/30000 loss 7.1395 (ce 0.0000 flow 1.2983) 0.62 it/s
+  step 1650/30000 loss 7.4108 (ce 0.0000 flow 1.4486) 0.61 it/s
+  step 1700/30000 loss 7.2358 (ce 0.0000 flow 1.4495) 0.61 it/s
+  step 1750/30000 loss 7.4307 (ce 0.0000 flow 1.3496) 0.62 it/s
+  step 1800/30000 loss 7.5772 (ce 0.0000 flow 1.4243) 0.62 it/s
+  step 1850/30000 loss 7.6157 (ce 0.0000 flow 1.3191) 0.62 it/s
+  step 1900/30000 loss 7.7929 (ce 0.0000 flow 1.3844) 0.62 it/s
+  step 1950/30000 loss 7.5521 (ce 0.0000 flow 1.3555) 0.62 it/s
+  step 2000/30000 loss 7.4079 (ce 0.0000 flow 1.2795) 0.62 it/s
+  step 2050/30000 loss 7.5195 (ce 0.0000 flow 1.2606) 0.62 it/s
+  step 2100/30000 loss 7.1869 (ce 0.0000 flow 1.2486) 0.62 it/s
+  step 2150/30000 loss 7.2774 (ce 0.0000 flow 1.3215) 0.62 it/s
