@@ -389,6 +389,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1510137",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-11T02:46:00",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510132",
     "name": "adm-score",
     "nodes": "1",
@@ -409,7 +419,7 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510137",
+    "jobid": "1510139",
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
@@ -429,16 +439,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510139",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510140",
     "name": "class-acc",
     "nodes": "1",
@@ -446,16 +446,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510136",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
@@ -479,6 +469,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1510136",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510142",
     "name": "class-acc",
     "nodes": "1",
@@ -488,7 +488,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:25",
+    "elapsed": "25:51",
     "jobid": "1510126",
     "name": "adm-score",
     "nodes": "1",
@@ -498,7 +498,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "58:01",
+    "elapsed": "1:23:27",
     "jobid": "1510229",
     "name": "05e_1_reader_MoT_s0_c4",
     "nodes": "1",
@@ -508,7 +508,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:46:30",
+    "elapsed": "2:11:56",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -7131,5 +7131,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T02:47:06"
+ "updated": "2026-12-10T03:12:33"
 }
