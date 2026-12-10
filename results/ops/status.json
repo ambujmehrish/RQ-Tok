@@ -115,7 +115,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 6,
+   "PENDING": 5,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -248,6 +248,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:33:16",
+    "end": "2026-12-10T10:23:29",
+    "exit": "0:0",
+    "jobid": "1510134",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:27",
     "end": "2026-12-10T08:49:48",
     "exit": "0:0",
@@ -369,20 +377,10 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1510139",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-10T20:50:13",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510140",
     "name": "class-acc",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
+    "reason_or_nodelist": "(Resources)",
     "start": "2026-12-10T22:50:00",
     "state": "PENDING",
     "time_limit": "2:00:00"
@@ -428,17 +426,17 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:28:18",
-    "jobid": "1510134",
-    "name": "adm-score",
+    "elapsed": "0:15",
+    "jobid": "1510139",
+    "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-10T08:50:13",
+    "start": "2026-12-10T10:23:29",
     "state": "RUNNING",
-    "time_limit": "12:00:00"
+    "time_limit": "2:00:00"
    },
    {
-    "elapsed": "8:29:25",
+    "elapsed": "8:34:38",
     "jobid": "1510229",
     "name": "05e_1_reader_MoT_s0_c4",
     "nodes": "1",
@@ -448,7 +446,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "9:17:54",
+    "elapsed": "9:23:07",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -6748,7 +6746,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-09T05:53:32",
@@ -7026,14 +7024,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-09-test-score-bifrost_g20_n033-seed1-val": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-10T10:23:44",
+   "finished": "2026-12-10T10:23:44",
    "invalid": null,
    "jobid": "1510134",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-09T05:53:32",
@@ -7071,5 +7069,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T10:18:30"
+ "updated": "2026-12-10T10:23:44"
 }
