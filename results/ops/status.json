@@ -115,8 +115,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 1,
-   "RUNNING": 3
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -264,6 +263,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:34:38",
+    "end": "2026-12-10T12:19:38",
+    "exit": "0:0",
+    "jobid": "1510136",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:27",
     "end": "2026-12-10T08:49:48",
     "exit": "0:0",
@@ -300,6 +307,14 @@
     "end": "2026-12-10T10:44:59",
     "exit": "0:0",
     "jobid": "1510141",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:33",
+    "end": "2026-12-10T12:20:11",
+    "exit": "0:0",
+    "jobid": "1510142",
     "name": "class-acc",
     "state": "COMPLETED"
    },
@@ -355,7 +370,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -385,40 +400,30 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "idle"
+    "state": "allocated"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc26",
-    "state": "idle"
+    "state": "allocated"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc27",
-    "state": "idle"
+    "state": "allocated"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc28",
-    "state": "idle"
+    "state": "allocated"
    }
   ],
   "squeue": [
    {
-    "elapsed": "0:00",
-    "jobid": "1510142",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-10T22:45:00",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "9:30:40",
+    "elapsed": "10:31:27",
     "jobid": "1510229",
     "name": "05e_1_reader_MoT_s0_c4",
     "nodes": "1",
@@ -428,7 +433,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "10:19:09",
+    "elapsed": "11:19:56",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -436,16 +441,6 @@
     "start": "2026-12-10T01:00:37",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "34:46",
-    "jobid": "1510136",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-10T10:45:00",
-    "state": "RUNNING",
-    "time_limit": "12:00:00"
    }
   ]
  },
@@ -6776,14 +6771,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-09-test-classacc-bifrost_g20_n033-seed2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-10T12:20:32",
+   "finished": "2026-12-10T12:20:32",
    "invalid": null,
    "jobid": "1510142",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-09T05:53:32",
@@ -7046,14 +7041,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-09-test-score-bifrost_g20_n033-seed2-val": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-10T12:20:32",
+   "finished": "2026-12-10T12:20:32",
    "invalid": null,
    "jobid": "1510136",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-09T05:53:32",
@@ -7061,5 +7056,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T11:19:46"
+ "updated": "2026-12-10T12:20:32"
 }
