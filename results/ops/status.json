@@ -317,7 +317,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:3",
@@ -442,7 +442,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "4:36",
+    "elapsed": "1:00:16",
     "jobid": "1510132",
     "name": "adm-score",
     "nodes": "1",
@@ -452,7 +452,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "5:32:09",
+    "elapsed": "6:27:49",
     "jobid": "1510229",
     "name": "05e_1_reader_MoT_s0_c4",
     "nodes": "1",
@@ -462,7 +462,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "6:20:38",
+    "elapsed": "7:16:18",
     "jobid": "1510228",
     "name": "05e_3_reader_GRPO_s0",
     "nodes": "1",
@@ -7085,5 +7085,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-10T07:21:15"
+ "updated": "2026-12-10T08:16:54"
 }
