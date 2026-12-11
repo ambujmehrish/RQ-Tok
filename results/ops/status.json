@@ -120,14 +120,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "05:16:12",
-    "end": "2026-12-10T02:46:42",
-    "exit": "0:0",
-    "jobid": "1510124",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:29:18",
     "end": "2026-12-10T04:16:00",
     "exit": "0:0",
@@ -492,7 +484,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "6:05:20",
+    "elapsed": "7:06:10",
     "jobid": "1510269",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -7355,5 +7347,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-11T02:07:10"
+ "updated": "2026-12-11T03:08:01"
 }
