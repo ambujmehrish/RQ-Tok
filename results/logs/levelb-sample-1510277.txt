@@ -18,3 +18,12 @@ vision_denoising_type:  mar
 Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.00it/s][A
 Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.12it/s][ALoading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.10it/s]
 Loading pipeline components...:  86%|████████▌ | 6/7 [00:03<00:00,  1.22it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:03<00:00,  1.99it/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/sample.py", line 804, in <module>
+    main()
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/sample.py", line 740, in main
+    info_sum[key][k_step] += st[key].cpu().numpy()
+                             ~~^^^^^
+KeyError: 'kl'
