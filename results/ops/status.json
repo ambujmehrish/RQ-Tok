@@ -130,7 +130,6 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 2,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -255,6 +254,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:22:17",
+    "end": "2026-12-11T19:02:10",
+    "exit": "0:0",
+    "jobid": "1510335",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:22",
     "end": "2026-12-11T13:42:02",
     "exit": "0:0",
@@ -275,6 +282,14 @@
     "end": "2026-12-11T13:50:15",
     "exit": "0:0",
     "jobid": "1510339",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:45",
+    "end": "2026-12-11T19:02:56",
+    "exit": "0:0",
+    "jobid": "1510340",
     "name": "class-acc",
     "state": "COMPLETED"
    }
@@ -367,32 +382,12 @@
   ],
   "squeue": [
    {
-    "elapsed": "0:00",
+    "elapsed": "1:16",
     "jobid": "1510336",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510340",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "3:08",
-    "jobid": "1510335",
-    "name": "adm-score",
-    "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-11T18:39:53",
+    "start": "2026-12-11T19:02:11",
     "state": "RUNNING",
     "time_limit": "12:00:00"
    }
@@ -7398,14 +7393,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-11-test-classacc-adarq_nc_g2_b025-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-11T19:03:27",
+   "finished": "2026-12-11T19:03:27",
    "invalid": null,
    "jobid": "1510340",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-11T11:05:08",
@@ -7428,14 +7423,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-11-test-score-adarq_nc_g2_b025-seed0-adm": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-11T19:03:27",
+   "finished": "2026-12-11T19:03:27",
    "invalid": null,
    "jobid": "1510335",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-11T11:05:08",
@@ -7450,7 +7445,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-11T11:05:08",
@@ -7458,5 +7453,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-11T18:43:01"
+ "updated": "2026-12-11T19:03:27"
 }
