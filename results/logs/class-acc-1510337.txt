@@ -1,0 +1,1 @@
+top-1 0.8205  top-5 0.9675  (2000 images) -> /home/ambuj.mehrish/work/levelb/samples/pilot_nc_g2_b000_seed100/samples_2000.cls.metrics.json
