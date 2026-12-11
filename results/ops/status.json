@@ -120,14 +120,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "1-00:00:19",
-    "end": "2026-12-10T01:27:22",
-    "exit": "0:0",
-    "jobid": "1510112",
-    "name": "05e_1_reader_MoT_s0_c3",
-    "state": "TIMEOUT"
-   },
-   {
     "elapsed": "05:16:12",
     "end": "2026-12-10T02:46:42",
     "exit": "0:0",
@@ -164,14 +156,6 @@
     "end": "2026-12-10T08:49:21",
     "exit": "0:0",
     "jobid": "1510132",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:21:39",
-    "end": "2026-12-10T01:49:06",
-    "exit": "0:0",
-    "jobid": "1510133",
     "name": "adm-score",
     "state": "COMPLETED"
    },
@@ -508,7 +492,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "5:04:25",
+    "elapsed": "6:05:20",
     "jobid": "1510269",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -7371,5 +7355,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-11T01:06:16"
+ "updated": "2026-12-11T02:07:10"
 }
