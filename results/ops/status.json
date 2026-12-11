@@ -130,26 +130,10 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 11,
+   "PENDING": 10,
    "RUNNING": 2
   },
   "ended_24h": [
-   {
-    "elapsed": "01:34:38",
-    "end": "2026-12-10T12:19:38",
-    "exit": "0:0",
-    "jobid": "1510136",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:33",
-    "end": "2026-12-10T12:20:11",
-    "exit": "0:0",
-    "jobid": "1510142",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "18:07:49",
     "end": "2026-12-10T19:08:26",
@@ -229,6 +213,14 @@
     "jobid": "1510277",
     "name": "levelb-sample",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "01:05:06",
+    "end": "2026-12-11T12:24:51",
+    "exit": "0:0",
+    "jobid": "1510328",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -324,19 +316,19 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-12T11:19:45",
+    "start": "2026-12-12T12:11:08",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510330",
-    "name": "levelb-sample",
+    "jobid": "1510331",
+    "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
     "start": "2026-12-12T10:19:44",
     "state": "PENDING",
-    "time_limit": "1-00:00:00"
+    "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
@@ -371,16 +363,6 @@
    {
     "elapsed": "0:00",
     "jobid": "1510332",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510331",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
@@ -429,22 +411,22 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "5:20",
+    "elapsed": "1:55",
+    "jobid": "1510330",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-11T12:24:51",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "15:38",
     "jobid": "1510329",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
     "start": "2026-12-11T12:11:08",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "56:43",
-    "jobid": "1510328",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-11T11:19:45",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -7360,14 +7342,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-11-nc2-sample-pilot_nc_g2_b000": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-11T12:26:45",
+   "finished": "2026-12-11T12:26:45",
    "invalid": null,
    "jobid": "1510328",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-11T11:05:08",
@@ -7397,7 +7379,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-11T11:05:08",
@@ -7510,5 +7492,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-11T12:16:27"
+ "updated": "2026-12-11T12:26:45"
 }
