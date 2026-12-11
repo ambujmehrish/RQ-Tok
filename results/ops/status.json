@@ -130,8 +130,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 10,
-   "RUNNING": 2
+   "PENDING": 8,
+   "RUNNING": 3
   },
   "ended_24h": [
    {
@@ -221,6 +221,14 @@
     "jobid": "1510328",
     "name": "levelb-sample",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:12:58",
+    "end": "2026-12-11T12:45:24",
+    "exit": "0:0",
+    "jobid": "1510331",
+    "name": "adm-score",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -276,7 +284,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -310,26 +318,6 @@
    }
   ],
   "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1510334",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-12T12:11:08",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510331",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-12T10:19:44",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
    {
     "elapsed": "0:00",
     "jobid": "1510336",
@@ -372,6 +360,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1510337",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-12T12:11:08",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510340",
     "name": "class-acc",
     "nodes": "1",
@@ -401,17 +399,17 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1510337",
-    "name": "class-acc",
+    "elapsed": "1:44",
+    "jobid": "1510334",
+    "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-11T12:45:24",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:55",
+    "elapsed": "22:17",
     "jobid": "1510330",
     "name": "levelb-sample",
     "nodes": "1",
@@ -421,7 +419,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "15:38",
+    "elapsed": "36:00",
     "jobid": "1510329",
     "name": "levelb-sample",
     "nodes": "1",
@@ -7387,14 +7385,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-11-nc2-score-pilot_nc_g2_b000": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-11T12:47:07",
+   "finished": "2026-12-11T12:47:07",
    "invalid": null,
    "jobid": "1510331",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-11T11:05:08",
@@ -7454,7 +7452,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-11T11:05:08",
@@ -7492,5 +7490,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-11T12:26:45"
+ "updated": "2026-12-11T12:47:07"
 }
