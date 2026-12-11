@@ -134,22 +134,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "18:07:49",
-    "end": "2026-12-10T19:08:26",
-    "exit": "0:0",
-    "jobid": "1510228",
-    "name": "05e_3_reader_GRPO_s0",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "05:24:23",
-    "end": "2026-12-10T19:08:26",
-    "exit": "0:0",
-    "jobid": "1510247",
-    "name": "05f_hm_train_C-edit_s0_c4",
-    "state": "CANCELLED"
-   },
-   {
     "elapsed": "11:55:56",
     "end": "2026-12-11T07:57:47",
     "exit": "0:0",
@@ -382,7 +366,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "1:16",
+    "elapsed": "21:43",
     "jobid": "1510336",
     "name": "adm-score",
     "nodes": "1",
@@ -7453,5 +7437,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-11T19:03:27"
+ "updated": "2026-12-11T19:23:54"
 }
