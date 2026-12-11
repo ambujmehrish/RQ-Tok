@@ -2239,6 +2239,6 @@ The four sampling jobs (1510271–1510273, 1510277) failed in their first batch:
 'kl'` in `sample.py`'s code-information log, because the no-codes path of
 `AdaRQHeads.sample` returned no per-level statistics (my bug; the unit tests did not cover
 the sampler CLI with guidance). Fixed (zero statistics per level, there are no codes) and
-covered by `test_no_codes_head_through_the_sampler_cli`. The 10 dependent scoring jobs were
-cancelled (`ops/cancel/2026-12-11-cancel-nc-dependents.json`) and the same 14 jobs requeued
+covered by `test_no_codes_head_through_the_sampler_cli`. The 9 dependent scoring jobs were
+cancelled (`ops/cancel/2026-12-11-cancel-nc-dependents.json`) and the same 13 jobs requeued
 unchanged under new ids (`2026-12-11-nc2-*`, `2026-12-11-test-*adarq_nc_g2_b025*`).
