@@ -119,14 +119,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "01:32:42",
-    "end": "2026-12-10T08:49:21",
-    "exit": "0:0",
-    "jobid": "1510132",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:33:16",
     "end": "2026-12-10T10:23:29",
     "exit": "0:0",
@@ -148,22 +140,6 @@
     "exit": "0:0",
     "jobid": "1510136",
     "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:27",
-    "end": "2026-12-10T08:49:48",
-    "exit": "0:0",
-    "jobid": "1510137",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:25",
-    "end": "2026-12-10T08:50:13",
-    "exit": "0:0",
-    "jobid": "1510138",
-    "name": "class-acc",
     "state": "COMPLETED"
    },
    {
@@ -7310,5 +7286,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-11T08:12:40"
+ "updated": "2026-12-11T09:13:40"
 }
