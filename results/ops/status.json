@@ -115,18 +115,10 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 14,
-   "RUNNING": 1
+   "PENDING": 10,
+   "RUNNING": 3
   },
   "ended_24h": [
-   {
-    "elapsed": "01:29:21",
-    "end": "2026-12-10T07:16:39",
-    "exit": "0:0",
-    "jobid": "1510130",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "01:32:42",
     "end": "2026-12-10T08:49:21",
@@ -238,6 +230,22 @@
     "jobid": "1510247",
     "name": "05f_hm_train_C-edit_s0_c4",
     "state": "CANCELLED"
+   },
+   {
+    "elapsed": "11:55:56",
+    "end": "2026-12-11T07:57:47",
+    "exit": "0:0",
+    "jobid": "1510269",
+    "name": "levelb-adarq",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:03:31",
+    "end": "2026-12-11T08:01:18",
+    "exit": "0:0",
+    "jobid": "1510270",
+    "name": "levelb-adarq",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -379,6 +387,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1510277",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-12T08:01:19",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510283",
     "name": "class-acc",
     "nodes": "1",
@@ -418,62 +436,32 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1510277",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510273",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
+    "elapsed": "0:47",
     "jobid": "1510272",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-11T08:01:19",
+    "state": "RUNNING",
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "0:47",
+    "jobid": "1510273",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-11T08:01:19",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:48",
     "jobid": "1510271",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510270",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "11:09:29",
-    "jobid": "1510269",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-10T20:01:51",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-11T08:01:18",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -7158,7 +7146,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
@@ -7173,7 +7161,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
@@ -7188,7 +7176,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
@@ -7301,14 +7289,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-10-train-adarq_nocodes-p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-11T08:02:06",
+   "finished": "2026-12-11T08:02:06",
    "invalid": null,
    "jobid": "1510269",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
@@ -7316,14 +7304,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-10-train-adarq_nocodes-p2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-11T08:02:06",
+   "finished": "2026-12-11T08:02:06",
    "invalid": null,
    "jobid": "1510270",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-10T20:01:51",
@@ -7331,5 +7319,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-11T07:11:20"
+ "updated": "2026-12-11T08:02:06"
 }

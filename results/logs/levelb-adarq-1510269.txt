@@ -580,3 +580,45 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
   step 28000/30000 loss 5.3659 (ce 0.0000 flow 0.5804) 0.70 it/s
   step 28050/30000 loss 5.3354 (ce 0.0000 flow 0.5821) 0.70 it/s
   step 28100/30000 loss 5.5402 (ce 0.0000 flow 0.5830) 0.70 it/s
+  step 28150/30000 loss 5.3639 (ce 0.0000 flow 0.5767) 0.70 it/s
+  step 28200/30000 loss 5.5272 (ce 0.0000 flow 0.5657) 0.70 it/s
+  step 28250/30000 loss 5.4177 (ce 0.0000 flow 0.5846) 0.70 it/s
+  step 28300/30000 loss 5.6014 (ce 0.0000 flow 0.5997) 0.70 it/s
+  step 28350/30000 loss 5.3855 (ce 0.0000 flow 0.5891) 0.70 it/s
+  step 28400/30000 loss 5.5260 (ce 0.0000 flow 0.6133) 0.70 it/s
+  step 28450/30000 loss 5.4431 (ce 0.0000 flow 0.5801) 0.70 it/s
+  step 28500/30000 loss 5.4151 (ce 0.0000 flow 0.5867) 0.70 it/s
+  step 28550/30000 loss 5.3490 (ce 0.0000 flow 0.5742) 0.70 it/s
+  step 28600/30000 loss 5.3904 (ce 0.0000 flow 0.5709) 0.70 it/s
+  step 28650/30000 loss 5.2680 (ce 0.0000 flow 0.5775) 0.70 it/s
+  step 28700/30000 loss 5.3870 (ce 0.0000 flow 0.5800) 0.70 it/s
+  step 28750/30000 loss 5.3387 (ce 0.0000 flow 0.5582) 0.70 it/s
+  step 28800/30000 loss 5.5400 (ce 0.0000 flow 0.5860) 0.70 it/s
+  step 28850/30000 loss 5.3573 (ce 0.0000 flow 0.5778) 0.70 it/s
+  step 28900/30000 loss 5.2321 (ce 0.0000 flow 0.5736) 0.70 it/s
+  step 28950/30000 loss 5.2102 (ce 0.0000 flow 0.5683) 0.70 it/s
+  step 29000/30000 loss 5.7501 (ce 0.0000 flow 0.5848) 0.70 it/s
+  step 29050/30000 loss 5.4121 (ce 0.0000 flow 0.5824) 0.70 it/s
+  step 29100/30000 loss 5.4610 (ce 0.0000 flow 0.5829) 0.70 it/s
+  step 29150/30000 loss 5.2329 (ce 0.0000 flow 0.5656) 0.70 it/s
+  step 29200/30000 loss 5.3970 (ce 0.0000 flow 0.5828) 0.70 it/s
+  step 29250/30000 loss 5.2860 (ce 0.0000 flow 0.5668) 0.70 it/s
+  step 29300/30000 loss 5.5861 (ce 0.0000 flow 0.5887) 0.70 it/s
+  step 29350/30000 loss 5.3940 (ce 0.0000 flow 0.5754) 0.70 it/s
+  step 29400/30000 loss 5.2490 (ce 0.0000 flow 0.5572) 0.70 it/s
+  step 29450/30000 loss 5.3454 (ce 0.0000 flow 0.5699) 0.70 it/s
+  step 29500/30000 loss 5.2634 (ce 0.0000 flow 0.5776) 0.70 it/s
+  step 29550/30000 loss 5.4384 (ce 0.0000 flow 0.5837) 0.70 it/s
+  step 29600/30000 loss 5.3614 (ce 0.0000 flow 0.5739) 0.70 it/s
+  step 29650/30000 loss 5.4742 (ce 0.0000 flow 0.5874) 0.70 it/s
+  step 29700/30000 loss 5.5032 (ce 0.0000 flow 0.5868) 0.70 it/s
+  step 29750/30000 loss 5.5020 (ce 0.0000 flow 0.5948) 0.70 it/s
+  step 29800/30000 loss 5.5231 (ce 0.0000 flow 0.5814) 0.70 it/s
+  step 29850/30000 loss 5.4470 (ce 0.0000 flow 0.5907) 0.70 it/s
+  step 29900/30000 loss 5.4243 (ce 0.0000 flow 0.5735) 0.70 it/s
+  step 29950/30000 loss 5.5814 (ce 0.0000 flow 0.5849) 0.70 it/s
+  step 30000/30000 loss 5.4935 (ce 0.0000 flow 0.5799) 0.70 it/s
+  [heldout] step 30000 {'heldout_loss': 0.5912363659590483, 'heldout_code_ce': 0.0, 'heldout_flow': 0.5912363659590483, 'heldout_code_ce_hard': 0.0, 'heldout_sem': 4.921481631696224}
+[adarq] finished 30000 steps -> /home/ambuj.mehrish/work/levelb/adarq_nocodes
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/adarq_nocodes ===
