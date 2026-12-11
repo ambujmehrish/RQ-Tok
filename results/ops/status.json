@@ -468,7 +468,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "10:08:40",
+    "elapsed": "11:09:29",
     "jobid": "1510269",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -7331,5 +7331,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-11T06:10:30"
+ "updated": "2026-12-11T07:11:20"
 }
