@@ -366,7 +366,7 @@
   ],
   "squeue": [
    {
-    "elapsed": "21:43",
+    "elapsed": "1:22:32",
     "jobid": "1510336",
     "name": "adm-score",
     "nodes": "1",
@@ -7437,5 +7437,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-11T19:23:54"
+ "updated": "2026-12-11T20:24:43"
 }
