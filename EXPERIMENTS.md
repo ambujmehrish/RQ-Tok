@@ -2242,3 +2242,50 @@ the sampler CLI with guidance). Fixed (zero statistics per level, there are no c
 covered by `test_no_codes_head_through_the_sampler_cli`. The 9 dependent scoring jobs were
 cancelled (`ops/cancel/2026-12-11-cancel-nc-dependents.json`) and the same 13 jobs requeued
 unchanged under new ids (`2026-12-11-nc2-*`, `2026-12-11-test-*adarq_nc_g2_b025*`).
+
+### Results 2026-12-11: the "why codes?" ablation (12/13 jobs; test val-score running)
+
+Same full-width clean-target flow head, same frozen branch, same training and sampling, **no
+discrete codes**. Validation (2,000 images, seed 100, guidance 2):
+
+| head | temperature | top-1 | IS | P | R | FID | sFID |
+|---|---|---|---|---|---|---|---|
+| with codes (ours) | 0 | 0.879 | 270.2 | 0.934 | 0.705 | 27.73 | 104.59 |
+| **no codes** | 0 | 0.821 | 209.3 | 0.894 | 0.692 | 27.02 | 105.49 |
+| with codes (ours) | 0.25 | 0.887 | 268.8 | 0.931 | 0.703 | 27.36 | 104.89 |
+| **no codes** | 0.25 | 0.823 | 209.3 | 0.893 | 0.696 | 26.20 | 105.55 |
+| with codes (ours) | 1 | 0.814 | 190.2 | 0.853 | 0.710 | 25.05 | 109.42 |
+| **no codes** | 1 | 0.730 | 143.2 | 0.839 | 0.700 | 25.68 | 111.73 |
+
+Test, seed 0, temperature 0.25 (job 1510334 sampling, 1510335 ADM score, 1510340 class acc):
+
+| arm (test) | FID | sFID | IS | P | R | top-1 |
+|---|---|---|---|---|---|---|
+| AdaRQ-Flow with codes, 3 seeds | 14.22 ± 0.18 | 20.59 ± 0.11 | 256.9 ± 2.1 | 0.929 | 0.357 | 0.882 |
+| AdaRQ-Flow with codes, seed 0 | 14.29 | 20.50 | 255.3 | 0.930 | 0.357 | 0.883 |
+| **no codes, seed 0** | 12.06 | 21.10 | 216.5 | 0.901 | 0.400 | 0.836 |
+| Bifrost-1 + noise 0.66 (no training), seed 0 | 11.37 | 20.41 | 206.9 | 0.885 | 0.438 | 0.826 |
+| Bifrost-1 + guidance 2 + noise 0.33, 3 seeds | 14.66 ± 0.11 | 23.27 ± 0.09 | 259.4 ± 1.7 | 0.927 | 0.332 | 0.886 |
+
+**Reading fixed in advance: codes matter.** At the same setting the no-codes head is worse on
+IS (−39), sFID (+0.6) and class accuracy (−0.047), beyond every threshold set before the run.
+It is better on FID (−2.2) and recall (+0.043): it sits at a different point of the
+fidelity–diversity trade-off, not above ours.
+
+**Where it sits relative to the no-training trade-off line.** Interpolating the line through
+the two Bifrost-1 baselines (noise 0.66: 11.37 / 206.9 / 20.41 / R 0.438; guidance 2 + noise
+0.33: 14.70 / 260.5 / 23.38 / R 0.330) at each arm's FID:
+- no codes (FID 12.06): line predicts IS 218.0, sFID 21.03, R 0.416; observed 216.5, 21.10,
+  0.400 — **on the line** (slightly below on recall).
+- with codes (FID 14.22): line predicts IS 252.8, sFID 22.95, R 0.346; observed 256.9, 20.59,
+  0.357 — **above the line** on all three (sFID by 2.4).
+
+So the full-width flow head alone reproduces exactly what regression + noise can reach; the
+discrete codes are what moves the method off that line. Consistent with the training log:
+the semantic term (class-logit error of the implied latent) is 48% higher without codes (4.92
+vs 3.32). This is the evidence for T3 in `docs/paper_outline.md` ("commitment, not averaging").
+
+Caveats: one seed for the no-codes arm and for the noise-0.66 baseline; guidance weight 2 was
+tuned for the head with codes and kept fixed here (the pre-registered comparison); without
+codes the residual temperature has almost no effect (val IS 209.3 at 0 and at 0.25), i.e.
+the no-codes head is nearly deterministic given its context, as a regression head is.
