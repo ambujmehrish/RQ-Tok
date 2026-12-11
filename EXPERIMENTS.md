@@ -2224,3 +2224,21 @@ the method work and the paper's framing must change to "a full-rank generative h
 in advance: at temperature 0 the no-codes head's output is its estimate of E[z | h], i.e. a
 regression prediction, so its temperature-0 validation row is a built-in check of the MSE
 ceiling.
+
+### 2026-12-11: why-codes ablation — training done, sampling failed on a bug, requeued
+
+Training (`adarq_nocodes`, job 1510269, 11 h 56 min; flow scale = latent RMS 2.068).
+Held-out (averaged weights), step 5k → 30k: flow 0.818, 0.685, 0.641, 0.616, 0.601, 0.591;
+semantic term 5.38 → 4.92. Not comparable with `adarq_xflow`'s 0.772 / 3.32 on the flow loss
+(different target: the whole latent at scale 2.07 vs the residual after codes at scale 1.40);
+the semantic term is on the same scale for both (logit error of the implied latent) and is
+**48% higher without codes (4.92 vs 3.32)**: the class information the codes carry is not
+recovered by the flow alone. Images decide; see the requeued runs.
+
+The four sampling jobs (1510271–1510273, 1510277) failed in their first batch: `KeyError:
+'kl'` in `sample.py`'s code-information log, because the no-codes path of
+`AdaRQHeads.sample` returned no per-level statistics (my bug; the unit tests did not cover
+the sampler CLI with guidance). Fixed (zero statistics per level, there are no codes) and
+covered by `test_no_codes_head_through_the_sampler_cli`. The 10 dependent scoring jobs were
+cancelled (`ops/cancel/2026-12-11-cancel-nc-dependents.json`) and the same 14 jobs requeued
+unchanged under new ids (`2026-12-11-nc2-*`, `2026-12-11-test-*adarq_nc_g2_b025*`).

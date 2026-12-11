@@ -215,6 +215,11 @@ def test_no_codes_head_models_the_whole_latent():
                               generators={k: torch.Generator().manual_seed(1)
                                           for k in ("code", "halt", "res")})  # fmt: skip
     assert lat.shape == (10, HIDDEN) and (depth == 0).all()
+    st: dict = {}  # the sampler's code-information log must still get its keys
+    heads.sample(hs, torch.randn(10, HIDDEN, generator=g), cfg_weight=2.0, flow_steps=2,
+                 generator=torch.Generator().manual_seed(1), stats=st)  # fmt: skip
+    assert set(st) == {"kl", "ent_cond", "ent_used", "n"}
+    assert all(v.shape == (heads.D,) and not v.any() for v in st.values())
     ref = heads.residual(hs, torch.zeros(10, HIDDEN), flow_steps=4,
                          generator=torch.Generator().manual_seed(1))  # fmt: skip
     assert torch.allclose(lat, ref, atol=1e-5)

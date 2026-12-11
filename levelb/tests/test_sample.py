@@ -389,3 +389,31 @@ def test_adarq_residual_temperature_cli(tiny_vlm, tiny_flux, transformer, tmp_pa
         meta = json.loads((out / "shard00of01.json").read_text())
         assert meta["res_beta"] == float(beta) and meta["null_denoise"] is True
         assert np.load(out / "shard00of01.npz")["arr_0"].shape == (2, 32, 32, 3)
+
+
+def test_no_codes_head_through_the_sampler_cli(tiny_vlm, tiny_flux, transformer, tmp_path):  # noqa: F811
+    """The "why codes?" run's settings end to end: a codes_off run dir (its own flow scale
+    in config.json), guidance and residual temperature, x-parameterised head."""
+    data, _, cn = _setup(tmp_path, tiny_vlm, tiny_flux, transformer)
+    tok, run = _adarq_setup(tmp_path, tiny_vlm)
+    from levelb import adarq_model as am
+    from levelb import adarq_tokenizer as at
+
+    books, _, _, _ = at.load_books(str(tok / "tokenizer.pt"))
+    heads = am.AdaRQHeads(HIDDEN, books, 2.0, flow_width=HIDDEN, flow_depth=1, flow_param="x")
+    torch.save(heads.state_dict(), run / "final_heads.pt")
+    (run / "config.json").write_text(json.dumps({"flow_width": HIDDEN, "flow_depth": 1,
+                                                 "flow_param": "x", "codes_off": True,
+                                                 "res_rms": 2.0}))  # fmt: skip
+    out = tmp_path / "nc"
+    cmd = [sys.executable, "-m", "levelb.sample", "--arm", "adarq",
+           "--branch", str(run / "final_trainable.pt"), "--heads", str(run / "final_heads.pt"),
+           "--tok", str(tok), "--controlnet", str(cn), "--data", str(data), "--vlm", tiny_vlm,
+           "--flux", tiny_flux, "--n", "2", "--seed", "0", "--batch", "2", "--steps", "2",
+           "--flow-steps", "2", "--res", "32", "--device", "cpu", "--out", str(out),
+           "--greedy-codes", "--res-beta", "0.25", "--residual-scale", "1.0",
+           "--neg-prompt", "random-class", "--cfg-weight", "2.0"]  # fmt: skip
+    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    meta = json.loads((out / "shard00of01.json").read_text())
+    assert meta["mean_depth"] == 0.0
+    assert np.load(out / "shard00of01.npz")["arr_0"].shape == (2, 32, 32, 3)

@@ -1,0 +1,15 @@
+{
+ "id": "2026-12-11-cancel-nc-dependents",
+ "what": "cancel the 10 scoring/class-accuracy jobs of the why-codes ablation whose sampling jobs failed on a sampler bug (fixed); requeued as 2026-12-11-nc2-*",
+ "requests": [
+  "2026-12-10-nc-classacc-pilot_nc_g2_b000",
+  "2026-12-10-nc-classacc-pilot_nc_g2_b025",
+  "2026-12-10-nc-classacc-pilot_nc_g2_b100",
+  "2026-12-10-nc-score-pilot_nc_g2_b000",
+  "2026-12-10-nc-score-pilot_nc_g2_b025",
+  "2026-12-10-nc-score-pilot_nc_g2_b100",
+  "2026-12-10-test-classacc-adarq_nc_g2_b025-seed0",
+  "2026-12-10-test-score-adarq_nc_g2_b025-seed0-adm",
+  "2026-12-10-test-score-adarq_nc_g2_b025-seed0-val"
+ ]
+}

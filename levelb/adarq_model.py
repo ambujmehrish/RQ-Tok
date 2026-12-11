@@ -354,6 +354,9 @@ class AdaRQHeads(nn.Module):
             latent = self.residual(hc, zero, hu, w_flow, residual_scale, flow_steps, gr,
                                    null_denoise=null_denoise, mean_beta=mean_beta,
                                    mean_draws=mean_draws)  # fmt: skip
+            if stats is not None:  # no code distributions: zero information per level
+                for key in ("kl", "ent_cond", "ent_used", "n"):
+                    stats.setdefault(key, torch.zeros(self.D, device=hc.device))
             return latent, torch.zeros(len(hc), dtype=torch.long, device=hc.device)
         temps = list(code_temps) if code_temps is not None else [temperature or 1.0] * self.D
         if len(temps) == 1:

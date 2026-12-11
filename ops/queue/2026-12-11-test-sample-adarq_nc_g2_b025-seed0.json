@@ -1,0 +1,18 @@
+{
+ "id": "2026-12-11-test-sample-adarq_nc_g2_b025-seed0",
+ "what": "TEST protocol (10,000 random-class, seed 0): no-codes ablation head, guidance 2, residual temperature 0.25 (our primary setting)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "adarq_nocodes",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "RES_BETA": "0.25",
+  "SEED": "0",
+  "TAG": "adarq_nc_g2_b025"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
