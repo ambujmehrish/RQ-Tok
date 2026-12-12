@@ -6,3 +6,33 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
 vision_denoising_type:  mar
 [branch] 2,779,103,232 trainable / 3,754,622,976 frozen | 3968 steps (4.0 epochs x 992)
   step 50/3968 loss 3.35375 |g| 1.555 lr 6.25e-05 0.39 it/s
+  step 100/3968 loss 3.22166 |g| 1.706 lr 1.25e-04 0.39 it/s
+  step 150/3968 loss 2.61062 |g| 0.896 lr 1.88e-04 0.39 it/s
+  step 200/3968 loss 2.42155 |g| 0.528 lr 2.50e-04 0.39 it/s
+  step 250/3968 loss 2.35273 |g| 0.396 lr 3.13e-04 0.39 it/s
+  step 300/3968 loss 2.35234 |g| 0.347 lr 3.75e-04 0.39 it/s
+  step 350/3968 loss 2.34704 |g| 0.475 lr 4.38e-04 0.39 it/s
+  step 400/3968 loss 2.22012 |g| 0.351 lr 5.00e-04 0.39 it/s
+  step 450/3968 loss 2.24786 |g| 0.401 lr 4.93e-04 0.39 it/s
+  step 500/3968 loss 2.33906 |g| 0.316 lr 4.86e-04 0.39 it/s
+  step 550/3968 loss 2.09207 |g| 0.306 lr 4.79e-04 0.39 it/s
+  step 600/3968 loss 2.12217 |g| 0.271 lr 4.72e-04 0.39 it/s
+  step 650/3968 loss 2.15155 |g| 0.289 lr 4.65e-04 0.39 it/s
+  step 700/3968 loss 2.18493 |g| 0.268 lr 4.58e-04 0.39 it/s
+  step 750/3968 loss 2.03984 |g| 0.462 lr 4.51e-04 0.39 it/s
+  step 800/3968 loss 2.17975 |g| 0.310 lr 4.44e-04 0.39 it/s
+  step 850/3968 loss 2.16825 |g| 0.356 lr 4.37e-04 0.39 it/s
+  step 900/3968 loss 2.05197 |g| 0.274 lr 4.30e-04 0.39 it/s
+  step 950/3968 loss 2.14561 |g| 0.258 lr 4.23e-04 0.39 it/s
+  step 1000/3968 loss 2.06131 |g| 0.293 lr 4.16e-04 0.39 it/s
+  step 1050/3968 loss 1.99319 |g| 0.281 lr 4.09e-04 0.40 it/s
+  step 1100/3968 loss 2.08530 |g| 0.356 lr 4.02e-04 0.40 it/s
+  step 1150/3968 loss 2.07778 |g| 0.276 lr 3.95e-04 0.41 it/s
+  step 1200/3968 loss 2.00563 |g| 0.339 lr 3.88e-04 0.41 it/s
+  step 1250/3968 loss 2.04290 |g| 0.369 lr 3.81e-04 0.42 it/s
+  step 1300/3968 loss 1.95435 |g| 0.322 lr 3.74e-04 0.42 it/s
+  step 1350/3968 loss 2.10398 |g| 0.298 lr 3.67e-04 0.43 it/s
+  step 1400/3968 loss 2.02843 |g| 0.318 lr 3.60e-04 0.43 it/s
+  step 1450/3968 loss 1.97251 |g| 0.335 lr 3.53e-04 0.43 it/s
+  step 1500/3968 loss 2.20183 |g| 0.339 lr 3.46e-04 0.43 it/s
+  step 1550/3968 loss 1.91766 |g| 0.312 lr 3.39e-04 0.44 it/s

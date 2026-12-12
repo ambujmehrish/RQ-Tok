@@ -1,3 +1,90 @@
 ### Stage 0: fitting the adaptive RVQ tokenizer on the train split
   fit 0/20000 recon 8418.4297
   fit 500/20000 recon 3113.1724
+  fit 1000/20000 recon 2765.9753
+  fit 1500/20000 recon 2846.1450
+  fit 2000/20000 recon 2937.9124
+  fit 2500/20000 recon 2827.0942
+  fit 3000/20000 recon 2972.9565
+  fit 3500/20000 recon 2834.4199
+  fit 4000/20000 recon 2901.4949
+  fit 4500/20000 recon 3081.0278
+  fit 5000/20000 recon 2885.7957
+  fit 5500/20000 recon 2763.8765
+  fit 6000/20000 recon 2823.7175
+  fit 6500/20000 recon 2783.4604
+  fit 7000/20000 recon 2754.2441
+  fit 7500/20000 recon 2634.5039
+  fit 8000/20000 recon 2792.1865
+  fit 8500/20000 recon 2809.8362
+  fit 9000/20000 recon 2673.6953
+  fit 9500/20000 recon 2866.8633
+  fit 10000/20000 recon 2829.9426
+  fit 10500/20000 recon 2698.9800
+  fit 11000/20000 recon 2653.7261
+  fit 11500/20000 recon 2608.0251
+  fit 12000/20000 recon 2768.5879
+  fit 12500/20000 recon 2766.8232
+  fit 13000/20000 recon 2780.3770
+  fit 13500/20000 recon 2794.6035
+  fit 14000/20000 recon 2625.3335
+  fit 14500/20000 recon 2783.1504
+  fit 15000/20000 recon 2866.9858
+  fit 15500/20000 recon 2795.1797
+  fit 16000/20000 recon 2666.3958
+  fit 16500/20000 recon 2827.8711
+  fit 17000/20000 recon 2687.5830
+  fit 17500/20000 recon 2819.3521
+  fit 18000/20000 recon 2857.2429
+  fit 18500/20000 recon 2625.9277
+  fit 19000/20000 recon 2844.4331
+  fit 19500/20000 recon 2686.5269
+  fit 19999/20000 recon 2584.2305
+  tau 0.73355: validation mean depth 2.000 (histogram [34472, 11859, 5218, 14627]), mean relative residual 0.672
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/precompute.py:169: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  return torch.from_numpy(np.ascontiguousarray(arr).view(np.int16)).view(torch.bfloat16)
+  encoded 512/1281167
+  encoded 51712/1281167
+  encoded 102912/1281167
+  encoded 154112/1281167
+  encoded 205312/1281167
+  encoded 256512/1281167
+  encoded 307712/1281167
+  encoded 358912/1281167
+  encoded 410112/1281167
+  encoded 461312/1281167
+  encoded 512512/1281167
+  encoded 563712/1281167
+  encoded 614912/1281167
+  encoded 666112/1281167
+  encoded 717312/1281167
+  encoded 768512/1281167
+  encoded 819712/1281167
+  encoded 870912/1281167
+  encoded 922112/1281167
+  encoded 973312/1281167
+  encoded 1024512/1281167
+  encoded 1075712/1281167
+  encoded 1126912/1281167
+  encoded 1178112/1281167
+  encoded 1229312/1281167
+  encoded 1280512/1281167
+[tokenizer] tau 0.73355, residual RMS 1.3166 -> /home/ambuj.mehrish/work/levelb/adarq_tok_in100
+/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+2026-12-12 09:13:31 PID=1437792 __init__.py:49 setup_logging() INFO → 'standard' logger initialized.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.58s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.19s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:02<00:00,  1.25s/it]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+vision_denoising_type:  mar
+[adarq] 2,815,065,092 trainable (heads 40,158,212 vs Bifrost-1 linear head 4,196,352) | 3968 steps
+  step 50/3968 loss 6.4070 (ce 4.5016 flow 1.9054) 0.40 it/s
+  step 100/3968 loss 5.4403 (ce 3.6132 flow 1.8271) 0.41 it/s
+  step 150/3968 loss 4.7832 (ce 3.2252 flow 1.5580) 0.42 it/s
+  step 200/3968 loss 4.7073 (ce 3.2386 flow 1.4687) 0.42 it/s
+  step 250/3968 loss 4.6165 (ce 3.2474 flow 1.3691) 0.43 it/s
+  step 300/3968 loss 4.4405 (ce 3.1062 flow 1.3343) 0.43 it/s
+  step 350/3968 loss 4.2984 (ce 2.9842 flow 1.3142) 0.43 it/s
+  step 400/3968 loss 4.2992 (ce 3.0121 flow 1.2871) 0.43 it/s
+  step 450/3968 loss 4.1509 (ce 2.8682 flow 1.2827) 0.43 it/s
+  step 500/3968 loss 4.1820 (ce 2.8785 flow 1.3035) 0.43 it/s
+  step 550/3968 loss 4.1131 (ce 2.8598 flow 1.2534) 0.43 it/s

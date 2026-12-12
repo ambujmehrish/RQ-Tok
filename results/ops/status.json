@@ -465,7 +465,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:08",
+    "elapsed": "59:59",
     "jobid": "1510387",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -475,7 +475,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:08",
+    "elapsed": "59:59",
     "jobid": "1510388",
     "name": "levelb-branch",
     "nodes": "1",
@@ -7802,5 +7802,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-12T08:40:08"
+ "updated": "2026-12-12T09:36:00"
 }
