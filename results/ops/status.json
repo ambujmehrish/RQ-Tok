@@ -135,22 +135,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:15:24",
-    "end": "2026-12-11T13:41:40",
-    "exit": "0:0",
-    "jobid": "1510332",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:12:32",
-    "end": "2026-12-11T13:49:56",
-    "exit": "0:0",
-    "jobid": "1510333",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "05:54:29",
     "end": "2026-12-11T18:39:53",
     "exit": "0:0",
@@ -172,30 +156,6 @@
     "exit": "0:0",
     "jobid": "1510336",
     "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:22",
-    "end": "2026-12-11T13:42:02",
-    "exit": "0:0",
-    "jobid": "1510337",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:16",
-    "end": "2026-12-11T13:42:18",
-    "exit": "0:0",
-    "jobid": "1510338",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:18",
-    "end": "2026-12-11T13:50:15",
-    "exit": "0:0",
-    "jobid": "1510339",
-    "name": "class-acc",
     "state": "COMPLETED"
    },
    {
@@ -439,7 +399,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:43:40",
+    "elapsed": "3:44:29",
     "jobid": "1510389",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -7766,5 +7726,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-12T13:39:59"
+ "updated": "2026-12-12T14:40:48"
 }
