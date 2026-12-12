@@ -135,14 +135,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "05:54:29",
-    "end": "2026-12-11T18:39:53",
-    "exit": "0:0",
-    "jobid": "1510334",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:22:17",
     "end": "2026-12-11T19:02:10",
     "exit": "0:0",
@@ -208,7 +200,7 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc4",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -250,7 +242,7 @@
     "gres": "gpu:a40:3",
     "in_service": true,
     "node": "vhpc24",
-    "state": "allocated"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -399,7 +391,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "6:46:49",
+    "elapsed": "7:47:35",
     "jobid": "1510389",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -7726,5 +7718,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-12T17:43:08"
+ "updated": "2026-12-12T18:43:55"
 }
