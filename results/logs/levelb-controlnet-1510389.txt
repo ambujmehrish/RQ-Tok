@@ -199,3 +199,21 @@
   step 4875/5294 loss 0.50010 |g| 1.281 0.140 it/s
   step 4900/5294 loss 0.49957 |g| 1.978 0.140 it/s
   step 4925/5294 loss 0.47147 |g| 1.210 0.140 it/s
+  step 4950/5294 loss 0.46237 |g| 1.300 0.140 it/s
+  step 4975/5294 loss 0.46974 |g| 1.251 0.140 it/s
+  step 5000/5294 loss 0.44356 |g| 1.124 0.140 it/s
+  [heldout] step 5000 flow loss 0.49061
+  step 5025/5294 loss 0.48702 |g| 1.333 0.140 it/s
+  step 5050/5294 loss 0.51179 |g| 0.921 0.140 it/s
+  step 5075/5294 loss 0.48783 |g| 1.249 0.140 it/s
+  step 5100/5294 loss 0.45002 |g| 1.543 0.140 it/s
+  step 5125/5294 loss 0.42091 |g| 1.194 0.140 it/s
+  step 5150/5294 loss 0.47608 |g| 1.428 0.140 it/s
+  step 5175/5294 loss 0.46638 |g| 1.059 0.140 it/s
+  step 5200/5294 loss 0.48569 |g| 1.719 0.140 it/s
+  step 5225/5294 loss 0.47191 |g| 1.001 0.140 it/s
+  step 5250/5294 loss 0.48505 |g| 0.976 0.140 it/s
+  step 5275/5294 loss 0.46791 |g| 1.357 0.140 it/s
+  [heldout] step 5294 flow loss 0.49005
+[controlnet] finished 5294 steps -> /home/ambuj.mehrish/work/levelb/controlnet_in100/final_controlnet.pt
+=== Stage 2 complete: /home/ambuj.mehrish/work/levelb/controlnet_in100 ===
