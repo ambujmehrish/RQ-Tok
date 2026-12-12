@@ -336,6 +336,16 @@
   "squeue": [
    {
     "elapsed": "0:00",
+    "jobid": "1510389",
+    "name": "levelb-controlnet",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-12T22:17:54",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510400",
     "name": "adm-score",
     "nodes": "1",
@@ -363,16 +373,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510389",
-    "name": "levelb-controlnet",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-12T22:17:54",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -465,7 +465,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "59:59",
+    "elapsed": "2:00:54",
     "jobid": "1510387",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -475,7 +475,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "59:59",
+    "elapsed": "2:00:54",
     "jobid": "1510388",
     "name": "levelb-branch",
     "nodes": "1",
@@ -7802,5 +7802,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-12T09:36:00"
+ "updated": "2026-12-12T10:36:55"
 }
