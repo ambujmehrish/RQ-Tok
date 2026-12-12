@@ -289,7 +289,7 @@
     "gres": "gpu:tesla:2",
     "in_service": true,
     "node": "vhpc2",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:1",
@@ -7432,5 +7432,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-12T02:29:55"
+ "updated": "2026-12-12T03:30:43"
 }
