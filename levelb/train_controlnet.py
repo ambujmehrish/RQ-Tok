@@ -37,6 +37,7 @@ import torch.nn.functional as F
 from .controlnet_build import build_controlnet
 from .flux_text import from_bits
 from .precompute import read_latents
+from .splits import load_split, split_name
 from .upstream import add_upstream_to_path
 
 _STOP = {"flag": False}
@@ -57,8 +58,7 @@ class ControlData:
         self.lab = np.load(root / "labels_train.npy", mmap_mode="r")
         self.t5 = from_bits(np.load(root / "flux_t5.npy"))
         self.pooled = from_bits(np.load(root / "flux_pooled.npy"))
-        split = np.load(root / "split_seed0.npz")
-        self.train, self.heldout = split["train"], split["heldout"]
+        self.train, self.heldout, self.classes = load_split(root)
         self.width = int(meta["latent_width"])
         if not (self.crops.shape[0] == self.lat.shape[0] == self.lab.shape[0] == meta["rows"]):
             raise SystemExit(f"{root}: crops/latents/labels row counts differ")
@@ -303,6 +303,7 @@ def main() -> None:
         json.dumps(
             {
                 **vars(args),
+                "split": split_name(),
                 "steps_total": total,
                 "steps_per_epoch": steps_per_epoch,
                 "controlnet_params": n_params,

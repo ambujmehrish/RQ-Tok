@@ -65,6 +65,7 @@ fi
 
 EXTRA=()
 [ -n "${MICRO:-}" ] && EXTRA=(--micro-batch "$MICRO")
+[ -n "${EPOCHS:-}" ] && EXTRA+=(--epochs "$EPOCHS")
 python -m levelb.train_controlnet --data "$DATA" --out "$OUT" "${EXTRA[@]+"${EXTRA[@]}"}" &
 PID=$!
 trap 'echo "### USR1: asking trainer to checkpoint"; kill -USR1 "$PID"' USR1

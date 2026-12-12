@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-12-in100-head",
+ "what": "CROSS-FAMILY calibration: full-width clean-target flow head on the frozen AdaRQ branch, 10,000 steps, semantic weight 4 x balanced, EMA 0.9997",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "TOK": "${LEVELB_ROOT}/adarq_tok_in100",
+  "INIT_FROM": "${LEVELB_ROOT}/branch_in100_adarq",
+  "TRAIN_ONLY": "flow",
+  "FRESH_FLOW": "1",
+  "FLOW_WIDTH": "2048",
+  "FLOW_DEPTH": "4",
+  "FLOW_PARAM": "x",
+  "EMA": "0.9997",
+  "SEM_PROBE": "${LEVELB_ROOT}/sem_probe_in100/probe.pt",
+  "SEM_WEIGHT_FROM": "results/levelb/sem_diag_branch_in100_adarq.json",
+  "SEM_WEIGHT_MULT": "4",
+  "TOTAL_STEPS": "10000",
+  "LR": "5e-4",
+  "WARMUP": "1000",
+  "OUT": "${LEVELB_ROOT}/adarq_in100_xflow"
+ },
+ "after": [
+  "2026-12-12-in100-semdiag"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

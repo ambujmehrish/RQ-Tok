@@ -84,6 +84,8 @@ FT=()
 # NO_CODES=1: the "why codes?" ablation (flow head models the whole latent; needs FRESH_FLOW)
 [ "${NO_CODES:-0}" = 1 ] && FT+=(--no-codes)
 [ -n "${LR:-}" ] && FT+=(--lr "$LR")
+# EPOCHS: the budget in epochs of the active split (LEVELB_SPLIT), e.g. the cross-family recipe
+[ -n "${EPOCHS:-}" ] && FT+=(--epochs "$EPOCHS")
 [ -n "${WARMUP:-}" ] && FT+=(--warmup "$WARMUP")
 python -m levelb.train_adarq --data "$DATA" --tok "$TOK" --out "$OUT" --micro-batch "${MICRO:-32}" \
     ${TOTAL_STEPS:+--total-steps "$TOTAL_STEPS"} ${SOFT:+--soft-targets} "${FT[@]+"${FT[@]}"}" &

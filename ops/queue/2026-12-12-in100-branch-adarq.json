@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-12-in100-branch-adarq",
+ "what": "CROSS-FAMILY calibration: AdaRQ-Flow arm (tokenizer refit on the subset, then branch with AdaRQ heads) on ImageNet-100, 4 epochs, warmup 400",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "TOK": "${LEVELB_ROOT}/adarq_tok_in100",
+  "OUT": "${LEVELB_ROOT}/branch_in100_adarq",
+  "EPOCHS": "4",
+  "WARMUP": "400"
+ },
+ "after": [
+  "2026-12-12-in100-setup"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

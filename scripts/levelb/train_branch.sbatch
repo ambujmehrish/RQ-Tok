@@ -63,6 +63,8 @@ CTL=()
 [ -n "${INIT_FROM:-}" ] && CTL+=(--init-from "$INIT_FROM")
 [ -n "${TRAIN_ONLY:-}" ] && CTL+=(--train-only "$TRAIN_ONLY")
 [ -n "${TOTAL_STEPS:-}" ] && CTL+=(--total-steps "$TOTAL_STEPS")
+# EPOCHS: the budget in epochs of the active split (LEVELB_SPLIT), e.g. the cross-family recipe
+[ -n "${EPOCHS:-}" ] && CTL+=(--epochs "$EPOCHS")
 [ -n "${LR:-}" ] && CTL+=(--lr "$LR")
 [ -n "${WARMUP:-}" ] && CTL+=(--warmup "$WARMUP")
 [ -n "${EMA:-}" ] && CTL+=(--ema "$EMA")

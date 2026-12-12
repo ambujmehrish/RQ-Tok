@@ -32,6 +32,7 @@ import torch
 
 from . import bifrost_build as bb
 from .precompute import read_latents
+from .splits import load_split, split_name
 from .upstream import require_official_model
 from .wide_head import install_wide_head
 
@@ -70,8 +71,7 @@ class LatentData:
         self.lat = np.load(root / "latents_train.npy", mmap_mode="r")
         self.lab = np.load(root / "labels_train.npy", mmap_mode="r")
         self.names = json.loads((root / "class_names.json").read_text())
-        split = np.load(root / "split_seed0.npz")
-        self.train, self.heldout = split["train"], split["heldout"]
+        self.train, self.heldout, self.classes = load_split(root)
         if self.lat.shape[0] != meta["rows"] or len(self.names) != 1000:
             raise SystemExit(f"{root}: latents/rows/class-name mismatch")
         self.width = int(meta["latent_width"])
@@ -327,7 +327,13 @@ def main() -> None:
         print(f"[resume] step {step} (epoch {epoch}, pos {pos})", flush=True)
     (out / "config.json").write_text(
         json.dumps(
-            {**vars(args), "steps_total": total, "steps_per_epoch": steps_per_epoch, **counts},
+            {
+                **vars(args),
+                "split": split_name(),
+                "steps_total": total,
+                "steps_per_epoch": steps_per_epoch,
+                **counts,
+            },
             indent=2,
         )
     )

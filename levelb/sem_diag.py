@@ -100,12 +100,19 @@ def main() -> None:
     dev = torch.device(args.device)
     data = CodedData(args.data, args.tok)
     held = np.sort(data.heldout)
+    # a class-subset split (LEVELB_SPLIT): the probe is over the subset's classes only,
+    # labels remapped to 0..C-1 (the probe's rows follow data.classes)
+    remap = np.arange(len(data.names))
     classes = len(data.names)
+    if data.classes is not None:
+        remap = np.full(len(data.names), -1)
+        remap[data.classes] = np.arange(len(data.classes))
+        classes = len(data.classes)
 
     # 1. the probe
     train = pick_train(np.sort(data.train), data.lab, args.per_class, args.seed)
-    ytr = torch.from_numpy(np.asarray(data.lab[train], dtype=np.int64)).to(dev)
-    yte = torch.from_numpy(np.asarray(data.lab[held], dtype=np.int64)).to(dev)
+    ytr = torch.from_numpy(remap[np.asarray(data.lab[train], dtype=np.int64)]).to(dev)
+    yte = torch.from_numpy(remap[np.asarray(data.lab[held], dtype=np.int64)]).to(dev)
     fit = linear_probe(
         pooled(data.lat, train).to(dev),
         ytr,
@@ -142,7 +149,7 @@ def main() -> None:
     for s in range(0, len(rows), args.batch):
         part = rows[s : s + args.batch]
         prompts, lat, codes = data.batch(part)
-        y = torch.from_numpy(np.asarray(data.lab[part], dtype=np.int64)).to(dev)
+        y = torch.from_numpy(remap[np.asarray(data.lab[part], dtype=np.int64)]).to(dev)
         mask = bb.sample_mar_mask(len(part), bb.NUM_TOKENS, rng)
         flow = {
             k: v.to(dev) if torch.is_tensor(v) else v

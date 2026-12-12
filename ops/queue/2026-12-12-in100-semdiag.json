@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-12-in100-semdiag",
+ "what": "CROSS-FAMILY calibration: semantic probe on the subset's latents (100 classes) and the balanced semantic-loss weight",
+ "script": "scripts/levelb/sem_diag.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "RUN": "branch_in100_adarq",
+  "TOK": "${LEVELB_ROOT}/adarq_tok_in100",
+  "PROBE_OUT": "${LEVELB_ROOT}/sem_probe_in100/probe.pt"
+ },
+ "after": [
+  "2026-12-12-in100-branch-adarq"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

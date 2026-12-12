@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-12-in100-branch-bifrost",
+ "what": "CROSS-FAMILY calibration: Bifrost-1 arm branch (linear head, MSE) on ImageNet-100, 4 epochs, warmup 400",
+ "script": "scripts/levelb/train_branch.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "OUT": "${LEVELB_ROOT}/branch_in100_bifrost",
+  "EPOCHS": "4",
+  "WARMUP": "400"
+ },
+ "after": [
+  "2026-12-12-in100-setup"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

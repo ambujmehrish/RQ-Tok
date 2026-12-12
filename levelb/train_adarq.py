@@ -27,6 +27,7 @@ import torch
 from . import bifrost_build as bb
 from .adarq_model import AdaRQHeads, branch_hidden, set_trainable_adarq
 from .adarq_tokenizer import load_books
+from .splits import split_name
 from .train_branch import (
     _STOP,
     LatentData,
@@ -410,6 +411,7 @@ def main() -> None:
         json.dumps(
             {
                 **vars(args),
+                "split": split_name(),
                 "steps_total": total,
                 "steps_per_epoch": steps_per_epoch,
                 "tau": tau,

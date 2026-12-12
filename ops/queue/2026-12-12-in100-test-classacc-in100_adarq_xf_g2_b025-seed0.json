@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-12-in100-test-classacc-in100_adarq_xf_g2_b025-seed0",
+ "what": "CROSS-FAMILY calibration TEST: requested-class top-1/top-5 of in100_adarq_xf_g2_b025 seed 0 (ResNet-50)",
+ "script": "scripts/levelb/class_accuracy.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/in100_adarq_xf_g2_b025_seed0/samples_10000.npz"
+ },
+ "after": [
+  "2026-12-12-in100-test-score-in100_adarq_xf_g2_b025-seed0"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

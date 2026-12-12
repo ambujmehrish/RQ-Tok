@@ -27,6 +27,7 @@ from adarq_flow.config import TokenizerConfig
 from adarq_flow.tokenizer import AdaptiveResidualQuantizer
 
 from .precompute import read_latents
+from .splits import load_split, split_name
 
 TOKENS = 64
 
@@ -137,8 +138,7 @@ def main() -> None:
     dev = torch.device(args.device)
     meta = json.loads((root / "meta.json").read_text())
     lat = np.load(root / "latents_train.npy", mmap_mode="r")
-    split = np.load(root / "split_seed0.npz")
-    train, held = split["train"], split["heldout"]
+    train, held, _ = load_split(root)
     width = int(meta["latent_width"])
 
     q = fit(
@@ -202,7 +202,13 @@ def main() -> None:
     )
     (out / "tokenizer.json").write_text(
         json.dumps(
-            {**vars(args), "tau": tau, "val_mean_depth": float(d.mean()), "res_rms": res_rms},
+            {
+                **vars(args),
+                "split": split_name(),
+                "tau": tau,
+                "val_mean_depth": float(d.mean()),
+                "res_rms": res_rms,
+            },
             indent=2,
         )
     )

@@ -22,6 +22,8 @@ import pathlib
 import numpy as np
 import torch
 
+from .splits import load_split
+
 WEIGHTS = "IMAGENET1K_V2"
 
 
@@ -95,13 +97,15 @@ def per_class_summary(
 def heldout_rows(root: pathlib.Path, n: int) -> np.ndarray:
     """Row indices (sorted) of a class-balanced validation set: the first n/1000 held-out
     images of every class. Shared with levelb.oracle_render, so both see the same images."""
-    held = np.sort(np.load(root / "split_seed0.npz")["heldout"])
+    _, held, classes = load_split(root)
+    held = np.sort(held)
+    classes = np.arange(1000) if classes is None else classes
     lab = np.asarray(np.load(root / "labels_train.npy", mmap_mode="r")[held])
-    per = n // 1000
-    if per < 1 or n % 1000:
-        raise SystemExit("--n must be a positive multiple of 1000 (class-balanced)")
+    per = n // len(classes)
+    if per < 1 or n % len(classes):
+        raise SystemExit(f"--n must be a positive multiple of {len(classes)} (class-balanced)")
     pick = []
-    for c in range(1000):
+    for c in classes:
         rows = held[lab == c]
         if len(rows) < per:
             raise SystemExit(f"class {c}: only {len(rows)} held-out images, need {per}")

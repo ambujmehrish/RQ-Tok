@@ -138,7 +138,9 @@ case "$REF" in
   adm512) REF_NPZ="$ADM_DIR/VIRTUAL_imagenet512.npz" ;;
   valsquash) REF_NPZ="$REFS/val_squash_50000.npz" ;;
   heldout) REF_NPZ="$REFS/heldout_10000.npz" ;;
-  *) die "REF must be adm, val, adm64, adm128, adm512, valsquash or heldout" ;;
+  # class-subset test references (levelb.val_ref --classes-from), e.g. REF=val_in100
+  val_*) REF_NPZ="$REFS/${REF}.npz" ;;
+  *) die "REF must be adm, val, val_<subset>, adm64, adm128, adm512, valsquash or heldout" ;;
 esac
 [ -f "$REF_NPZ" ] || die "$REF_NPZ missing"
 [ -f "$SAMPLES" ] || die "$SAMPLES missing"

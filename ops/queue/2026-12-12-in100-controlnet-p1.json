@@ -1,0 +1,15 @@
+{
+ "id": "2026-12-12-in100-controlnet-p1",
+ "what": "CROSS-FAMILY calibration (Qwen2.5-VL-3B, ImageNet-100): latent ControlNet trained on real latents of the subset, 2 epochs, shared by both arms (part 1)",
+ "script": "scripts/levelb/train_controlnet.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "OUT": "${LEVELB_ROOT}/controlnet_in100",
+  "EPOCHS": "2"
+ },
+ "after": [
+  "2026-12-12-in100-setup"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

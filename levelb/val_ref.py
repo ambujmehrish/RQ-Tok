@@ -45,6 +45,12 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=int(os.environ.get("SLURM_CPUS_PER_TASK", 4)))
     ap.add_argument("--expect", type=int, default=inet.NUM_VAL)
     ap.add_argument(
+        "--classes-from",
+        default=None,
+        help="a split file with 'classes' (levelb.make_subset_split): keep only the "
+        "validation images of those classes (50 per class); --expect counts all rows",
+    )
+    ap.add_argument(
         "--mode",
         choices=["crop", "squash"],
         default="crop",
@@ -60,6 +66,19 @@ def main() -> None:
     total = sum(pq.ParquetFile(f).metadata.num_rows for f in files)
     if total != args.expect:
         raise SystemExit(f"validation shards hold {total} rows, expected {args.expect}")
+    keep = None
+    if args.classes_from:
+        keep = np.zeros(1000, dtype=bool)
+        keep[np.load(args.classes_from)["classes"]] = True
+        labels = np.concatenate(
+            [np.asarray(pq.read_table(f, columns=["label"]).column("label").to_pylist())
+             for f in files]
+        )  # fmt: skip
+        counts = np.bincount(labels, minlength=1000)[keep]
+        if counts.min() == 0 or counts.min() != counts.max():
+            raise SystemExit(f"subset classes have {counts.min()}..{counts.max()} validation "
+                             "images each; expected the same non-zero count")  # fmt: skip
+        total = int(counts.sum())
     tmp = args.out + ".tmp.npy"
     arr = np.lib.format.open_memmap(
         tmp, mode="w+", dtype=np.uint8, shape=(total, inet.VAE_RES, inet.VAE_RES, 3)
@@ -67,9 +86,13 @@ def main() -> None:
     pos = 0
     with ProcessPoolExecutor(args.workers) as pool:
         for f in files:
-            blobs = [
-                r["bytes"] for r in pq.read_table(f, columns=["image"]).column("image").to_pylist()
-            ]
+            table = pq.read_table(f, columns=["image", "label"])
+            blobs = [r["bytes"] for r in table.column("image").to_pylist()]
+            if keep is not None:
+                lab = np.asarray(table.column("label").to_pylist())
+                blobs = [b for b, ok in zip(blobs, keep[lab], strict=True) if ok]
+                if not blobs:
+                    continue
             fn = _crop if args.mode == "crop" else _squash
             arr[pos : pos + len(blobs)] = np.stack(list(pool.map(fn, blobs, chunksize=64)))
             pos += len(blobs)

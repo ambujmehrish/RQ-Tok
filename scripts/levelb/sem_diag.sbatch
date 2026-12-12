@@ -37,7 +37,10 @@ export HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0
 gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 || true)
 [[ "$gpu" == *H200* ]] || die "expected an H200, got '${gpu:-no GPU}'"
 export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
-python -m levelb.sem_diag --data "$LEVELB_ROOT/imagenet256" --tok "$LEVELB_ROOT/adarq_tok" \
+# TOK, PROBE_OUT: overrides for a class-subset split (LEVELB_SPLIT), e.g. the cross-family
+# recipe's own tokenizer and probe
+python -m levelb.sem_diag --data "$LEVELB_ROOT/imagenet256" --tok "${TOK:-$LEVELB_ROOT/adarq_tok}" \
     --run "$LEVELB_ROOT/$RUN" --n "${N:-2000}" \
-    --out "results/levelb/sem_diag_${RUN}.json" --probe-out "$LEVELB_ROOT/sem_probe/probe.pt"
+    --out "results/levelb/sem_diag_${RUN}.json" \
+    --probe-out "${PROBE_OUT:-$LEVELB_ROOT/sem_probe/probe.pt}"
 echo "=== sem_diag done: results/levelb/sem_diag_${RUN}.json ==="

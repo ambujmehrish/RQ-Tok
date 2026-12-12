@@ -2289,3 +2289,48 @@ Caveats: one seed for the no-codes arm and for the noise-0.66 baseline; guidance
 tuned for the head with codes and kept fixed here (the pre-registered comparison); without
 codes the residual temperature has almost no effect (val IS 209.3 at 0 and at 0.25), i.e.
 the no-codes head is nearly deterministic given its context, as a regression head is.
+
+## Cross-family study (decided 2026-12-10/12)
+
+Purpose: show the regression bottleneck and the gain from AdaRQ-Flow across MLLM families,
+not only Qwen2.5-VL-3B. Backbones one at a time, each finished and read before the next:
+(1) Qwen2.5-VL-3B at the reduced recipe (calibration), (2) InternVL2.5-1B, (3) SmolVLM,
+(4) Qwen2-VL-2B, (5) LLaVA-OneVision-0.5B, (6) InternVL2.5-2B. Backbones 2–6 need a generic
+re-implementation of Bifrost-1's branch (upstream's is built into a modified Qwen2.5-VL).
+
+**Reduced recipe** (identical for every backbone; both arms identical except head and loss):
+- data: ImageNet-100 = every 10th class (0, 10, …, 990), the rows of `split_seed0.npz` of those
+  classes (`split_in100.npz`, `levelb.make_subset_split`); every stage reads it through
+  `LEVELB_SPLIT` (`levelb.splits`), which each run records in its config;
+- latents 64 tokens at 224 px, rendered at 256 px;
+- ControlNet trained once on real latents of the subset (2 epochs), shared by both arms;
+- branches 4 epochs of the subset, batch 128, lr 5e-4, warmup 400, seed 0;
+- AdaRQ-Flow: tokenizer refit on the subset; semantic probe over the 100 classes; full-width
+  clean-target flow head on the frozen branch, 10,000 steps, lr 5e-4, warmup 1,000, EMA
+  0.9997, semantic weight 4 × balanced;
+- sampling as at full scale: AdaRQ-Flow greedy codes, random-class guidance 2 (negatives drawn
+  from the 100 classes), residual temperature 0.25; Bifrost-1 plain and + guidance 2 + noise
+  0.33;
+- test: 10,000 images, classes uniform over the 100, seed 0; FID / sFID / IS / P / R against
+  the 5,000 ImageNet VALIDATION images of those classes (`REF=val_in100`,
+  `levelb.val_ref --classes-from`), plus ResNet-50 requested-class accuracy.
+
+### Queued 2026-12-12 (user's OK): calibration run, Qwen2.5-VL-3B on the reduced recipe
+
+Requests `2026-12-12-in100-*` (16 jobs, H200 only): setup (split + reference) → ControlNet
+(`controlnet_in100`) ‖ Bifrost-1 branch (`branch_in100_bifrost`) ‖ AdaRQ tokenizer + branch
+(`adarq_tok_in100`, `branch_in100_adarq`) → semantic probe (`sem_probe_in100`) → flow head
+(`adarq_in100_xflow`) → three test runs (`in100_bifrost`, `in100_bifrost_g20_n033`,
+`in100_adarq_xf_g2_b025`, seed 0) with scores and class accuracy. Estimated ~20–25 GPU-hours.
+
+**Pass criterion, fixed in advance:** the reduced recipe reproduces the full-scale ordering —
+AdaRQ-Flow better than both Bifrost-1 arms on FID, sFID and recall, IS within ~5% of the
+strengthened baseline. If it fails, the recipe (most likely the 4-epoch budget) is revised
+before any other backbone is run; the other backbones' numbers are only interpretable once
+the calibration passes.
+
+Code: `levelb/splits.py`, `levelb/make_subset_split.py`, `levelb/val_ref.py
+--classes-from`, class-subset sampling and guidance negatives in `levelb/sample.py`, probe
+over the subset's classes in `levelb/sem_diag.py`, `scripts/levelb/subset_setup.sbatch`,
+`EPOCHS`/`TOK`/`PROBE_OUT` overrides in the job scripts, `REF=val_<subset>` in
+`scripts/bench/adm_score.sbatch`. Tests: `levelb/tests/test_subset.py`.

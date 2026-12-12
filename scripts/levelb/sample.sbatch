@@ -62,7 +62,8 @@ EXTRA=()
 if [ "$ARM" = "adarq" ]; then
   HEADS="$LEVELB_ROOT/$RUN/final_heads.pt"
   [ -f "$HEADS" ] || die "$HEADS missing: AdaRQ-Flow Stage 1 has not finished"
-  EXTRA=(--heads "$HEADS" --tok "$LEVELB_ROOT/adarq_tok")
+  # TOK: the run's Stage-0 tokenizer (default: the full-ImageNet one)
+  EXTRA=(--heads "$HEADS" --tok "${TOK:-$LEVELB_ROOT/adarq_tok}")
 fi
 if [ "$ARM" = "anchor" ]; then
   # anchored bridge: the frozen Bifrost-1 branch + the trained deviation head (DEV_RUN)

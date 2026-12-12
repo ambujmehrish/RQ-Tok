@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-12-in100-controlnet-p2",
+ "what": "CROSS-FAMILY calibration ControlNet: resume if part 1 hit the 24 h limit (exits at once if it finished)",
+ "script": "scripts/levelb/train_controlnet.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "OUT": "${LEVELB_ROOT}/controlnet_in100",
+  "EPOCHS": "2"
+ },
+ "after": [
+  "2026-12-12-in100-controlnet-p1"
+ ],
+ "after_mode": "afterany",
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

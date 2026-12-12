@@ -30,6 +30,7 @@ from einops import rearrange
 
 from . import bifrost_build as bb
 from .flux_text import from_bits
+from .splits import active_classes, split_name
 from .upstream import add_upstream_to_path, require_official_flux, require_official_model
 
 
@@ -59,11 +60,20 @@ def _prompt_inputs(model, conv, neg: list[str], prompts: list[str], dev):
     return text, attn.to(dev), pos_ids.to(dev), img_pos.to(dev)
 
 
-def random_other_classes(names: list[str], labels, rng: np.random.Generator) -> list[str]:
+def random_other_classes(
+    names: list[str], labels, rng: np.random.Generator, pool=None
+) -> list[str]:
     """Independent condition guidance (arXiv 2407.02687): one random class per image, never
-    the image's own. Called once per decoding step."""
-    off = rng.integers(1, len(names), size=len(labels))
-    return [names[(int(c) + int(o)) % len(names)] for c, o in zip(labels, off, strict=True)]
+    the image's own. Called once per decoding step. ``pool``: the classes to draw from (a
+    class-subset split); None = all of ``names``."""
+    if pool is None:
+        off = rng.integers(1, len(names), size=len(labels))
+        return [names[(int(c) + int(o)) % len(names)] for c, o in zip(labels, off, strict=True)]
+    pool = np.asarray(pool)
+    where = {int(c): i for i, c in enumerate(pool)}
+    off = rng.integers(1, len(pool), size=len(labels))
+    return [names[int(pool[(where[int(c)] + int(o)) % len(pool)])]
+            for c, o in zip(labels, off, strict=True)]  # fmt: skip
 
 
 @torch.no_grad()
@@ -586,14 +596,20 @@ def main() -> None:
     pooled = from_bits(np.load(root / "flux_pooled.npy"))
     names = json.loads((root / "class_names.json").read_text())
 
+    # a class-subset split (LEVELB_SPLIT) restricts the requested classes and the guidance
+    # negatives to its classes; the default split draws from all 1000
+    pool = active_classes(root)
+    allowed = np.arange(1000) if pool is None else pool
     if args.class_balanced:
-        if args.n % 1000:
-            raise SystemExit("--class-balanced needs --n to be a multiple of 1000")
+        if args.n % len(allowed):
+            raise SystemExit(f"--class-balanced needs --n to be a multiple of {len(allowed)}")
         classes = np.random.default_rng(args.seed).permutation(
-            np.repeat(np.arange(1000), args.n // 1000)
+            np.repeat(allowed, args.n // len(allowed))
         )
-    else:
+    elif pool is None:
         classes = np.random.default_rng(args.seed).integers(0, 1000, args.n)
+    else:
+        classes = pool[np.random.default_rng(args.seed).integers(0, len(pool), args.n)]
     code_temps = [float(t) for t in args.code_temps.split(",")]
     lo, hi = args.shard * args.n // args.nshards, (args.shard + 1) * args.n // args.nshards
     out = pathlib.Path(args.out)
@@ -674,7 +690,7 @@ def main() -> None:
         neg_fn = None
         if args.neg_prompt == "random-class":
             neg_rng = np.random.default_rng(4 * bseed + 5)  # its own stream
-            neg_fn = lambda lab=lab, r=neg_rng: random_other_classes(names, lab, r)  # noqa: E731
+            neg_fn = lambda lab=lab, r=neg_rng: random_other_classes(names, lab, r, pool)  # noqa: E731
         if dev_head is not None:
             tokens, revealed, depth = mar_decode_anchor(
                 model,
@@ -765,6 +781,7 @@ def main() -> None:
         json.dumps(
             {
                 **vars(args),
+                "split": split_name(),
                 "range": [lo, hi],
                 "mean_depth": (depth_sum / depth_n) if depth_n else None,
                 "depth_hist": depth_hist[1:].tolist() if depth_n else None,

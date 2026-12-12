@@ -1,0 +1,11 @@
+{
+ "id": "2026-12-12-in100-setup",
+ "what": "CROSS-FAMILY calibration step 0: 100-class split (every 10th class) and its test reference (ImageNet val images of those classes)",
+ "script": "scripts/levelb/subset_setup.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "EVERY": "10"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
