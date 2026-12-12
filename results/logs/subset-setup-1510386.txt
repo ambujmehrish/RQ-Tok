@@ -1,0 +1,1 @@
+{"classes": 100, "train": 127101, "heldout": 1034, "out": "/home/ambuj.mehrish/work/levelb/imagenet256/split_in100.npz"}
