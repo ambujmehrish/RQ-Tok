@@ -1,0 +1,3 @@
+### Stage 0: fitting the adaptive RVQ tokenizer on the train split
+  fit 0/20000 recon 8418.4297
+  fit 500/20000 recon 3113.1724
