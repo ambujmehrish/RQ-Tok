@@ -136,3 +136,66 @@ vision_denoising_type:  mar
   step 2850/3968 loss 3.7399 (ce 2.5426 flow 1.1973) 0.48 it/s
   step 2900/3968 loss 3.7045 (ce 2.5248 flow 1.1797) 0.48 it/s
   step 2950/3968 loss 3.6895 (ce 2.4860 flow 1.2035) 0.48 it/s
+  step 3000/3968 loss 3.6993 (ce 2.4992 flow 1.2000) 0.48 it/s
+  step 3050/3968 loss 3.7198 (ce 2.4964 flow 1.2235) 0.48 it/s
+  step 3100/3968 loss 3.6576 (ce 2.4467 flow 1.2109) 0.48 it/s
+  step 3150/3968 loss 3.7228 (ce 2.5227 flow 1.2001) 0.48 it/s
+  step 3200/3968 loss 3.6501 (ce 2.4434 flow 1.2068) 0.49 it/s
+  step 3250/3968 loss 3.6860 (ce 2.4997 flow 1.1863) 0.49 it/s
+  step 3300/3968 loss 3.7401 (ce 2.5699 flow 1.1702) 0.49 it/s
+  step 3350/3968 loss 3.6962 (ce 2.5206 flow 1.1756) 0.49 it/s
+  step 3400/3968 loss 3.6880 (ce 2.5144 flow 1.1735) 0.49 it/s
+  step 3450/3968 loss 3.7268 (ce 2.5298 flow 1.1970) 0.49 it/s
+  step 3500/3968 loss 3.6814 (ce 2.5186 flow 1.1628) 0.49 it/s
+  step 3550/3968 loss 3.6460 (ce 2.4554 flow 1.1906) 0.49 it/s
+  step 3600/3968 loss 3.7407 (ce 2.5365 flow 1.2042) 0.49 it/s
+  step 3650/3968 loss 3.6052 (ce 2.4047 flow 1.2005) 0.49 it/s
+  step 3700/3968 loss 3.6119 (ce 2.4364 flow 1.1755) 0.49 it/s
+  step 3750/3968 loss 3.5947 (ce 2.4261 flow 1.1686) 0.49 it/s
+  step 3800/3968 loss 3.5415 (ce 2.3939 flow 1.1476) 0.49 it/s
+  step 3850/3968 loss 3.6696 (ce 2.4851 flow 1.1844) 0.49 it/s
+  step 3900/3968 loss 3.6527 (ce 2.4539 flow 1.1988) 0.49 it/s
+  step 3950/3968 loss 3.6558 (ce 2.4407 flow 1.2151) 0.49 it/s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py", line 543, in <module>
+    main()
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py", line 507, in main
+    val = evaluate(
+          ^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py", line 80, in evaluate
+    return _evaluate(model, heads, conv, data, n, batch, device, sem)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py", line 93, in _evaluate
+    out = _step_loss(model, heads, conv, prompts, lat, codes, mask, device, sem=sem)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py", line 64, in _step_loss
+    for k, v in bb.t2i_flow(conv, prompts, lat, mask).items()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/bifrost_build.py", line 264, in t2i_flow
+    input_ids, labels, attn, img_pos, pos_ids = conv.t2i_prompt(
+                                                ^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/work/bifrost1/code/bifrost/conversation.py", line 401, in t2i_prompt
+    inputs = self.processor(text=texts, padding='max_length', truncation=True, return_tensors="pt", max_length=self.max_seq_length, padding_side = 'left')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/models/qwen2_5_vl/processing_qwen2_5_vl.py", line 177, in __call__
+    text_inputs = self.tokenizer(text, **output_kwargs["text_kwargs"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 2877, in __call__
+    encodings = self._call_one(text=text, text_pair=text_pair, **all_kwargs)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 2965, in _call_one
+    return self.batch_encode_plus(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/tokenization_utils_base.py", line 3167, in batch_encode_plus
+    return self._batch_encode_plus(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/tokenization_utils_fast.py", line 572, in _batch_encode_plus
+    for key in tokens_and_encodings[0][0].keys():
+               ~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+FAILED: trainer exited with 1
