@@ -2472,7 +2472,7 @@ P 0.897, R 0.401 ± 0.002** (with codes: 14.22 ± 0.18 / 20.59 ± 0.11 / 256.9 �
 0.357). The seed-0 reading holds at 3 seeds: without codes −41 IS, +0.50 sFID (several s.d.),
 better FID and recall; on the regression + noise line, not above it.
 
-### Built 2026-12-14: InternVL2.5-1B port (cross-family backbone 2; code only, nothing queued)
+### Built 2026-12-13: InternVL2.5-1B port (cross-family backbone 2; code only, nothing queued)
 
 **Generic bridge** (`levelb/generic_bridge.py`): Bifrost-1's branch re-implemented on a
 standard Hugging Face decoder, following upstream exactly (read from upstream's modified
