@@ -642,3 +642,6 @@ vision_denoising_type:  mar
   9952/10000 images
   9968/10000 images
   9984/10000 images
+  10000/10000 images
+wrote /home/ambuj.mehrish/work/levelb/samples/adarq_xf_g1_b025_seed0/shard00of01.npz
+=== shard 0/1 of adarq seed 0 done: /home/ambuj.mehrish/work/levelb/samples/adarq_xf_g1_b025_seed0 ===
