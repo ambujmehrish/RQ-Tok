@@ -2446,3 +2446,28 @@ Full-width head `adarq_xflow`, greedy codes, test protocol, ADM reference (jobs 
   sFID −0.84: the head fixes improved the sampling regime itself, not only the mean.
 - Together with temperature 0.25 the residual temperature is a single dial from FID 9.9 /
   IS 189 / R 0.52 to FID 14.2 / IS 257 / R 0.36, with one trained model.
+
+### Results 2026-12-13: calibration run PASSES; no-codes ablation at 3 seeds
+
+**Calibration (Qwen2.5-VL-3B, reduced recipe, test seed 0, FID vs `val_in100`)** — AdaRQ-Flow
+sampling job 1510508, score 1510509; class accuracy still queued:
+
+| arm (calibration, seed 0) | FID | sFID | IS | P | R | top-1 |
+|---|---|---|---|---|---|---|
+| Bifrost-1 | 29.00 | 62.88 | 64.9 | 0.816 | 0.186 | 0.817 |
+| Bifrost-1 + guidance 2 + noise 0.33 | 27.76 | 59.98 | 65.7 | 0.820 | 0.209 | 0.827 |
+| **AdaRQ-Flow (guidance 2, temperature 0.25)** | **25.12** | **57.32** | 64.3 | 0.808 | **0.262** | pending |
+
+Pass criterion fixed in advance: better than both Bifrost-1 arms on FID (−2.64 vs the
+strengthened arm), sFID (−2.66) and recall (+0.053), IS within 5% of the strengthened
+baseline (−2.1%). **All four met: the reduced recipe reproduces the full-scale ordering**
+(full scale, 3 seeds, vs the strengthened arm: FID −0.44, sFID −2.7, recall +0.025, IS −1%).
+The reduced recipe is accepted for the other backbones. One seed; precision is 0.012 lower
+than the strengthened arm (full scale: level).
+
+**No-codes ablation, 3 seeds** (test, guidance 2, temperature 0.25; seeds 1–2 jobs
+1510551/1510552, 1510553/1510555): seed 1 11.90 / 21.12 / 214.9 / R 0.401, seed 2 11.94 /
+21.04 / 216.3 / R 0.403. Mean ± s.d.: **FID 11.96 ± 0.08, sFID 21.09 ± 0.04, IS 215.9 ± 0.9,
+P 0.897, R 0.401 ± 0.002** (with codes: 14.22 ± 0.18 / 20.59 ± 0.11 / 256.9 ± 2.1 / 0.929 /
+0.357). The seed-0 reading holds at 3 seeds: without codes −41 IS, +0.50 sFID (several s.d.),
+better FID and recall; on the regression + noise line, not above it.
