@@ -406,3 +406,7 @@ vision_denoising_type:  mar
   step 19600/30000 loss 2.5147 (ce 1.7762 flow 0.7385) 0.72 it/s
   step 19650/30000 loss 2.5342 (ce 1.7885 flow 0.7457) 0.72 it/s
   step 19700/30000 loss 2.6373 (ce 1.9022 flow 0.7350) 0.72 it/s
+  step 19750/30000 loss 2.5295 (ce 1.7994 flow 0.7300) 0.72 it/s
+  step 19800/30000 loss 2.5198 (ce 1.8035 flow 0.7163) 0.72 it/s
+  step 19850/30000 loss 2.5759 (ce 1.8272 flow 0.7487) 0.72 it/s
+  step 19900/30000 loss 2.6272 (ce 1.9045 flow 0.7227) 0.72 it/s
