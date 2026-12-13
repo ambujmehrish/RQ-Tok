@@ -2383,3 +2383,30 @@ Requests `2026-12-13-abl-*`, `2026-12-13-fig-grid-main`, `2026-12-13-theory-stat
   1 − (tr Σ^½)² / (d tr Σ)); the share of within-class variance decided by the Stage-0 codes.
   Tests: `levelb/tests/test_theory_stats.py`.
 Not included: patch coherence of generated rollouts (needs the sampler to save latents).
+
+### Results 2026-12-13: analysis numbers and main sample grid
+
+`levelb.theory_stats` on the full-ImageNet latents (job 1510518; 50 train images per class,
+3.2 M patch latents of width 2,048; `results/levelb/theory_stats_adarq_tok.json`):
+
+| covariance | trace | participation ratio | components for 50 / 90 / 99% | share of the regression gap no isotropic noise can remove |
+|---|---|---|---|---|
+| total | 7,067 | 70.0 | 49 / 374 / 1,191 | 0.668 |
+| within class | 6,457 | 66.4 | 49 / 388 / 1,222 | 0.661 |
+
+- Between-class share of the variance: 8.6% (as measured by `latent_stats`).
+- The Stage-0 codes (adaptive, mean depth ≈ 2) decide 38.4% of the within-class variance;
+  the other 61.6% is left to the flow residual.
+- Reading (T2 in the outline): for a class-conditional Gaussian proxy, adding the best
+  isotropic noise to a regression prediction closes at most a third of its Fréchet gap in
+  latent space; two thirds remain because the latent covariance is strongly anisotropic. A
+  proxy only (the true Cov(z | h) is smaller than the within-class covariance), but it is
+  consistent with the single IS–FID line of every noise / guidance variant.
+
+Figure `results/levelb/figures/grid_main_seed0.png` (job 1510517): seed 0, 16 classes,
+rows real / Bifrost-1 / Bifrost-1 + guidance + noise / AdaRQ-Flow / no codes.
+
+Calibration run (AdaRQ arm): branch finished (job 1510505; held-out flow 1.193, code CE 2.554);
+probe over the 100 classes top-1 0.938 on true held-out latents, balanced semantic weight
+0.870 → 3.478 at 4 ×; head (job 1510507, 10,000 steps): held-out flow 1.039 → 0.944, semantic
+term 1.035 → 0.983. Test sampling running.
