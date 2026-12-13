@@ -141,8 +141,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 28,
-   "RUNNING": 2
+   "PENDING": 27,
+   "RUNNING": 3
   },
   "ended_24h": [
    {
@@ -359,7 +359,7 @@
     "gres": "gpu:tesla:2",
     "in_service": true,
     "node": "vhpc2",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:1",
@@ -443,21 +443,11 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1510556",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-14T17:59:21",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510510",
     "name": "class-acc",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-14T21:27:02",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-14T12:09:42",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -467,7 +457,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-14T14:09:00",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -477,7 +467,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-14T16:09:00",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -487,7 +477,7 @@
     "name": "precompute-backbone",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-14T17:59:21",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -722,7 +712,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "5:12:31",
+    "elapsed": "6:13:23",
     "jobid": "1510558",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -732,7 +722,17 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "9:17:21",
+    "elapsed": "3:02",
+    "jobid": "1510556",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-14T00:09:42",
+    "state": "RUNNING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "10:18:13",
     "jobid": "1510557",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -8401,7 +8401,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T10:23:46",
@@ -8859,5 +8859,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-13T23:11:51"
+ "updated": "2026-12-14T00:12:43"
 }
