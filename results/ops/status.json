@@ -146,14 +146,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:01:10",
-    "end": "2026-12-12T08:36:01",
-    "exit": "0:0",
-    "jobid": "1510386",
-    "name": "subset-setup",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "02:52:53",
     "end": "2026-12-12T11:28:54",
     "exit": "1:0",
@@ -442,7 +434,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "21:40",
+    "elapsed": "1:22:28",
     "jobid": "1510508",
     "name": "levelb-sample",
     "nodes": "1",
@@ -452,7 +444,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:03:58",
+    "elapsed": "5:04:46",
     "jobid": "1510511",
     "name": "levelb-sample",
     "nodes": "1",
@@ -462,7 +454,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:03:58",
+    "elapsed": "5:04:46",
     "jobid": "1510512",
     "name": "levelb-sample",
     "nodes": "1",
@@ -8045,5 +8037,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-13T08:11:28"
+ "updated": "2026-12-13T09:12:16"
 }
