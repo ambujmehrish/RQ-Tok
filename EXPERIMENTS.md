@@ -2429,17 +2429,18 @@ with ADM and ImageNet-val scores and class accuracy. Reference: full method, 3 s
 ### Results 2026-12-13: two ablation rows on test (seed 0)
 
 Full-width head `adarq_xflow`, greedy codes, test protocol, ADM reference (jobs 1510511–1510516,
-1510520; class accuracy of the unguided run still running):
+1510519–1510520):
 
 | setting (seed 0) | FID | sFID | IS | P | R | top-1 | FID vs val |
 |---|---|---|---|---|---|---|---|
 | guidance 2, temperature 0.25 (main, 3-seed mean in brackets) | 14.29 (14.22) | 20.50 (20.59) | 255.3 (256.9) | 0.930 | 0.357 | 0.883 | 16.65 |
-| **no guidance, temperature 0.25** | 13.98 | 22.97 | 231.7 | 0.927 | 0.353 | — | 15.66 |
+| **no guidance, temperature 0.25** | 13.98 | 22.97 | 231.7 | 0.927 | 0.353 | 0.847 | 15.66 |
 | **guidance 2, temperature 1 (plain flow sample)** | **9.90** | 20.35 | 189.4 | 0.863 | **0.520** | 0.805 | 10.63 |
 | narrow head, guidance 2, noise 0.6 (2026-11-27, before the head fixes) | 9.92 | 21.19 | 158.1 | 0.833 | 0.526 | 0.763 | 9.99 |
 | Bifrost-1 + noise 0.66 (no training) | 11.37 | 20.41 | 206.9 | 0.885 | 0.438 | 0.826 | 12.32 |
 
-- **Guidance** adds +23.6 IS and −2.5 sFID at the same recall (0.357 vs 0.353), for +0.3 FID.
+- **Guidance** adds +23.6 IS, −2.5 sFID and +0.036 top-1 at the same recall (0.357 vs
+  0.353), for +0.3 FID.
 - **Plain sampling (temperature 1)** gives the lowest FID of any arm so far (9.90) at recall
   0.52. Against the narrow head at the same FID and recall (9.92 / R 0.526), IS is +31 and
   sFID −0.84: the head fixes improved the sampling regime itself, not only the mean.
