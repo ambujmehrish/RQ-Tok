@@ -17,3 +17,12 @@ Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdo
 /home/ambuj.mehrish/work/bench/adm/guided-diffusion/evaluations/evaluator.py:344: DeprecationWarning: `np.bool` is a deprecated alias for the builtin `bool`. To silence this warning, use `bool` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.bool_` here.
 Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
   features_2_status = np.zeros([len(features_2), radii_1.shape[1]], dtype=np.bool)
+computing/reading sample batch statistics...
+Computing evaluations...
+Inception Score: 231.6954803466797
+FID: 15.659840521949604
+sFID: 26.47604740021211
+Precision: 0.8904
+Recall: 0.3506
+  IS 231.6955  FID 15.6598  sFID 26.4760  Precision 0.8904  Recall 0.3506
+=== metrics: /home/ambuj.mehrish/work/levelb/samples/adarq_xf_g1_b025_seed0/samples_10000.val.metrics.json ===
