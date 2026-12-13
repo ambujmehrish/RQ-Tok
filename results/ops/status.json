@@ -141,7 +141,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 6
+   "PENDING": 5,
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -268,7 +269,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -371,13 +372,13 @@
     "time_limit": "6:00:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "5:16",
     "jobid": "1510505",
     "name": "levelb-adarq",
     "nodes": "1",
-    "reason_or_nodelist": "(None)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-13T03:56:58",
+    "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
   ]
@@ -7524,14 +7525,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-12-in100-head": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-13T04:02:13",
+   "finished": "2026-12-13T04:02:13",
    "invalid": null,
    "jobid": "1510396",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-12T08:34:50",
@@ -7569,14 +7570,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-12-in100-test-classacc-in100_adarq_xf_g2_b025-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-13T04:02:13",
+   "finished": "2026-12-13T04:02:13",
    "invalid": null,
    "jobid": "1510401",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-12T08:34:50",
@@ -7614,14 +7615,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-12-in100-test-sample-in100_adarq_xf_g2_b025-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-13T04:02:13",
+   "finished": "2026-12-13T04:02:13",
    "invalid": null,
    "jobid": "1510399",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-12T08:34:50",
@@ -7659,14 +7660,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-12-in100-test-score-in100_adarq_xf_g2_b025-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-13T04:02:13",
+   "finished": "2026-12-13T04:02:13",
    "invalid": null,
    "jobid": "1510400",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-12T08:34:50",
@@ -7710,7 +7711,9 @@
    "jobid": "1510505",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "RUNNING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-13T03:56:58",
    "waiting_for": null,
@@ -7723,7 +7726,9 @@
    "jobid": "1510507",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-13T03:56:58",
    "waiting_for": null,
@@ -7736,7 +7741,9 @@
    "jobid": "1510506",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-13T03:56:58",
    "waiting_for": null,
@@ -7749,7 +7756,9 @@
    "jobid": "1510510",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-13T03:56:58",
    "waiting_for": null,
@@ -7762,7 +7771,9 @@
    "jobid": "1510508",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-13T03:56:58",
    "waiting_for": null,
@@ -7775,12 +7786,14 @@
    "jobid": "1510509",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-13T03:56:58",
    "waiting_for": null,
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-13T03:56:58"
+ "updated": "2026-12-13T04:02:13"
 }
