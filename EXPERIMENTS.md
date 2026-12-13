@@ -2410,3 +2410,18 @@ Calibration run (AdaRQ arm): branch finished (job 1510505; held-out flow 1.193, 
 probe over the 100 classes top-1 0.938 on true held-out latents, balanced semantic weight
 0.870 → 3.478 at 4 ×; head (job 1510507, 10,000 steps): held-out flow 1.039 → 0.944, semantic
 term 1.035 → 0.983. Test sampling running.
+
+### Queued 2026-12-13 (user's OK): remaining ablations
+
+Requests `2026-12-13-abl2-*` (18 jobs, H200 only, ~46 GPU-hours). All sampled at the main
+setting (greedy codes, random-class guidance 2, residual temperature 0.25), test protocol,
+with ADM and ImageNet-val scores and class accuracy. Reference: full method, 3 seeds, 14.22 ±
+0.18 / 20.59 ± 0.11 / 256.9 ± 2.1 / R 0.357 / top-1 0.882; seed 0 14.29 / 20.50 / 255.3.
+1. **No semantic loss** (`adarq_xflow_nosem`): the full-width clean-target head trained
+   exactly as `adarq_xflow` but without the semantic term; test seed 0 (`adarq_xfns_g2_b025`).
+2. **Clean-target at width 1,024** (`adarq_xflow_w1024`, depth 4, semantic term kept): the
+   clean-target parameterisation without full width — separates the two parts of the
+   head fix (the narrow velocity head of 2026-12-03 scored 12.17 / 19.64 / 209.8 on seed 0
+   at temperature 0); test seed 0 (`adarq_xfw1024_g2_b025`).
+3. **No-codes ablation, seeds 1 and 2** (`adarq_nc_g2_b025`; seed 0: 12.06 / 21.10 / 216.5 /
+   R 0.400 / top-1 0.836).

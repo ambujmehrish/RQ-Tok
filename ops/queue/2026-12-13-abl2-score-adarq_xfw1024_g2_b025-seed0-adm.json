@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-13-abl2-score-adarq_xfw1024_g2_b025-seed0-adm",
+ "what": "TEST: score adarq_xfw1024_g2_b025 seed 0 vs ADM reference (primary)",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/adarq_xfw1024_g2_b025_seed0",
+  "REF": "adm"
+ },
+ "after": [
+  "2026-12-13-abl2-sample-adarq_xfw1024_g2_b025-seed0"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
