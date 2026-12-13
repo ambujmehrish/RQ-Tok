@@ -306,3 +306,12 @@ vision_denoising_type:  mar
   step 14650/30000 loss 2.6479 (ce 1.8575 flow 0.7904) 0.73 it/s
   step 14700/30000 loss 2.6293 (ce 1.8363 flow 0.7930) 0.73 it/s
   step 14750/30000 loss 2.6733 (ce 1.8425 flow 0.8308) 0.73 it/s
+  step 14800/30000 loss 2.7383 (ce 1.8755 flow 0.8628) 0.73 it/s
+  step 14850/30000 loss 2.6011 (ce 1.8190 flow 0.7822) 0.73 it/s
+  step 14900/30000 loss 2.5823 (ce 1.7896 flow 0.7926) 0.73 it/s
+  step 14950/30000 loss 2.5942 (ce 1.8162 flow 0.7780) 0.73 it/s
+  step 15000/30000 loss 2.6966 (ce 1.9188 flow 0.7778) 0.73 it/s
+  [heldout] step 15000 {'heldout_loss': 3.323043256998062, 'heldout_code_ce': 2.5781520195305347, 'heldout_flow': 0.7448912477120757, 'heldout_code_ce_hard': 2.5781520195305347}
+  step 15050/30000 loss 2.5577 (ce 1.7838 flow 0.7739) 0.73 it/s
+  step 15100/30000 loss 2.5410 (ce 1.7415 flow 0.7995) 0.73 it/s
+  step 15150/30000 loss 2.6029 (ce 1.8331 flow 0.7698) 0.73 it/s
