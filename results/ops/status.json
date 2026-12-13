@@ -141,7 +141,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 12,
+   "PENDING": 9,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -239,6 +239,30 @@
     "exit": "0:0",
     "jobid": "1510505",
     "name": "levelb-adarq",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:02:05",
+    "end": "2026-12-13T05:27:54",
+    "exit": "0:0",
+    "jobid": "1510506",
+    "name": "sem-diag",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:05",
+    "end": "2026-12-13T05:25:49",
+    "exit": "0:0",
+    "jobid": "1510517",
+    "name": "sample-grid",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:06:48",
+    "end": "2026-12-13T05:25:44",
+    "exit": "0:0",
+    "jobid": "1510518",
+    "name": "theory-stats",
     "state": "COMPLETED"
    }
   ],
@@ -381,26 +405,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510517",
-    "name": "sample-grid",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-13T09:18:56",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510506",
-    "name": "sem-diag",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-13T10:18:00",
-    "state": "PENDING",
-    "time_limit": "6:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510520",
     "name": "class-acc",
     "nodes": "1",
@@ -440,27 +444,17 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "1:05",
     "jobid": "1510507",
     "name": "levelb-adarq",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-13T05:27:54",
+    "state": "RUNNING",
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:46",
-    "jobid": "1510518",
-    "name": "theory-stats",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-13T05:18:56",
-    "state": "RUNNING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "1:16:11",
+    "elapsed": "1:21:28",
     "jobid": "1510511",
     "name": "levelb-sample",
     "nodes": "1",
@@ -470,7 +464,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:16:11",
+    "elapsed": "1:21:28",
     "jobid": "1510512",
     "name": "levelb-sample",
     "nodes": "1",
@@ -7933,14 +7927,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-13-fig-grid-main": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-13T05:28:58",
+   "finished": "2026-12-13T05:28:58",
    "invalid": null,
    "jobid": "1510517",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T04:07:30",
@@ -7970,7 +7964,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T03:56:58",
@@ -7978,14 +7972,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-13-in100r-semdiag": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-13T05:28:58",
+   "finished": "2026-12-13T05:28:58",
    "invalid": null,
    "jobid": "1510506",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T03:56:58",
@@ -8038,14 +8032,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-13-theory-stats-full": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-13T05:28:58",
+   "finished": "2026-12-13T05:28:58",
    "invalid": null,
    "jobid": "1510518",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T04:07:30",
@@ -8053,5 +8047,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-13T05:23:42"
+ "updated": "2026-12-13T05:28:58"
 }

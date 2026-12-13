@@ -1,0 +1,40 @@
+{
+ "images": 50000,
+ "patches": 3200000,
+ "classes": 1000,
+ "width": 2048,
+ "total": {
+  "trace": 7067.218585374163,
+  "participation_ratio": 69.9599597000331,
+  "components_for": {
+   "0.5": 49,
+   "0.9": 374,
+   "0.99": 1191
+  },
+  "best_isotropic_sigma": 1.0698445703461261,
+  "frechet_at_best_sigma": 4723.144540550433,
+  "share_no_isotropic_noise_can_remove": 0.6683173137343074
+ },
+ "within_class": {
+  "trace": 6456.611942189611,
+  "participation_ratio": 66.36395879260222,
+  "components_for": {
+   "0.5": 49,
+   "0.9": 388,
+   "0.99": 1222
+  },
+  "best_isotropic_sigma": 1.033212374838996,
+  "frechet_at_best_sigma": 4270.314984195754,
+  "share_no_isotropic_noise_can_remove": 0.6613863466522003
+ },
+ "between_class_share": 0.08639985247495008,
+ "codes_within_class_r2": 0.38432344708788535,
+ "args": {
+  "data": "/home/ambuj.mehrish/work/levelb/imagenet256",
+  "tok": "/home/ambuj.mehrish/work/levelb/adarq_tok",
+  "out": "results/levelb/theory_stats_adarq_tok.json",
+  "per_class": 50,
+  "seed": 0,
+  "device": "cuda"
+ }
+}

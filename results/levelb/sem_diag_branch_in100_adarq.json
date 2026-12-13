@@ -1,0 +1,73 @@
+{
+ "run": "/home/ambuj.mehrish/work/levelb/branch_in100_adarq",
+ "checkpoint": "final, step 3968",
+ "probe": {
+  "top1": 0.9381044507026672,
+  "top5": 0.9932302236557007,
+  "train_images": 5000,
+  "classes": 100,
+  "path": "/home/ambuj.mehrish/work/levelb/sem_probe_in100/probe.pt"
+ },
+ "teacher_forced": {
+  "images": 1034,
+  "masked_patches": 57842,
+  "masked_share": 0.8740631044487428,
+  "true": {
+   "top1": 0.9381044487427466,
+   "top5": 0.9932301740812379,
+   "patch_logit_err": 0.0
+  },
+  "codes_true": {
+   "top1": 0.9342359767891683,
+   "top5": 0.9854932301740812,
+   "patch_logit_err": 6.432182341821254
+  },
+  "codes_true+flow_a1": {
+   "top1": 0.9487427466150871,
+   "top5": 0.9932301740812379,
+   "patch_logit_err": 8.071556932570623
+  },
+  "codes_true+flow_a06": {
+   "top1": 0.9429400386847195,
+   "top5": 0.9932301740812379,
+   "patch_logit_err": 5.9596843809834334
+  },
+  "codes_true+flow_a0": {
+   "top1": 0.9235976789168279,
+   "top5": 0.9864603481624759,
+   "patch_logit_err": 6.235090732755826
+  },
+  "codes_greedy+flow_a06": {
+   "top1": 0.9400386847195358,
+   "top5": 0.9893617021276596,
+   "patch_logit_err": 13.136357768657506
+  },
+  "codes_sampled+flow_a1": {
+   "top1": 0.9497098646034816,
+   "top5": 0.9922630560928434,
+   "patch_logit_err": 17.342499810231967
+  }
+ },
+ "loss_at_checkpoint": {
+  "flow": 1.192276015503033,
+  "sem": 1.3710549756221662,
+  "sem_over_flow": 1.1499476277258707,
+  "balanced_sem_weight": 0.8696048201582831
+ },
+ "args": {
+  "data": "/home/ambuj.mehrish/work/levelb/imagenet256",
+  "tok": "/home/ambuj.mehrish/work/levelb/adarq_tok_in100",
+  "run": "/home/ambuj.mehrish/work/levelb/branch_in100_adarq",
+  "out": "results/levelb/sem_diag_branch_in100_adarq.json",
+  "probe_out": "/home/ambuj.mehrish/work/levelb/sem_probe_in100/probe.pt",
+  "vlm": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "processor": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "per_class": 50,
+  "probe_epochs": 40,
+  "n": 2000,
+  "batch": 32,
+  "flow_steps": 32,
+  "seed": 0,
+  "device": "cuda"
+ }
+}
