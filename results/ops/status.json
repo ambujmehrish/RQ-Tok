@@ -408,8 +408,8 @@
     "jobid": "1510557",
     "name": "levelb-adarq",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-14T09:49:00",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-14T07:49:49",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -418,8 +418,8 @@
     "jobid": "1510519",
     "name": "class-acc",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-14T07:49:49",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-14T12:26:30",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -584,7 +584,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "4:47",
+    "elapsed": "1:00:30",
     "jobid": "1510552",
     "name": "levelb-sample",
     "nodes": "1",
@@ -594,7 +594,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "25:31",
+    "elapsed": "1:21:14",
     "jobid": "1510551",
     "name": "levelb-sample",
     "nodes": "1",
@@ -604,7 +604,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:41:28",
+    "elapsed": "5:37:11",
     "jobid": "1510508",
     "name": "levelb-sample",
     "nodes": "1",
@@ -8475,5 +8475,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-13T12:31:17"
+ "updated": "2026-12-13T13:26:59"
 }
