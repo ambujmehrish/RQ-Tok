@@ -12,3 +12,27 @@ vision_denoising_type:  mar
   probe = torch.load(args.sem_probe, map_location="cpu")
 Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
 [adarq] 32,796,672 trainable (heads 32,796,672 vs Bifrost-1 linear head 4,196,352) | 30000 steps
+  step 50/30000 loss 59.4003 (ce 1.8528 flow 37.5213) 0.57 it/s
+  step 100/30000 loss 52.6594 (ce 1.8449 flow 34.9275) 0.59 it/s
+  step 150/30000 loss 44.2503 (ce 1.8842 flow 29.2350) 0.61 it/s
+  step 200/30000 loss 36.6537 (ce 1.7668 flow 24.4326) 0.62 it/s
+  step 250/30000 loss 29.8941 (ce 1.9226 flow 19.4166) 0.62 it/s
+  step 300/30000 loss 26.9809 (ce 1.8187 flow 17.4613) 0.63 it/s
+  step 350/30000 loss 23.4336 (ce 1.8239 flow 14.5735) 0.63 it/s
+  step 400/30000 loss 17.7519 (ce 1.7834 flow 9.9354) 0.63 it/s
+  step 450/30000 loss 18.3166 (ce 1.7603 flow 10.4616) 0.64 it/s
+  step 500/30000 loss 16.4850 (ce 1.8863 flow 8.6972) 0.64 it/s
+  step 550/30000 loss 14.8397 (ce 1.8079 flow 7.5279) 0.64 it/s
+  step 600/30000 loss 13.5727 (ce 1.8841 flow 6.3333) 0.64 it/s
+  step 650/30000 loss 13.4139 (ce 1.8503 flow 6.1271) 0.64 it/s
+  step 700/30000 loss 12.4489 (ce 1.9356 flow 5.1420) 0.64 it/s
+  step 750/30000 loss 11.3926 (ce 1.7783 flow 4.5798) 0.64 it/s
+  step 800/30000 loss 11.9757 (ce 1.9462 flow 4.7438) 0.64 it/s
+  step 850/30000 loss 11.1985 (ce 1.8259 flow 4.3451) 0.65 it/s
+  step 900/30000 loss 11.1930 (ce 1.8734 flow 4.2033) 0.65 it/s
+  step 950/30000 loss 10.9538 (ce 1.8925 flow 4.0311) 0.65 it/s
+  step 1000/30000 loss 10.2589 (ce 1.8811 flow 3.3624) 0.65 it/s
+  step 1050/30000 loss 10.0701 (ce 1.8495 flow 3.1816) 0.65 it/s
+  step 1100/30000 loss 10.1852 (ce 1.7946 flow 3.3568) 0.65 it/s
+  step 1150/30000 loss 10.4054 (ce 1.8612 flow 3.5879) 0.65 it/s
+  step 1200/30000 loss 10.0082 (ce 1.8019 flow 3.2369) 0.65 it/s
