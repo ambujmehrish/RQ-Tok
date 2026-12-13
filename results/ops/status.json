@@ -154,14 +154,6 @@
     "state": "FAILED"
    },
    {
-    "elapsed": "02:20:19",
-    "end": "2026-12-12T10:56:20",
-    "exit": "0:0",
-    "jobid": "1510388",
-    "name": "levelb-branch",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "10:36:03",
     "end": "2026-12-12T21:32:23",
     "exit": "0:0",
@@ -315,7 +307,7 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc4",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -357,7 +349,7 @@
     "gres": "gpu:a40:3",
     "in_service": true,
     "node": "vhpc24",
-    "state": "allocated"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -527,6 +519,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1510519",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510568",
     "name": "class-acc",
     "nodes": "1",
@@ -587,16 +589,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510519",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510510",
     "name": "class-acc",
     "nodes": "1",
@@ -606,7 +598,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "3:11",
+    "elapsed": "48:47",
     "jobid": "1510514",
     "name": "adm-score",
     "nodes": "1",
@@ -616,7 +608,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "11:43",
+    "elapsed": "57:19",
     "jobid": "1510516",
     "name": "adm-score",
     "nodes": "1",
@@ -626,7 +618,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "2:49:32",
+    "elapsed": "3:35:08",
     "jobid": "1510508",
     "name": "levelb-sample",
     "nodes": "1",
@@ -8497,5 +8489,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-13T10:39:20"
+ "updated": "2026-12-13T11:24:56"
 }
