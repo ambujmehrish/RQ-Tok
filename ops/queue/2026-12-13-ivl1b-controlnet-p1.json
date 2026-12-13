@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-13-ivl1b-controlnet-p1",
+ "what": "CROSS-FAMILY InternVL2.5-1B: latent ControlNet on real InternVL latents of the subset, 2 epochs, shared by both arms (part 1)",
+ "script": "scripts/levelb/train_controlnet.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "DATA": "${LEVELB_ROOT}/imagenet256_in100_internvl2_5_1b",
+  "OUT": "${LEVELB_ROOT}/controlnet_in100_ivl1b",
+  "EPOCHS": "2"
+ },
+ "after": [
+  "2026-12-13-ivl1b-data"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

@@ -1,0 +1,12 @@
+{
+ "id": "2026-12-13-ivl1b-data",
+ "what": "CROSS-FAMILY InternVL2.5-1B: data dir for ImageNet-100 (crops, labels, text embeddings copied; InternVL bridge latents 64 x 896)",
+ "script": "scripts/levelb/precompute_backbone.sbatch",
+ "env": {
+  "VLM": "OpenGVLab/InternVL2_5-1B",
+  "NAME": "internvl2_5_1b",
+  "LEVELB_SPLIT": "split_in100.npz"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

@@ -2510,3 +2510,15 @@ branch (4 epochs) → probe → head (10k steps) → 3 test runs (Bifrost-1, Bif
 2 + noise 0.33, AdaRQ-Flow g2 / temperature 0.25), seed 0, `REF=val_in100`, class accuracy.
 Same pass criterion as the calibration. Smaller model than Qwen-3B, so the trainings should be
 faster than the calibration's.
+
+### Queued 2026-12-13 (user's OK): InternVL2.5-1B on the reduced recipe
+
+Requests `2026-12-13-ivl1b-*` (16 jobs, H200 only): data dir
+(`imagenet256_in100_internvl2_5_1b`) → ControlNet (`controlnet_in100_ivl1b`) ‖ Bifrost-1
+branch (`branch_in100_ivl1b_bifrost`) ‖ AdaRQ tokenizer + branch (`adarq_tok_in100_ivl1b`,
+`branch_in100_ivl1b_adarq`) → probe (`sem_probe_in100_ivl1b`) → head
+(`adarq_in100_ivl1b_xflow`) → three test runs (`in100_ivl1b_bifrost`,
+`in100_ivl1b_bifrost_g20_n033`, `in100_ivl1b_adarq_xf_g2_b025`, seed 0, `REF=val_in100`) with
+class accuracy. Identical to the calibration recipe except the backbone; the flow head is
+full width for this latent (896 × 4: width = latent width, as 2048 for Qwen). Pass criterion
+as for the calibration.
