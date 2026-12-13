@@ -99,8 +99,10 @@ if [ -n "${ANCHOR_BETA:-}" ]; then
   [ -f "$AB" ] || die "$AB missing: the Bifrost-1 branch has not finished"
   EXTRA+=(--anchor-branch "$AB" --anchor-beta "$ANCHOR_BETA")
 fi
+# cross-family study: DATA=<backbone data dir>, VLM=<hub id> (also the --processor)
+[ -n "${VLM:-}" ] && EXTRA+=(--vlm "$VLM" --processor "$VLM")
 python -m levelb.sample --arm "$ARM" "${EXTRA[@]+"${EXTRA[@]}"}" \
-    --data "$LEVELB_ROOT/imagenet256" --seed "$SEED" --n "${N:-10000}" \
+    --data "${DATA:-$LEVELB_ROOT/imagenet256}" --seed "$SEED" --n "${N:-10000}" \
     --shard "$SHARD" --nshards "$NSHARDS" --out "$OUT" \
     --res "${RES:-256}" --batch "${BATCH:-16}"
 echo "=== shard $SHARD/$NSHARDS of $ARM seed $SEED done: $OUT ==="

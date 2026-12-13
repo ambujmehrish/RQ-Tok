@@ -28,7 +28,11 @@ die() { echo "FAILED: $*" >&2; exit 1; }
 
 LEVELB_ROOT="${LEVELB_ROOT:-$HOME/work/levelb}"
 BIFROST_ROOT="${BIFROST_ROOT:-$HOME/work/bifrost1}"
-DATA="$LEVELB_ROOT/imagenet256"
+DATA="${DATA:-$LEVELB_ROOT/imagenet256}"
+# cross-family study: DATA=<a backbone's data dir (levelb.precompute_backbone)> and
+# VLM=<its hub id> (also used as --processor: the conversation must be the backbone's own)
+VLMARGS=()
+[ -n "${VLM:-}" ] && VLMARGS=(--vlm "$VLM" --processor "$VLM")
 OUT="${OUT:-$LEVELB_ROOT/branch_adarq}"
 TOK="${TOK:-$LEVELB_ROOT/adarq_tok}"
 [ -f "$DATA/meta.json" ] || die "run scripts/levelb/precompute.sbatch first"
@@ -88,6 +92,7 @@ FT=()
 [ -n "${EPOCHS:-}" ] && FT+=(--epochs "$EPOCHS")
 [ -n "${WARMUP:-}" ] && FT+=(--warmup "$WARMUP")
 python -m levelb.train_adarq --data "$DATA" --tok "$TOK" --out "$OUT" --micro-batch "${MICRO:-32}" \
+    "${VLMARGS[@]+"${VLMARGS[@]}"}" \
     ${TOTAL_STEPS:+--total-steps "$TOTAL_STEPS"} ${SOFT:+--soft-targets} "${FT[@]+"${FT[@]}"}" &
 PID=$!
 trap 'echo "### USR1: asking trainer to checkpoint"; kill -USR1 "$PID"' USR1

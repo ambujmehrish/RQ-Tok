@@ -108,7 +108,13 @@ def model_config(vlm_name: str, inner_dim: int) -> dict[str, Any]:
 
 
 def build_model(vlm_name: str, inner_dim: int, code_dir: str | None = None):
-    """Upstream ``MultiModalityCausalLM`` with its branch initialised from the MLLM."""
+    """Upstream ``MultiModalityCausalLM`` with its branch initialised from the MLLM; for any
+    other backbone (cross-family study) the same bridge re-implemented on its decoder
+    (``levelb.generic_bridge``, branch copied from the twins at construction)."""
+    from . import generic_bridge as gb
+
+    if gb.is_generic(vlm_name):
+        return gb.build(vlm_name, inner_dim, NUM_TOKENS)
     add_upstream_to_path(code_dir)
     from bifrost.models.configuration_bifrost import MultiModalityConfig
     from bifrost.models.modeling_bifrost import MultiModalityCausalLM
@@ -184,7 +190,8 @@ def set_trainable(model) -> dict[str, int]:
             n_train += p.numel()
         else:
             n_frozen += p.numel()
-    for name, p in model.vision_language_model.visual.named_parameters():
+    visual = getattr(model.vision_language_model, "visual", None)  # generic bridges have none
+    for name, p in visual.named_parameters() if visual is not None else []:
         if p.requires_grad:
             raise RuntimeError(f"visual tower parameter {name} is trainable")
     if n_train == 0:
@@ -211,7 +218,12 @@ def make_conversation(
     processor_name: str = "Qwen/Qwen2.5-VL-3B-Instruct", code_dir: str | None = None
 ):
     """Upstream ``Conversation`` with upstream inference's settings. ``processor_name``
-    must be the hub id: upstream keys the image-pad token on it."""
+    must be the hub id: upstream keys the image-pad token on it. Other backbones: the
+    generic re-implementation (``levelb.generic_bridge.GenericConversation``)."""
+    from . import generic_bridge as gb
+
+    if gb.is_generic(processor_name):
+        return gb.make_conversation(processor_name, gb.MAX_SEQ_LEN)
     add_upstream_to_path(code_dir)
     from bifrost.conversation import Conversation
 

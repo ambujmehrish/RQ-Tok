@@ -31,7 +31,8 @@ die() { echo "FAILED: $*" >&2; exit 1; }
 
 LEVELB_ROOT="${LEVELB_ROOT:-$HOME/work/levelb}"
 BIFROST_ROOT="${BIFROST_ROOT:-$HOME/work/bifrost1}"
-DATA="$LEVELB_ROOT/imagenet256"
+DATA="${DATA:-$LEVELB_ROOT/imagenet256}"
+# DATA: a backbone's data dir in the cross-family study (levelb.precompute_backbone)
 OUT="${OUT:-$LEVELB_ROOT/controlnet}"
 [ -f "$DATA/meta.json" ] || die "run scripts/levelb/precompute.sbatch first"
 # shellcheck disable=SC1091

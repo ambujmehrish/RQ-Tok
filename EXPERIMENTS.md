@@ -2471,3 +2471,42 @@ than the strengthened arm (full scale: level).
 P 0.897, R 0.401 ± 0.002** (with codes: 14.22 ± 0.18 / 20.59 ± 0.11 / 256.9 ± 2.1 / 0.929 /
 0.357). The seed-0 reading holds at 3 seeds: without codes −41 IS, +0.50 sFID (several s.d.),
 better FID and recall; on the regression + noise line, not above it.
+
+### Built 2026-12-14: InternVL2.5-1B port (cross-family backbone 2; code only, nothing queued)
+
+**Generic bridge** (`levelb/generic_bridge.py`): Bifrost-1's branch re-implemented on a
+standard Hugging Face decoder, following upstream exactly (read from upstream's modified
+`modeling_qwen2_5_vl.py` / `modeling_bifrost.py` / `conversation.py`): per layer a trainable
+copy of q/k/v/o projections, MLP and both RMSNorms, plus a copy of the final norm, all
+initialised from the frozen twins; text positions use the frozen weights, the 64 image
+positions the branch; joint attention with upstream's mask (causal text, image positions see
+all text and each other); image inputs `mask_token·ar + z·(1−ar) + learnable_pos_emb` (zeros
+at init); `Linear(d, d)` head; training loss MSE over all 64 positions (upstream computes it
+over all positions, visible ones included). Prompt: the backbone's own chat template, user
+turn "Generate an image of {class}", assistant turn opened, then its image-start token
+(`<img>` for InternVL). `bifrost_build.build_model` / `make_conversation` dispatch on the
+checkpoint type; Qwen2.5-VL keeps upstream's code. A guard refuses Qwen's 3-axis
+positions on a generic backbone (wrong `--processor`).
+
+**Latents** (`levelb/precompute_backbone.py`): InternVL2.5-1B's LM input for an image =
+448-px view (bicubic, ImageNet normalisation, as InternVL's preprocessing) → InternViT →
+pixel shuffle → `mlp1`: 16 × 16 tokens of width 896, averaged 2 × 2 to the recipe's 64 tokens.
+Writes a self-contained data dir for the 100-class subset (`imagenet256_in100_internvl2_5_1b`:
+crops, labels, text embeddings, latents, renumbered splits, `rows.npy`). Checkpoint revision
+pinned (`9d423ea`), also for its remote code.
+
+**Tests:** `test_generic_bridge.py` — branch starts as exact copies; the split computation
+equals a literal re-implementation of upstream's masked mixing (all non-padding positions,
+float32); masks and positions; upstream's loss; MAR decoding; `set_trainable`; LM loaded
+from an InternVL-style checkpoint; both trainers and the sampler (both arms) end to end
+through their command lines; the wrong-conversation guard. `test_precompute_backbone.py` —
+2 × 2 pooling, data-dir renumbering and resume, and the real InternVL2.5-1B extractor on CPU
+(64 × 896 tokens). Job scripts take `DATA` and `VLM` overrides;
+`scripts/levelb/precompute_backbone.sbatch` builds the data dir.
+
+**Run plan for this backbone (awaiting the user's OK), identical to the calibration recipe:**
+data dir → ControlNet (2 epochs, shared) ‖ Bifrost-1 branch (4 epochs) ‖ AdaRQ tokenizer +
+branch (4 epochs) → probe → head (10k steps) → 3 test runs (Bifrost-1, Bifrost-1 + guidance
+2 + noise 0.33, AdaRQ-Flow g2 / temperature 0.25), seed 0, `REF=val_in100`, class accuracy.
+Same pass criterion as the calibration. Smaller model than Qwen-3B, so the trainings should be
+faster than the calibration's.

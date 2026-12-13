@@ -39,7 +39,10 @@ gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 ||
 export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
 # TOK, PROBE_OUT: overrides for a class-subset split (LEVELB_SPLIT), e.g. the cross-family
 # recipe's own tokenizer and probe
-python -m levelb.sem_diag --data "$LEVELB_ROOT/imagenet256" --tok "${TOK:-$LEVELB_ROOT/adarq_tok}" \
+# cross-family study: DATA=<backbone data dir>, VLM=<hub id> (also the --processor)
+VLMARGS=()
+[ -n "${VLM:-}" ] && VLMARGS=(--vlm "$VLM" --processor "$VLM")
+python -m levelb.sem_diag "${VLMARGS[@]+"${VLMARGS[@]}"}" --data "${DATA:-$LEVELB_ROOT/imagenet256}" --tok "${TOK:-$LEVELB_ROOT/adarq_tok}" \
     --run "$LEVELB_ROOT/$RUN" --n "${N:-2000}" \
     --out "results/levelb/sem_diag_${RUN}.json" \
     --probe-out "${PROBE_OUT:-$LEVELB_ROOT/sem_probe/probe.pt}"

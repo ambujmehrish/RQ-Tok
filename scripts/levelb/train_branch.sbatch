@@ -28,7 +28,11 @@ die() { echo "FAILED: $*" >&2; exit 1; }
 
 LEVELB_ROOT="${LEVELB_ROOT:-$HOME/work/levelb}"
 BIFROST_ROOT="${BIFROST_ROOT:-$HOME/work/bifrost1}"
-DATA="$LEVELB_ROOT/imagenet256"
+DATA="${DATA:-$LEVELB_ROOT/imagenet256}"
+# cross-family study: DATA=<a backbone's data dir (levelb.precompute_backbone)> and
+# VLM=<its hub id> (also used as --processor: the conversation must be the backbone's own)
+VLMARGS=()
+[ -n "${VLM:-}" ] && VLMARGS=(--vlm "$VLM" --processor "$VLM")
 OUT="${OUT:-$LEVELB_ROOT/branch_bifrost}"
 [ -f "$DATA/meta.json" ] || die "run scripts/levelb/precompute.sbatch first"
 # shellcheck disable=SC1091
@@ -74,6 +78,7 @@ CTL=()
 [ -n "${HEAD_WIDTH:-}" ] && CTL+=(--head-width "$HEAD_WIDTH")
 [ -n "${HEAD_DEPTH:-}" ] && CTL+=(--head-depth "$HEAD_DEPTH")
 python -m levelb.train_branch --data "$DATA" --out "$OUT" --micro-batch "${MICRO:-32}" \
+    "${VLMARGS[@]+"${VLMARGS[@]}"}" \
     "${CTL[@]+"${CTL[@]}"}" &
 PID=$!
 trap 'echo "### USR1: asking trainer to checkpoint"; kill -USR1 "$PID"' USR1

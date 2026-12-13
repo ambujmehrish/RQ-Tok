@@ -29,7 +29,12 @@ def add_upstream_to_path(code_dir: str | None = None) -> pathlib.Path:
     return code
 
 
-OFFICIAL_VLMS = ("Qwen/Qwen2.5-VL-3B-Instruct", "Qwen/Qwen2.5-VL-7B-Instruct")
+OFFICIAL_VLMS = (
+    "Qwen/Qwen2.5-VL-3B-Instruct",
+    "Qwen/Qwen2.5-VL-7B-Instruct",
+    # cross-family study (levelb.generic_bridge)
+    "OpenGVLab/InternVL2_5-1B",
+)
 
 
 def require_official_model(name: str) -> None:
