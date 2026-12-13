@@ -1,0 +1,11 @@
+{
+ "id": "2026-12-13-cancel-in100-adarq-dependents",
+ "what": "cancel the AdaRQ arm's pending calibration jobs: their branch job failed at its final held-out evaluation (subset held-out smaller than --eval-n; fixed); requeued as 2026-12-13-in100r-*",
+ "requests": [
+  "2026-12-12-in100-semdiag",
+  "2026-12-12-in100-head",
+  "2026-12-12-in100-test-sample-in100_adarq_xf_g2_b025-seed0",
+  "2026-12-12-in100-test-score-in100_adarq_xf_g2_b025-seed0",
+  "2026-12-12-in100-test-classacc-in100_adarq_xf_g2_b025-seed0"
+ ]
+}

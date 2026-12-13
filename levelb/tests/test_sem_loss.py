@@ -177,6 +177,11 @@ def test_flow_only_finetune_with_sem_and_diag(tiny_vlm, tmp_path):  # noqa: F811
     cfg2 = json.loads((ft2 / "config.json").read_text())
     assert abs(cfg2["sem_weight"] - 4 * lc["balanced_sem_weight"]) < 1e-9 * cfg2["sem_weight"]
 
+    # a held-out set smaller than --eval-n (a class-subset split): evaluated in full
+    r = _run(data, tok, tmp_path / "small", tiny_vlm, "--eval-n", "50", "--max-steps", "2")
+    recs = [json.loads(x) for x in (tmp_path / "small" / "metrics.jsonl").read_text().splitlines()]
+    assert any("heldout_flow" in rec for rec in recs)
+
     # guards
     bad = subprocess.run([sys.executable, "-m", "levelb.train_adarq", "--data", str(data),
                           "--tok", str(tok), "--out", str(tmp_path / "x"), "--vlm", tiny_vlm,

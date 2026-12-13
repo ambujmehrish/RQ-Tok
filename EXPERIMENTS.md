@@ -2334,3 +2334,33 @@ Code: `levelb/splits.py`, `levelb/make_subset_split.py`, `levelb/val_ref.py
 over the subset's classes in `levelb/sem_diag.py`, `scripts/levelb/subset_setup.sbatch`,
 `EPOCHS`/`TOK`/`PROBE_OUT` overrides in the job scripts, `REF=val_<subset>` in
 `scripts/bench/adm_score.sbatch`. Tests: `levelb/tests/test_subset.py`.
+
+### 2026-12-13: calibration run — Bifrost-1 arm done; AdaRQ arm requeued after a bug
+
+Setup (job 1510386): `split_in100.npz` holds 100 classes, 127,101 train rows, 1,034
+held-out rows; reference `val_in100` = 5,000 ImageNet validation images.
+
+Finished: ControlNet (`controlnet_in100`, 5,294 steps, 10 h 36 min; held-out flow loss
+0.490); Bifrost-1 branch (`branch_in100_bifrost`, 3,968 steps = 4 epochs, 2 h 20 min;
+held-out MSE 1.864, full-scale branch 1.717); both Bifrost-1 test runs (seed 0, 10,000 images
+over the 100 classes, FID against `val_in100`):
+
+| arm (calibration, seed 0) | FID | sFID | IS | P | R | top-1 |
+|---|---|---|---|---|---|---|
+| Bifrost-1 | 29.00 | 62.88 | 64.9 | 0.816 | 0.186 | 0.817 |
+| Bifrost-1 + guidance 2 + noise 0.33 | 27.76 | 59.98 | 65.7 | 0.820 | 0.209 | 0.827 |
+
+Not comparable with the full-scale numbers: IS is bounded by about the number of classes
+generated (≈ 100 here, ≈ 1000 at full scale); FID and sFID are against a 5,000-image
+reference of 100 classes (higher by construction). Only the comparison between arms of the
+same recipe counts.
+
+**AdaRQ-Flow branch failed at its very last step** (job 1510387, after 3,968/3,968 steps):
+the final held-out evaluation asked for `--eval-n` 2,048 rows but the subset has 1,034, so
+`train_adarq._evaluate` fed an empty batch to the tokenizer (`IndexError`). The Bifrost-1
+trainer slices the held-out set first and was not affected. My bug in the subset path;
+fixed (`n = min(n, len(heldout))`) and tested (`test_flow_only_finetune_with_sem_and_diag`,
+held-out set smaller than `--eval-n`). The run resumes from its step-2,000 checkpoint (the
+tokenizer is kept: τ 0.734, residual RMS 1.317). Its pending dependents were cancelled
+(`ops/cancel/2026-12-13-cancel-in100-adarq-dependents.json`) and requeued unchanged as
+`2026-12-13-in100r-*` (6 jobs).

@@ -86,6 +86,7 @@ def _evaluate(model, heads, conv, data, n, batch, device, sem=None):
     rng = np.random.default_rng(1234)
     tot: dict[str, float] = {}
     cnt = 0
+    n = min(n, len(data.heldout))  # a class-subset split can hold fewer held-out rows
     for s in range(0, n, batch):
         part = data.heldout[s : min(s + batch, n)]
         prompts, lat, codes = data.batch(part)

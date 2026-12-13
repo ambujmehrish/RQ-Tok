@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-13-in100r-branch-adarq",
+ "what": "CROSS-FAMILY calibration: AdaRQ-Flow arm branch, resumed from its last checkpoint after the held-out evaluation fix (tokenizer already fitted)",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "TOK": "${LEVELB_ROOT}/adarq_tok_in100",
+  "OUT": "${LEVELB_ROOT}/branch_in100_adarq",
+  "EPOCHS": "4",
+  "WARMUP": "400"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
