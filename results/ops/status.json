@@ -142,7 +142,7 @@
  "cluster": {
   "counts": {
    "PENDING": 12,
-   "RUNNING": 3
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -354,6 +354,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:47:01",
+    "end": "2026-12-13T21:27:02",
+    "exit": "0:0",
+    "jobid": "1510554",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:24:52",
     "end": "2026-12-13T19:40:01",
     "exit": "0:0",
@@ -367,7 +375,7 @@
     "gres": "gpu:tesla:2",
     "in_service": true,
     "node": "vhpc2",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:1",
@@ -465,6 +473,26 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-14T21:27:02",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510559",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510560",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
@@ -511,26 +539,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510559",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510560",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510568",
     "name": "class-acc",
     "nodes": "1",
@@ -570,7 +578,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:34:54",
+    "elapsed": "3:30:42",
     "jobid": "1510558",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -580,7 +588,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "6:39:44",
+    "elapsed": "7:35:32",
     "jobid": "1510557",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -588,16 +596,6 @@
     "start": "2026-12-13T13:54:31",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "54:14",
-    "jobid": "1510554",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-13T19:40:01",
-    "state": "RUNNING",
-    "time_limit": "12:00:00"
    }
   ]
  },
@@ -8206,14 +8204,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-13-abl2-score-adarq_nc_g2_b025-seed1-val": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-13T21:30:02",
+   "finished": "2026-12-13T21:30:02",
    "invalid": null,
    "jobid": "1510554",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T10:23:46",
@@ -8461,5 +8459,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-13T20:34:14"
+ "updated": "2026-12-13T21:30:02"
 }
