@@ -41,3 +41,11 @@ vision_denoising_type:  mar
   step 3650/3968 loss 3.6052 (ce 2.4047 flow 1.2005) 0.43 it/s
   step 3700/3968 loss 3.6119 (ce 2.4364 flow 1.1755) 0.43 it/s
   step 3750/3968 loss 3.5947 (ce 2.4261 flow 1.1686) 0.43 it/s
+  step 3800/3968 loss 3.5415 (ce 2.3939 flow 1.1476) 0.43 it/s
+  step 3850/3968 loss 3.6696 (ce 2.4851 flow 1.1844) 0.44 it/s
+  step 3900/3968 loss 3.6527 (ce 2.4539 flow 1.1988) 0.44 it/s
+  step 3950/3968 loss 3.6558 (ce 2.4407 flow 1.2151) 0.44 it/s
+  [heldout] step 3968 {'heldout_loss': 3.7470861080767337, 'heldout_code_ce': 2.5542164443770505, 'heldout_flow': 1.19286966854184, 'heldout_code_ce_hard': 2.5542164443770505}
+[adarq] finished 3968 steps -> /home/ambuj.mehrish/work/levelb/branch_in100_adarq
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/branch_in100_adarq ===
