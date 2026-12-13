@@ -7,3 +7,5 @@ vision_denoising_type:  mar
 [resume] step 2000 (epoch 2, pos 2048)
 [adarq] 2,815,065,092 trainable (heads 40,158,212 vs Bifrost-1 linear head 4,196,352) | 3968 steps
   step 2050/3968 loss 3.8758 (ce 2.6667 flow 1.2091) 0.35 it/s
+  step 2100/3968 loss 3.8239 (ce 2.5871 flow 1.2368) 0.36 it/s
+  step 2150/3968 loss 3.8441 (ce 2.6346 flow 1.2095) 0.37 it/s
