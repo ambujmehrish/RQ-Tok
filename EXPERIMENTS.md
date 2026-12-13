@@ -2364,3 +2364,22 @@ held-out set smaller than `--eval-n`). The run resumes from its step-2,000 check
 tokenizer is kept: τ 0.734, residual RMS 1.317). Its pending dependents were cancelled
 (`ops/cancel/2026-12-13-cancel-in100-adarq-dependents.json`) and requeued unchanged as
 `2026-12-13-in100r-*` (6 jobs).
+
+### Queued 2026-12-13 (user's OK): the cheap remaining items
+
+Requests `2026-12-13-abl-*`, `2026-12-13-fig-grid-main`, `2026-12-13-theory-stats-full`
+(10 jobs, H200 only, ~15 GPU-hours):
+- **Ablation rows on test, seed 0** (full-width head `adarq_xflow`, greedy codes):
+  no guidance at temperature 0.25 (`adarq_xf_g1_b025`; validation analogue: unguided rows of
+  2026-12-03) and guidance 2 with plain sampling, temperature 1 (`adarq_xf_g2_b100`;
+  validation: 0.814 / IS 190.2). ADM and ImageNet-val scores, class accuracy. Reference row:
+  guidance 2, temperature 0.25, seed 0: 14.29 / 20.50 / 255.3 / R 0.357 / top-1 0.883.
+- **Figure:** sample grid, seed 0, the same 16 classes per column for Bifrost-1, Bifrost-1 +
+  guidance + noise, AdaRQ-Flow and the no-codes ablation, with a held-out real image on top
+  (`results/levelb/figures/grid_main_seed0.png`).
+- **Analysis numbers** (`levelb.theory_stats`, real latents only, 50 train images per class):
+  spectra of the total and within-class patch-latent covariance; the isotropic-noise bound
+  (share of the regression's Fréchet gap that no isotropic noise level can remove:
+  1 − (tr Σ^½)² / (d tr Σ)); the share of within-class variance decided by the Stage-0 codes.
+  Tests: `levelb/tests/test_theory_stats.py`.
+Not included: patch coherence of generated rollouts (needs the sampler to save latents).

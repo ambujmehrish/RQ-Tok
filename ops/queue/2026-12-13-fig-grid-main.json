@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-13-fig-grid-main",
+ "what": "FIGURE: sample grid, seed 0, same classes per column: Bifrost-1, Bifrost-1 + guidance + noise, AdaRQ-Flow, no-codes ablation",
+ "script": "scripts/levelb/sample_grid.sbatch",
+ "env": {
+  "ARMS": "bifrost bifrost_g20_n033 adarq_xf_g2_b025 adarq_nc_g2_b025",
+  "SEED": "0",
+  "N": "16",
+  "OUT_NAME": "grid_main_seed0"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

@@ -33,4 +33,5 @@ export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
 SEED="${SEED:-0}"
 # shellcheck disable=SC2086
 python -m levelb.sample_grid --root "$LEVELB_ROOT" --arms ${ARMS:-flux bifrost adarq} \
-    --seed "$SEED" --n "${N:-16}" --out "results/levelb/figures/samples_seed${SEED}.png"
+    --seed "$SEED" --n "${N:-16}" \
+    --out "results/levelb/figures/${OUT_NAME:-samples_seed${SEED}}.png"

@@ -1,0 +1,10 @@
+{
+ "id": "2026-12-13-theory-stats-full",
+ "what": "ANALYSIS: latent spectra, isotropic-noise bound and share of within-class variance decided by the codes (full-ImageNet tokenizer)",
+ "script": "scripts/levelb/theory_stats.sbatch",
+ "env": {
+  "TOK": "${LEVELB_ROOT}/adarq_tok"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
