@@ -154,11 +154,28 @@
     "1510679"
    ],
    "skipped": {}
+  },
+  "2026-12-14b-ivl1b-cancel-dependents": {
+   "at": "2026-12-14T15:10:06",
+   "jobs": [
+    "1510687",
+    "1510682",
+    "1510692",
+    "1510688",
+    "1510689",
+    "1510690",
+    "1510683",
+    "1510684",
+    "1510691",
+    "1510685",
+    "1510686"
+   ],
+   "skipped": {}
   }
  },
  "cluster": {
   "counts": {
-   "PENDING": 30,
+   "PENDING": 32,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -415,8 +432,28 @@
     "jobid": "1510703",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-15T05:36:21",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-15T14:35:56",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510752",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510751",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -426,7 +463,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-15T14:17:36",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -436,7 +473,37 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-15T14:35:56",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510770",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510765",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510764",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -459,26 +526,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510752",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510751",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -512,36 +559,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510691",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510686",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510685",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510566",
     "name": "adm-score",
     "nodes": "1",
@@ -559,6 +576,106 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510771",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510769",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510768",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510767",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510766",
+    "name": "levelb-adarq",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510763",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510762",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510761",
+    "name": "sem-diag",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "6:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510760",
+    "name": "levelb-branch",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510759",
+    "name": "levelb-adarq",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -612,86 +729,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510692",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510690",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510689",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510688",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510687",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510684",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(DependencyNeverSatisfied)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510683",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(DependencyNeverSatisfied)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510682",
-    "name": "sem-diag",
-    "nodes": "1",
-    "reason_or_nodelist": "(DependencyNeverSatisfied)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "6:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510668",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -711,7 +748,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "3:36",
+    "elapsed": "34:11",
     "jobid": "1510702",
     "name": "levelb-sample",
     "nodes": "1",
@@ -721,7 +758,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "21:56",
+    "elapsed": "52:31",
     "jobid": "1510701",
     "name": "levelb-sample",
     "nodes": "1",
@@ -731,7 +768,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "9:03:11",
+    "elapsed": "9:33:46",
     "jobid": "1510667",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -1277,7 +1314,20 @@
   "2026-12-14-xft-sample-pilot_xf_g2_b050",
   "2026-12-14-xft-sample-pilot_xf_g2_b075",
   "2026-12-14-xft-score-pilot_xf_g2_b050",
-  "2026-12-14-xft-score-pilot_xf_g2_b075"
+  "2026-12-14-xft-score-pilot_xf_g2_b075",
+  "2026-12-14b-ivl1b-branch-adarq",
+  "2026-12-14b-ivl1b-branch-bifrost",
+  "2026-12-14b-ivl1b-head",
+  "2026-12-14b-ivl1b-semdiag",
+  "2026-12-14b-ivl1b-test-classacc-in100_ivl1b_adarq_xf_g2_b025-seed0",
+  "2026-12-14b-ivl1b-test-classacc-in100_ivl1b_bifrost-seed0",
+  "2026-12-14b-ivl1b-test-classacc-in100_ivl1b_bifrost_g20_n033-seed0",
+  "2026-12-14b-ivl1b-test-sample-in100_ivl1b_adarq_xf_g2_b025-seed0",
+  "2026-12-14b-ivl1b-test-sample-in100_ivl1b_bifrost-seed0",
+  "2026-12-14b-ivl1b-test-sample-in100_ivl1b_bifrost_g20_n033-seed0",
+  "2026-12-14b-ivl1b-test-score-in100_ivl1b_adarq_xf_g2_b025-seed0",
+  "2026-12-14b-ivl1b-test-score-in100_ivl1b_bifrost-seed0",
+  "2026-12-14b-ivl1b-test-score-in100_ivl1b_bifrost_g20_n033-seed0"
  ],
  "requests": {
   "2026-11-18-watch-flux1024": {
@@ -8916,14 +8966,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-14-ivl1b-head": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-14T15:10:06",
+   "finished": "2026-12-14T15:10:06",
    "invalid": null,
    "jobid": "1510687",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-14T06:36:11",
@@ -8931,14 +8981,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-14-ivl1b-semdiag": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-14T15:10:06",
+   "finished": "2026-12-14T15:10:06",
    "invalid": null,
    "jobid": "1510682",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-14T06:36:11",
@@ -8946,14 +8996,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-14-ivl1b-test-classacc-in100_ivl1b_adarq_xf_g2_b025-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-14T15:10:06",
+   "finished": "2026-12-14T15:10:06",
    "invalid": null,
    "jobid": "1510692",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-14T06:36:11",
@@ -8961,14 +9011,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-14-ivl1b-test-classacc-in100_ivl1b_bifrost-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-14T15:10:06",
+   "finished": "2026-12-14T15:10:06",
    "invalid": null,
    "jobid": "1510688",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-14T06:36:11",
@@ -9036,14 +9086,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-14-ivl1b-test-score-in100_ivl1b_adarq_xf_g2_b025-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-14T15:10:06",
+   "finished": "2026-12-14T15:10:06",
    "invalid": null,
    "jobid": "1510691",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-14T06:36:11",
@@ -9066,14 +9116,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-14-ivl1b-test-score-in100_ivl1b_bifrost_g20_n033-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-14T15:10:06",
+   "finished": "2026-12-14T15:10:06",
    "invalid": null,
    "jobid": "1510686",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-14T06:36:11",
@@ -9304,7 +9354,176 @@
    "submitted": "2026-12-14T13:17:45",
    "waiting_for": null,
    "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-branch-adarq": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510759",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-branch-bifrost": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510760",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-head": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510766",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-semdiag": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510761",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-test-classacc-in100_ivl1b_adarq_xf_g2_b025-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510771",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-test-classacc-in100_ivl1b_bifrost-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510767",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-test-classacc-in100_ivl1b_bifrost_g20_n033-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510768",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-test-sample-in100_ivl1b_adarq_xf_g2_b025-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510769",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-test-sample-in100_ivl1b_bifrost-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510762",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-test-sample-in100_ivl1b_bifrost_g20_n033-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510763",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-test-score-in100_ivl1b_adarq_xf_g2_b025-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510770",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-test-score-in100_ivl1b_bifrost-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510764",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14b-ivl1b-test-score-in100_ivl1b_bifrost_g20_n033-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510765",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T15:10:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T14:39:32"
+ "updated": "2026-12-14T15:10:06"
 }
