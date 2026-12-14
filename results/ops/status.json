@@ -712,7 +712,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "8:02:00",
+    "elapsed": "8:17:26",
     "jobid": "1510558",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -722,7 +722,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:10",
+    "elapsed": "17:36",
     "jobid": "1510664",
     "name": "precompute-backbone",
     "nodes": "1",
@@ -8849,5 +8849,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T02:01:21"
+ "updated": "2026-12-14T02:16:46"
 }

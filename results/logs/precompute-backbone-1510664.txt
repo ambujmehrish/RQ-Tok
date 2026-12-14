@@ -1,2 +1,17 @@
 Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
 Sliding Window Attention is enabled but not implemented for `eager`; unexpected results may be encountered.
+FlashAttention2 is not installed.
+  3200/128135 rows, 49.2 rows/s
+  6400/128135 rows, 49.2 rows/s
+  9600/128135 rows, 48.9 rows/s
+  12800/128135 rows, 48.9 rows/s
+  16000/128135 rows, 49.1 rows/s
+  19200/128135 rows, 49.0 rows/s
+  22400/128135 rows, 49.0 rows/s
+  25600/128135 rows, 48.9 rows/s
+  28800/128135 rows, 48.8 rows/s
+  32000/128135 rows, 48.8 rows/s
+  35200/128135 rows, 48.7 rows/s
+  38400/128135 rows, 48.7 rows/s
+  41600/128135 rows, 48.7 rows/s
+  44800/128135 rows, 48.7 rows/s
