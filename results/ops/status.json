@@ -158,7 +158,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 21,
+   "PENDING": 30,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -474,6 +474,36 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1510706",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510705",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510704",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510691",
     "name": "adm-score",
     "nodes": "1",
@@ -541,6 +571,66 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510709",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510708",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510707",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510703",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510702",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510701",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -653,7 +743,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:46:39",
+    "elapsed": "2:51:58",
     "jobid": "1510667",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -663,7 +753,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "5:38:32",
+    "elapsed": "5:43:51",
     "jobid": "1510561",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1194,7 +1284,16 @@
   "2026-12-14-ivl1b-test-sample-in100_ivl1b_bifrost_g20_n033-seed0",
   "2026-12-14-ivl1b-test-score-in100_ivl1b_adarq_xf_g2_b025-seed0",
   "2026-12-14-ivl1b-test-score-in100_ivl1b_bifrost-seed0",
-  "2026-12-14-ivl1b-test-score-in100_ivl1b_bifrost_g20_n033-seed0"
+  "2026-12-14-ivl1b-test-score-in100_ivl1b_bifrost_g20_n033-seed0",
+  "2026-12-14-ncis-classacc-pilot_nc_g3_b025",
+  "2026-12-14-ncis-classacc-pilot_nc_g4_b025",
+  "2026-12-14-ncis-classacc-pilot_nc_g6_b025",
+  "2026-12-14-ncis-sample-pilot_nc_g3_b025",
+  "2026-12-14-ncis-sample-pilot_nc_g4_b025",
+  "2026-12-14-ncis-sample-pilot_nc_g6_b025",
+  "2026-12-14-ncis-score-pilot_nc_g3_b025",
+  "2026-12-14-ncis-score-pilot_nc_g4_b025",
+  "2026-12-14-ncis-score-pilot_nc_g6_b025"
  ],
  "requests": {
   "2026-11-18-watch-flux1024": {
@@ -8996,7 +9095,124 @@
    "submitted": "2026-12-14T06:36:11",
    "waiting_for": null,
    "waiting_for_nodes": null
+  },
+  "2026-12-14-ncis-classacc-pilot_nc_g3_b025": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510707",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T08:28:18",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14-ncis-classacc-pilot_nc_g4_b025": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510708",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T08:28:18",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14-ncis-classacc-pilot_nc_g6_b025": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510709",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T08:28:18",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14-ncis-sample-pilot_nc_g3_b025": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510701",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T08:28:18",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14-ncis-sample-pilot_nc_g4_b025": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510702",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T08:28:18",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14-ncis-sample-pilot_nc_g6_b025": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510703",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T08:28:18",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14-ncis-score-pilot_nc_g3_b025": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510704",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T08:28:18",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14-ncis-score-pilot_nc_g4_b025": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510705",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T08:28:18",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-14-ncis-score-pilot_nc_g6_b025": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510706",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-14T08:28:18",
+   "waiting_for": null,
+   "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T08:22:59"
+ "updated": "2026-12-14T08:28:18"
 }
