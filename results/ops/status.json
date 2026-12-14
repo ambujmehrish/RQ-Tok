@@ -176,7 +176,7 @@
  "cluster": {
   "counts": {
    "PENDING": 30,
-   "RUNNING": 3
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -324,6 +324,14 @@
     "state": "FAILED"
    },
    {
+    "elapsed": "10:32:26",
+    "end": "2026-12-14T16:08:47",
+    "exit": "0:0",
+    "jobid": "1510667",
+    "name": "levelb-controlnet",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:01:08",
     "end": "2026-12-14T13:51:48",
     "exit": "1:0",
@@ -445,21 +453,21 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1510751",
+    "jobid": "1510752",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-15T05:36:21",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-15T16:08:48",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510752",
+    "jobid": "1510751",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-15T05:36:21",
+    "start": "2026-12-15T15:36:02",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -469,7 +477,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-15T15:36:02",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -482,6 +490,26 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510705",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510704",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
@@ -539,26 +567,6 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510705",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510704",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
@@ -728,7 +736,7 @@
     "jobid": "1510668",
     "name": "levelb-controlnet",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
@@ -744,7 +752,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "15:29",
+    "elapsed": "35:57",
     "jobid": "1510703",
     "name": "levelb-sample",
     "nodes": "1",
@@ -754,7 +762,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:03",
+    "elapsed": "22:31",
     "jobid": "1510564",
     "name": "adm-score",
     "nodes": "1",
@@ -762,16 +770,6 @@
     "start": "2026-12-14T15:49:28",
     "state": "RUNNING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "10:15:10",
-    "jobid": "1510667",
-    "name": "levelb-controlnet",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-14T05:36:21",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
    }
   ]
  },
@@ -8707,14 +8705,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-13-ivl1b-controlnet-p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-14T16:11:58",
+   "finished": "2026-12-14T16:11:58",
    "invalid": null,
    "jobid": "1510667",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T22:10:55",
@@ -9547,5 +9545,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T15:51:30"
+ "updated": "2026-12-14T16:11:58"
 }
