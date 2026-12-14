@@ -2630,3 +2630,49 @@ with the lowest validation FID among those whose validation IS is at least the n
 (209.3). A test run at the chosen temperature needs the user's OK. Reading at matched IS:
 codes give the better trade-off if our row is no worse than the no-codes row on FID, sFID
 (margin 0.2) and recall (0.01) and better on at least one.
+
+### 2026-12-14 (afternoon): InternVL branch jobs failed a second time (tokenizer, fixed, requeued); no-semantic-loss ablation row
+
+**InternVL branch jobs 1510680 / 1510681 failed at 13:53 after 20 h in the queue.** The model
+now builds (the FlashAttention fix holds), but `make_conversation` then failed:
+`AutoTokenizer.from_pretrained("OpenGVLab/InternVL2_5-1B", trust_remote_code=False)` →
+"requires you to execute the configuration file ... set trust_remote_code=True". Cause: the two
+trainer job scripts run with `HF_HUB_OFFLINE=1`, and the cluster's cache holds only what the
+data-dir job fetched (config, remote code, weights) — no tokenizer files. Without a cached
+`tokenizer_config.json`, transformers falls back to the repo's `config.json`, which needs
+remote code. My bug, the second on this run: my check on the real weights ran online with a
+complete cache, so it never met the offline path. Reproduced locally with a cache stripped of
+the tokenizer files (same error).
+
+Fix: `generic_bridge._tokenizer_dir` fetches the tokenizer files explicitly (pinned revision)
+and builds the tokenizer from that folder, never through the repo config; if the files are
+missing it stops with "tokenizer_config.json not found" (no fallback). `train_branch.sbatch`
+and `train_adarq.sbatch` go online when `VLM` is set (as the probe and sampler scripts already
+do). Test: `test_tokenizer_is_loaded_from_its_own_files`. **This time both trainers were run
+through their command lines on the real InternVL2.5-1B weights (CPU, tiny fixture data of
+width 896, cache as on the cluster plus the fetched tokenizer, offline):** `train_branch` 4
+steps (358.8 M trainable / 493.8 M frozen, held-out MSE 26.3 → 11.8) and `train_adarq` 4 steps
+(359.9 M trainable; code CE 1.99 → 1.79) both finished. Not exercised on the real weights: the
+probe and the sampler (they share the same loading functions; the sampler is covered on the
+tiny checkpoint).
+
+Dependents cancelled (`ops/cancel/2026-12-14b-ivl1b-cancel-dependents.json`); the same 13 jobs
+requeued unchanged as `2026-12-14b-ivl1b-*`. ControlNet (job 1510667) unaffected, 9 h in.
+
+**No-semantic-loss ablation, test seed 0** (`adarq_xfns_g2_b025`, sampling job 1510561, ADM
+score 1510563; class accuracy and val score pending):
+
+| head (seed 0, guidance 2, temperature 0.25) | FID | sFID | IS | P | R | top-1 |
+|---|---|---|---|---|---|---|
+| full method (with semantic loss) | 14.29 | 20.50 | 255.3 | 0.930 | 0.357 | 0.883 |
+| **no semantic loss** | 13.92 | 20.30 | 253.8 | 0.930 | 0.357 | pending |
+
+On these five metrics the semantic loss buys nothing: without it FID is 0.37 lower (about two
+seed s.d.), sFID 0.20 lower, IS 1.5 lower (inside the seed s.d. of 2.1), precision and recall
+identical. One seed; class accuracy, the metric the term was built for, is still pending. If
+top-1 is also level, the semantic term should be dropped from the method (simpler, and no
+probe to train) or reported as having no measurable effect.
+
+Running at 14:39: no-codes validation pilots at guidance 3 (job 1510701) and 4 (1510702);
+guidance 6 and our temperature 0.5 / 0.75 pilots pending. Width-1,024 test sampling finished
+(job 1510562), scores pending.

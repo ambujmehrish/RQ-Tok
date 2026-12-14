@@ -312,9 +312,33 @@ def build(name: str, inner_dim: int, num_tokens: int) -> GenericBridge:
     return model
 
 
+TOKENIZER_FILES = ["tokenizer*", "vocab*", "merges*", "added_tokens*", "special_tokens*", "*.model"]
+
+
+def _tokenizer_dir(name: str) -> str:
+    """Folder holding the backbone's tokenizer files only.
+
+    Loading the tokenizer by hub id makes transformers read the repo's ``config.json`` when
+    ``tokenizer_config.json`` is not in the cache, and a config with remote code then refuses to
+    load. The files are fetched explicitly (pinned revision) and the tokenizer is built from
+    them; a missing file raises here (offline without a cached copy: ``snapshot_download``).
+    """
+    if pathlib.Path(name).is_dir():
+        root = pathlib.Path(name)
+    else:
+        from huggingface_hub import snapshot_download
+
+        root = pathlib.Path(
+            snapshot_download(name, revision=REVISIONS.get(name), allow_patterns=TOKENIZER_FILES)
+        )
+    if not (root / "tokenizer_config.json").is_file():
+        raise SystemExit(f"{name}: tokenizer_config.json not found in {root} (needs the Hub once)")
+    return str(root)
+
+
 def make_conversation(name: str, max_seq_length: int) -> GenericConversation:
     from transformers import AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(name, revision=REVISIONS.get(name), trust_remote_code=False)
+    tok = AutoTokenizer.from_pretrained(_tokenizer_dir(name), trust_remote_code=False)
     return GenericConversation(tok, IMAGE_START.get(_config(name).get("model_type"), ""),
                                max_seq_length)  # fmt: skip

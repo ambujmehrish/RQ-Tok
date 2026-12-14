@@ -275,3 +275,29 @@ def test_sampler_on_a_generic_backbone(tiny_flux, transformer, tmp_path):  # noq
                           *common[8:], "--out", str(tmp_path / "bad")],
                          capture_output=True, text=True)  # fmt: skip
     assert bad.returncode != 0 and "M-RoPE" in bad.stderr
+
+
+def test_tokenizer_is_loaded_from_its_own_files(tmp_path, monkeypatch):
+    """A hub backbone's tokenizer is built from explicitly fetched tokenizer files, never through
+    the repo's config (InternVL's needs remote code); without the files it fails by name."""
+    import huggingface_hub
+
+    vlm = tmp_path / "tiny_internvl"
+    _tiny_internvl(vlm)
+    asked = {}
+
+    def fake_snapshot(name, revision=None, allow_patterns=None):
+        asked.update(name=name, revision=revision, patterns=allow_patterns)
+        return str(vlm)
+
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", fake_snapshot)
+    monkeypatch.setattr(gb, "_config", lambda name: {"model_type": "internvl_chat"})
+    monkeypatch.setitem(gb.REVISIONS, "org/some-internvl", "abc123")
+    conv = gb.make_conversation("org/some-internvl", gb.MAX_SEQ_LEN)
+    assert conv.image_start == "<img>"
+    assert asked == {"name": "org/some-internvl", "revision": "abc123",
+                     "patterns": gb.TOKENIZER_FILES}  # fmt: skip
+
+    (vlm / "tokenizer_config.json").unlink()
+    with pytest.raises(SystemExit, match="tokenizer_config.json not found"):
+        gb.make_conversation("org/some-internvl", gb.MAX_SEQ_LEN)

@@ -1,0 +1,27 @@
+{
+ "id": "2026-12-14b-ivl1b-test-sample-in100_ivl1b_adarq_xf_g2_b025-seed0",
+ "what": "CROSS-FAMILY InternVL2.5-1B TEST (10,000 images, 100 classes, seed 0): AdaRQ-Flow, guidance 2, temperature 0.25",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "DATA": "${LEVELB_ROOT}/imagenet256_in100_internvl2_5_1b",
+  "VLM": "OpenGVLab/InternVL2_5-1B",
+  "ARM": "adarq",
+  "RUN": "adarq_in100_ivl1b_xflow",
+  "TOK": "${LEVELB_ROOT}/adarq_tok_in100_ivl1b",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "RES_BETA": "0.25",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "CN": "${LEVELB_ROOT}/controlnet_in100_ivl1b/final_controlnet.pt",
+  "SEED": "0",
+  "TAG": "in100_ivl1b_adarq_xf_g2_b025"
+ },
+ "after": [
+  "2026-12-14b-ivl1b-head",
+  "2026-12-13-ivl1b-controlnet-p2"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

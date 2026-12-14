@@ -43,6 +43,8 @@ source "$HOME/miniforge3/etc/profile.d/conda.sh"
 set +u   # conda's activate.d/deactivate.d scripts read unset variables; nounset off for conda only
 conda activate "$BIFROST_ENV"
 set -u
+# a cross-family backbone's tokenizer files are fetched from the Hub (pinned revision)
+[ -n "${VLM:-}" ] && export HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0
 gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 || true)
 [[ "$gpu" == *H200* ]] || die "expected an H200, got '${gpu:-no GPU}'"
 export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"

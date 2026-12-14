@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-14b-ivl1b-test-classacc-in100_ivl1b_bifrost_g20_n033-seed0",
+ "what": "CROSS-FAMILY InternVL2.5-1B TEST: requested-class top-1/top-5 of in100_ivl1b_bifrost_g20_n033 seed 0 (ResNet-50)",
+ "script": "scripts/levelb/class_accuracy.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/in100_ivl1b_bifrost_g20_n033_seed0/samples_10000.npz"
+ },
+ "after": [
+  "2026-12-14b-ivl1b-test-score-in100_ivl1b_bifrost_g20_n033-seed0"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
