@@ -141,7 +141,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 23,
+   "PENDING": 22,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -392,6 +392,14 @@
     "jobid": "1510560",
     "name": "class-acc",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:45:17",
+    "end": "2026-12-14T02:44:28",
+    "exit": "0:0",
+    "jobid": "1510664",
+    "name": "precompute-backbone",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -553,11 +561,31 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510561",
-    "name": "levelb-sample",
+    "jobid": "1510667",
+    "name": "levelb-controlnet",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-15T02:44:28",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510666",
+    "name": "levelb-branch",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-15T01:34:00",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510665",
+    "name": "levelb-adarq",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-14T13:59:11",
+    "start": "2026-12-14T17:59:21",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -653,36 +681,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510667",
-    "name": "levelb-controlnet",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510666",
-    "name": "levelb-branch",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510665",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510568",
     "name": "class-acc",
     "nodes": "1",
@@ -712,7 +710,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "8:17:26",
+    "elapsed": "8:48:00",
     "jobid": "1510558",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -722,14 +720,14 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "17:36",
-    "jobid": "1510664",
-    "name": "precompute-backbone",
+    "elapsed": "2:53",
+    "jobid": "1510561",
+    "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-14T01:59:11",
+    "start": "2026-12-14T02:44:28",
     "state": "RUNNING",
-    "time_limit": "12:00:00"
+    "time_limit": "1-00:00:00"
    }
   ]
  },
@@ -8316,7 +8314,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T10:23:46",
@@ -8654,14 +8652,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-13-ivl1b-data": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-14T02:47:21",
+   "finished": "2026-12-14T02:47:21",
    "invalid": null,
    "jobid": "1510664",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T22:10:55",
@@ -8849,5 +8847,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T02:16:46"
+ "updated": "2026-12-14T02:47:21"
 }

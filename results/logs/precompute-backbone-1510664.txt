@@ -15,3 +15,32 @@ FlashAttention2 is not installed.
   38400/128135 rows, 48.7 rows/s
   41600/128135 rows, 48.7 rows/s
   44800/128135 rows, 48.7 rows/s
+  48000/128135 rows, 48.6 rows/s
+  51200/128135 rows, 48.6 rows/s
+  54400/128135 rows, 48.5 rows/s
+  57600/128135 rows, 48.5 rows/s
+  60800/128135 rows, 48.4 rows/s
+  64000/128135 rows, 48.3 rows/s
+  67200/128135 rows, 48.3 rows/s
+  70400/128135 rows, 48.4 rows/s
+  73600/128135 rows, 48.4 rows/s
+  76800/128135 rows, 48.3 rows/s
+  80000/128135 rows, 48.3 rows/s
+  83200/128135 rows, 48.3 rows/s
+  86400/128135 rows, 48.3 rows/s
+  89600/128135 rows, 48.3 rows/s
+  92800/128135 rows, 48.3 rows/s
+  96000/128135 rows, 48.2 rows/s
+  99200/128135 rows, 48.2 rows/s
+  102400/128135 rows, 48.3 rows/s
+  105600/128135 rows, 48.3 rows/s
+  108800/128135 rows, 48.4 rows/s
+  112000/128135 rows, 48.4 rows/s
+  115200/128135 rows, 48.4 rows/s
+  118400/128135 rows, 48.5 rows/s
+  121600/128135 rows, 48.5 rows/s
+  124800/128135 rows, 48.5 rows/s
+  128000/128135 rows, 48.5 rows/s
+  128135/128135 rows, 48.5 rows/s
+{"rows": 128135, "latent_width": 896, "tokens": 64, "backbone": "OpenGVLab/InternVL2_5-1B", "source": "/home/ambuj.mehrish/work/levelb/imagenet256", "split": "split_in100.npz"}
+=== /home/ambuj.mehrish/work/levelb/imagenet256_in100_internvl2_5_1b ready (DATA=/home/ambuj.mehrish/work/levelb/imagenet256_in100_internvl2_5_1b VLM=OpenGVLab/InternVL2_5-1B) ===
