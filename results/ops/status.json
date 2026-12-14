@@ -712,7 +712,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "6:13:23",
+    "elapsed": "7:14:17",
     "jobid": "1510558",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -722,7 +722,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "3:02",
+    "elapsed": "1:03:56",
     "jobid": "1510556",
     "name": "adm-score",
     "nodes": "1",
@@ -732,7 +732,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "10:18:13",
+    "elapsed": "11:19:07",
     "jobid": "1510557",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -8859,5 +8859,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T00:12:43"
+ "updated": "2026-12-14T01:13:37"
 }
