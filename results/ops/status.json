@@ -188,14 +188,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "01:47:01",
-    "end": "2026-12-13T21:27:02",
-    "exit": "0:0",
-    "jobid": "1510554",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:47:34",
     "end": "2026-12-14T01:57:16",
     "exit": "0:0",
@@ -704,7 +696,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "3:23",
+    "elapsed": "8:41",
     "jobid": "1510760",
     "name": "levelb-branch",
     "nodes": "1",
@@ -9487,5 +9479,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T21:23:18"
+ "updated": "2026-12-14T21:28:36"
 }

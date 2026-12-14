@@ -9,3 +9,16 @@ Sliding Window Attention is enabled but not implemented for `eager`; unexpected 
   step 250/3968 loss 0.18481 |g| 0.499 lr 3.13e-04 2.11 it/s
   step 300/3968 loss 0.17339 |g| 0.511 lr 3.75e-04 2.12 it/s
   step 350/3968 loss 0.16729 |g| 0.484 lr 4.38e-04 2.12 it/s
+  step 400/3968 loss 0.16109 |g| 0.458 lr 5.00e-04 2.12 it/s
+  step 450/3968 loss 0.16145 |g| 0.610 lr 4.93e-04 2.12 it/s
+  step 500/3968 loss 0.16056 |g| 0.422 lr 4.86e-04 2.12 it/s
+  step 550/3968 loss 0.15392 |g| 0.335 lr 4.79e-04 2.13 it/s
+  step 600/3968 loss 0.16266 |g| 0.354 lr 4.72e-04 2.13 it/s
+  step 650/3968 loss 0.15493 |g| 0.287 lr 4.65e-04 2.13 it/s
+  step 700/3968 loss 0.14827 |g| 0.350 lr 4.58e-04 2.13 it/s
+  step 750/3968 loss 0.14292 |g| 0.295 lr 4.51e-04 2.14 it/s
+  step 800/3968 loss 0.15692 |g| 0.296 lr 4.44e-04 2.14 it/s
+  step 850/3968 loss 0.15441 |g| 0.249 lr 4.37e-04 2.14 it/s
+  step 900/3968 loss 0.15069 |g| 0.252 lr 4.30e-04 2.14 it/s
+  step 950/3968 loss 0.15149 |g| 0.402 lr 4.23e-04 2.14 it/s
+  step 1000/3968 loss 0.14878 |g| 0.275 lr 4.16e-04 2.14 it/s
