@@ -1,0 +1,4 @@
+Sliding Window Attention is enabled but not implemented for `eager`; unexpected results may be encountered.
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  11%|█         | 1/9 [00:00<00:04,  1.79it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 14.11it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  40%|████      | 2/5 [00:00<00:00,  3.17it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00,  7.91it/s]
+[adarq] 383,059,076 trainable (heads 25,102,724 vs Bifrost-1 linear head 803,712) | 3968 steps
