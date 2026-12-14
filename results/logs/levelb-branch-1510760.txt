@@ -1,0 +1,11 @@
+Sliding Window Attention is enabled but not implemented for `eager`; unexpected results may be encountered.
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 5483.55it/s]
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 3457.22it/s]
+[branch] 358,760,064 trainable / 493,798,016 frozen | 3968 steps (4.0 epochs x 992)
+  step 50/3968 loss 0.30721 |g| 2.477 lr 6.25e-05 2.07 it/s
+  step 100/3968 loss 0.25906 |g| 0.716 lr 1.25e-04 2.10 it/s
+  step 150/3968 loss 0.21407 |g| 0.882 lr 1.88e-04 2.11 it/s
+  step 200/3968 loss 0.20043 |g| 0.620 lr 2.50e-04 2.11 it/s
+  step 250/3968 loss 0.18481 |g| 0.499 lr 3.13e-04 2.11 it/s
+  step 300/3968 loss 0.17339 |g| 0.511 lr 3.75e-04 2.12 it/s
+  step 350/3968 loss 0.16729 |g| 0.484 lr 4.38e-04 2.12 it/s

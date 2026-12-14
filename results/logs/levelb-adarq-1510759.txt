@@ -2,3 +2,86 @@ Sliding Window Attention is enabled but not implemented for `eager`; unexpected 
 Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files:  11%|█         | 1/9 [00:00<00:04,  1.79it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 14.11it/s]
 Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  40%|████      | 2/5 [00:00<00:00,  3.17it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00,  7.91it/s]
 [adarq] 383,059,076 trainable (heads 25,102,724 vs Bifrost-1 linear head 803,712) | 3968 steps
+  step 50/3968 loss 6.8241 (ce 4.9560 flow 1.8681) 0.83 it/s
+  step 100/3968 loss 5.6786 (ce 4.0050 flow 1.6737) 0.88 it/s
+  step 150/3968 loss 4.8457 (ce 3.4024 flow 1.4432) 0.93 it/s
+  step 200/3968 loss 4.7120 (ce 3.4045 flow 1.3074) 0.96 it/s
+  step 250/3968 loss 4.6223 (ce 3.3822 flow 1.2401) 0.99 it/s
+  step 300/3968 loss 4.3329 (ce 3.1484 flow 1.1845) 1.02 it/s
+  step 350/3968 loss 4.2023 (ce 3.0542 flow 1.1481) 1.04 it/s
+  step 400/3968 loss 4.1721 (ce 3.0348 flow 1.1373) 1.07 it/s
+  step 450/3968 loss 4.0814 (ce 2.9521 flow 1.1293) 1.09 it/s
+  step 500/3968 loss 4.1429 (ce 3.0234 flow 1.1195) 1.12 it/s
+  step 550/3968 loss 4.0701 (ce 2.9619 flow 1.1083) 1.14 it/s
+  step 600/3968 loss 4.2222 (ce 3.1060 flow 1.1162) 1.17 it/s
+  step 650/3968 loss 4.1166 (ce 3.0203 flow 1.0964) 1.19 it/s
+  step 700/3968 loss 3.8624 (ce 2.7888 flow 1.0736) 1.22 it/s
+  step 750/3968 loss 3.8788 (ce 2.8121 flow 1.0667) 1.24 it/s
+  step 800/3968 loss 4.0000 (ce 2.9213 flow 1.0787) 1.27 it/s
+  step 850/3968 loss 3.9723 (ce 2.8946 flow 1.0777) 1.29 it/s
+  step 900/3968 loss 3.9254 (ce 2.8588 flow 1.0667) 1.31 it/s
+  step 950/3968 loss 3.9819 (ce 2.9117 flow 1.0702) 1.34 it/s
+  step 1000/3968 loss 3.9447 (ce 2.8757 flow 1.0690) 1.36 it/s
+  step 1050/3968 loss 3.8300 (ce 2.7647 flow 1.0652) 1.38 it/s
+  step 1100/3968 loss 3.8844 (ce 2.8226 flow 1.0618) 1.40 it/s
+  step 1150/3968 loss 3.8217 (ce 2.7681 flow 1.0536) 1.41 it/s
+  step 1200/3968 loss 3.7142 (ce 2.6731 flow 1.0411) 1.43 it/s
+  step 1250/3968 loss 3.7693 (ce 2.7237 flow 1.0456) 1.45 it/s
+  step 1300/3968 loss 3.7419 (ce 2.7011 flow 1.0408) 1.46 it/s
+  step 1350/3968 loss 3.7561 (ce 2.7161 flow 1.0400) 1.47 it/s
+  step 1400/3968 loss 3.8359 (ce 2.7908 flow 1.0452) 1.49 it/s
+  step 1450/3968 loss 3.7203 (ce 2.6849 flow 1.0354) 1.50 it/s
+  step 1500/3968 loss 3.7445 (ce 2.7125 flow 1.0320) 1.51 it/s
+  step 1550/3968 loss 3.7157 (ce 2.6925 flow 1.0232) 1.52 it/s
+  step 1600/3968 loss 3.7743 (ce 2.7406 flow 1.0337) 1.53 it/s
+  step 1650/3968 loss 3.6695 (ce 2.6536 flow 1.0159) 1.54 it/s
+  step 1700/3968 loss 3.6583 (ce 2.6352 flow 1.0230) 1.55 it/s
+  step 1750/3968 loss 3.7347 (ce 2.7026 flow 1.0320) 1.56 it/s
+  step 1800/3968 loss 3.6774 (ce 2.6617 flow 1.0157) 1.57 it/s
+  step 1850/3968 loss 3.6584 (ce 2.6372 flow 1.0211) 1.58 it/s
+  step 1900/3968 loss 3.7305 (ce 2.7084 flow 1.0221) 1.59 it/s
+  step 1950/3968 loss 3.7246 (ce 2.6995 flow 1.0251) 1.60 it/s
+  step 2000/3968 loss 3.6399 (ce 2.6209 flow 1.0190) 1.60 it/s
+  step 2050/3968 loss 3.7577 (ce 2.7282 flow 1.0295) 1.60 it/s
+  step 2100/3968 loss 3.6344 (ce 2.6178 flow 1.0166) 1.61 it/s
+  step 2150/3968 loss 3.6794 (ce 2.6639 flow 1.0155) 1.62 it/s
+  step 2200/3968 loss 3.6774 (ce 2.6608 flow 1.0165) 1.62 it/s
+  step 2250/3968 loss 3.7344 (ce 2.7181 flow 1.0163) 1.63 it/s
+  step 2300/3968 loss 3.7041 (ce 2.6941 flow 1.0100) 1.63 it/s
+  step 2350/3968 loss 3.6005 (ce 2.5859 flow 1.0146) 1.64 it/s
+  step 2400/3968 loss 3.6457 (ce 2.6371 flow 1.0086) 1.65 it/s
+  step 2450/3968 loss 3.5616 (ce 2.5573 flow 1.0043) 1.65 it/s
+  step 2500/3968 loss 3.5977 (ce 2.5918 flow 1.0059) 1.66 it/s
+  step 2550/3968 loss 3.7084 (ce 2.6966 flow 1.0118) 1.66 it/s
+  step 2600/3968 loss 3.6544 (ce 2.6582 flow 0.9962) 1.67 it/s
+  step 2650/3968 loss 3.6023 (ce 2.6039 flow 0.9983) 1.67 it/s
+  step 2700/3968 loss 3.4191 (ce 2.4342 flow 0.9848) 1.68 it/s
+  step 2750/3968 loss 3.6461 (ce 2.6472 flow 0.9990) 1.68 it/s
+  step 2800/3968 loss 3.4684 (ce 2.4856 flow 0.9828) 1.68 it/s
+  step 2850/3968 loss 3.5890 (ce 2.5972 flow 0.9918) 1.69 it/s
+  step 2900/3968 loss 3.5541 (ce 2.5604 flow 0.9937) 1.69 it/s
+  step 2950/3968 loss 3.4618 (ce 2.4811 flow 0.9807) 1.70 it/s
+  step 3000/3968 loss 3.4606 (ce 2.4714 flow 0.9892) 1.70 it/s
+  step 3050/3968 loss 3.5867 (ce 2.5908 flow 0.9959) 1.70 it/s
+  step 3100/3968 loss 3.4982 (ce 2.5150 flow 0.9832) 1.71 it/s
+  step 3150/3968 loss 3.5759 (ce 2.5949 flow 0.9810) 1.71 it/s
+  step 3200/3968 loss 3.5550 (ce 2.5667 flow 0.9882) 1.71 it/s
+  step 3250/3968 loss 3.5532 (ce 2.5661 flow 0.9872) 1.72 it/s
+  step 3300/3968 loss 3.5809 (ce 2.5917 flow 0.9892) 1.72 it/s
+  step 3350/3968 loss 3.5096 (ce 2.5281 flow 0.9815) 1.72 it/s
+  step 3400/3968 loss 3.5574 (ce 2.5705 flow 0.9869) 1.72 it/s
+  step 3450/3968 loss 3.6162 (ce 2.6263 flow 0.9899) 1.73 it/s
+  step 3500/3968 loss 3.4838 (ce 2.5013 flow 0.9825) 1.73 it/s
+  step 3550/3968 loss 3.4402 (ce 2.4639 flow 0.9762) 1.73 it/s
+  step 3600/3968 loss 3.5327 (ce 2.5458 flow 0.9869) 1.73 it/s
+  step 3650/3968 loss 3.4461 (ce 2.4675 flow 0.9786) 1.74 it/s
+  step 3700/3968 loss 3.4455 (ce 2.4723 flow 0.9732) 1.74 it/s
+  step 3750/3968 loss 3.4615 (ce 2.4883 flow 0.9732) 1.74 it/s
+  step 3800/3968 loss 3.4112 (ce 2.4426 flow 0.9686) 1.74 it/s
+  step 3850/3968 loss 3.4709 (ce 2.5018 flow 0.9690) 1.75 it/s
+  step 3900/3968 loss 3.4556 (ce 2.4853 flow 0.9702) 1.75 it/s
+  step 3950/3968 loss 3.3855 (ce 2.4109 flow 0.9746) 1.75 it/s
+  [heldout] step 3968 {'heldout_loss': 3.5110730825125365, 'heldout_code_ce': 2.534821647739964, 'heldout_flow': 0.9762514298151264, 'heldout_code_ce_hard': 2.534821647739964}
+[adarq] finished 3968 steps -> /home/ambuj.mehrish/work/levelb/branch_in100_ivl1b_adarq
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/branch_in100_ivl1b_adarq ===
