@@ -175,7 +175,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 30,
+   "PENDING": 29,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -296,6 +296,14 @@
     "end": "2026-12-14T14:17:36",
     "exit": "0:0",
     "jobid": "1510563",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:40:03",
+    "end": "2026-12-14T17:29:31",
+    "exit": "0:0",
+    "jobid": "1510564",
     "name": "adm-score",
     "state": "COMPLETED"
    },
@@ -474,20 +482,10 @@
     "jobid": "1510751",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-15T15:49:00",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-15T05:29:31",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510565",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-15T03:49:28",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
@@ -760,12 +758,12 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:33:59",
-    "jobid": "1510564",
+    "elapsed": "4:18",
+    "jobid": "1510565",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-14T15:49:28",
+    "start": "2026-12-14T17:29:31",
     "state": "RUNNING",
     "time_limit": "12:00:00"
    }
@@ -8493,14 +8491,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-13-abl2-score-adarq_xfns_g2_b025-seed0-val": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-14T17:33:49",
+   "finished": "2026-12-14T17:33:49",
    "invalid": null,
    "jobid": "1510564",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T10:23:46",
@@ -8515,7 +8513,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T10:23:46",
@@ -9543,5 +9541,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T17:23:26"
+ "updated": "2026-12-14T17:33:49"
 }
