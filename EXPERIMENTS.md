@@ -2571,3 +2571,23 @@ points). Must be reported alongside the FID gain.
 
 Test sampling: `adarq_xfns_g2_b025` (job 1510561) at 7,744 / 10,000 at 07:22; `adarq_xfw1024`
 (job 1510562) pending behind it; their scores and class accuracy follow.
+
+### Queued 2026-12-14 (user's OK): no-codes ablation at matched IS
+
+Why: at the shared setting (guidance 2, temperature 0.25) the no-codes head has better FID
+(11.96 vs 14.22) and recall but IS 41 lower, so the two arms sit at different points of the
+fidelity–diversity trade-off. Its temperature barely moves IS (val 209.3 at 0 and 0.25), so the
+only lever to match ours is guidance. Step 1, validation only (requests `2026-12-14-ncis-*`,
+9 jobs, H200): no-codes head `adarq_nocodes`, greedy, random-class guidance **3 / 4 / 6**,
+temperature 0.25, 2,000 class-balanced images, seed 100, scored against the held-out reference
+with class accuracy (same protocol as `pilot_nc_g2_*`; ours at guidance 2 / temperature 0.25:
+val IS 268.8, FID 27.36, sFID 104.89, R 0.703, top-1 0.887).
+
+Step 2 (after reading step 1): pick the guidance weight whose validation IS is closest to
+268.8 (interpolating is not allowed; if none is within ±10, report and decide before going
+further), then one test run, seed 0, ADM and val scores, class accuracy. **Reading fixed in
+advance:** at matched IS, the codes are vindicated if the no-codes arm is worse than ours
+(14.22 / 20.59 / R 0.357) on FID or sFID by more than 0.2 or on recall by more than 0.01, and
+not better on any of the three by more than those margins. If it is as good as ours on all
+three, the "codes beat no codes" claim is dropped and the paper leans on class accuracy and the
+semantic-term evidence only.
