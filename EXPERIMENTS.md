@@ -2676,3 +2676,32 @@ probe to train) or reported as having no measurable effect.
 Running at 14:39: no-codes validation pilots at guidance 3 (job 1510701) and 4 (1510702);
 guidance 6 and our temperature 0.5 / 0.75 pilots pending. Width-1,024 test sampling finished
 (job 1510562), scores pending.
+
+### Results 2026-12-14 (evening): width-1,024 ablation row; no-semantic-loss val score
+
+Test, seed 0, greedy codes, guidance 2, temperature 0.25, ADM reference (width-1,024 sampling
+job 1510562, score 1510565; no-semantic-loss val score 1510564). Class accuracy of both rows
+and the width-1,024 val score are still waiting on SLURM priority.
+
+| head (seed 0) | FID | sFID | IS | P | R | top-1 | FID vs val |
+|---|---|---|---|---|---|---|---|
+| full method (2048 × 4, clean-target, semantic loss) | 14.29 | 20.50 | 255.3 | 0.930 | 0.357 | 0.883 | 16.65 |
+| no semantic loss (2048 × 4, clean-target) | 13.92 | 20.30 | 253.8 | 0.930 | 0.357 | pending | 16.11 |
+| **width 1,024** (1024 × 4, clean-target, semantic loss) | 12.55 | 20.00 | 234.8 | 0.910 | 0.389 | pending | pending |
+| narrow velocity head (1024 × 3, 2026-12-03, temperature 0) | 12.17 | 19.64 | 209.8 | — | — | — | — |
+
+- Width 1,024 vs full width: IS −20.5, precision −0.020; FID −1.74, sFID −0.50, recall +0.032.
+  A move toward the diverse end, not a uniform loss. Against the no-training line through the
+  two Bifrost-1 baselines, at FID 12.55 the line gives IS 225.9 / sFID 21.46 / R 0.400; the
+  narrow clean-target head is above it on IS (+8.9) and sFID (−1.46) and 0.011 below on
+  recall. So the full width mainly buys IS / precision (fidelity); it is not what puts the
+  method above the line.
+- Clean-target vs velocity at width 1,024 (different depth and temperature, so indicative
+  only): similar FID (12.55 vs 12.17) with IS +25.
+- Its held-out flow loss was much worse (1.658 vs 0.772) while its images are not uniformly
+  worse: held-out flow loss does not rank heads by image quality.
+- One seed for both ablation rows.
+
+Cluster 18:24: ControlNet part 1 for InternVL finished (job 1510667, 16:11); part 2 and the
+requeued branch jobs (1510759, 1510760) pending on priority. No-codes validation sampling at
+guidance 3 / 4 / 6 finished (15:36–16:52), scores pending; our temperature-0.5 pilot running.
