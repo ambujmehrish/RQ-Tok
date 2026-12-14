@@ -141,7 +141,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 21,
+   "PENDING": 19,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -328,6 +328,22 @@
     "jobid": "1510664",
     "name": "precompute-backbone",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:09:09",
+    "end": "2026-12-14T05:35:55",
+    "exit": "1:0",
+    "jobid": "1510665",
+    "name": "levelb-adarq",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:00:26",
+    "end": "2026-12-14T05:36:21",
+    "exit": "1:0",
+    "jobid": "1510666",
+    "name": "levelb-branch",
+    "state": "FAILED"
    }
   ],
   "gpu_nodes": [
@@ -419,26 +435,6 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1510667",
-    "name": "levelb-controlnet",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-15T02:44:28",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510666",
-    "name": "levelb-branch",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-15T01:34:00",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510678",
     "name": "adm-score",
     "nodes": "1",
@@ -512,8 +508,8 @@
     "jobid": "1510562",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-15T05:26:46",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-15T01:34:00",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -572,7 +568,7 @@
     "jobid": "1510671",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
@@ -582,7 +578,7 @@
     "jobid": "1510670",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
@@ -592,7 +588,7 @@
     "jobid": "1510669",
     "name": "sem-diag",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "6:00:00"
@@ -628,17 +624,17 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:58",
-    "jobid": "1510665",
-    "name": "levelb-adarq",
+    "elapsed": "3:47",
+    "jobid": "1510667",
+    "name": "levelb-controlnet",
     "nodes": "1",
     "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-14T05:26:46",
+    "start": "2026-12-14T05:36:21",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:45:16",
+    "elapsed": "2:55:40",
     "jobid": "1510561",
     "name": "levelb-sample",
     "nodes": "1",
@@ -8510,14 +8506,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-13-ivl1b-branch-adarq": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-14T05:40:07",
+   "finished": "2026-12-14T05:40:07",
    "invalid": null,
    "jobid": "1510665",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "FAILED"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T22:10:55",
@@ -8525,14 +8521,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-13-ivl1b-branch-bifrost": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-14T05:40:07",
+   "finished": "2026-12-14T05:40:07",
    "invalid": null,
    "jobid": "1510666",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "FAILED"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T22:10:55",
@@ -8547,7 +8543,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T22:10:55",
@@ -8765,5 +8761,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T05:29:44"
+ "updated": "2026-12-14T05:40:07"
 }

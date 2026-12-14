@@ -1,3 +1,81 @@
 ### Stage 0: fitting the adaptive RVQ tokenizer on the train split
   fit 0/20000 recon 594.3317
   fit 500/20000 recon 101.9444
+  fit 1000/20000 recon 98.8255
+  fit 1500/20000 recon 94.1388
+  fit 2000/20000 recon 93.9374
+  fit 2500/20000 recon 92.6638
+  fit 3000/20000 recon 94.6182
+  fit 3500/20000 recon 94.7985
+  fit 4000/20000 recon 94.1870
+  fit 4500/20000 recon 93.1422
+  fit 5000/20000 recon 91.2137
+  fit 5500/20000 recon 90.2642
+  fit 6000/20000 recon 86.4031
+  fit 6500/20000 recon 90.0473
+  fit 7000/20000 recon 90.8243
+  fit 7500/20000 recon 88.4306
+  fit 8000/20000 recon 90.8728
+  fit 8500/20000 recon 90.8079
+  fit 9000/20000 recon 89.8384
+  fit 9500/20000 recon 91.8880
+  fit 10000/20000 recon 89.8935
+  fit 10500/20000 recon 87.8335
+  fit 11000/20000 recon 88.4574
+  fit 11500/20000 recon 88.8463
+  fit 12000/20000 recon 89.6236
+  fit 12500/20000 recon 88.8351
+  fit 13000/20000 recon 87.8241
+  fit 13500/20000 recon 87.5918
+  fit 14000/20000 recon 85.6596
+  fit 14500/20000 recon 86.1227
+  fit 15000/20000 recon 87.6561
+  fit 15500/20000 recon 89.4565
+  fit 16000/20000 recon 87.9381
+  fit 16500/20000 recon 88.9039
+  fit 17000/20000 recon 87.1269
+  fit 17500/20000 recon 85.9878
+  fit 18000/20000 recon 87.9177
+  fit 18500/20000 recon 89.3346
+  fit 19000/20000 recon 84.2038
+  fit 19500/20000 recon 90.9041
+  fit 19999/20000 recon 87.7233
+  tau 0.45637: validation mean depth 2.000 (histogram [29657, 18025, 7331, 11163]), mean relative residual 0.428
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/precompute.py:169: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  return torch.from_numpy(np.ascontiguousarray(arr).view(np.int16)).view(torch.bfloat16)
+  encoded 512/128135
+  encoded 51712/128135
+  encoded 102912/128135
+[tokenizer] tau 0.45637, residual RMS 0.3500 -> /home/ambuj.mehrish/work/levelb/adarq_tok_in100_ivl1b
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py", line 544, in <module>
+    main()
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py", line 284, in main
+    model = bb.build_model(args.vlm, inner_dim=data.width).to(device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/bifrost_build.py", line 117, in build_model
+    return gb.build(vlm_name, inner_dim, NUM_TOKENS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/generic_bridge.py", line 307, in build
+    model = GenericBridge(load_lm(name), inner_dim, num_tokens)
+                          ^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/generic_bridge.py", line 266, in load_lm
+    lm = AutoModel.from_config(lm_cfg, torch_dtype=dtype)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 440, in from_config
+    return model_class._from_config(config, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/modeling_utils.py", line 262, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/modeling_utils.py", line 1483, in _from_config
+    config = cls._autoset_attn_implementation(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/modeling_utils.py", line 1575, in _autoset_attn_implementation
+    cls._check_and_enable_flash_attn_2(
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/modeling_utils.py", line 1710, in _check_and_enable_flash_attn_2
+    raise ImportError(f"{preface} the package flash_attn seems to be not installed. {install_message}")
+ImportError: FlashAttention2 has been toggled on, but it cannot be used due to the following error: the package flash_attn seems to be not installed. Please refer to the documentation of https://huggingface.co/docs/transformers/perf_infer_gpu_one#flashattention-2 to install Flash Attention 2.
+FAILED: trainer exited with 1
