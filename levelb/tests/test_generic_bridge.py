@@ -178,6 +178,7 @@ def _tiny_internvl(root, seed=3):
     root.mkdir(parents=True, exist_ok=True)
     cfg = lm.config.to_dict()
     cfg["architectures"] = ["Qwen2ForCausalLM"]
+    cfg["_attn_implementation"] = "flash_attention_2"  # as in the real InternVL2.5-1B config
     (root / "config.json").write_text(
         json.dumps({"model_type": "internvl_chat", "llm_config": cfg})
     )

@@ -2522,3 +2522,20 @@ branch (`branch_in100_ivl1b_bifrost`) ‖ AdaRQ tokenizer + branch (`adarq_tok_i
 class accuracy. Identical to the calibration recipe except the backbone; the flow head is
 full width for this latent (896 × 4: width = latent width, as 2048 for Qwen). Pass criterion
 as for the calibration.
+
+### 2026-12-14: InternVL run — data dir done; branch jobs failed on a config flag (fixed, requeued)
+
+Data dir (job 1510664, 45 min, 48.5 rows/s): `imagenet256_in100_internvl2_5_1b`, 128,135 rows,
+latent width 896, 64 tokens. ControlNet (job 1510667) running normally (5,294 steps at 0.14
+steps/s, ~10.5 h).
+
+Both branch jobs (1510665, 1510666) failed at model construction: InternVL's stored
+`llm_config` sets `_attn_implementation = flash_attention_2`, and `AutoModel.from_config`
+refuses it without the `flash_attn` package. `BranchLM` computes attention itself and never
+uses the LM's attention implementation, so the config key is now dropped and the LM built as
+eager (`generic_bridge.load_lm`). My bug: the tiny test checkpoint lacked that key; it now
+carries it. Verified on the real InternVL2.5-1B weights (CPU): the bridge builds (358.8 M
+trainable branch + head, 493.8 M frozen) and a training forward runs. The pending downstream
+jobs were cancelled (`ops/cancel/2026-12-14-ivl1b-cancel-dependents.json`) and the 13 jobs
+requeued unchanged as `2026-12-14-ivl1b-*` (the tokenizer fitted by the failed AdaRQ job is
+kept; the ControlNet requests are unaffected).

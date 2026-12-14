@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-14-ivl1b-cancel-dependents",
+ "what": "cancel the InternVL run's pending jobs downstream of the two branch jobs that failed on a FlashAttention-2 flag in InternVL's LM config (fixed); requeued as 2026-12-14-ivl1b-*",
+ "requests": [
+  "2026-12-13-ivl1b-semdiag",
+  "2026-12-13-ivl1b-head",
+  "2026-12-13-ivl1b-test-sample-in100_ivl1b_bifrost-seed0",
+  "2026-12-13-ivl1b-test-score-in100_ivl1b_bifrost-seed0",
+  "2026-12-13-ivl1b-test-classacc-in100_ivl1b_bifrost-seed0",
+  "2026-12-13-ivl1b-test-sample-in100_ivl1b_bifrost_g20_n033-seed0",
+  "2026-12-13-ivl1b-test-score-in100_ivl1b_bifrost_g20_n033-seed0",
+  "2026-12-13-ivl1b-test-classacc-in100_ivl1b_bifrost_g20_n033-seed0",
+  "2026-12-13-ivl1b-test-sample-in100_ivl1b_adarq_xf_g2_b025-seed0",
+  "2026-12-13-ivl1b-test-score-in100_ivl1b_adarq_xf_g2_b025-seed0",
+  "2026-12-13-ivl1b-test-classacc-in100_ivl1b_adarq_xf_g2_b025-seed0"
+ ]
+}

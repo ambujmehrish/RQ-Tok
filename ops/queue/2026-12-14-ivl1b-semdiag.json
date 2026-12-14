@@ -1,0 +1,18 @@
+{
+ "id": "2026-12-14-ivl1b-semdiag",
+ "what": "CROSS-FAMILY InternVL2.5-1B: semantic probe on InternVL latents (100 classes) and the balanced semantic-loss weight",
+ "script": "scripts/levelb/sem_diag.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "DATA": "${LEVELB_ROOT}/imagenet256_in100_internvl2_5_1b",
+  "VLM": "OpenGVLab/InternVL2_5-1B",
+  "RUN": "branch_in100_ivl1b_adarq",
+  "TOK": "${LEVELB_ROOT}/adarq_tok_in100_ivl1b",
+  "PROBE_OUT": "${LEVELB_ROOT}/sem_probe_in100_ivl1b/probe.pt"
+ },
+ "after": [
+  "2026-12-14-ivl1b-branch-adarq"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

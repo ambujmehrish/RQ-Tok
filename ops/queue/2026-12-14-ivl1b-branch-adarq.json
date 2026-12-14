@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-14-ivl1b-branch-adarq",
+ "what": "CROSS-FAMILY InternVL2.5-1B: AdaRQ-Flow arm (tokenizer on InternVL latents, branch with AdaRQ heads), 4 epochs, warmup 400",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "DATA": "${LEVELB_ROOT}/imagenet256_in100_internvl2_5_1b",
+  "VLM": "OpenGVLab/InternVL2_5-1B",
+  "TOK": "${LEVELB_ROOT}/adarq_tok_in100_ivl1b",
+  "OUT": "${LEVELB_ROOT}/branch_in100_ivl1b_adarq",
+  "EPOCHS": "4",
+  "WARMUP": "400"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

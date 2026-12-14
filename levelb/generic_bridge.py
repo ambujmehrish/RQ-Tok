@@ -262,8 +262,12 @@ def load_lm(name: str, dtype=torch.bfloat16) -> nn.Module:
         from transformers import CONFIG_MAPPING
 
         llm = dict(cfg["llm_config"])
+        # the checkpoint asks for FlashAttention-2; BranchLM computes attention itself, so
+        # the LM's own attention implementation is never used: build it as plain eager
+        for k in ("_attn_implementation", "attn_implementation", "_attn_implementation_autoset"):
+            llm.pop(k, None)
         lm_cfg = CONFIG_MAPPING[llm.pop("model_type")](**llm)
-        lm = AutoModel.from_config(lm_cfg, torch_dtype=dtype)
+        lm = AutoModel.from_config(lm_cfg, torch_dtype=dtype, attn_implementation="eager")
         state = {}
         for f in _weight_files(name):
             for k, v in load_file(f).items():
