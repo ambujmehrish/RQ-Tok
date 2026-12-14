@@ -142,7 +142,7 @@
  "cluster": {
   "counts": {
    "PENDING": 27,
-   "RUNNING": 3
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -352,6 +352,14 @@
     "jobid": "1510555",
     "name": "adm-score",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "11:39:29",
+    "end": "2026-12-14T01:34:00",
+    "exit": "0:0",
+    "jobid": "1510557",
+    "name": "levelb-adarq",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -553,6 +561,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1510561",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-14T18:09:00",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510679",
     "name": "class-acc",
     "nodes": "1",
@@ -702,17 +720,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1510561",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "7:14:17",
+    "elapsed": "7:36:30",
     "jobid": "1510558",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -722,7 +730,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:03:56",
+    "elapsed": "1:26:09",
     "jobid": "1510556",
     "name": "adm-score",
     "nodes": "1",
@@ -730,16 +738,6 @@
     "start": "2026-12-14T00:09:42",
     "state": "RUNNING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "11:19:07",
-    "jobid": "1510557",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-13T13:54:31",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
    }
   ]
  },
@@ -8469,14 +8467,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-13-abl2-train-adarq_xflow_nosem": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-14T01:35:51",
+   "finished": "2026-12-14T01:35:51",
    "invalid": null,
    "jobid": "1510557",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-13T10:23:46",
@@ -8859,5 +8857,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T01:13:37"
+ "updated": "2026-12-14T01:35:51"
 }

@@ -602,3 +602,19 @@ vision_denoising_type:  mar
   step 29300/30000 loss 2.5698 (ce 1.8616 flow 0.7082) 0.72 it/s
   step 29350/30000 loss 2.4813 (ce 1.7851 flow 0.6962) 0.72 it/s
   step 29400/30000 loss 2.6252 (ce 1.9440 flow 0.6812) 0.72 it/s
+  step 29450/30000 loss 2.5004 (ce 1.8094 flow 0.6910) 0.72 it/s
+  step 29500/30000 loss 2.4683 (ce 1.7756 flow 0.6927) 0.72 it/s
+  step 29550/30000 loss 2.4835 (ce 1.7782 flow 0.7053) 0.72 it/s
+  step 29600/30000 loss 2.4830 (ce 1.7878 flow 0.6952) 0.72 it/s
+  step 29650/30000 loss 2.5240 (ce 1.8151 flow 0.7089) 0.72 it/s
+  step 29700/30000 loss 2.5639 (ce 1.8574 flow 0.7064) 0.72 it/s
+  step 29750/30000 loss 2.5476 (ce 1.8363 flow 0.7113) 0.72 it/s
+  step 29800/30000 loss 2.6056 (ce 1.9033 flow 0.7023) 0.72 it/s
+  step 29850/30000 loss 2.5379 (ce 1.8294 flow 0.7085) 0.72 it/s
+  step 29900/30000 loss 2.5694 (ce 1.8779 flow 0.6915) 0.72 it/s
+  step 29950/30000 loss 2.6064 (ce 1.9019 flow 0.7046) 0.72 it/s
+  step 30000/30000 loss 2.5396 (ce 1.8419 flow 0.6977) 0.72 it/s
+  [heldout] step 30000 {'heldout_loss': 3.2867049798369408, 'heldout_code_ce': 2.5781520195305347, 'heldout_flow': 0.7085529528558254, 'heldout_code_ce_hard': 2.5781520195305347}
+[adarq] finished 30000 steps -> /home/ambuj.mehrish/work/levelb/adarq_xflow_nosem
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/adarq_xflow_nosem ===
