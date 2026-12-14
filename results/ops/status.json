@@ -474,8 +474,8 @@
     "jobid": "1510751",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-15T03:49:28",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-15T15:49:00",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -484,8 +484,8 @@
     "jobid": "1510565",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-15T16:50:25",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-15T03:49:28",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -495,13 +495,13 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-15T16:50:25",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510705",
+    "jobid": "1510704",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
@@ -511,7 +511,7 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510704",
+    "jobid": "1510705",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
@@ -538,6 +538,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510706",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
@@ -591,13 +601,13 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510706",
-    "name": "adm-score",
+    "jobid": "1510668",
+    "name": "levelb-controlnet",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
-    "time_limit": "12:00:00"
+    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -608,16 +618,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510668",
-    "name": "levelb-controlnet",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -760,7 +760,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:03:26",
+    "elapsed": "1:33:59",
     "jobid": "1510564",
     "name": "adm-score",
     "nodes": "1",
@@ -9543,5 +9543,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T16:52:53"
+ "updated": "2026-12-14T17:23:26"
 }
