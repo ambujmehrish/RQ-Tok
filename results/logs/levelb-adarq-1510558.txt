@@ -407,3 +407,29 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
   step 19500/30000 loss 7.3478 (ce 1.8411 flow 1.7170) 0.72 it/s
   step 19550/30000 loss 7.1694 (ce 1.7470 flow 1.7080) 0.72 it/s
   step 19600/30000 loss 7.2109 (ce 1.7762 flow 1.6933) 0.72 it/s
+  step 19650/30000 loss 7.2022 (ce 1.7885 flow 1.6951) 0.72 it/s
+  step 19700/30000 loss 7.2826 (ce 1.9022 flow 1.5991) 0.72 it/s
+  step 19750/30000 loss 7.1761 (ce 1.7994 flow 1.6917) 0.72 it/s
+  step 19800/30000 loss 7.1168 (ce 1.8035 flow 1.6280) 0.72 it/s
+  step 19850/30000 loss 7.2616 (ce 1.8272 flow 1.6929) 0.72 it/s
+  step 19900/30000 loss 7.1108 (ce 1.9045 flow 1.5374) 0.72 it/s
+  step 19950/30000 loss 7.2082 (ce 1.8307 flow 1.6730) 0.72 it/s
+  step 20000/30000 loss 7.4216 (ce 1.8933 flow 1.7317) 0.72 it/s
+  [heldout] step 20000 {'heldout_loss': 4.250315301120281, 'heldout_code_ce': 2.5781520195305347, 'heldout_flow': 1.6721633076667786, 'heldout_code_ce_hard': 2.5781520195305347, 'heldout_sem': 3.6466466411948204}
+  step 20050/30000 loss 7.2600 (ce 1.8642 flow 1.6743) 0.72 it/s
+  step 20100/30000 loss 7.4905 (ce 1.8372 flow 1.7706) 0.72 it/s
+  step 20150/30000 loss 7.3014 (ce 1.8166 flow 1.6936) 0.72 it/s
+  step 20200/30000 loss 7.2245 (ce 1.8741 flow 1.6912) 0.72 it/s
+  step 20250/30000 loss 7.0169 (ce 1.8020 flow 1.5864) 0.72 it/s
+  step 20300/30000 loss 7.2979 (ce 1.8577 flow 1.7059) 0.72 it/s
+  step 20350/30000 loss 7.4103 (ce 1.9698 flow 1.6540) 0.72 it/s
+  step 20400/30000 loss 7.2891 (ce 1.9092 flow 1.6140) 0.72 it/s
+  step 20450/30000 loss 7.2408 (ce 1.7687 flow 1.7120) 0.72 it/s
+  step 20500/30000 loss 7.0933 (ce 1.8232 flow 1.5962) 0.72 it/s
+  step 20550/30000 loss 7.2156 (ce 1.7956 flow 1.6820) 0.72 it/s
+  step 20600/30000 loss 7.3230 (ce 1.8648 flow 1.7034) 0.72 it/s
+  step 20650/30000 loss 6.9304 (ce 1.7868 flow 1.5726) 0.72 it/s
+  step 20700/30000 loss 7.2014 (ce 1.8262 flow 1.6602) 0.72 it/s
+  step 20750/30000 loss 7.1573 (ce 1.8581 flow 1.6378) 0.72 it/s
+  step 20800/30000 loss 7.4390 (ce 1.9308 flow 1.6720) 0.72 it/s
+  step 20850/30000 loss 7.2392 (ce 1.8958 flow 1.6482) 0.72 it/s
