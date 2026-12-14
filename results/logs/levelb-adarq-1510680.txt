@@ -1,0 +1,25 @@
+Sliding Window Attention is enabled but not implemented for `eager`; unexpected results may be encountered.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py", line 544, in <module>
+    main()
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py", line 364, in main
+    conv = bb.make_conversation(args.processor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/bifrost_build.py", line 226, in make_conversation
+    return gb.make_conversation(processor_name, gb.MAX_SEQ_LEN)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/levelb/generic_bridge.py", line 318, in make_conversation
+    tok = AutoTokenizer.from_pretrained(name, revision=REVISIONS.get(name), trust_remote_code=False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/models/auto/tokenization_auto.py", line 901, in from_pretrained
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/models/auto/configuration_auto.py", line 1078, in from_pretrained
+    trust_remote_code = resolve_trust_remote_code(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/transformers/dynamic_module_utils.py", line 679, in resolve_trust_remote_code
+    raise ValueError(
+ValueError: Loading OpenGVLab/InternVL2_5-1B requires you to execute the configuration file in that repo on your local machine. Make sure you have read the code there to avoid malicious use, then set the option `trust_remote_code=True` to remove this error.
+FAILED: trainer exited with 1
