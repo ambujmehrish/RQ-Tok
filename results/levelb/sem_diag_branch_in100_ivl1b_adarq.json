@@ -1,0 +1,73 @@
+{
+ "run": "/home/ambuj.mehrish/work/levelb/branch_in100_ivl1b_adarq",
+ "checkpoint": "final, step 3968",
+ "probe": {
+  "top1": 0.905222475528717,
+  "top5": 0.9777563214302063,
+  "train_images": 5000,
+  "classes": 100,
+  "path": "/home/ambuj.mehrish/work/levelb/sem_probe_in100_ivl1b/probe.pt"
+ },
+ "teacher_forced": {
+  "images": 1034,
+  "masked_patches": 57842,
+  "masked_share": 0.8740631044487428,
+  "true": {
+   "top1": 0.9052224371373307,
+   "top5": 0.9777562862669246,
+   "patch_logit_err": 0.0
+  },
+  "codes_true": {
+   "top1": 0.8588007736943907,
+   "top5": 0.9661508704061895,
+   "patch_logit_err": 5.042806767621008
+  },
+  "codes_true+flow_a1": {
+   "top1": 0.925531914893617,
+   "top5": 0.9874274661508704,
+   "patch_logit_err": 6.176789228057413
+  },
+  "codes_true+flow_a06": {
+   "top1": 0.925531914893617,
+   "top5": 0.9854932301740812,
+   "patch_logit_err": 4.146034072681291
+  },
+  "codes_true+flow_a0": {
+   "top1": 0.9003868471953579,
+   "top5": 0.97678916827853,
+   "patch_logit_err": 4.101992048550631
+  },
+  "codes_greedy+flow_a06": {
+   "top1": 0.9313346228239845,
+   "top5": 0.9864603481624759,
+   "patch_logit_err": 8.121973326516091
+  },
+  "codes_sampled+flow_a1": {
+   "top1": 0.9294003868471954,
+   "top5": 0.9864603481624759,
+   "patch_logit_err": 11.078198644853654
+  }
+ },
+ "loss_at_checkpoint": {
+  "flow": 0.9768397439148716,
+  "sem": 1.128203002811631,
+  "sem_over_flow": 1.154951986587014,
+  "balanced_sem_weight": 0.8658368586862983
+ },
+ "args": {
+  "data": "/home/ambuj.mehrish/work/levelb/imagenet256_in100_internvl2_5_1b",
+  "tok": "/home/ambuj.mehrish/work/levelb/adarq_tok_in100_ivl1b",
+  "run": "/home/ambuj.mehrish/work/levelb/branch_in100_ivl1b_adarq",
+  "out": "results/levelb/sem_diag_branch_in100_ivl1b_adarq.json",
+  "probe_out": "/home/ambuj.mehrish/work/levelb/sem_probe_in100_ivl1b/probe.pt",
+  "vlm": "OpenGVLab/InternVL2_5-1B",
+  "processor": "OpenGVLab/InternVL2_5-1B",
+  "per_class": 50,
+  "probe_epochs": 40,
+  "n": 2000,
+  "batch": 32,
+  "flow_steps": 32,
+  "seed": 0,
+  "device": "cuda"
+ }
+}
