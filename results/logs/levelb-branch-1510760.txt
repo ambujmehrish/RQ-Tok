@@ -22,3 +22,65 @@ Sliding Window Attention is enabled but not implemented for `eager`; unexpected 
   step 900/3968 loss 0.15069 |g| 0.252 lr 4.30e-04 2.14 it/s
   step 950/3968 loss 0.15149 |g| 0.402 lr 4.23e-04 2.14 it/s
   step 1000/3968 loss 0.14878 |g| 0.275 lr 4.16e-04 2.14 it/s
+  step 1050/3968 loss 0.14063 |g| 0.248 lr 4.09e-04 2.14 it/s
+  step 1100/3968 loss 0.14348 |g| 0.265 lr 4.02e-04 2.14 it/s
+  step 1150/3968 loss 0.14268 |g| 0.231 lr 3.95e-04 2.14 it/s
+  step 1200/3968 loss 0.13890 |g| 0.220 lr 3.88e-04 2.14 it/s
+  step 1250/3968 loss 0.14241 |g| 0.240 lr 3.81e-04 2.14 it/s
+  step 1300/3968 loss 0.13587 |g| 0.238 lr 3.74e-04 2.14 it/s
+  step 1350/3968 loss 0.13983 |g| 0.268 lr 3.67e-04 2.14 it/s
+  step 1400/3968 loss 0.14120 |g| 0.261 lr 3.60e-04 2.14 it/s
+  step 1450/3968 loss 0.13754 |g| 0.216 lr 3.53e-04 2.14 it/s
+  step 1500/3968 loss 0.14146 |g| 0.234 lr 3.46e-04 2.15 it/s
+  step 1550/3968 loss 0.13554 |g| 0.244 lr 3.39e-04 2.15 it/s
+  step 1600/3968 loss 0.14222 |g| 0.229 lr 3.32e-04 2.15 it/s
+  step 1650/3968 loss 0.13284 |g| 0.240 lr 3.25e-04 2.15 it/s
+  step 1700/3968 loss 0.13084 |g| 0.234 lr 3.18e-04 2.15 it/s
+  step 1750/3968 loss 0.13741 |g| 0.234 lr 3.11e-04 2.15 it/s
+  step 1800/3968 loss 0.13490 |g| 0.231 lr 3.04e-04 2.15 it/s
+  step 1850/3968 loss 0.13684 |g| 0.254 lr 2.97e-04 2.15 it/s
+  step 1900/3968 loss 0.13681 |g| 0.188 lr 2.90e-04 2.15 it/s
+  step 1950/3968 loss 0.14104 |g| 0.185 lr 2.83e-04 2.15 it/s
+  step 2000/3968 loss 0.13528 |g| 0.208 lr 2.76e-04 2.15 it/s
+  step 2050/3968 loss 0.13787 |g| 0.193 lr 2.69e-04 2.13 it/s
+  step 2100/3968 loss 0.13268 |g| 0.222 lr 2.62e-04 2.14 it/s
+  step 2150/3968 loss 0.13348 |g| 0.180 lr 2.55e-04 2.13 it/s
+  step 2200/3968 loss 0.13270 |g| 0.184 lr 2.48e-04 2.11 it/s
+  step 2250/3968 loss 0.13600 |g| 0.250 lr 2.41e-04 2.10 it/s
+  step 2300/3968 loss 0.13632 |g| 0.192 lr 2.34e-04 2.09 it/s
+  step 2350/3968 loss 0.13283 |g| 0.249 lr 2.27e-04 2.09 it/s
+  step 2400/3968 loss 0.13617 |g| 0.170 lr 2.20e-04 2.09 it/s
+  step 2450/3968 loss 0.12915 |g| 0.138 lr 2.13e-04 2.09 it/s
+  step 2500/3968 loss 0.13294 |g| 0.166 lr 2.06e-04 2.10 it/s
+  step 2550/3968 loss 0.13115 |g| 0.180 lr 1.99e-04 2.10 it/s
+  step 2600/3968 loss 0.13713 |g| 0.161 lr 1.92e-04 2.10 it/s
+  step 2650/3968 loss 0.13597 |g| 0.168 lr 1.85e-04 2.10 it/s
+  step 2700/3968 loss 0.12462 |g| 0.135 lr 1.78e-04 2.10 it/s
+  step 2750/3968 loss 0.12776 |g| 0.161 lr 1.71e-04 2.10 it/s
+  step 2800/3968 loss 0.12385 |g| 0.133 lr 1.64e-04 2.10 it/s
+  step 2850/3968 loss 0.12794 |g| 0.116 lr 1.57e-04 2.10 it/s
+  step 2900/3968 loss 0.13066 |g| 0.142 lr 1.50e-04 2.10 it/s
+  step 2950/3968 loss 0.12434 |g| 0.133 lr 1.43e-04 2.10 it/s
+  step 3000/3968 loss 0.12597 |g| 0.147 lr 1.36e-04 2.10 it/s
+  step 3050/3968 loss 0.13177 |g| 0.128 lr 1.29e-04 2.10 it/s
+  step 3100/3968 loss 0.12330 |g| 0.111 lr 1.22e-04 2.11 it/s
+  step 3150/3968 loss 0.12577 |g| 0.146 lr 1.15e-04 2.11 it/s
+  step 3200/3968 loss 0.12413 |g| 0.101 lr 1.08e-04 2.11 it/s
+  step 3250/3968 loss 0.12685 |g| 0.117 lr 1.01e-04 2.11 it/s
+  step 3300/3968 loss 0.12901 |g| 0.103 lr 9.36e-05 2.11 it/s
+  step 3350/3968 loss 0.12512 |g| 0.097 lr 8.66e-05 2.11 it/s
+  step 3400/3968 loss 0.13089 |g| 0.097 lr 7.96e-05 2.11 it/s
+  step 3450/3968 loss 0.12965 |g| 0.091 lr 7.26e-05 2.11 it/s
+  step 3500/3968 loss 0.12786 |g| 0.101 lr 6.56e-05 2.11 it/s
+  step 3550/3968 loss 0.12272 |g| 0.119 lr 5.86e-05 2.11 it/s
+  step 3600/3968 loss 0.12519 |g| 0.088 lr 5.16e-05 2.11 it/s
+  step 3650/3968 loss 0.12478 |g| 0.079 lr 4.46e-05 2.11 it/s
+  step 3700/3968 loss 0.12533 |g| 0.090 lr 3.76e-05 2.11 it/s
+  step 3750/3968 loss 0.12578 |g| 0.090 lr 3.05e-05 2.11 it/s
+  step 3800/3968 loss 0.12464 |g| 0.091 lr 2.35e-05 2.11 it/s
+  step 3850/3968 loss 0.12588 |g| 0.085 lr 1.65e-05 2.12 it/s
+  step 3900/3968 loss 0.12573 |g| 0.086 lr 9.53e-06 2.12 it/s
+  step 3950/3968 loss 0.12336 |g| 0.077 lr 2.52e-06 2.12 it/s
+  [heldout] step 3968 mse 0.12568
+[branch] finished 3968 steps -> /home/ambuj.mehrish/work/levelb/branch_in100_ivl1b_bifrost/final_trainable.pt
+=== Stage 1 complete: /home/ambuj.mehrish/work/levelb/branch_in100_ivl1b_bifrost ===
