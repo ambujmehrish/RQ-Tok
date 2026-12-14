@@ -2539,3 +2539,35 @@ trainable branch + head, 493.8 M frozen) and a training forward runs. The pendin
 jobs were cancelled (`ops/cancel/2026-12-14-ivl1b-cancel-dependents.json`) and the 13 jobs
 requeued unchanged as `2026-12-14-ivl1b-*` (the tokenizer fitted by the failed AdaRQ job is
 kept; the ControlNet requests are unaffected).
+
+### Results 2026-12-14: no-codes ablation on 3 seeds; calibration class accuracy; ablation trainings
+
+**No-codes ablation, 3 seeds** (`adarq_nc_g2_b025`, seeds 0–2, jobs 1510551–1510556,
+1510559–1510560; test protocol, ADM reference):
+
+| arm (mean ± sd over 3 seeds) | FID | sFID | IS | P | R | top-1 | FID vs val |
+|---|---|---|---|---|---|---|---|
+| AdaRQ-Flow (main) | 14.22 ± 0.18 | 20.59 ± 0.11 | 256.9 ± 2.1 | 0.929 | 0.357 | 0.882 | 16.55 |
+| **no codes** | 11.96 ± 0.08 | 21.09 ± 0.04 | 215.9 ± 0.9 | 0.897 ± 0.003 | 0.401 ± 0.002 | 0.835 ± 0.001 | 13.33 ± 0.13 |
+
+Per seed (FID / sFID / IS / R / top-1): 12.06 / 21.10 / 216.5 / 0.400 / 0.836; 11.90 / 21.12 /
+214.9 / 0.401 / 0.835; 11.94 / 21.04 / 216.3 / 0.403 / 0.834. Seeds 1–2 confirm seed 0: without
+codes the flow head lands at the low-IS, high-recall end (IS −41, top-1 −4.7 points, sFID
++0.5, FID −2.3, recall +0.044), the same trade the guidance/noise line makes; codes buy IS and
+class accuracy and better sFID.
+
+**Calibration (Qwen-3B, reduced recipe) class accuracy, AdaRQ arm** (job 1510510): top-1 0.803,
+top-5 0.940. Bifrost-1 0.817, Bifrost-1 + guidance + noise 0.827. Class accuracy was not part
+of the stated pass criterion (FID, sFID, recall better than both; IS within ~5%), which the
+calibration still passes, but on this reduced recipe our arm is 1.4–2.4 points *below* both
+Bifrost-1 arms on top-1 — unlike the full ImageNet-1k run (0.882 vs 0.886–0.895, within 1.3
+points). Must be reported alongside the FID gain.
+
+**Ablation trainings finished** (final held-out, 2,048 images, averaged weights, step 30,000):
+- No semantic loss (`adarq_xflow_nosem`, job 1510557): flow 0.709 (full method 0.772 — the
+  semantic term costs some flow loss, as expected), code CE 2.578 (unchanged).
+- Clean-target at width 1,024 (`adarq_xflow_w1024`, job 1510558): flow 1.658, semantic term
+  3.57 (full-width 0.772 / 3.32). The narrower clean-target head fits the residual far worse.
+
+Test sampling: `adarq_xfns_g2_b025` (job 1510561) at 7,744 / 10,000 at 07:22; `adarq_xfw1024`
+(job 1510562) pending behind it; their scores and class accuracy follow.
