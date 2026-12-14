@@ -2591,3 +2591,11 @@ advance:** at matched IS, the codes are vindicated if the no-codes arm is worse 
 not better on any of the three by more than those margins. If it is as good as ours on all
 three, the "codes beat no codes" claim is dropped and the paper leans on class accuracy and the
 semantic-term evidence only.
+
+**2026-12-14 08:44 (cluster status):** only two of our jobs are running (ControlNet
+`controlnet_in100_ivl1b`, job 1510667, step 1,525 / 5,294 at 0.139 it/s, loss ~0.48, no NaN;
+and the width-1,024 ablation sampling, job 1510562). The requeued InternVL branch jobs have
+not started: SLURM reports `Resources` / `Priority` although several H200 nodes are listed
+idle, and estimates their start at about 01:34 / 05:36 on 2026-12-15. The no-semantic-loss
+test sampling (job 1510561) finished; its scores are waiting on `Priority`. Nothing to fix on
+our side; the bridge fix cannot be confirmed on the cluster until the branch jobs start.
