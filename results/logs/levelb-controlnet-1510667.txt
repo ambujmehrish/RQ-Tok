@@ -198,3 +198,9 @@
   step 4850/5294 loss 0.51814 |g| 1.357 0.141 it/s
   step 4875/5294 loss 0.50933 |g| 1.495 0.141 it/s
   step 4900/5294 loss 0.50522 |g| 1.842 0.141 it/s
+  step 4925/5294 loss 0.47580 |g| 1.121 0.141 it/s
+  step 4950/5294 loss 0.46790 |g| 1.272 0.141 it/s
+  step 4975/5294 loss 0.47465 |g| 1.261 0.141 it/s
+  step 5000/5294 loss 0.44922 |g| 1.175 0.141 it/s
+  [heldout] step 5000 flow loss 0.49489
+  step 5025/5294 loss 0.49088 |g| 1.310 0.141 it/s
