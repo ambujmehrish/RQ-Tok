@@ -163,14 +163,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "02:21:55",
-    "end": "2026-12-13T07:49:49",
-    "exit": "0:0",
-    "jobid": "1510507",
-    "name": "levelb-adarq",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "06:03:59",
     "end": "2026-12-13T13:53:48",
     "exit": "0:0",
@@ -462,6 +454,26 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1510681",
+    "name": "levelb-branch",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-15T05:36:21",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510680",
+    "name": "levelb-adarq",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-15T02:44:28",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510691",
     "name": "adm-score",
     "nodes": "1",
@@ -529,26 +541,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510681",
-    "name": "levelb-branch",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-15T05:36:21",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510680",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-15T02:44:28",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -661,7 +653,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:45:47",
+    "elapsed": "2:46:39",
     "jobid": "1510667",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -671,7 +663,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:37:40",
+    "elapsed": "5:38:32",
     "jobid": "1510561",
     "name": "levelb-sample",
     "nodes": "1",
@@ -9006,5 +8998,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T07:22:08"
+ "updated": "2026-12-14T08:22:59"
 }
