@@ -612,3 +612,12 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
   step 29650/30000 loss 7.0800 (ce 1.8151 flow 1.6513) 0.73 it/s
   step 29700/30000 loss 7.1711 (ce 1.8574 flow 1.6859) 0.73 it/s
   step 29750/30000 loss 7.1804 (ce 1.8363 flow 1.7209) 0.73 it/s
+  step 29800/30000 loss 7.1638 (ce 1.9033 flow 1.6299) 0.73 it/s
+  step 29850/30000 loss 7.1097 (ce 1.8294 flow 1.6978) 0.73 it/s
+  step 29900/30000 loss 7.0296 (ce 1.8779 flow 1.6136) 0.73 it/s
+  step 29950/30000 loss 7.2385 (ce 1.9019 flow 1.6565) 0.73 it/s
+  step 30000/30000 loss 7.0782 (ce 1.8419 flow 1.6482) 0.73 it/s
+  [heldout] step 30000 {'heldout_loss': 4.2359563410282135, 'heldout_code_ce': 2.5781520195305347, 'heldout_flow': 1.6578042842447758, 'heldout_code_ce_hard': 2.5781520195305347, 'heldout_sem': 3.5686252415180206}
+[adarq] finished 30000 steps -> /home/ambuj.mehrish/work/levelb/adarq_xflow_w1024
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/adarq_xflow_w1024 ===
