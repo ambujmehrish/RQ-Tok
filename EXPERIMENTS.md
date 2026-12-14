@@ -2607,3 +2607,26 @@ is given up: the review periods overlap, so one paper cannot go to both. Gates b
 deadline: (1) the no-codes matched-IS run (`2026-12-14-ncis-*`, then one test run); (2)
 InternVL2.5-1B on the reduced recipe, then further backbones one by one, each with the user's
 OK; (3) the theory write-up (T1–T4).
+
+### Queued 2026-12-14 (user's OK): our head at residual temperature 0.5 and 0.75 (validation)
+
+Why: the main setting (greedy codes, temperature 0.25) is deliberately narrow, which is why
+its FID (14.22) is above the no-codes arm's (11.96): precision higher (0.929 vs 0.897), recall
+lower (0.357 vs 0.401). The same model at temperature 1 reaches FID 9.90 / recall 0.520 at IS
+189.4 (test, seed 0), so the FID is a sampling choice. Two uses: (a) a like-for-like comparison
+with the no-codes arm at *its* IS (the mirror of `2026-12-14-ncis-*`); (b) a candidate
+"diversity" setting next to the 0.25 "quality" setting, and two more points of the FID–IS
+curve.
+
+Requests `2026-12-14-xft-*` (6 jobs, H200): `adarq_xflow`, greedy codes, random-class
+guidance 2, temperature **0.5 / 0.75**, 2,000 class-balanced validation images, seed 100,
+held-out reference, class accuracy (`pilot_xf_g2_b050`, `pilot_xf_g2_b075`). Existing
+validation rows: temperature 0 / 0.25 / 1 → top-1 0.879 / 0.887 / 0.814, IS 270.2 / 268.8 /
+190.2, FID 27.73 / 27.36 / 25.05; no codes at 0.25: 0.823 / 209.3 / 26.20.
+
+**Rule fixed in advance** (validation only; the temperature-1 test row has been seen, so the
+choice may not use test numbers): the diversity setting is the temperature in {0.5, 0.75, 1}
+with the lowest validation FID among those whose validation IS is at least the no-codes arm's
+(209.3). A test run at the chosen temperature needs the user's OK. Reading at matched IS:
+codes give the better trade-off if our row is no worse than the no-codes row on FID, sFID
+(margin 0.2) and recall (0.01) and better on at least one.
