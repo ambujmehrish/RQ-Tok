@@ -710,7 +710,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:59",
+    "elapsed": "11:19",
     "jobid": "1510704",
     "name": "adm-score",
     "nodes": "1",
@@ -9493,5 +9493,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T20:16:42"
+ "updated": "2026-12-14T20:27:02"
 }
