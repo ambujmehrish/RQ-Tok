@@ -386,13 +386,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -741,7 +741,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:26",
+    "elapsed": "47:09",
     "jobid": "1510562",
     "name": "levelb-sample",
     "nodes": "1",
@@ -751,7 +751,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "3:07:21",
+    "elapsed": "3:53:04",
     "jobid": "1510667",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -9230,5 +9230,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T08:43:42"
+ "updated": "2026-12-14T09:29:24"
 }
