@@ -443,6 +443,36 @@
   "squeue": [
    {
     "elapsed": "0:00",
+    "jobid": "1510667",
+    "name": "levelb-controlnet",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-15T02:44:28",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510666",
+    "name": "levelb-branch",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-15T01:34:00",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510665",
+    "name": "levelb-adarq",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-14T17:59:21",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1510678",
     "name": "adm-score",
     "nodes": "1",
@@ -510,36 +540,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510667",
-    "name": "levelb-controlnet",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-15T02:44:28",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510666",
-    "name": "levelb-branch",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-15T01:34:00",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510665",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-14T17:59:21",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -662,7 +662,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "9:18:29",
+    "elapsed": "10:19:17",
     "jobid": "1510558",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -672,7 +672,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "33:22",
+    "elapsed": "1:34:10",
     "jobid": "1510561",
     "name": "levelb-sample",
     "nodes": "1",
@@ -8799,5 +8799,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T03:17:50"
+ "updated": "2026-12-14T04:18:38"
 }
