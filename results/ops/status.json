@@ -624,7 +624,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "3:47",
+    "elapsed": "44:25",
     "jobid": "1510667",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -634,7 +634,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:55:40",
+    "elapsed": "3:36:18",
     "jobid": "1510561",
     "name": "levelb-sample",
     "nodes": "1",
@@ -8761,5 +8761,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-14T05:40:07"
+ "updated": "2026-12-14T06:20:45"
 }

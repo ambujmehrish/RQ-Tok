@@ -1,3 +1,16 @@
 Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 408.09it/s]
 Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:02,  1.07s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:02<00:01,  1.07s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:02<00:00,  1.26it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:02<00:00,  1.15it/s]
 [controlnet] 1,606,363,648 trainable | 5294 steps (2.0 epochs x 2647) | batch 48 (micro 48)
+  step 25/5294 loss 0.50765 |g| 3.794 0.138 it/s
+  step 50/5294 loss 0.51618 |g| 7.201 0.138 it/s
+  step 75/5294 loss 0.50127 |g| 3.817 0.138 it/s
+  step 100/5294 loss 0.49046 |g| 3.322 0.138 it/s
+  step 125/5294 loss 0.50936 |g| 2.801 0.138 it/s
+  step 150/5294 loss 0.48365 |g| 2.602 0.138 it/s
+  step 175/5294 loss 0.50328 |g| 4.337 0.138 it/s
+  step 200/5294 loss 0.50561 |g| 3.441 0.138 it/s
+  step 225/5294 loss 0.51529 |g| 2.682 0.138 it/s
+  step 250/5294 loss 0.50742 |g| 4.694 0.139 it/s
+  step 275/5294 loss 0.49001 |g| 2.395 0.139 it/s
+  step 300/5294 loss 0.51413 |g| 3.258 0.139 it/s
+  step 325/5294 loss 0.51144 |g| 3.474 0.139 it/s
