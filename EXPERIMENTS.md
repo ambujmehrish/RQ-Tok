@@ -2599,3 +2599,11 @@ not started: SLURM reports `Resources` / `Priority` although several H200 nodes 
 idle, and estimates their start at about 01:34 / 05:36 on 2026-12-15. The no-semantic-loss
 test sampling (job 1510561) finished; its scores are waiting on `Priority`. Nothing to fix on
 our side; the bridge fix cannot be confirmed on the cluster until the branch jobs start.
+
+### Decision 2026-12-14 (user): target ICML 2027, not IJCAI
+
+ICML 2027: abstract 14 January, full paper 22 January (official call). IJCAI (early January)
+is given up: the review periods overlap, so one paper cannot go to both. Gates before the
+deadline: (1) the no-codes matched-IS run (`2026-12-14-ncis-*`, then one test run); (2)
+InternVL2.5-1B on the reduced recipe, then further backbones one by one, each with the user's
+OK; (3) the theory write-up (T1–T4).
