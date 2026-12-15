@@ -175,7 +175,6 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 1,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -482,6 +481,14 @@
     "jobid": "1510769",
     "name": "levelb-sample",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:17:05",
+    "end": "2026-12-15T08:34:14",
+    "exit": "0:0",
+    "jobid": "1510770",
+    "name": "adm-score",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -572,24 +579,14 @@
   ],
   "squeue": [
    {
-    "elapsed": "0:00",
+    "elapsed": "0:10",
     "jobid": "1510771",
     "name": "class-acc",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "1:51",
-    "jobid": "1510770",
-    "name": "adm-score",
-    "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-15T08:17:09",
+    "start": "2026-12-15T08:34:15",
     "state": "RUNNING",
-    "time_limit": "12:00:00"
+    "time_limit": "2:00:00"
    }
   ]
  },
@@ -9237,7 +9234,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-14T15:10:06",
@@ -9320,14 +9317,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-14b-ivl1b-test-score-in100_ivl1b_adarq_xf_g2_b025-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-15T08:34:24",
+   "finished": "2026-12-15T08:34:24",
    "invalid": null,
    "jobid": "1510770",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-14T15:10:06",
@@ -9365,5 +9362,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-15T08:18:59"
+ "updated": "2026-12-15T08:34:24"
 }
