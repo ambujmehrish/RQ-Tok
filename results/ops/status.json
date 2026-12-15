@@ -174,10 +174,7 @@
   }
  },
  "cluster": {
-  "counts": {
-   "PENDING": 1,
-   "RUNNING": 1
-  },
+  "counts": {},
   "ended_24h": [
    {
     "elapsed": "01:37:14",
@@ -460,6 +457,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:15:50",
+    "end": "2026-12-15T19:42:55",
+    "exit": "0:0",
+    "jobid": "1510861",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:37",
     "end": "2026-12-15T19:33:03",
     "exit": "0:0",
@@ -480,6 +485,14 @@
     "end": "2026-12-15T19:33:35",
     "exit": "0:0",
     "jobid": "1510864",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:40",
+    "end": "2026-12-15T19:43:35",
+    "exit": "0:0",
+    "jobid": "1510865",
     "name": "class-acc",
     "state": "COMPLETED"
    }
@@ -525,7 +538,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -570,28 +583,7 @@
     "state": "idle"
    }
   ],
-  "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1510865",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "10:09",
-    "jobid": "1510861",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-15T19:27:05",
-    "state": "RUNNING",
-    "time_limit": "12:00:00"
-   }
-  ]
+  "squeue": []
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -9422,14 +9414,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-15-ivlm-classacc-in100_ivl1b_bifrost_g20_n017-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-15T19:47:36",
+   "finished": "2026-12-15T19:47:36",
    "invalid": null,
    "jobid": "1510865",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-15T10:06:16",
@@ -9542,14 +9534,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-15-ivlm-score-in100_ivl1b_bifrost_g20_n017-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-15T19:47:36",
+   "finished": "2026-12-15T19:47:36",
    "invalid": null,
    "jobid": "1510861",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-15T10:06:16",
@@ -9557,5 +9549,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-15T19:37:13"
+ "updated": "2026-12-15T19:47:36"
 }
