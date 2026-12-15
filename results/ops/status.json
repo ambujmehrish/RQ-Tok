@@ -252,22 +252,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:01:08",
-    "end": "2026-12-14T13:51:48",
-    "exit": "1:0",
-    "jobid": "1510680",
-    "name": "levelb-adarq",
-    "state": "FAILED"
-   },
-   {
-    "elapsed": "00:00:39",
-    "end": "2026-12-14T13:52:27",
-    "exit": "1:0",
-    "jobid": "1510681",
-    "name": "levelb-branch",
-    "state": "FAILED"
-   },
-   {
     "elapsed": "01:18:20",
     "end": "2026-12-14T15:35:56",
     "exit": "0:0",
@@ -680,7 +664,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "3:03:53",
+    "elapsed": "4:04:47",
     "jobid": "1510854",
     "name": "levelb-sample",
     "nodes": "1",
@@ -690,7 +674,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "3:03:53",
+    "elapsed": "4:04:47",
     "jobid": "1510855",
     "name": "levelb-sample",
     "nodes": "1",
@@ -9665,5 +9649,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-15T13:10:10"
+ "updated": "2026-12-15T14:11:04"
 }
