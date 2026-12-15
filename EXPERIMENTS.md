@@ -2767,3 +2767,36 @@ with its lower IS.
   0.926–0.931; balanced semantic weight 0.866 (× 4 = 3.463).
 - Head (job 1510766, with the semantic loss as queued) running since 02:52; test sampling:
   Bifrost-1 done (job 1510762), Bifrost-1 + guidance + noise at 8,256 / 10,000 (job 1510763).
+
+### Results 2026-12-15: InternVL2.5-1B on the reduced recipe — FAILS the pass criterion
+
+Test, seed 0, 10,000 images over the 100 classes, FID against `val_in100` (requests
+`2026-12-14b-ivl1b-*`; head job 1510766: 10,000 steps, held-out flow 1.045 → 1.005, semantic
+term 1.029 → 0.989; sampling jobs 1510762 / 1510763 / 1510769):
+
+| arm (InternVL2.5-1B, seed 0) | FID | sFID | IS | P | R | top-1 |
+|---|---|---|---|---|---|---|
+| Bifrost-1 | 29.72 | 67.61 | 65.2 | 0.856 | 0.166 | 0.816 |
+| Bifrost-1 + guidance 2 + noise 0.33 | **23.20** | **56.37** | 65.6 | 0.833 | **0.279** | 0.806 |
+| AdaRQ-Flow (guidance 2, temperature 0.25) | 25.74 | 56.45 | 64.6 | 0.838 | 0.225 | **0.829** |
+| *Qwen-3B calibration, same three arms* | *29.00 / 27.76 / 25.12* | *62.88 / 59.98 / 57.32* | *64.9 / 65.7 / 64.3* | | *0.186 / 0.209 / 0.262* | *0.817 / 0.827 / 0.803* |
+
+Against plain Bifrost-1 ours is better on FID (−3.98), sFID (−11.2), recall (+0.059) and
+top-1 (+0.013). **Against the strengthened arm the criterion fixed in advance is not met:**
+FID +2.53 (worse), recall −0.054 (worse), sFID level (+0.08), IS −1.5%, top-1 +0.022 (better).
+The cross-family claim "ours beats both Bifrost-1 arms" does not hold on this backbone as run.
+
+**What differs from Qwen (measured, not yet tested as an explanation).** The baseline's token
+noise is an absolute standard deviation (0.33, tuned on Qwen latents). InternVL's latents are
+about four times smaller: Bifrost-1 held-out MSE 0.126 (error RMS 0.355; tokenizer residual
+RMS 0.350) against 1.864 (RMS 1.365) for the Qwen calibration. So noise 0.33 is 24% of the
+regression error on Qwen but 93% on InternVL — in relative terms about four times the Qwen
+dose, comparable to noise ~1.3 on Qwen, far out on the diverse end (noise 0.66 on Qwen full
+scale already gave FID 11.37 / recall 0.438). That fits the size of its effect here (FID −6.5,
+recall +0.113 from the plain arm; on the Qwen calibration −1.2 and +0.023) and its lower top-1.
+Our temperature (0.25) is relative to the flow's own noise, so it kept its conservative
+operating point. The two arms are therefore at very different operating points on this
+backbone — but that is a post-hoc reading. It does not change the result above; it says what
+to measure next (needs the user's OK): the baseline at the scale-matched dose (0.33 × 0.355 /
+1.365 ≈ 0.086), and ours at the diversity setting (temperature 0.75, chosen on Qwen
+validation), so both arms are compared at both ends.
