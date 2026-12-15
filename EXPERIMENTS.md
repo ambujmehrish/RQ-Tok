@@ -2825,3 +2825,39 @@ temperature **0.5** and **0.75** (`in100_ivl1b_adarq_xf_g2_b050`, `_b075`; exist
 without guidance (29.72 / 67.61 / top-1 0.816) and noise 0.33 (23.20 / 56.37 / 0.806); ours at
 0.25 (25.74 / 56.45 / 0.829). Note the plain baseline row has no guidance, so the baseline
 curve proper is the three guided points (0.09, 0.17, 0.33).
+
+### Results 2026-12-15 (evening): InternVL2.5-1B at matched settings
+
+Test, seed 0, 10,000 images, `val_in100` (requests `2026-12-15-ivlm-*`, jobs 1510854–1510865).
+All guided rows use random-class guidance 2.
+
+| arm (InternVL2.5-1B, seed 0) | setting | top-1 | FID | sFID | IS | P | R |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 (no guidance) | — | 0.816 | 29.72 | 67.61 | 65.2 | 0.856 | 0.166 |
+| Bifrost-1 + guidance | noise 0.09 (scale-matched) | 0.834 | 27.66 | 62.56 | 66.4 | 0.856 | 0.210 |
+| Bifrost-1 + guidance | noise 0.17 | 0.831 | 26.54 | 60.62 | 66.2 | 0.856 | 0.217 |
+| Bifrost-1 + guidance | noise 0.33 | 0.806 | 23.20 | 56.37 | 65.6 | 0.833 | 0.279 |
+| AdaRQ-Flow | temperature 0.25 | 0.829 | 25.74 | 56.45 | 64.6 | 0.838 | 0.225 |
+| AdaRQ-Flow | temperature 0.5 | 0.822 | 24.79 | 55.49 | 65.2 | 0.843 | 0.243 |
+| AdaRQ-Flow | temperature 0.75 | 0.811 | 23.39 | 54.43 | 64.2 | 0.834 | 0.282 |
+
+**By the rule fixed in advance: no verdict.** Our measured top-1 range is 0.811–0.829; all three
+guided baseline points (0.834, 0.831, 0.806) fall just outside it (by 0.005, 0.002, 0.004), so
+each is "not covered". The rule was badly specified by me (it needed our curve to bracket the
+baseline's fidelity range, and I did not queue enough points to guarantee that).
+
+Nearest-point comparison (descriptive, not the pre-registered reading):
+- High-fidelity end — baseline noise 0.17 vs ours at 0.25, top-1 level (0.831 vs 0.829): ours
+  FID −0.80, sFID −4.17, recall +0.008; precision −0.018, IS −1.6. Against the scale-matched
+  noise 0.09 (top-1 +0.005 for the baseline): ours FID −1.92, sFID −6.11, recall +0.015.
+- Diverse end — baseline noise 0.33 vs ours at 0.75 (top-1 0.806 vs 0.811): FID +0.19 (ours
+  slightly worse), sFID −1.94, recall +0.003, precision level, IS −1.3.
+- The baseline's best top-1 (0.834) is 0.005 above ours (0.829); its IS is 1–2 higher and its
+  precision 0.018 higher at the high-fidelity end.
+
+Summary: on InternVL ours is clearly better on sFID at every matched point (−1.9 to −6.1), better
+on FID at the high-fidelity end (−0.8 to −1.9) and level on FID at the diverse end (+0.19, one
+seed); the baseline keeps a small edge in IS and precision. The earlier "fail" came from
+comparing ours at its high-fidelity setting with the baseline at its diverse setting. One seed
+per row; no error bars on this recipe yet. To get a verdict under the rule, our curve needs a
+point below top-1 0.806 (temperature 1.0).
