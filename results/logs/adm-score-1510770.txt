@@ -1,0 +1,11 @@
+  node vhpc14 | Intel(R) Xeon(R) 6760P | 8 threads | OpenBLAS core SkylakeX
+  merged 1 shard(s) -> /home/ambuj.mehrish/work/levelb/samples/in100_ivl1b_adarq_xf_g2_b025_seed0/samples_10000.npz
+  10000 samples at 256 px
+2026-12-15 08:17:37.023772: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-15 08:17:45.940871: W tensorflow/core/framework/op_def_util.cc:369] Op BatchNormWithGlobalNormalization is deprecated. It will cease to work in GraphDef version 9. Use tf.nn.batch_normalization().
+warming up TensorFlow...
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-15 08:17:47.012727: I tensorflow/compiler/mlir/mlir_graph_optimization_pass.cc:388] MLIR V1 optimization pass is not enabled
+100%|██████████| 1/1 [00:01<00:00,  1.66s/it]100%|██████████| 1/1 [00:01<00:00,  1.66s/it]
+computing reference batch activations...
+  0%|          | 0/79 [00:00<?, ?it/s]  1%|▏         | 1/79 [00:02<03:12,  2.47s/it]  3%|▎         | 2/79 [00:04<03:10,  2.47s/it]  4%|▍         | 3/79 [00:07<03:07,  2.46s/it]  5%|▌         | 4/79 [00:09<03:03,  2.45s/it]  6%|▋         | 5/79 [00:12<03:00,  2.43s/it]  8%|▊         | 6/79 [00:15<03:15,  2.68s/it]  9%|▉         | 7/79 [00:18<03:22,  2.81s/it] 10%|█         | 8/79 [00:21<03:22,  2.85s/it] 11%|█▏        | 9/79 [00:24<03:24,  2.92s/it] 13%|█▎        | 10/79 [00:27<03:29,  3.04s/it] 14%|█▍        | 11/79 [00:31<03:32,  3.13s/it] 15%|█▌        | 12/79 [00:34<03:36,  3.23s/it] 16%|█▋        | 13/79 [00:37<03:34,  3.25s/it] 18%|█▊        | 14/79 [00:41<03:31,  3.25s/it] 19%|█▉        | 15/79 [00:44<03:27,  3.25s/it] 20%|██        | 16/79 [00:47<03:26,  3.27s/it] 22%|██▏       | 17/79 [00:51<03:28,  3.36s/it] 23%|██▎       | 18/79 [00:54<03:24,  3.35s/it] 24%|██▍       | 19/79 [00:57<03:20,  3.34s/it] 25%|██▌       | 20/79 [01:01<03:16,  3.33s/it] 27%|██▋       | 21/79 [01:04<03:13,  3.34s/it] 28%|██▊       | 22/79 [01:07<03:09,  3.33s/it] 29%|██▉       | 23/79 [01:11<03:06,  3.33s/it] 30%|███       | 24/79 [01:14<03:03,  3.33s/it] 32%|███▏      | 25/79 [01:18<03:03,  3.40s/it]
