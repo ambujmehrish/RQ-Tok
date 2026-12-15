@@ -193,22 +193,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:03:57",
-    "end": "2026-12-14T22:08:37",
-    "exit": "0:0",
-    "jobid": "1510668",
-    "name": "levelb-controlnet",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:12:33",
-    "end": "2026-12-14T22:04:40",
-    "exit": "0:0",
-    "jobid": "1510706",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:00:22",
     "end": "2026-12-14T22:56:37",
     "exit": "0:0",
@@ -262,22 +246,6 @@
     "exit": "0:0",
     "jobid": "1510756",
     "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:38:55",
-    "end": "2026-12-14T21:19:55",
-    "exit": "0:0",
-    "jobid": "1510759",
-    "name": "levelb-adarq",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:32:12",
-    "end": "2026-12-14T21:52:07",
-    "exit": "0:0",
-    "jobid": "1510760",
-    "name": "levelb-branch",
     "state": "COMPLETED"
    },
    {
@@ -488,7 +456,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -500,13 +468,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -524,7 +492,7 @@
     "gres": "gpu:a40:3",
     "in_service": true,
     "node": "vhpc24",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -542,13 +510,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc27",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc28",
-    "state": "idle"
+    "state": "mixed"
    }
   ],
   "squeue": []
@@ -9517,5 +9485,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-15T21:19:05"
+ "updated": "2026-12-15T22:20:01"
 }
