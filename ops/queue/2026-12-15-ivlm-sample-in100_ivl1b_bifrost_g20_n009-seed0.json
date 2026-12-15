@@ -1,0 +1,20 @@
+{
+ "id": "2026-12-15-ivlm-sample-in100_ivl1b_bifrost_g20_n009-seed0",
+ "what": "CROSS-FAMILY InternVL2.5-1B TEST, matched-setting curve (10,000 images, 100 classes, seed 0): Bifrost-1 + guidance 2 + noise 0.09",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "DATA": "${LEVELB_ROOT}/imagenet256_in100_internvl2_5_1b",
+  "VLM": "OpenGVLab/InternVL2_5-1B",
+  "CN": "${LEVELB_ROOT}/controlnet_in100_ivl1b/final_controlnet.pt",
+  "SEED": "0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "ARM": "bifrost",
+  "RUN": "branch_in100_ivl1b_bifrost",
+  "TOKEN_NOISE": "0.09",
+  "TAG": "in100_ivl1b_bifrost_g20_n009"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

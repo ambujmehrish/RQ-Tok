@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-15-ivlm-score-in100_ivl1b_adarq_xf_g2_b050-seed0",
+ "what": "CROSS-FAMILY InternVL2.5-1B TEST: score in100_ivl1b_adarq_xf_g2_b050 seed 0 vs ImageNet val images of the 100 classes",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/in100_ivl1b_adarq_xf_g2_b050_seed0",
+  "REF": "val_in100"
+ },
+ "after": [
+  "2026-12-15-ivlm-sample-in100_ivl1b_adarq_xf_g2_b050-seed0"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

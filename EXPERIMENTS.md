@@ -2800,3 +2800,28 @@ backbone — but that is a post-hoc reading. It does not change the result above
 to measure next (needs the user's OK): the baseline at the scale-matched dose (0.33 × 0.355 /
 1.365 ≈ 0.086), and ours at the diversity setting (temperature 0.75, chosen on Qwen
 validation), so both arms are compared at both ends.
+
+### Queued 2026-12-15 (user's OK): InternVL2.5-1B at matched settings
+
+Decision (user): for the cross-family study the two arms are compared at **matched settings**,
+not at the settings fixed on Qwen — a fixed absolute noise does not transfer between latent
+spaces of different scale.
+
+Protocol, fixed before these runs and to be applied to every backbone:
+1. The baseline's token noise is stated relative to the Bifrost-1 branch's held-out regression
+   error RMS. The Qwen dose (0.33 on RMS 1.365) is 24%; on InternVL (RMS 0.355) that is ≈ 0.09.
+2. Each arm is run at a short series of settings on test (seed 0, 10,000 images, `val_in100`
+   reference, class accuracy) and every row is reported. Fidelity axis: top-1 (IS barely moves
+   on 100 classes).
+3. **Reading:** ours passes on a backbone if, at each baseline point, our curve (linear
+   interpolation in top-1 between our neighbouring measured points; no extrapolation) has
+   lower FID and lower sFID at the same top-1. A baseline point outside the top-1 range of our
+   measured points is reported as "not covered", not as a win.
+
+Requests `2026-12-15-ivlm-*` (12 jobs, H200, ~17 GPU-hours): Bifrost-1 + guidance 2 + noise
+**0.09** and **0.17** (`in100_ivl1b_bifrost_g20_n009`, `_n017`); AdaRQ-Flow, guidance 2,
+temperature **0.5** and **0.75** (`in100_ivl1b_adarq_xf_g2_b050`, `_b075`; existing head
+`adarq_in100_ivl1b_xflow`, trained with the semantic loss). Existing points: baseline noise 0
+without guidance (29.72 / 67.61 / top-1 0.816) and noise 0.33 (23.20 / 56.37 / 0.806); ours at
+0.25 (25.74 / 56.45 / 0.829). Note the plain baseline row has no guidance, so the baseline
+curve proper is the three guided points (0.09, 0.17, 0.33).
