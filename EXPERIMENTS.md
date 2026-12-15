@@ -2705,3 +2705,65 @@ and the width-1,024 val score are still waiting on SLURM priority.
 Cluster 18:24: ControlNet part 1 for InternVL finished (job 1510667, 16:11); part 2 and the
 requeued branch jobs (1510759, 1510760) pending on priority. No-codes validation sampling at
 guidance 3 / 4 / 6 finished (15:36–16:52), scores pending; our temperature-0.5 pilot running.
+
+### Results 2026-12-15 (night): validation pilots, ablation class accuracy, InternVL trainings
+
+**1. No-codes head cannot be pushed to our IS by guidance** (validation, 2,000 class-balanced,
+seed 100, temperature 0.25; requests `2026-12-14-ncis-*`, jobs 1510701–1510709):
+
+| no-codes head, guidance | top-1 | IS | P | R | FID | sFID |
+|---|---|---|---|---|---|---|
+| 2 (earlier) | 0.823 | 209.3 | 0.893 | 0.696 | 26.20 | 105.55 |
+| 3 | 0.838 | 216.1 | 0.889 | 0.707 | 25.40 | 104.64 |
+| 4 | 0.815 | 200.1 | 0.875 | 0.709 | 25.15 | 104.43 |
+| 6 | 0.772 | 184.4 | 0.845 | 0.721 | 25.18 | 106.59 |
+| ours, guidance 2, temperature 0.25 | 0.887 | 268.8 | 0.931 | 0.703 | 27.36 | 104.89 |
+
+IS peaks at guidance 3 (216.1) and then *falls*; top-1 and precision fall with it. No weight is
+within ±10 of our 268.8 (the closest is 52.7 away), so by the rule fixed in advance there is no
+matched-IS test run to make. The finding itself: without codes the head has a fidelity ceiling
+(val IS ≤ 216, top-1 ≤ 0.838) that guidance does not lift; with codes we sit at 268.8 / 0.887.
+The comparison at matched IS can only be made from our side (lower our IS by temperature).
+
+**2. Our head at residual temperature 0.5 / 0.75** (validation, same protocol; `adarq_xflow`,
+greedy codes, guidance 2; requests `2026-12-14-xft-*`, jobs 1510751–1510756):
+
+| ours, temperature | top-1 | IS | P | R | FID | sFID |
+|---|---|---|---|---|---|---|
+| 0 | 0.879 | 270.2 | 0.934 | 0.705 | 27.73 | 104.59 |
+| 0.25 (main) | 0.887 | 268.8 | 0.931 | 0.703 | 27.36 | 104.89 |
+| **0.5** | 0.871 | 243.6 | 0.922 | 0.701 | 26.80 | 105.65 |
+| **0.75** | 0.842 | 228.9 | 0.900 | 0.713 | 25.30 | 106.63 |
+| 1 | 0.814 | 190.2 | 0.853 | 0.710 | 25.05 | 109.42 |
+
+Rule fixed in advance (lowest val FID among {0.5, 0.75, 1} with val IS ≥ 209.3): **temperature
+0.75** is the diversity setting (1 is excluded, IS 190.2). At validation, ours at 0.75 against
+the no-codes head at its best guidance (3): IS +12.8, top-1 +0.004, precision +0.011, FID
+−0.10, recall +0.006, sFID +1.99 (worse). Against no-codes at guidance 2: IS +19.6, top-1
++0.019, FID −0.90, recall +0.017, sFID +1.08 (worse). So on validation our row is at least as
+good on FID and recall at higher IS, but worse on sFID: not a clean sweep, and 2,000-image
+validation scores are noisy. The test run at 0.75 decides (needs the user's OK).
+
+**3. Ablation class accuracy (test, seed 0)** (jobs 1510567, 1510568, val score 1510566):
+
+| head (seed 0, guidance 2, temperature 0.25) | FID | sFID | IS | P | R | top-1 | FID vs val |
+|---|---|---|---|---|---|---|---|
+| full method (with semantic loss) | 14.29 | 20.50 | 255.3 | 0.930 | 0.357 | 0.883 | 16.65 |
+| no semantic loss | 13.92 | 20.30 | 253.8 | 0.930 | 0.357 | 0.880 | 16.11 |
+| width 1,024 | 12.55 | 20.00 | 234.8 | 0.910 | 0.389 | 0.864 | 14.27 |
+
+No semantic loss: top-1 0.880 vs 0.883 (−0.003, inside the 0.005 margin set on 2026-12-14);
+every other metric level or slightly better. **With the full-width clean-target head the
+semantic loss has no measurable effect** (one seed). Width 1,024: top-1 −0.019, consistent
+with its lower IS.
+
+**4. InternVL2.5-1B (reduced recipe): the tokenizer fix holds; trainings finished.**
+- ControlNet part 2 done (job 1510668; `controlnet_in100_ivl1b`, 5,294 steps).
+- Bifrost-1 branch (job 1510760): 358.8 M trainable / 493.8 M frozen, 3,968 steps at 2.1
+  steps/s, final held-out MSE 0.1257, no NaN.
+- AdaRQ branch (job 1510759): 383.1 M trainable (heads 25.1 M), 3,968 steps at 0.85 steps/s,
+  final held-out flow 0.976, code CE 2.535.
+- Probe (job 1510761): top-1 0.905 on true held-out latents; codes alone 0.859, codes + flow
+  0.926–0.931; balanced semantic weight 0.866 (× 4 = 3.463).
+- Head (job 1510766, with the semantic loss as queued) running since 02:52; test sampling:
+  Bifrost-1 done (job 1510762), Bifrost-1 + guidance + noise at 8,256 / 10,000 (job 1510763).
