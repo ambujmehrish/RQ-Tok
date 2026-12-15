@@ -185,54 +185,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:00:46",
-    "end": "2026-12-14T22:41:56",
-    "exit": "0:0",
-    "jobid": "1510568",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:22",
-    "end": "2026-12-14T22:56:37",
-    "exit": "0:0",
-    "jobid": "1510707",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:17",
-    "end": "2026-12-14T22:56:54",
-    "exit": "0:0",
-    "jobid": "1510708",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:18",
-    "end": "2026-12-14T22:58:16",
-    "exit": "0:0",
-    "jobid": "1510709",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:15:17",
-    "end": "2026-12-14T22:41:10",
-    "exit": "0:0",
-    "jobid": "1510753",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:14:19",
-    "end": "2026-12-14T22:56:15",
-    "exit": "0:0",
-    "jobid": "1510754",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:00:20",
     "end": "2026-12-15T02:52:13",
     "exit": "0:0",
@@ -246,14 +198,6 @@
     "exit": "0:0",
     "jobid": "1510756",
     "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:01:04",
-    "end": "2026-12-14T22:57:58",
-    "exit": "0:0",
-    "jobid": "1510761",
-    "name": "sem-diag",
     "state": "COMPLETED"
    },
    {
@@ -474,7 +418,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -9485,5 +9429,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-15T22:20:01"
+ "updated": "2026-12-15T23:20:53"
 }
