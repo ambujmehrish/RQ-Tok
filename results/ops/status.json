@@ -174,7 +174,10 @@
   }
  },
  "cluster": {
-  "counts": {},
+  "counts": {
+   "PENDING": 2,
+   "RUNNING": 1
+  },
   "ended_24h": [
    {
     "elapsed": "04:55:19",
@@ -359,7 +362,38 @@
     "state": "mixed"
    }
   ],
-  "squeue": []
+  "squeue": [
+   {
+    "elapsed": "0:00",
+    "jobid": "1510959",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510960",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510958",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-16T10:05:36",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   }
+  ]
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -921,7 +955,10 @@
   "2026-12-15-ivlm-score-in100_ivl1b_adarq_xf_g2_b050-seed0",
   "2026-12-15-ivlm-score-in100_ivl1b_adarq_xf_g2_b075-seed0",
   "2026-12-15-ivlm-score-in100_ivl1b_bifrost_g20_n009-seed0",
-  "2026-12-15-ivlm-score-in100_ivl1b_bifrost_g20_n017-seed0"
+  "2026-12-15-ivlm-score-in100_ivl1b_bifrost_g20_n017-seed0",
+  "2026-12-16-ivlm-classacc-in100_ivl1b_adarq_xf_g2_b100-seed0",
+  "2026-12-16-ivlm-sample-in100_ivl1b_adarq_xf_g2_b100-seed0",
+  "2026-12-16-ivlm-score-in100_ivl1b_adarq_xf_g2_b100-seed0"
  ],
  "requests": {
   "2026-11-18-watch-flux1024": {
@@ -9323,7 +9360,46 @@
    "submitted": "2026-12-15T10:06:16",
    "waiting_for": null,
    "waiting_for_nodes": null
+  },
+  "2026-12-16-ivlm-classacc-in100_ivl1b_adarq_xf_g2_b100-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510960",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-16T10:05:35",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-16-ivlm-sample-in100_ivl1b_adarq_xf_g2_b100-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510958",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-16T10:05:35",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-16-ivlm-score-in100_ivl1b_adarq_xf_g2_b100-seed0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1510959",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-16T10:05:35",
+   "waiting_for": null,
+   "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-16T09:29:50"
+ "updated": "2026-12-16T10:05:35"
 }
