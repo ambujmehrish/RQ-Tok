@@ -177,54 +177,6 @@
   "counts": {},
   "ended_24h": [
    {
-    "elapsed": "03:47:37",
-    "end": "2026-12-15T03:33:28",
-    "exit": "0:0",
-    "jobid": "1510763",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:19:08",
-    "end": "2026-12-15T03:50:11",
-    "exit": "0:0",
-    "jobid": "1510764",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:15:04",
-    "end": "2026-12-15T03:48:32",
-    "exit": "0:0",
-    "jobid": "1510765",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:38:33",
-    "end": "2026-12-15T03:31:03",
-    "exit": "0:0",
-    "jobid": "1510766",
-    "name": "levelb-adarq",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:35",
-    "end": "2026-12-15T03:50:46",
-    "exit": "0:0",
-    "jobid": "1510767",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:40",
-    "end": "2026-12-15T03:51:26",
-    "exit": "0:0",
-    "jobid": "1510768",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "04:28:36",
     "end": "2026-12-15T08:17:08",
     "exit": "0:0",
@@ -392,7 +344,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -416,7 +368,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc26",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -9397,5 +9349,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-16T03:24:34"
+ "updated": "2026-12-16T04:25:23"
 }
