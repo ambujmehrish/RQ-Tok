@@ -180,54 +180,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:16:35",
-    "end": "2026-12-15T19:31:47",
-    "exit": "0:0",
-    "jobid": "1510860",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:15:50",
-    "end": "2026-12-15T19:42:55",
-    "exit": "0:0",
-    "jobid": "1510861",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:37",
-    "end": "2026-12-15T19:33:03",
-    "exit": "0:0",
-    "jobid": "1510862",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:38",
-    "end": "2026-12-15T19:32:25",
-    "exit": "0:0",
-    "jobid": "1510863",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:32",
-    "end": "2026-12-15T19:33:35",
-    "exit": "0:0",
-    "jobid": "1510864",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:40",
-    "end": "2026-12-15T19:43:35",
-    "exit": "0:0",
-    "jobid": "1510865",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "04:59:09",
     "end": "2026-12-16T15:04:45",
     "exit": "0:0",
@@ -265,7 +217,7 @@
     "gres": "gpu:tesla:2",
     "in_service": true,
     "node": "vhpc2",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:1",
@@ -289,7 +241,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -628,7 +580,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "41:58",
+    "elapsed": "1:42:52",
     "jobid": "1510969",
     "name": "levelb-sample",
     "nodes": "1",
@@ -638,7 +590,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "3:04:03",
+    "elapsed": "4:04:57",
     "jobid": "1510965",
     "name": "levelb-sample",
     "nodes": "1",
@@ -648,7 +600,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:26:10",
+    "elapsed": "5:27:04",
     "jobid": "1510964",
     "name": "levelb-sample",
     "nodes": "1",
@@ -10183,5 +10135,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-16T19:30:55"
+ "updated": "2026-12-16T20:31:48"
 }
