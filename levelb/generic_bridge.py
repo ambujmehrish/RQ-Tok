@@ -250,19 +250,22 @@ def is_generic(name: str) -> bool:
 def load_lm(name: str, dtype=torch.bfloat16) -> nn.Module:
     """The frozen decoder (*Model) of a backbone, from its own checkpoint.
 
-    ``internvl_chat`` (InternVL2.5): ``llm_config`` + the ``language_model.model.*``
-    tensors of the checkpoint (no remote code needed). ``qwen2`` / ``llama``: a plain LM.
+    A VLM checkpoint (``EMBEDDED_LM``): the LM is built from its sub-config and loaded from
+    its tensors alone (no remote code, no vision tower in memory) — ``internvl_chat``
+    (InternVL2.5): ``llm_config`` + ``language_model.model.*``; ``idefics3`` (SmolVLM):
+    ``text_config`` + ``model.text_model.*``. ``qwen2`` / ``llama``: a plain LM.
     """
     from transformers import AutoConfig, AutoModel
 
     cfg = _config(name)
     kind = cfg.get("model_type")
-    if kind == "internvl_chat":
+    if kind in EMBEDDED_LM:
         from safetensors.torch import load_file
         from transformers import CONFIG_MAPPING
 
-        llm = dict(cfg["llm_config"])
-        # the checkpoint asks for FlashAttention-2; BranchLM computes attention itself, so
+        key, prefix = EMBEDDED_LM[kind]
+        llm = dict(cfg[key])
+        # a checkpoint may ask for FlashAttention-2; BranchLM computes attention itself, so
         # the LM's own attention implementation is never used: build it as plain eager
         for k in ("_attn_implementation", "attn_implementation", "_attn_implementation_autoset"):
             llm.pop(k, None)
@@ -271,8 +274,8 @@ def load_lm(name: str, dtype=torch.bfloat16) -> nn.Module:
         state = {}
         for f in _weight_files(name):
             for k, v in load_file(f).items():
-                if k.startswith("language_model.model."):
-                    state[k[len("language_model.model.") :]] = v
+                if k.startswith(prefix):
+                    state[k[len(prefix) :]] = v
         missing, unexpected = lm.load_state_dict(state, strict=False)
         missing = [m for m in missing if "rotary_emb" not in m]
         if missing or unexpected:
@@ -302,9 +305,23 @@ def _weight_files(name: str) -> list[str]:
     return files
 
 
-IMAGE_START = {"internvl_chat": "<img>"}
+# VLM checkpoint type -> (config key of its LM's config, prefix of its LM's tensors)
+EMBEDDED_LM = {
+    "internvl_chat": ("llm_config", "language_model.model."),
+    "idefics3": ("text_config", "model.text_model."),
+}
+# the text a backbone puts right before an image's tokens (its own image-start markup):
+# InternVL ``<img>``; SmolVLM / Idefics3 ``<fake_token_around_image><global-img>`` (a single,
+# unsplit image: ``transformers.models.idefics3.processing_idefics3._prompt_single_image``)
+IMAGE_START = {
+    "internvl_chat": "<img>",
+    "idefics3": "<fake_token_around_image><global-img>",
+}
 # pinned checkpoint revisions (weights and the remote code the latent extractor runs)
-REVISIONS = {"OpenGVLab/InternVL2_5-1B": "9d423ea1ae9f893897ee3f7493141073f5afcf22"}
+REVISIONS = {
+    "OpenGVLab/InternVL2_5-1B": "9d423ea1ae9f893897ee3f7493141073f5afcf22",
+    "HuggingFaceTB/SmolVLM-500M-Instruct": "753c1752602b5e739af7a7fa6947a635051897a3",
+}
 
 
 def build(name: str, inner_dim: int, num_tokens: int) -> GenericBridge:
@@ -340,5 +357,7 @@ def make_conversation(name: str, max_seq_length: int) -> GenericConversation:
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(_tokenizer_dir(name), trust_remote_code=False)
+    if not tok.chat_template:
+        raise SystemExit(f"{name}: its tokenizer has no chat template")
     return GenericConversation(tok, IMAGE_START.get(_config(name).get("model_type"), ""),
                                max_seq_length)  # fmt: skip

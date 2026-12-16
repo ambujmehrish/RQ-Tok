@@ -2901,3 +2901,45 @@ Reading: the rule of 2026-12-15 (at each guided baseline point, our curve interp
 must have lower FID and sFID; points outside our top-1 range are "not covered").
 
 Still to redo for consistency (not queued): the InternVL rows with a no-semantic-loss head.
+
+### Built 2026-12-16: SmolVLM-500M port (cross-family backbone 3; code only, nothing queued)
+
+Backbone: `HuggingFaceTB/SmolVLM-500M-Instruct` (Idefics3 layout: SigLIP-B/16 at 512 px +
+SmolLM2-360M, a Llama-style LM: 32 layers, width 960, 15 heads / 5 key-value heads), pinned at
+revision 753c1752. Chosen over the 2.2 B SmolVLM because it gives the recipe's 8 × 8 = 64 image
+tokens natively (512 / 16 = 32 patches per side, pixel shuffle 4); the 2.2 B model gives 9 × 9.
+A different LM family from Qwen (our main backbone and InternVL2.5-1B's LM) and a different
+vision encoder from both.
+
+- `generic_bridge`: a VLM checkpoint's LM is now built from its sub-config and its own tensors
+  through one table (`EMBEDDED_LM`: InternVL `llm_config` / `language_model.model.*`; Idefics3
+  `text_config` / `model.text_model.*`). SmolVLM's image-start markup is
+  `<fake_token_around_image><global-img>` (what its own processor writes before a single
+  unsplit image). Prompt: `<|im_start|>User: Generate an image of {class}<end_of_utterance>\n`
+  `Assistant:<fake_token_around_image><global-img>` + 64 image positions. A tokenizer without a
+  chat template now stops the run.
+- `precompute_backbone.Idefics3Latents`: the model's own image processor without tile splitting
+  (one 512-px global view, Lanczos, mean / std 0.5) → vision tower → connector: 64 × 960, no
+  pooling. Stops if a checkpoint does not give 8 × 8 tokens.
+- Tests: `test_smolvlm_style_checkpoint` (tiny Idefics3 checkpoint: LM weights, markup, the
+  Bifrost-1 trainer through its command line), `test_conversation_needs_a_chat_template`,
+  `test_smolvlm_extractor_on_real_weights`.
+
+Checked on the real weights (CPU):
+- bridge: 315.6 M trainable (branch + head), 361.9 M frozen; grouped attention 15 / 5 heads.
+- latents against the model's own pipeline: cosine 0.9999 with the features its LM receives
+  for the global view of the same image (relative error 1.5%; the model's default path
+  upsamples through 2048 px first, ours goes 256 → 512 directly).
+- the full chain through the real command lines with a fresh cache, as on the cluster: the
+  data-dir command (24 fixture crops, 64 × 960 latents), then `train_branch` (10 steps,
+  held-out MSE 15.5 → 12.2) and `train_adarq` (10 steps) both finished. Not run on the real
+  weights: the sampler (covered on tiny checkpoints; it uses the same loading functions).
+- latent scale on those fixture images: RMS ≈ 4.2 (Qwen ≈ 2.1, InternVL ≈ 0.4–0.5), so the
+  baseline's noise must again be set relative to its regression error.
+
+**Run plan (awaiting the user's OK), reduced recipe, final method (no semantic loss), matched
+settings from the start:** data dir → ControlNet (2 epochs) ‖ Bifrost-1 branch (4 epochs) ‖
+AdaRQ tokenizer + branch (4 epochs) → head (960 × 4, clean-target, 10,000 steps) → test seed
+0: Bifrost-1 plain; ours at temperature 0.25 / 0.5 / 0.75 / 1.0. Then, once the Bifrost-1
+branch's held-out error is known: baseline + guidance 2 at 24% / 48% / 93% of that error RMS
+(the relative doses used on Qwen and InternVL). About 45 GPU-hours.

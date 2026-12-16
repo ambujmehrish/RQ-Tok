@@ -34,6 +34,7 @@ OFFICIAL_VLMS = (
     "Qwen/Qwen2.5-VL-7B-Instruct",
     # cross-family study (levelb.generic_bridge)
     "OpenGVLab/InternVL2_5-1B",
+    "HuggingFaceTB/SmolVLM-500M-Instruct",
 )
 
 

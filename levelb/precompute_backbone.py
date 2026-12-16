@@ -19,6 +19,9 @@ merger output is for the Qwen arm:
   pixel shuffle (0.5) -> ``mlp1``: 16 x 16 tokens of the LM's width, averaged over 2 x 2
   neighbours to the recipe's 8 x 8 = 64 (each token then covers 1/8 of the image side, as
   Qwen's 64 tokens at 224 px).
+- SmolVLM-500M (``idefics3``): the 512-px global view through the model's own image
+  processor (no tile splitting), SigLIP -> connector (pixel shuffle 4 + projection): 8 x 8 =
+  64 tokens of the LM's width natively, no pooling.
 """
 
 from __future__ import annotations
@@ -79,7 +82,50 @@ def pool_to_grid(z: torch.Tensor, side: int) -> torch.Tensor:
     return pooled.reshape(b, d, side * side).transpose(1, 2)
 
 
-EXTRACTORS = {"internvl_chat": InternVLLatents}
+class Idefics3Latents:
+    """SmolVLM (Idefics3) bridge latents [B, 64, d] from uint8 crops [B, H, W, 3].
+
+    The model's own image processor without tile splitting: the crop as one global view of
+    ``max_image_size`` (512 px for SmolVLM-500M; Lanczos, mean / std 0.5), then the vision
+    tower and the connector (pixel shuffle + projection) — exactly what the LM receives for
+    ``<global-img>``. The checkpoint must give the recipe's 8 x 8 tokens natively."""
+
+    def __init__(self, name: str, device, dtype=torch.bfloat16) -> None:
+        from transformers import AutoImageProcessor, AutoModelForImageTextToText
+
+        rev = REVISIONS.get(name)
+        model = AutoModelForImageTextToText.from_pretrained(name, revision=rev, torch_dtype=dtype)
+        self.proc = AutoImageProcessor.from_pretrained(name, revision=rev)
+        self.res = int(self.proc.max_image_size["longest_edge"])
+        cfg = model.config
+        side = cfg.vision_config.image_size // cfg.vision_config.patch_size // cfg.scale_factor
+        if cfg.vision_config.image_size != self.res or side != SIDE:
+            raise SystemExit(f"{name}: {side} x {side} tokens per {self.res}-px view, need {SIDE}")
+        self.vision = model.model.vision_model.eval().to(device)
+        self.connector = model.model.connector.eval().to(device)
+        self.width = int(cfg.text_config.hidden_size)
+        self.device, self.dtype = device, dtype
+
+    @torch.no_grad()
+    def __call__(self, crops: np.ndarray) -> torch.Tensor:
+        out = self.proc(
+            images=[[c] for c in np.ascontiguousarray(crops)], do_image_splitting=False,
+            size={"longest_edge": self.res}, return_tensors="pt",
+        )  # fmt: skip
+        x = out["pixel_values"]  # [B, 1, 3, res, res]
+        if x.shape[1:] != (1, 3, self.res, self.res) or not bool(out["pixel_attention_mask"].all()):
+            raise RuntimeError(f"unexpected processor output {tuple(x.shape)}")
+        x = x[:, 0].to(self.device, self.dtype)
+        g = self.res // self.vision.config.patch_size
+        patches = torch.ones(len(x), g, g, dtype=torch.bool, device=self.device)
+        h = self.vision(pixel_values=x, patch_attention_mask=patches).last_hidden_state
+        z = self.connector(h)  # [B, 64, d]
+        if z.shape[1:] != (TOKENS, self.width):
+            raise RuntimeError(f"connector gave {tuple(z.shape)}")
+        return z.float()
+
+
+EXTRACTORS = {"internvl_chat": InternVLLatents, "idefics3": Idefics3Latents}
 
 
 def build_extractor(name: str, device):

@@ -88,3 +88,35 @@ def test_internvl_extractor_on_real_crops():
     assert z.shape == (2, pb.TOKENS, 896) and torch.isfinite(z).all()
     # the pooled tokens are the means of the model's own 16 x 16 tokens
     assert ext.res == 448 and ext.width == 896
+
+
+def test_smolvlm_extractor_on_real_weights():
+    """64 x 960 tokens natively, and the same features the model's own pipeline feeds its LM
+    for the global view of the image (which it reaches through a 2048-px intermediate)."""
+    from huggingface_hub import try_to_load_from_cache
+
+    name = "HuggingFaceTB/SmolVLM-500M-Instruct"
+    if not isinstance(try_to_load_from_cache(name, "model.safetensors",
+                                             revision=pb.REVISIONS[name]), str):  # fmt: skip
+        pytest.skip("SmolVLM-500M weights not in the local cache")
+    from PIL import Image
+    from transformers import AutoModelForImageTextToText, AutoProcessor
+
+    ext = pb.Idefics3Latents(name, torch.device("cpu"), dtype=torch.float32)
+    assert ext.res == 512 and ext.width == 960
+    yy, xx = np.mgrid[0:256, 0:256]
+    crop = np.stack([xx % 256, yy % 256, ((xx // 32 + yy // 32) % 2) * 200], -1).astype(np.uint8)
+    z = ext(crop[None])
+    assert z.shape == (1, pb.TOKENS, 960) and torch.isfinite(z).all()
+
+    rev = pb.REVISIONS[name]
+    proc = AutoProcessor.from_pretrained(name, revision=rev)
+    full = AutoModelForImageTextToText.from_pretrained(name, revision=rev)
+    full = full.float().eval()
+    msgs = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": "x"}]}]
+    inp = proc(text=[proc.apply_chat_template(msgs, add_generation_prompt=True)],
+               images=[[Image.fromarray(crop)]], return_tensors="pt")  # fmt: skip
+    with torch.no_grad():
+        ref = full.model(**inp).image_hidden_states[-1]  # the last view is the global image
+    cos = torch.nn.functional.cosine_similarity(z.flatten(), ref.flatten(), dim=0)
+    assert cos > 0.999

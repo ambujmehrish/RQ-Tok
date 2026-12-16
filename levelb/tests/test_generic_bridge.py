@@ -301,3 +301,76 @@ def test_tokenizer_is_loaded_from_its_own_files(tmp_path, monkeypatch):
     (vlm / "tokenizer_config.json").unlink()
     with pytest.raises(SystemExit, match="tokenizer_config.json not found"):
         gb.make_conversation("org/some-internvl", gb.MAX_SEQ_LEN)
+
+
+def _tiny_idefics3(root, seed=5):
+    """A SmolVLM-style (Idefics3) checkpoint dir: config with a Llama text_config (grouped
+    key/value heads, as SmolLM2), LM tensors under model.text_model.*, a vision tensor, and a
+    tokenizer with a chat template."""
+    from safetensors.torch import save_file
+    from transformers import AutoModel, AutoTokenizer, LlamaConfig
+
+    cfg = LlamaConfig(vocab_size=151936, hidden_size=D, intermediate_size=96,
+                      num_hidden_layers=2, num_attention_heads=4, num_key_value_heads=2,
+                      max_position_embeddings=512, rope_theta=100000)  # fmt: skip
+    torch.manual_seed(seed)
+    lm = AutoModel.from_config(cfg).float()
+    root.mkdir(parents=True, exist_ok=True)
+    text = cfg.to_dict()
+    text["architectures"] = ["VLlama3ForCausalLM"]  # as in the real SmolVLM config
+    (root / "config.json").write_text(
+        json.dumps({"model_type": "idefics3", "scale_factor": 4, "text_config": text})
+    )
+    state = {f"model.text_model.{k}": v.contiguous() for k, v in lm.state_dict().items()}
+    state["model.connector.modality_projection.proj.weight"] = torch.zeros(D, 8)
+    state["lm_head.weight"] = torch.zeros(4, D)
+    save_file(state, str(root / "model.safetensors"))
+    AutoTokenizer.from_pretrained("Qwen/Qwen2.5-VL-3B-Instruct").save_pretrained(root)
+    return lm
+
+
+def test_smolvlm_style_checkpoint(tmp_path):
+    """An Idefics3 checkpoint: LM from text_config + the model.text_model.* tensors, SmolVLM's
+    image-start markup, and the Bifrost-1 trainer through its command line."""
+    import subprocess
+    import sys
+
+    from levelb.flux_text import bf16_bits
+
+    from .test_adarq_tokenizer import _latents
+    from .test_train_branch import _data
+
+    root = tmp_path / "tiny_idefics3"
+    lm = _tiny_idefics3(root)
+    assert gb.is_generic(str(root))
+    model = bb.build_model(str(root), inner_dim=D)
+    assert isinstance(model, gb.GenericBridge)
+    got = model.vision_language_model.model.state_dict()
+    ref = {k: v for k, v in lm.state_dict().items() if "rotary" not in k}
+    assert all(torch.equal(got[k], v.to(got[k].dtype)) for k, v in ref.items())
+    conv = bb.make_conversation(str(root))
+    assert conv.image_start == "<fake_token_around_image><global-img>"
+    assert conv.text("goldfish").endswith(conv.image_start)
+
+    data = tmp_path / "data"
+    data.mkdir()
+    _data(data, n=24, width=D)
+    np.save(data / "latents_train.npy", bf16_bits(_latents(n=24, width=D)))
+    r = subprocess.run([sys.executable, "-m", "levelb.train_branch", "--data", str(data),
+                        "--out", str(tmp_path / "b"), "--vlm", str(root), "--processor", str(root),
+                        "--batch", "4", "--warmup", "2", "--epochs", "1", "--save-every", "2",
+                        "--eval-every", "2", "--eval-n", "4", "--micro-batch", "2",
+                        "--device", "cpu"], check=True, capture_output=True, text=True)  # fmt: skip
+    assert "finished 5 steps" in r.stdout
+
+
+def test_conversation_needs_a_chat_template(tmp_path):
+    root = tmp_path / "tiny_idefics3"
+    _tiny_idefics3(root)
+    cfg = json.loads((root / "tokenizer_config.json").read_text())
+    cfg.pop("chat_template", None)
+    (root / "tokenizer_config.json").write_text(json.dumps(cfg))
+    for extra in ("chat_template.jinja", "chat_template.json"):
+        (root / extra).unlink(missing_ok=True)
+    with pytest.raises(SystemExit, match="no chat template"):
+        gb.make_conversation(str(root), gb.MAX_SEQ_LEN)
