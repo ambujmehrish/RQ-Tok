@@ -1,0 +1,78 @@
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py:283: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  init_trainable = torch.load(src / "final_trainable.pt", map_location="cpu")
+/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+2026-12-16 10:22:09 PID=1911771 __init__.py:49 setup_logging() INFO → 'standard' logger initialized.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.20it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.49it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.44it/s]
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py:307: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  src_heads = torch.load(pathlib.Path(args.init_from) / "final_heads.pt", map_location="cpu")
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+vision_denoising_type:  mar
+[adarq] 105,435,136 trainable (heads 105,435,136 vs Bifrost-1 linear head 4,196,352) | 10000 steps
+  step 50/10000 loss 36.3756 (ce 2.3664 flow 34.0092) 0.54 it/s
+  step 100/10000 loss 33.0793 (ce 2.3640 flow 30.7153) 0.57 it/s
+  step 150/10000 loss 20.9280 (ce 2.3811 flow 18.5469) 0.59 it/s
+  step 200/10000 loss 15.6932 (ce 2.4124 flow 13.2808) 0.60 it/s
+  step 250/10000 loss 10.5384 (ce 2.5239 flow 8.0145) 0.60 it/s
+  step 300/10000 loss 8.4468 (ce 2.4299 flow 6.0170) 0.61 it/s
+  step 350/10000 loss 7.0495 (ce 2.3349 flow 4.7146) 0.61 it/s
+  step 400/10000 loss 6.2167 (ce 2.3848 flow 3.8319) 0.61 it/s
+  step 450/10000 loss 5.9613 (ce 2.2976 flow 3.6637) 0.61 it/s
+  step 500/10000 loss 5.9977 (ce 2.3537 flow 3.6440) 0.61 it/s
+  step 550/10000 loss 4.9664 (ce 2.3153 flow 2.6511) 0.62 it/s
+  step 600/10000 loss 4.9818 (ce 2.4837 flow 2.4981) 0.62 it/s
+  step 650/10000 loss 5.0894 (ce 2.4942 flow 2.5952) 0.62 it/s
+  step 700/10000 loss 4.6909 (ce 2.3045 flow 2.3864) 0.62 it/s
+  step 750/10000 loss 4.2307 (ce 2.2596 flow 1.9711) 0.62 it/s
+  step 800/10000 loss 4.5004 (ce 2.4426 flow 2.0578) 0.62 it/s
+  step 850/10000 loss 4.5914 (ce 2.4162 flow 2.1753) 0.62 it/s
+  step 900/10000 loss 4.2190 (ce 2.4102 flow 1.8088) 0.62 it/s
+  step 950/10000 loss 4.3735 (ce 2.4346 flow 1.9389) 0.62 it/s
+  step 1000/10000 loss 4.1490 (ce 2.4130 flow 1.7360) 0.63 it/s
+  step 1050/10000 loss 4.4401 (ce 2.4002 flow 2.0399) 0.64 it/s
+  step 1100/10000 loss 3.8902 (ce 2.3995 flow 1.4907) 0.66 it/s
+  step 1150/10000 loss 4.1101 (ce 2.3779 flow 1.7323) 0.67 it/s
+  step 1200/10000 loss 3.7459 (ce 2.3084 flow 1.4374) 0.68 it/s
+  step 1250/10000 loss 3.8489 (ce 2.3287 flow 1.5201) 0.69 it/s
+  step 1300/10000 loss 3.8072 (ce 2.2757 flow 1.5315) 0.71 it/s
+  step 1350/10000 loss 3.6239 (ce 2.3033 flow 1.3206) 0.72 it/s
+  step 1400/10000 loss 3.8050 (ce 2.3615 flow 1.4435) 0.73 it/s
+  step 1450/10000 loss 3.6153 (ce 2.3265 flow 1.2888) 0.74 it/s
+  step 1500/10000 loss 3.8707 (ce 2.3421 flow 1.5285) 0.75 it/s
+  step 1550/10000 loss 3.4229 (ce 2.3313 flow 1.0916) 0.76 it/s
+  step 1600/10000 loss 3.6006 (ce 2.4290 flow 1.1715) 0.77 it/s
+  step 1650/10000 loss 3.4616 (ce 2.2956 flow 1.1660) 0.77 it/s
+  step 1700/10000 loss 3.5057 (ce 2.2548 flow 1.2508) 0.78 it/s
+  step 1750/10000 loss 3.5247 (ce 2.3885 flow 1.1362) 0.79 it/s
+  step 1800/10000 loss 3.6306 (ce 2.2893 flow 1.3414) 0.80 it/s
+  step 1850/10000 loss 3.4133 (ce 2.2778 flow 1.1355) 0.81 it/s
+  step 1900/10000 loss 3.4273 (ce 2.3777 flow 1.0496) 0.81 it/s
+  step 1950/10000 loss 3.4778 (ce 2.3597 flow 1.1181) 0.82 it/s
+  step 2000/10000 loss 3.3777 (ce 2.2766 flow 1.1011) 0.83 it/s
+  step 2050/10000 loss 3.4268 (ce 2.3716 flow 1.0552) 0.83 it/s
+  step 2100/10000 loss 3.4662 (ce 2.3096 flow 1.1566) 0.84 it/s
+  step 2150/10000 loss 3.3512 (ce 2.3244 flow 1.0268) 0.84 it/s
+  step 2200/10000 loss 3.3983 (ce 2.3532 flow 1.0451) 0.85 it/s
+  step 2250/10000 loss 3.4431 (ce 2.3150 flow 1.1281) 0.85 it/s
+  step 2300/10000 loss 3.4265 (ce 2.3172 flow 1.1093) 0.86 it/s
+  step 2350/10000 loss 3.2971 (ce 2.2651 flow 1.0320) 0.87 it/s
+  step 2400/10000 loss 3.3420 (ce 2.3195 flow 1.0225) 0.87 it/s
+  step 2450/10000 loss 3.3214 (ce 2.2648 flow 1.0566) 0.88 it/s
+  step 2500/10000 loss 3.2787 (ce 2.2704 flow 1.0083) 0.88 it/s
+  step 2550/10000 loss 3.3613 (ce 2.3761 flow 0.9852) 0.89 it/s
+  step 2600/10000 loss 3.3172 (ce 2.3568 flow 0.9604) 0.89 it/s
+  step 2650/10000 loss 3.2988 (ce 2.3237 flow 0.9752) 0.89 it/s
+  step 2700/10000 loss 3.1715 (ce 2.2066 flow 0.9649) 0.90 it/s
+  step 2750/10000 loss 3.3898 (ce 2.3788 flow 1.0110) 0.90 it/s
+  step 2800/10000 loss 3.2379 (ce 2.2040 flow 1.0339) 0.91 it/s
+  step 2850/10000 loss 3.2991 (ce 2.2801 flow 1.0191) 0.91 it/s
+  step 2900/10000 loss 3.2198 (ce 2.2595 flow 0.9603) 0.92 it/s
+  step 2950/10000 loss 3.2376 (ce 2.2244 flow 1.0132) 0.92 it/s
+  step 3000/10000 loss 3.3967 (ce 2.2579 flow 1.1388) 0.92 it/s
+  step 3050/10000 loss 3.7485 (ce 2.2783 flow 1.4702) 0.93 it/s
+  step 3100/10000 loss 3.3412 (ce 2.2189 flow 1.1223) 0.93 it/s
+  step 3150/10000 loss 3.2931 (ce 2.2949 flow 0.9982) 0.93 it/s
+  step 3200/10000 loss 3.2271 (ce 2.2275 flow 0.9996) 0.94 it/s
+  step 3250/10000 loss 3.2648 (ce 2.2875 flow 0.9772) 0.94 it/s
+  step 3300/10000 loss 3.3275 (ce 2.3532 flow 0.9743) 0.94 it/s
+  step 3350/10000 loss 3.2294 (ce 2.3024 flow 0.9270) 0.95 it/s
