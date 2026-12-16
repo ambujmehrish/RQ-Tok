@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-16-ns-sample-in100_adarq_xfns_g2_b025-seed0",
+ "what": "REDUCED-RECIPE TEST Qwen-3B (10,000, 100 classes, seed 0): AdaRQ-Flow without semantic loss, guidance 2, temperature 0.25",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "adarq_in100_xflow_nosem",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "LEVELB_SPLIT": "split_in100.npz",
+  "TOK": "${LEVELB_ROOT}/adarq_tok_in100",
+  "CN": "${LEVELB_ROOT}/controlnet_in100/final_controlnet.pt",
+  "RES_BETA": "0.25",
+  "SEED": "0",
+  "TAG": "in100_adarq_xfns_g2_b025"
+ },
+ "after": [
+  "2026-12-16-ns-in100-head-nosem"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

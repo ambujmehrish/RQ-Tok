@@ -2869,3 +2869,35 @@ Requests `2026-12-16-ivlm-*` (3 jobs, H200): AdaRQ-Flow, guidance 2, temperature
 baseline's noise-0.33 point (23.20 / 56.37 / R 0.279) is covered by the pre-registered reading
 (interpolation between our 0.75 and 1.0 points). The baseline's two high-fidelity points (top-1
 0.834, 0.831) stay above our ceiling (0.829) and remain "not covered".
+
+### Decision 2026-12-16 (user): the semantic loss is dropped from the method; runs queued
+
+Evidence (test, seed 0, full scale): without the semantic loss FID 13.92 / sFID 20.30 / IS 253.8
+/ P 0.930 / R 0.357 / top-1 0.880, against 14.29 / 20.50 / 255.3 / 0.930 / 0.357 / 0.883 with
+it — no measurable effect. **The method is now: adaptive residual codes + full-width
+clean-target flow residual, trained with code CE + flow loss only** (no probe, no class labels
+beyond the prompt). The semantic-loss head becomes an ablation row. The no-codes ablation was
+trained with the semantic term; that is stated where it is reported.
+
+Requests `2026-12-16-ns-*` (32 jobs, H200, ~56 GPU-hours), all on the test protocol:
+
+Full scale (Qwen2.5-VL-3B, ImageNet-1k; head `adarq_xflow_nosem`), ADM + val scores, class
+accuracy:
+- `adarq_xfns_g2_b025`, **seeds 1 and 2** → the 3-seed main-table row of the final method.
+- `adarq_xfns_g2_b075`, seed 0 → the diversity setting (temperature 0.75, chosen on validation
+  2026-12-15 with the semantic-loss head; applied unchanged to the final head).
+- `bifrost_g20_n066`, seed 0 → the guided baseline's diverse point (the existing noise-0.66 row
+  has no guidance), so both arms have guided points at both ends.
+
+Reduced recipe, Qwen2.5-VL-3B (same matched layout as InternVL; `val_in100`, class accuracy):
+- head `adarq_in100_xflow_nosem`: as `adarq_in100_xflow` (10,000 steps, EMA 0.9997) without the
+  semantic term.
+- ours at temperature 0.25 / 0.5 / 0.75 (`in100_adarq_xfns_g2_b025/_b050/_b075`).
+- baseline + guidance 2 at noise 0.66 / 1.27 (`in100_bifrost_g20_n066/_n127`): with the existing
+  0.33 these are 24% / 48% / 93% of the regression error RMS (1.365), the same relative doses
+  as InternVL's 0.09 / 0.17 / 0.33.
+
+Reading: the rule of 2026-12-15 (at each guided baseline point, our curve interpolated in top-1
+must have lower FID and sFID; points outside our top-1 range are "not covered").
+
+Still to redo for consistency (not queued): the InternVL rows with a no-semantic-loss head.

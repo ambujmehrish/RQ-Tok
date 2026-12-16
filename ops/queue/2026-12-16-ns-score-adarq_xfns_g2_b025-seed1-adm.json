@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-16-ns-score-adarq_xfns_g2_b025-seed1-adm",
+ "what": "TEST adarq_xfns_g2_b025 seed 1: FID/sFID/IS/P/R vs ADM ImageNet-256 reference",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/adarq_xfns_g2_b025_seed1",
+  "REF": "adm"
+ },
+ "after": [
+  "2026-12-16-ns-sample-adarq_xfns_g2_b025-seed1"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
