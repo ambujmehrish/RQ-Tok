@@ -177,22 +177,6 @@
   "counts": {},
   "ended_24h": [
    {
-    "elapsed": "00:17:05",
-    "end": "2026-12-15T08:34:14",
-    "exit": "0:0",
-    "jobid": "1510770",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:38",
-    "end": "2026-12-15T08:34:53",
-    "exit": "0:0",
-    "jobid": "1510771",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "04:55:19",
     "end": "2026-12-15T15:01:36",
     "exit": "0:0",
@@ -9341,5 +9325,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-16T08:28:42"
+ "updated": "2026-12-16T09:29:50"
 }
