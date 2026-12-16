@@ -281,7 +281,7 @@
     "gres": "gpu:tesla:2",
     "in_service": true,
     "node": "vhpc2",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:1",
@@ -305,7 +305,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "allocated"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -341,7 +341,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -422,6 +422,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510959",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
@@ -555,16 +565,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510959",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510992",
     "name": "class-acc",
     "nodes": "1",
@@ -664,7 +664,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:05",
+    "elapsed": "21:48",
     "jobid": "1510964",
     "name": "levelb-sample",
     "nodes": "1",
@@ -674,7 +674,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:11:01",
+    "elapsed": "2:31:44",
     "jobid": "1510963",
     "name": "levelb-sample",
     "nodes": "1",
@@ -684,7 +684,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:44:46",
+    "elapsed": "5:05:29",
     "jobid": "1510962",
     "name": "levelb-sample",
     "nodes": "1",
@@ -10219,5 +10219,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-16T15:05:49"
+ "updated": "2026-12-16T15:26:33"
 }
