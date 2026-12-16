@@ -1,0 +1,18 @@
+{
+ "id": "2026-12-16-smol-branch-bifrost",
+ "what": "CROSS-FAMILY SmolVLM-500M: Bifrost-1 branch (MSE), 4 epochs, warmup 400",
+ "script": "scripts/levelb/train_branch.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "DATA": "${LEVELB_ROOT}/imagenet256_in100_smolvlm_500m",
+  "VLM": "HuggingFaceTB/SmolVLM-500M-Instruct",
+  "OUT": "${LEVELB_ROOT}/branch_in100_smol_bifrost",
+  "EPOCHS": "4",
+  "WARMUP": "400"
+ },
+ "after": [
+  "2026-12-16-smol-data"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

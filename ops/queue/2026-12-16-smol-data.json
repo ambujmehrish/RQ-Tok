@@ -1,0 +1,12 @@
+{
+ "id": "2026-12-16-smol-data",
+ "what": "CROSS-FAMILY SmolVLM-500M: data dir (100-class subset crops + SmolVLM's own 64 x 960 bridge latents)",
+ "script": "scripts/levelb/precompute_backbone.sbatch",
+ "env": {
+  "VLM": "HuggingFaceTB/SmolVLM-500M-Instruct",
+  "NAME": "smolvlm_500m",
+  "LEVELB_SPLIT": "split_in100.npz"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

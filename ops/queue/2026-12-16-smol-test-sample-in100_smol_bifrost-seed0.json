@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-16-smol-test-sample-in100_smol_bifrost-seed0",
+ "what": "CROSS-FAMILY SmolVLM-500M TEST (10,000 images, 100 classes, seed 0): Bifrost-1 (plain)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "DATA": "${LEVELB_ROOT}/imagenet256_in100_smolvlm_500m",
+  "VLM": "HuggingFaceTB/SmolVLM-500M-Instruct",
+  "CN": "${LEVELB_ROOT}/controlnet_in100_smol/final_controlnet.pt",
+  "SEED": "0",
+  "TAG": "in100_smol_bifrost",
+  "ARM": "bifrost",
+  "RUN": "branch_in100_smol_bifrost"
+ },
+ "after": [
+  "2026-12-16-smol-branch-bifrost",
+  "2026-12-16-smol-controlnet-p2"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

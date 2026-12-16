@@ -2943,3 +2943,17 @@ AdaRQ tokenizer + branch (4 epochs) → head (960 × 4, clean-target, 10,000 ste
 0: Bifrost-1 plain; ours at temperature 0.25 / 0.5 / 0.75 / 1.0. Then, once the Bifrost-1
 branch's held-out error is known: baseline + guidance 2 at 24% / 48% / 93% of that error RMS
 (the relative doses used on Qwen and InternVL). About 45 GPU-hours.
+
+### Queued 2026-12-16 (user's OK): SmolVLM-500M on the reduced recipe, stage 1
+
+Requests `2026-12-16-smol-*` (21 jobs, H200): data dir (`imagenet256_in100_smolvlm_500m`) →
+ControlNet (`controlnet_in100_smol`, 2 epochs, two parts) ‖ Bifrost-1 branch
+(`branch_in100_smol_bifrost`, 4 epochs) ‖ AdaRQ tokenizer + branch (`adarq_tok_in100_smol`,
+`branch_in100_smol_adarq`, 4 epochs) → head without the semantic loss
+(`adarq_in100_smol_xflow_nosem`, 960 × 4, clean-target, 10,000 steps, EMA 0.9997) → test seed
+0 (`val_in100`, class accuracy): Bifrost-1 plain (`in100_smol_bifrost`) and ours at guidance 2,
+temperature 0.25 / 0.5 / 0.75 / 1.0 (`in100_smol_adarq_xfns_g2_b025/_b050/_b075/_b100`).
+
+Stage 2 (not queued; needs the Bifrost-1 branch's held-out MSE and the user's OK): baseline +
+guidance 2 at noise = 24% / 48% / 93% of its regression error RMS. Reading: the matched-setting
+rule of 2026-12-15.

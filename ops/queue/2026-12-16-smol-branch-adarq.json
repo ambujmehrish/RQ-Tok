@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-16-smol-branch-adarq",
+ "what": "CROSS-FAMILY SmolVLM-500M: AdaRQ-Flow arm (tokenizer on SmolVLM latents, branch with AdaRQ heads), 4 epochs, warmup 400",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "DATA": "${LEVELB_ROOT}/imagenet256_in100_smolvlm_500m",
+  "VLM": "HuggingFaceTB/SmolVLM-500M-Instruct",
+  "TOK": "${LEVELB_ROOT}/adarq_tok_in100_smol",
+  "OUT": "${LEVELB_ROOT}/branch_in100_smol_adarq",
+  "EPOCHS": "4",
+  "WARMUP": "400"
+ },
+ "after": [
+  "2026-12-16-smol-data"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

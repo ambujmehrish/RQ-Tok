@@ -1,0 +1,27 @@
+{
+ "id": "2026-12-16-smol-test-sample-in100_smol_adarq_xfns_g2_b050-seed0",
+ "what": "CROSS-FAMILY SmolVLM-500M TEST (10,000 images, 100 classes, seed 0): AdaRQ-Flow (no semantic loss), guidance 2, temperature 0.5",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "DATA": "${LEVELB_ROOT}/imagenet256_in100_smolvlm_500m",
+  "VLM": "HuggingFaceTB/SmolVLM-500M-Instruct",
+  "CN": "${LEVELB_ROOT}/controlnet_in100_smol/final_controlnet.pt",
+  "SEED": "0",
+  "TAG": "in100_smol_adarq_xfns_g2_b050",
+  "ARM": "adarq",
+  "RUN": "adarq_in100_smol_xflow_nosem",
+  "TOK": "${LEVELB_ROOT}/adarq_tok_in100_smol",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "RES_BETA": "0.5",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0"
+ },
+ "after": [
+  "2026-12-16-smol-head",
+  "2026-12-16-smol-controlnet-p2"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
