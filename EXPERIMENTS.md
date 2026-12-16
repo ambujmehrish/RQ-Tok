@@ -2861,3 +2861,11 @@ seed); the baseline keeps a small edge in IS and precision. The earlier "fail" c
 comparing ours at its high-fidelity setting with the baseline at its diverse setting. One seed
 per row; no error bars on this recipe yet. To get a verdict under the rule, our curve needs a
 point below top-1 0.806 (temperature 1.0).
+
+### Queued 2026-12-16 (user's OK): InternVL2.5-1B, ours at temperature 1.0
+
+Requests `2026-12-16-ivlm-*` (3 jobs, H200): AdaRQ-Flow, guidance 2, temperature 1.0, test seed
+0 (`in100_ivl1b_adarq_xf_g2_b100`). Purpose: extend our curve below top-1 0.806 so the
+baseline's noise-0.33 point (23.20 / 56.37 / R 0.279) is covered by the pre-registered reading
+(interpolation between our 0.75 and 1.0 points). The baseline's two high-fidelity points (top-1
+0.834, 0.831) stay above our ceiling (0.829) and remain "not covered".
