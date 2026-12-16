@@ -332,13 +332,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -9349,5 +9349,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-16T04:25:23"
+ "updated": "2026-12-16T05:26:08"
 }
