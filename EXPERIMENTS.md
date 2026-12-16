@@ -2957,3 +2957,12 @@ temperature 0.25 / 0.5 / 0.75 / 1.0 (`in100_smol_adarq_xfns_g2_b025/_b050/_b075/
 Stage 2 (not queued; needs the Bifrost-1 branch's held-out MSE and the user's OK): baseline +
 guidance 2 at noise = 24% / 48% / 93% of its regression error RMS. Reading: the matched-setting
 rule of 2026-12-15.
+
+**2026-12-16 22:08 (cluster):** no new scores. Sampling done for `in100_ivl1b_adarq_xf_g2_b100`
+(15:05), `adarq_xfns_g2_b025` seeds 1–2, `adarq_xfns_g2_b075`, `bifrost_g20_n066`; their five
+scoring jobs have been pending on `Priority` for up to 7 h while newer sampling jobs started
+first (e.g. sample 1510966 at 21:43 ahead of score 1510959, submitted earlier). Only vhpc13–15
+ever run our jobs (three at a time). Unverified guess: the scoring script asks for 8 CPUs and
+the sampler for 4, so a slot freed by a sampler may not fit a scoring job on a shared node. To
+check on the cluster: `sprio -j 1510959,1510967` and `scontrol show node vhpc13 | grep -E
+"CPUAlloc|CPUTot|AllocMem|RealMemory"`. SmolVLM data job (1511102, also 8 CPUs) pending.
