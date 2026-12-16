@@ -165,3 +165,52 @@ vision_denoising_type:  mar
   step 7650/10000 loss 3.2214 (ce 2.4117 flow 0.8097) 1.08 it/s
   step 7700/10000 loss 3.2112 (ce 2.3969 flow 0.8143) 1.08 it/s
   step 7750/10000 loss 3.1505 (ce 2.3647 flow 0.7858) 1.08 it/s
+  step 7800/10000 loss 3.2166 (ce 2.4224 flow 0.7941) 1.08 it/s
+  step 7850/10000 loss 3.2899 (ce 2.5015 flow 0.7883) 1.08 it/s
+  step 7900/10000 loss 3.1264 (ce 2.3403 flow 0.7861) 1.08 it/s
+  step 7950/10000 loss 3.2085 (ce 2.3974 flow 0.8112) 1.08 it/s
+  step 8000/10000 loss 3.2277 (ce 2.4316 flow 0.7961) 1.08 it/s
+  step 8050/10000 loss 3.1595 (ce 2.3772 flow 0.7823) 1.08 it/s
+  step 8100/10000 loss 3.1428 (ce 2.3582 flow 0.7846) 1.08 it/s
+  step 8150/10000 loss 3.1734 (ce 2.3583 flow 0.8151) 1.09 it/s
+  step 8200/10000 loss 3.3644 (ce 2.5739 flow 0.7904) 1.09 it/s
+  step 8250/10000 loss 3.2163 (ce 2.4287 flow 0.7875) 1.09 it/s
+  step 8300/10000 loss 3.2041 (ce 2.3986 flow 0.8054) 1.09 it/s
+  step 8350/10000 loss 3.2285 (ce 2.4339 flow 0.7946) 1.09 it/s
+  step 8400/10000 loss 3.1425 (ce 2.3504 flow 0.7920) 1.09 it/s
+  step 8450/10000 loss 3.2159 (ce 2.4254 flow 0.7905) 1.09 it/s
+  step 8500/10000 loss 3.1604 (ce 2.3684 flow 0.7920) 1.09 it/s
+  step 8550/10000 loss 3.2032 (ce 2.3935 flow 0.8096) 1.09 it/s
+  step 8600/10000 loss 3.1855 (ce 2.4065 flow 0.7789) 1.09 it/s
+  step 8650/10000 loss 3.1162 (ce 2.3388 flow 0.7774) 1.09 it/s
+  step 8700/10000 loss 3.1378 (ce 2.3558 flow 0.7820) 1.09 it/s
+  step 8750/10000 loss 3.2282 (ce 2.4268 flow 0.8014) 1.09 it/s
+  step 8800/10000 loss 3.1951 (ce 2.4127 flow 0.7824) 1.09 it/s
+  step 8850/10000 loss 3.1505 (ce 2.3548 flow 0.7958) 1.09 it/s
+  step 8900/10000 loss 3.1826 (ce 2.3702 flow 0.8124) 1.10 it/s
+  step 8950/10000 loss 3.2036 (ce 2.4315 flow 0.7721) 1.10 it/s
+  step 9000/10000 loss 3.2997 (ce 2.5272 flow 0.7726) 1.10 it/s
+  step 9050/10000 loss 3.1455 (ce 2.3699 flow 0.7756) 1.10 it/s
+  step 9100/10000 loss 3.3409 (ce 2.5213 flow 0.8196) 1.10 it/s
+  step 9150/10000 loss 3.3020 (ce 2.5278 flow 0.7742) 1.10 it/s
+  step 9200/10000 loss 3.1632 (ce 2.3931 flow 0.7701) 1.10 it/s
+  step 9250/10000 loss 3.1740 (ce 2.3903 flow 0.7837) 1.10 it/s
+  step 9300/10000 loss 3.1792 (ce 2.4134 flow 0.7658) 1.10 it/s
+  step 9350/10000 loss 3.2364 (ce 2.4786 flow 0.7578) 1.10 it/s
+  step 9400/10000 loss 3.2251 (ce 2.4494 flow 0.7757) 1.10 it/s
+  step 9450/10000 loss 3.1167 (ce 2.3332 flow 0.7835) 1.10 it/s
+  step 9500/10000 loss 3.2306 (ce 2.4508 flow 0.7798) 1.10 it/s
+  step 9550/10000 loss 3.1427 (ce 2.3853 flow 0.7574) 1.10 it/s
+  step 9600/10000 loss 3.1148 (ce 2.3586 flow 0.7562) 1.10 it/s
+  step 9650/10000 loss 3.1711 (ce 2.3787 flow 0.7924) 1.10 it/s
+  step 9700/10000 loss 3.1679 (ce 2.4057 flow 0.7621) 1.10 it/s
+  step 9750/10000 loss 3.2914 (ce 2.5184 flow 0.7730) 1.11 it/s
+  step 9800/10000 loss 3.1642 (ce 2.3741 flow 0.7901) 1.11 it/s
+  step 9850/10000 loss 3.2232 (ce 2.4524 flow 0.7708) 1.11 it/s
+  step 9900/10000 loss 3.2108 (ce 2.4477 flow 0.7631) 1.11 it/s
+  step 9950/10000 loss 3.1113 (ce 2.3297 flow 0.7817) 1.11 it/s
+  step 10000/10000 loss 3.2181 (ce 2.4573 flow 0.7608) 1.11 it/s
+  [heldout] step 10000 {'heldout_loss': 3.3425150909091794, 'heldout_code_ce': 2.5542164443770505, 'heldout_flow': 0.7882986348878945, 'heldout_code_ce_hard': 2.5542164443770505}
+[adarq] finished 10000 steps -> /home/ambuj.mehrish/work/levelb/adarq_in100_xflow_nosem
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/adarq_in100_xflow_nosem ===
