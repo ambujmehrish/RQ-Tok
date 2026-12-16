@@ -177,30 +177,6 @@
   "counts": {},
   "ended_24h": [
    {
-    "elapsed": "00:00:20",
-    "end": "2026-12-15T02:52:13",
-    "exit": "0:0",
-    "jobid": "1510755",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:17",
-    "end": "2026-12-15T02:52:30",
-    "exit": "0:0",
-    "jobid": "1510756",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "03:53:37",
-    "end": "2026-12-15T02:51:53",
-    "exit": "0:0",
-    "jobid": "1510762",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "03:47:37",
     "end": "2026-12-15T03:33:28",
     "exit": "0:0",
@@ -404,13 +380,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -9421,5 +9397,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-16T02:23:39"
+ "updated": "2026-12-16T03:24:34"
 }
