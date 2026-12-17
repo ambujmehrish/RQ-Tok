@@ -196,14 +196,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "05:54:07",
-    "end": "2026-12-16T18:48:56",
-    "exit": "0:0",
-    "jobid": "1510963",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "06:07:20",
     "end": "2026-12-16T21:12:05",
     "exit": "0:0",
@@ -754,7 +746,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "8:59:53",
+    "elapsed": "10:00:51",
     "jobid": "1511105",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -10689,5 +10681,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-17T18:47:42"
+ "updated": "2026-12-17T19:48:40"
 }
