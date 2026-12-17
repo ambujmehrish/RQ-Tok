@@ -2966,3 +2966,71 @@ ever run our jobs (three at a time). Unverified guess: the scoring script asks f
 the sampler for 4, so a slot freed by a sampler may not fit a scoring job on a shared node. To
 check on the cluster: `sprio -j 1510959,1510967` and `scontrol show node vhpc13 | grep -E
 "CPUAlloc|CPUTot|AllocMem|RealMemory"`. SmolVLM data job (1511102, also 8 CPUs) pending.
+
+### Results 2026-12-17: final method at 3 seeds; guided baseline at more noise; InternVL verdict
+
+**1. Full scale (Qwen2.5-VL-3B, ImageNet-1k, test), final method = no semantic loss**
+(`adarq_xfns_g2_b025`, seeds 0–2; jobs 1510962/1510963, scores 1510971–1510974; class accuracy
+of seeds 1–2 pending):
+
+| arm | seeds | FID | sFID | IS | P | R | top-1 | FID vs val |
+|---|---|---|---|---|---|---|---|---|
+| Bifrost-1 | 3 | 16.98 ± 0.09 | 28.30 | 266.5 | 0.938 | 0.246 | 0.895 | — |
+| Bifrost-1 + guidance 2 + noise 0.33 | 3 | 14.66 ± 0.11 | 23.27 ± 0.09 | 259.4 ± 1.7 | 0.927 | 0.332 | 0.886 ± 0.004 | 16.92 ± 0.07 |
+| **AdaRQ-Flow (final), temperature 0.25** | 3 | **13.69 ± 0.26** | **20.40 ± 0.10** | 251.4 ± 2.4 | 0.926 ± 0.005 | **0.362 ± 0.006** | 0.880 (seed 0) | 15.83 ± 0.34 |
+| AdaRQ-Flow with semantic loss (ablation) | 3 | 14.22 ± 0.18 | 20.59 ± 0.11 | 256.9 ± 2.1 | 0.929 | 0.357 | 0.882 | 16.55 |
+
+Per seed (FID / sFID / IS / P / R): 13.92 / 20.30 / 253.8 / 0.930 / 0.357; 13.41 / 20.41 /
+249.0 / 0.920 / 0.369; 13.75 / 20.49 / 251.5 / 0.928 / 0.360. Against the noise-0.33 baseline:
+FID −0.97, sFID −2.87, recall +0.030, IS −8.0 (−3.1%), precision level.
+
+**2. Full scale, the diverse end (test, seed 0; top-1 of both rows pending):**
+
+| arm (seed 0) | FID | sFID | IS | P | R |
+|---|---|---|---|---|---|
+| Bifrost-1 + guidance 2 + noise 0.66 (`bifrost_g20_n066`) | 13.05 | 20.32 | 242.3 | 0.913 | 0.378 |
+| AdaRQ-Flow, temperature 0.75 (`adarq_xfns_g2_b075`) | 10.83 | 18.92 | 213.7 | 0.899 | 0.458 |
+| AdaRQ-Flow, temperature 0.25 (seed 0) | 13.92 | 20.30 | 253.8 | 0.930 | 0.357 |
+
+**This weakens the headline.** With guidance, raising the baseline's noise from 0.33 to 0.66
+moves it to FID 13.05 / sFID 20.32 — its sFID is now level with ours at 0.25 (20.30), not 2.9
+worse. Interpolating our seed-0 curve linearly in IS between 0.25 and 0.75 to the baseline's IS
+(242.3): FID 13.03 / sFID 19.91 / recall 0.386, against 13.05 / 20.32 / 0.378. So at matched IS
+the two arms are level on FID, with a small sFID (−0.4) and recall (+0.008) edge for ours; the
+interpolation spans a wide gap and is one seed. The 2.9 sFID gap in the main table is a
+comparison with a baseline setting (noise 0.33) that was not the baseline's best trade-off.
+The direct test is ours at temperature 0.5 on test (its validation IS was 243.6, the baseline's
+point). The formal reading (in top-1) waits for the pending class accuracies.
+
+**3. Reduced recipe, Qwen2.5-VL-3B (test, seed 0, `val_in100`); head
+`adarq_in100_xflow_nosem` (job 1510961): held-out flow 0.868 → 0.788:**
+
+| arm | setting | top-1 | FID | sFID | IS | P | R |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 (no guidance) | — | 0.817 | 29.00 | 62.88 | 64.9 | 0.816 | 0.186 |
+| Bifrost-1 + guidance | noise 0.33 (24%) | 0.827 | 27.76 | 59.98 | 65.7 | 0.820 | 0.209 |
+| Bifrost-1 + guidance | noise 0.66 (48%) | 0.818 | 26.52 | 57.45 | 64.9 | 0.817 | 0.231 |
+| Bifrost-1 + guidance | noise 1.27 (93%) | pending | 24.37 | 54.33 | 64.9 | 0.804 | 0.280 |
+| AdaRQ-Flow (final) | temperature 0.25 | pending | 25.37 | 58.24 | 65.4 | 0.815 | 0.252 |
+| AdaRQ-Flow (final) | temperature 0.5 | pending | 24.05 | 55.93 | 65.3 | 0.813 | 0.282 |
+| AdaRQ-Flow (final) | temperature 0.75 | pending | pending | pending | | | |
+
+Nearest pairs by recall (top-1 pending, so not the formal reading): baseline 0.66 vs ours 0.25:
+ours FID −1.15, recall +0.021, sFID +0.79 (worse); baseline 1.27 vs ours 0.5: ours FID −0.32,
+recall level, sFID +1.60 (worse). On this recipe ours is ahead on FID and behind on sFID.
+
+**4. InternVL2.5-1B, ours at temperature 1.0** (`in100_ivl1b_adarq_xf_g2_b100`, jobs
+1510958–1510960): top-1 0.796 / FID 21.99 / sFID 53.36 / IS 64.1 / P 0.818 / R 0.309.
+Pre-registered reading at the baseline's noise-0.33 point (top-1 0.806: 23.20 / 56.37 / R
+0.279), our curve interpolated between 0.75 and 1.0: FID 22.97, sFID 54.11, recall 0.290 —
+**lower FID (−0.23) and lower sFID (−2.26): pass at the one covered point**; the FID margin is
+small and one seed. The baseline's two high-fidelity points stay above our top-1 ceiling.
+
+**5. SmolVLM-500M:** data dir done (job 1511102: 128,135 rows, width 960, 34.9 rows/s); AdaRQ
+tokenizer + branch started 08:49 (job 1511103); Bifrost-1 branch and ControlNet pending.
+
+**Where this leaves the claim.** Against a guided, noise-swept Bifrost-1 the gains are smaller
+than the main table suggests: FID better or level everywhere measured (−0.2 to −1.9; level at
+full scale at matched IS), sFID clearly better on InternVL (−1.9 to −6.1), marginally better
+at full scale at matched IS (−0.4, interpolated), and worse on the reduced Qwen recipe (+0.8 to
++1.6). All matched comparisons are one seed.
