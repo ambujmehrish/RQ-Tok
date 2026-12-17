@@ -78,3 +78,8 @@
   step 3750/3968 loss 6.72938 |g| 0.547 lr 3.05e-05 1.37 it/s
   step 3800/3968 loss 6.93787 |g| 0.578 lr 2.35e-05 1.37 it/s
   step 3850/3968 loss 6.77559 |g| 0.559 lr 1.65e-05 1.37 it/s
+  step 3900/3968 loss 6.83388 |g| 0.606 lr 9.53e-06 1.37 it/s
+  step 3950/3968 loss 6.60610 |g| 0.572 lr 2.52e-06 1.37 it/s
+  [heldout] step 3968 mse 6.81096
+[branch] finished 3968 steps -> /home/ambuj.mehrish/work/levelb/branch_in100_smol_bifrost/final_trainable.pt
+=== Stage 1 complete: /home/ambuj.mehrish/work/levelb/branch_in100_smol_bifrost ===

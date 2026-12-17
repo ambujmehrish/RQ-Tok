@@ -1,0 +1,19 @@
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py:283: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  init_trainable = torch.load(src / "final_trainable.pt", map_location="cpu")
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 19369.16it/s]
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py:307: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  src_heads = torch.load(pathlib.Path(args.init_from) / "final_heads.pt", map_location="cpu")
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 8078.92it/s]
+[adarq] 23,310,720 trainable (heads 23,310,720 vs Bifrost-1 linear head 922,560) | 10000 steps
+  step 50/10000 loss 38.6002 (ce 2.7605 flow 35.8397) 3.59 it/s
+  step 100/10000 loss 34.1992 (ce 2.7560 flow 31.4431) 3.73 it/s
+  step 150/10000 loss 29.6902 (ce 2.7826 flow 26.9076) 3.75 it/s
+  step 200/10000 loss 24.0948 (ce 2.8019 flow 21.2928) 3.76 it/s
+  step 250/10000 loss 19.1554 (ce 2.8720 flow 16.2834) 3.76 it/s
+  step 300/10000 loss 14.6369 (ce 2.8517 flow 11.7852) 3.77 it/s
+  step 350/10000 loss 11.9246 (ce 2.7230 flow 9.2016) 3.76 it/s
+  step 400/10000 loss 10.3984 (ce 2.7783 flow 7.6201) 3.76 it/s
+  step 450/10000 loss 9.2515 (ce 2.7635 flow 6.4880) 3.76 it/s
+  step 500/10000 loss 7.7023 (ce 2.8060 flow 4.8962) 3.75 it/s
+  step 550/10000 loss 7.2058 (ce 2.8016 flow 4.4042) 3.75 it/s
+  step 600/10000 loss 7.4192 (ce 2.8831 flow 4.5360) 3.75 it/s
