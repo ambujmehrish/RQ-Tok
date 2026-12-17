@@ -1,0 +1,20 @@
+### Stage 0: fitting the adaptive RVQ tokenizer on the train split
+  fit 0/20000 recon 18431.6074
+  fit 500/20000 recon 4667.7642
+  fit 1000/20000 recon 4414.8481
+  fit 1500/20000 recon 4360.8438
+  fit 2000/20000 recon 4270.5430
+  fit 2500/20000 recon 4570.0933
+  fit 3000/20000 recon 4688.8022
+  fit 3500/20000 recon 4341.0259
+  fit 4000/20000 recon 4477.7393
+  fit 4500/20000 recon 4314.2471
+  fit 5000/20000 recon 4346.5078
+  fit 5500/20000 recon 4292.0156
+  fit 6000/20000 recon 4174.4897
+  fit 6500/20000 recon 4403.7549
+  fit 7000/20000 recon 4398.9131
+  fit 7500/20000 recon 4037.5684
+  fit 8000/20000 recon 4106.7930
+  fit 8500/20000 recon 4648.4473
+  fit 9000/20000 recon 4449.4448
