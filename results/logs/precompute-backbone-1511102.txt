@@ -25,3 +25,15 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
   73600/128135 rows, 37.1 rows/s
   76800/128135 rows, 36.9 rows/s
   80000/128135 rows, 36.8 rows/s
+  83200/128135 rows, 36.7 rows/s
+  86400/128135 rows, 36.5 rows/s
+  89600/128135 rows, 36.3 rows/s
+  92800/128135 rows, 36.3 rows/s
+  96000/128135 rows, 36.1 rows/s
+  99200/128135 rows, 36.0 rows/s
+  102400/128135 rows, 35.8 rows/s
+  105600/128135 rows, 35.7 rows/s
+  108800/128135 rows, 35.6 rows/s
+  112000/128135 rows, 35.5 rows/s
+  115200/128135 rows, 35.3 rows/s
+  118400/128135 rows, 35.2 rows/s
