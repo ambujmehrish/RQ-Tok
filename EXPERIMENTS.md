@@ -3034,3 +3034,14 @@ than the main table suggests: FID better or level everywhere measured (−0.2 to
 full scale at matched IS), sFID clearly better on InternVL (−1.9 to −6.1), marginally better
 at full scale at matched IS (−0.4, interpolated), and worse on the reduced Qwen recipe (+0.8 to
 +1.6). All matched comparisons are one seed.
+
+### Queued 2026-12-17 (user's OK): full scale, ours at temperature 0.5
+
+Requests `2026-12-17-ns-*` (4 jobs, H200): `adarq_xfns_g2_b050`, seed 0, test protocol (ADM and
+val scores, class accuracy). Purpose: a measured point of our curve at the guided baseline's
+operating point (Bifrost-1 + guidance 2 + noise 0.66: FID 13.05 / sFID 20.32 / IS 242.3 / R
+0.378; ours at 0.5 had validation IS 243.6), replacing the wide interpolation between 0.25 and
+0.75. **Reading fixed now:** compared with that baseline row at whichever of IS / top-1 turn out
+matched (|ΔIS| ≤ 5 and |Δtop-1| ≤ 0.005, else interpolate between our neighbouring measured
+points): ours is "better" on a metric only if the difference exceeds the full-scale seed s.d.
+(FID 0.26, sFID 0.10, recall 0.006); otherwise the arms are reported as level on that metric.

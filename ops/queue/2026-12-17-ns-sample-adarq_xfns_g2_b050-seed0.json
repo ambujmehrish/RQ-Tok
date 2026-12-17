@@ -1,0 +1,18 @@
+{
+ "id": "2026-12-17-ns-sample-adarq_xfns_g2_b050-seed0",
+ "what": "TEST (10,000, seed 0): AdaRQ-Flow without semantic loss, guidance 2, temperature 0.5 (direct matched point for Bifrost-1 + guidance + noise 0.66)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "adarq_xflow_nosem",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "RES_BETA": "0.5",
+  "SEED": "0",
+  "TAG": "adarq_xfns_g2_b050"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
