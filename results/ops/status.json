@@ -175,8 +175,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 28,
-   "RUNNING": 1
+   "PENDING": 28
   },
   "ended_24h": [
    {
@@ -449,6 +448,14 @@
     "exit": "0:0",
     "jobid": "1511104",
     "name": "levelb-branch",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "10:21:28",
+    "end": "2026-12-17T20:09:17",
+    "exit": "0:0",
+    "jobid": "1511105",
+    "name": "levelb-controlnet",
     "state": "COMPLETED"
    },
    {
@@ -830,19 +837,9 @@
     "jobid": "1511106",
     "name": "levelb-controlnet",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "10:21:26",
-    "jobid": "1511105",
-    "name": "levelb-controlnet",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-17T09:47:49",
-    "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
   ]
@@ -10435,14 +10432,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-16-smol-controlnet-p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-17T20:14:32",
+   "finished": "2026-12-17T20:14:32",
    "invalid": null,
    "jobid": "1511105",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-16T21:07:25",
@@ -10786,7 +10783,9 @@
    "jobid": "1511220",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-17T20:09:14",
    "waiting_for": null,
@@ -10799,7 +10798,9 @@
    "jobid": "1511221",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-17T20:09:14",
    "waiting_for": null,
@@ -10812,7 +10813,9 @@
    "jobid": "1511222",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-17T20:09:14",
    "waiting_for": null,
@@ -10825,7 +10828,9 @@
    "jobid": "1511214",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-17T20:09:14",
    "waiting_for": null,
@@ -10838,7 +10843,9 @@
    "jobid": "1511215",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-17T20:09:14",
    "waiting_for": null,
@@ -10851,7 +10858,9 @@
    "jobid": "1511216",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-17T20:09:14",
    "waiting_for": null,
@@ -10864,7 +10873,9 @@
    "jobid": "1511217",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-17T20:09:14",
    "waiting_for": null,
@@ -10877,7 +10888,9 @@
    "jobid": "1511218",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-17T20:09:14",
    "waiting_for": null,
@@ -10890,12 +10903,14 @@
    "jobid": "1511219",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-17T20:09:14",
    "waiting_for": null,
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-17T20:09:14"
+ "updated": "2026-12-17T20:14:32"
 }
