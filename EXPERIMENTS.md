@@ -3045,3 +3045,46 @@ operating point (Bifrost-1 + guidance 2 + noise 0.66: FID 13.05 / sFID 20.32 / I
 matched (|ΔIS| ≤ 5 and |Δtop-1| ≤ 0.005, else interpolate between our neighbouring measured
 points): ours is "better" on a metric only if the difference exceeds the full-scale seed s.d.
 (FID 0.26, sFID 0.10, recall 0.006); otherwise the arms are reported as level on that metric.
+
+### Results 2026-12-17 (afternoon): class accuracies; reduced Qwen curve complete; SmolVLM trained
+
+**1. Full scale, final method, class accuracy** (jobs 1510984–1510987): seeds 0 / 1 / 2 top-1
+0.880 / 0.871 / 0.874 → **0.875 ± 0.005** (baseline + guidance + noise 0.33: 0.886 ± 0.004;
+plain Bifrost-1 0.895). Ours at temperature 0.75 (seed 0): top-1 0.838, FID vs val 12.23.
+Baseline + guidance 2 + noise 0.66 (seed 0): top-1 0.869, FID vs val 14.90.
+
+Matched in top-1 at the baseline's noise-0.66 point (0.869; 13.05 / 20.32 / R 0.378), our
+seed-0 curve interpolated between 0.25 (0.880) and 0.75 (0.838): FID 13.09 / sFID 19.93 / R
+0.384 — FID level (+0.04), sFID −0.39, recall +0.006 (the same picture as matching in IS). The
+measured point at temperature 0.5 is sampling (job 1511154).
+
+**2. Reduced recipe, Qwen2.5-VL-3B (test, seed 0, `val_in100`), complete:**
+
+| arm | setting | top-1 | FID | sFID | IS | P | R |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 (no guidance) | — | 0.817 | 29.00 | 62.88 | 64.9 | 0.816 | 0.186 |
+| Bifrost-1 + guidance | noise 0.33 (24%) | 0.827 | 27.76 | 59.98 | 65.7 | 0.820 | 0.209 |
+| Bifrost-1 + guidance | noise 0.66 (48%) | 0.818 | 26.52 | 57.45 | 64.9 | 0.817 | 0.231 |
+| Bifrost-1 + guidance | noise 1.27 (93%) | 0.790 | 24.37 | 54.33 | 64.9 | 0.804 | 0.280 |
+| AdaRQ-Flow (final) | temperature 0.25 | 0.817 | 25.37 | 58.24 | 65.4 | 0.815 | 0.252 |
+| AdaRQ-Flow (final) | temperature 0.5 | 0.809 | 24.05 | 55.93 | 65.3 | 0.813 | 0.282 |
+| AdaRQ-Flow (final) | temperature 0.75 | 0.792 | 22.50 | 53.83 | 64.2 | 0.802 | 0.307 |
+
+Rule of 2026-12-15: our top-1 range is 0.792–0.817; the baseline points sit at 0.827 (above),
+0.818 (0.001 above) and 0.790 (0.002 below) — formally none is covered. The two near-misses are
+level in top-1 with our end points, so the nearest-pair comparison is direct:
+- baseline noise 0.66 (0.818) vs ours 0.25 (0.817): FID −1.15, recall +0.021, sFID +0.79 (worse);
+- baseline noise 1.27 (0.790) vs ours 0.75 (0.792): FID −1.87, sFID −0.50, recall +0.027.
+The baseline's best top-1 (0.827) is 0.010 above ours.
+
+**3. SmolVLM-500M trainings: all finished on the first attempt, no NaN.**
+- Bifrost-1 branch (job 1511104): 315.6 M trainable / 361.9 M frozen, 3,968 steps; held-out
+  MSE 6.811 → regression error RMS 2.610.
+- AdaRQ tokenizer + branch (job 1511103): residual RMS 2.237; 340.5 M trainable (heads 25.8 M);
+  held-out flow 1.173, code CE 2.864.
+- Head without the semantic loss (job 1511107, 960 × 4, 10,000 steps): held-out flow 1.181 →
+  1.125.
+- ControlNet part 1 (job 1511105) at step 2,475 / 5,294 (0.141 steps/s).
+
+**Stage 2 for SmolVLM (proposed, needs the user's OK):** baseline + guidance 2 at 24% / 48% /
+93% of RMS 2.610 → token noise **0.63 / 1.26 / 2.43**, seed 0, `val_in100`, class accuracy.
