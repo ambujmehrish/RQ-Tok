@@ -2,3 +2,10 @@
 Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 49.38it/s]
 [controlnet] 1,608,104,832 trainable | 5294 steps (2.0 epochs x 2647) | batch 48 (micro 48)
   step 25/5294 loss 0.50725 |g| 4.406 0.135 it/s
+  step 50/5294 loss 0.51587 |g| 6.857 0.135 it/s
+  step 75/5294 loss 0.50107 |g| 4.163 0.135 it/s
+  step 100/5294 loss 0.49038 |g| 2.749 0.136 it/s
+  step 125/5294 loss 0.50961 |g| 3.206 0.136 it/s
+  step 150/5294 loss 0.48359 |g| 3.829 0.136 it/s
+  step 175/5294 loss 0.50382 |g| 4.631 0.136 it/s
+  step 200/5294 loss 0.50554 |g| 3.290 0.136 it/s
