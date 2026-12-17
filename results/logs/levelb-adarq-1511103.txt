@@ -18,3 +18,77 @@
   fit 8000/20000 recon 4106.7930
   fit 8500/20000 recon 4648.4473
   fit 9000/20000 recon 4449.4448
+  fit 9500/20000 recon 4608.3296
+  fit 10000/20000 recon 4334.1436
+  fit 10500/20000 recon 4116.9795
+  fit 11000/20000 recon 4333.3535
+  fit 11500/20000 recon 4644.8115
+  fit 12000/20000 recon 4667.0903
+  fit 12500/20000 recon 4403.5122
+  fit 13000/20000 recon 4419.8584
+  fit 13500/20000 recon 4201.0708
+  fit 14000/20000 recon 4093.2085
+  fit 14500/20000 recon 4253.3022
+  fit 15000/20000 recon 4251.0889
+  fit 15500/20000 recon 4297.0654
+  fit 16000/20000 recon 4265.5259
+  fit 16500/20000 recon 4595.9346
+  fit 17000/20000 recon 4223.0796
+  fit 17500/20000 recon 4253.5537
+  fit 18000/20000 recon 3863.9429
+  fit 18500/20000 recon 4412.8643
+  fit 19000/20000 recon 4345.9014
+  fit 19500/20000 recon 4449.7251
+  fit 19999/20000 recon 4351.8794
+  tau 0.51662: validation mean depth 2.000 (histogram [37023, 8484, 4315, 16354]), mean relative residual 0.463
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/precompute.py:169: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  return torch.from_numpy(np.ascontiguousarray(arr).view(np.int16)).view(torch.bfloat16)
+  encoded 512/128135
+  encoded 51712/128135
+  encoded 102912/128135
+[tokenizer] tau 0.51662, residual RMS 2.2365 -> /home/ambuj.mehrish/work/levelb/adarq_tok_in100_smol
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:   9%|▉         | 1/11 [00:00<00:05,  1.80it/s]Fetching 11 files:  82%|████████▏ | 9/11 [00:00<00:00, 16.05it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 15.50it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:01,  3.78it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 11.34it/s]
+[adarq] 340,497,476 trainable (heads 25,799,876 vs Bifrost-1 linear head 922,560) | 3968 steps
+  step 50/3968 loss 6.9589 (ce 5.0466 flow 1.9123) 1.22 it/s
+  step 100/3968 loss 6.4603 (ce 4.6496 flow 1.8107) 1.26 it/s
+  step 150/3968 loss 5.8054 (ce 4.1283 flow 1.6771) 1.27 it/s
+  step 200/3968 loss 5.3798 (ce 3.8226 flow 1.5572) 1.28 it/s
+  step 250/3968 loss 5.1288 (ce 3.6904 flow 1.4384) 1.28 it/s
+  step 300/3968 loss 4.9197 (ce 3.5312 flow 1.3886) 1.29 it/s
+  step 350/3968 loss 4.6805 (ce 3.3331 flow 1.3474) 1.29 it/s
+  step 400/3968 loss 4.6975 (ce 3.3463 flow 1.3511) 1.29 it/s
+  step 450/3968 loss 4.6269 (ce 3.2786 flow 1.3484) 1.29 it/s
+  step 500/3968 loss 4.5400 (ce 3.2528 flow 1.2872) 1.29 it/s
+  step 550/3968 loss 4.5585 (ce 3.2696 flow 1.2889) 1.29 it/s
+  step 600/3968 loss 4.5950 (ce 3.2727 flow 1.3223) 1.29 it/s
+  step 650/3968 loss 4.5175 (ce 3.2367 flow 1.2808) 1.29 it/s
+  step 700/3968 loss 4.3648 (ce 3.1106 flow 1.2543) 1.29 it/s
+  step 750/3968 loss 4.2677 (ce 3.0387 flow 1.2290) 1.30 it/s
+  step 800/3968 loss 4.3668 (ce 3.1203 flow 1.2465) 1.30 it/s
+  step 850/3968 loss 4.4359 (ce 3.1813 flow 1.2546) 1.30 it/s
+  step 900/3968 loss 4.2545 (ce 3.0291 flow 1.2255) 1.30 it/s
+  step 950/3968 loss 4.4470 (ce 3.1927 flow 1.2543) 1.30 it/s
+  step 1000/3968 loss 4.3767 (ce 3.1073 flow 1.2695) 1.30 it/s
+  step 1050/3968 loss 4.1992 (ce 2.9711 flow 1.2280) 1.30 it/s
+  step 1100/3968 loss 4.3911 (ce 3.1268 flow 1.2643) 1.30 it/s
+  step 1150/3968 loss 4.2622 (ce 3.0293 flow 1.2329) 1.30 it/s
+  step 1200/3968 loss 4.1075 (ce 2.9163 flow 1.1912) 1.30 it/s
+  step 1250/3968 loss 4.2391 (ce 3.0223 flow 1.2167) 1.30 it/s
+  step 1300/3968 loss 4.1170 (ce 2.9052 flow 1.2118) 1.30 it/s
+  step 1350/3968 loss 4.2200 (ce 2.9979 flow 1.2221) 1.30 it/s
+  step 1400/3968 loss 4.3345 (ce 3.0902 flow 1.2444) 1.30 it/s
+  step 1450/3968 loss 4.2158 (ce 2.9791 flow 1.2367) 1.30 it/s
+  step 1500/3968 loss 4.2564 (ce 3.0310 flow 1.2255) 1.30 it/s
+  step 1550/3968 loss 4.1963 (ce 2.9826 flow 1.2137) 1.30 it/s
+  step 1600/3968 loss 4.2974 (ce 3.0653 flow 1.2320) 1.30 it/s
+  step 1650/3968 loss 4.0899 (ce 2.9088 flow 1.1811) 1.30 it/s
+  step 1700/3968 loss 4.1725 (ce 2.9436 flow 1.2289) 1.30 it/s
+  step 1750/3968 loss 4.2538 (ce 3.0187 flow 1.2352) 1.30 it/s
+  step 1800/3968 loss 4.1362 (ce 2.9199 flow 1.2164) 1.30 it/s
+  step 1850/3968 loss 4.1351 (ce 2.9460 flow 1.1891) 1.30 it/s
+  step 1900/3968 loss 4.2629 (ce 3.0409 flow 1.2220) 1.30 it/s
+  step 1950/3968 loss 4.1848 (ce 2.9776 flow 1.2072) 1.30 it/s
+  step 2000/3968 loss 4.1686 (ce 2.9629 flow 1.2057) 1.30 it/s
+  step 2050/3968 loss 4.2196 (ce 3.0031 flow 1.2166) 1.30 it/s
+  step 2100/3968 loss 4.0649 (ce 2.8710 flow 1.1939) 1.30 it/s

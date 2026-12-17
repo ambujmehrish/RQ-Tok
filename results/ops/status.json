@@ -391,7 +391,7 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc3",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:1",
@@ -589,6 +589,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1510989",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1511122",
     "name": "class-acc",
     "nodes": "1",
@@ -719,16 +729,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1510989",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1510987",
     "name": "class-acc",
     "nodes": "1",
@@ -748,7 +748,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "35:42",
+    "elapsed": "1:06:18",
     "jobid": "1510976",
     "name": "adm-score",
     "nodes": "1",
@@ -758,7 +758,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "21:14",
+    "elapsed": "51:50",
     "jobid": "1510978",
     "name": "adm-score",
     "nodes": "1",
@@ -768,7 +768,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "2:03",
+    "elapsed": "32:39",
     "jobid": "1511103",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -10639,5 +10639,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-17T08:51:15"
+ "updated": "2026-12-17T09:21:52"
 }
