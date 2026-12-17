@@ -1,0 +1,4 @@
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 7777.70it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 10468.31it/s]
+[branch] 315,620,160 trainable / 361,944,000 frozen | 3968 steps (4.0 epochs x 992)
+  step 50/3968 loss 14.80618 |g| 50.561 lr 6.25e-05 1.32 it/s

@@ -116,3 +116,20 @@
   step 3200/3968 loss 3.9082 (ce 2.7724 flow 1.1358) 1.30 it/s
   step 3250/3968 loss 4.0949 (ce 2.9130 flow 1.1819) 1.30 it/s
   step 3300/3968 loss 4.1221 (ce 2.9337 flow 1.1884) 1.30 it/s
+  step 3350/3968 loss 4.0604 (ce 2.8712 flow 1.1892) 1.30 it/s
+  step 3400/3968 loss 4.0711 (ce 2.8836 flow 1.1875) 1.30 it/s
+  step 3450/3968 loss 4.1703 (ce 2.9705 flow 1.1998) 1.30 it/s
+  step 3500/3968 loss 4.0339 (ce 2.8458 flow 1.1881) 1.30 it/s
+  step 3550/3968 loss 3.9531 (ce 2.8047 flow 1.1484) 1.30 it/s
+  step 3600/3968 loss 4.0741 (ce 2.9041 flow 1.1701) 1.30 it/s
+  step 3650/3968 loss 3.9487 (ce 2.7858 flow 1.1628) 1.30 it/s
+  step 3700/3968 loss 3.9399 (ce 2.7917 flow 1.1482) 1.30 it/s
+  step 3750/3968 loss 3.9428 (ce 2.7918 flow 1.1510) 1.30 it/s
+  step 3800/3968 loss 4.0370 (ce 2.8470 flow 1.1900) 1.30 it/s
+  step 3850/3968 loss 4.0048 (ce 2.8482 flow 1.1566) 1.30 it/s
+  step 3900/3968 loss 4.0269 (ce 2.8534 flow 1.1734) 1.30 it/s
+  step 3950/3968 loss 3.9629 (ce 2.7998 flow 1.1631) 1.30 it/s
+  [heldout] step 3968 {'heldout_loss': 4.0369959145035, 'heldout_code_ce': 2.863659926032651, 'heldout_flow': 1.17333602789984, 'heldout_code_ce_hard': 2.863659926032651}
+[adarq] finished 3968 steps -> /home/ambuj.mehrish/work/levelb/branch_in100_smol_adarq
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/branch_in100_smol_adarq ===
