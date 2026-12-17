@@ -180,14 +180,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "04:59:09",
-    "end": "2026-12-16T15:04:45",
-    "exit": "0:0",
-    "jobid": "1510958",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:18:14",
     "end": "2026-12-17T04:04:09",
     "exit": "0:0",
@@ -507,13 +499,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "allocated"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -531,13 +523,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:3",
@@ -561,13 +553,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc27",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc28",
-    "state": "idle"
+    "state": "mixed"
    }
   ],
   "squeue": [
@@ -762,7 +754,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:56:05",
+    "elapsed": "5:56:57",
     "jobid": "1511105",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -772,7 +764,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:14:46",
+    "elapsed": "5:15:38",
     "jobid": "1511154",
     "name": "levelb-sample",
     "nodes": "1",
@@ -10707,5 +10699,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-17T14:43:53"
+ "updated": "2026-12-17T15:44:46"
 }
