@@ -353,7 +353,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-18T00:02:36",
+    "start": "2026-12-17T16:04:09",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -363,7 +363,7 @@
     "name": "precompute-backbone",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-18T03:45:00",
+    "start": "2026-12-18T02:30:13",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -373,7 +373,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-18T02:30:13",
+    "start": "2026-12-18T00:02:36",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -383,7 +383,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-18T04:04:00",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -526,6 +526,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1510960",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
@@ -768,17 +778,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1510960",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "1:34:06",
+    "elapsed": "1:44:29",
     "jobid": "1510968",
     "name": "levelb-sample",
     "nodes": "1",
@@ -788,7 +788,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:10",
+    "elapsed": "10:33",
     "jobid": "1510971",
     "name": "adm-score",
     "nodes": "1",
@@ -798,7 +798,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "4:01:43",
+    "elapsed": "4:12:06",
     "jobid": "1510967",
     "name": "levelb-sample",
     "nodes": "1",
@@ -10669,5 +10669,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-17T04:04:18"
+ "updated": "2026-12-17T04:14:41"
 }
