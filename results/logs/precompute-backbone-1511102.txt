@@ -1,2 +1,27 @@
 Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
 Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+  3200/128135 rows, 36.9 rows/s
+  6400/128135 rows, 37.5 rows/s
+  9600/128135 rows, 37.8 rows/s
+  12800/128135 rows, 38.0 rows/s
+  16000/128135 rows, 37.9 rows/s
+  19200/128135 rows, 37.9 rows/s
+  22400/128135 rows, 37.9 rows/s
+  25600/128135 rows, 37.4 rows/s
+  28800/128135 rows, 36.9 rows/s
+  32000/128135 rows, 36.8 rows/s
+  35200/128135 rows, 37.0 rows/s
+  38400/128135 rows, 37.1 rows/s
+  41600/128135 rows, 37.3 rows/s
+  44800/128135 rows, 37.3 rows/s
+  48000/128135 rows, 37.4 rows/s
+  51200/128135 rows, 37.4 rows/s
+  54400/128135 rows, 37.4 rows/s
+  57600/128135 rows, 37.4 rows/s
+  60800/128135 rows, 37.5 rows/s
+  64000/128135 rows, 37.5 rows/s
+  67200/128135 rows, 37.5 rows/s
+  70400/128135 rows, 37.3 rows/s
+  73600/128135 rows, 37.1 rows/s
+  76800/128135 rows, 36.9 rows/s
+  80000/128135 rows, 36.8 rows/s
