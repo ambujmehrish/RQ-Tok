@@ -37,3 +37,9 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
   112000/128135 rows, 35.5 rows/s
   115200/128135 rows, 35.3 rows/s
   118400/128135 rows, 35.2 rows/s
+  121600/128135 rows, 35.1 rows/s
+  124800/128135 rows, 35.0 rows/s
+  128000/128135 rows, 34.9 rows/s
+  128135/128135 rows, 34.9 rows/s
+{"rows": 128135, "latent_width": 960, "tokens": 64, "backbone": "HuggingFaceTB/SmolVLM-500M-Instruct", "source": "/home/ambuj.mehrish/work/levelb/imagenet256", "split": "split_in100.npz"}
+=== /home/ambuj.mehrish/work/levelb/imagenet256_in100_smolvlm_500m ready (DATA=/home/ambuj.mehrish/work/levelb/imagenet256_in100_smolvlm_500m VLM=HuggingFaceTB/SmolVLM-500M-Instruct) ===
