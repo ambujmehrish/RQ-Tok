@@ -175,8 +175,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 21,
-   "RUNNING": 3
+   "PENDING": 19,
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -412,6 +412,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:00:45",
+    "end": "2026-12-17T11:22:37",
+    "exit": "0:0",
+    "jobid": "1510987",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:41",
     "end": "2026-12-17T10:11:34",
     "exit": "0:0",
@@ -424,6 +432,14 @@
     "end": "2026-12-17T10:29:08",
     "exit": "0:0",
     "jobid": "1510989",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:39",
+    "end": "2026-12-17T11:23:16",
+    "exit": "0:0",
+    "jobid": "1510990",
     "name": "class-acc",
     "state": "COMPLETED"
    },
@@ -466,6 +482,14 @@
     "jobid": "1511104",
     "name": "levelb-branch",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:45:34",
+    "end": "2026-12-17T11:21:52",
+    "exit": "0:0",
+    "jobid": "1511107",
+    "name": "levelb-adarq",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -479,7 +503,7 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc3",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:1",
@@ -515,7 +539,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -527,7 +551,7 @@
     "gres": "gpu:a40:3",
     "in_service": true,
     "node": "vhpc24",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -624,26 +648,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510990",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-18T10:29:08",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1510987",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-18T09:47:49",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
@@ -766,7 +770,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "51:47",
+    "elapsed": "1:37:51",
     "jobid": "1511105",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -776,22 +780,12 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "10:28",
+    "elapsed": "56:32",
     "jobid": "1511154",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
     "start": "2026-12-17T10:29:08",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "3:18",
-    "jobid": "1511107",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-17T10:36:18",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -9911,14 +9905,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-16-ns-classacc-bifrost_g20_n066-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-17T11:25:40",
+   "finished": "2026-12-17T11:25:40",
    "invalid": null,
    "jobid": "1510987",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-16T10:21:04",
@@ -9956,14 +9950,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-16-ns-classacc-in100_adarq_xfns_g2_b075-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-17T11:25:40",
+   "finished": "2026-12-17T11:25:40",
    "invalid": null,
    "jobid": "1510990",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-16T10:21:04",
@@ -10421,14 +10415,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-16-smol-head": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-17T11:25:40",
+   "finished": "2026-12-17T11:25:40",
    "invalid": null,
    "jobid": "1511107",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-16T21:07:25",
@@ -10721,5 +10715,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-17T10:39:35"
+ "updated": "2026-12-17T11:25:40"
 }
