@@ -219,14 +219,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "05:13:39",
-    "end": "2026-12-17T00:02:36",
-    "exit": "0:0",
-    "jobid": "1510969",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "05:18:08",
     "end": "2026-12-17T02:30:13",
     "exit": "0:0",
@@ -10896,5 +10888,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-17T23:12:12"
+ "updated": "2026-12-18T00:13:07"
 }
