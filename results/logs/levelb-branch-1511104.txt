@@ -2,3 +2,12 @@
 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 10468.31it/s]
 [branch] 315,620,160 trainable / 361,944,000 frozen | 3968 steps (4.0 epochs x 992)
   step 50/3968 loss 14.80618 |g| 50.561 lr 6.25e-05 1.32 it/s
+  step 100/3968 loss 11.46134 |g| 7.489 lr 1.25e-04 1.30 it/s
+  step 150/3968 loss 10.35696 |g| 24.931 lr 1.88e-04 1.31 it/s
+  step 200/3968 loss 10.00814 |g| 9.158 lr 2.50e-04 1.31 it/s
+  step 250/3968 loss 9.08047 |g| 9.813 lr 3.13e-04 1.33 it/s
+  step 300/3968 loss 8.91544 |g| 5.501 lr 3.75e-04 1.33 it/s
+  step 350/3968 loss 8.58145 |g| 2.343 lr 4.38e-04 1.34 it/s
+  step 400/3968 loss 8.38859 |g| 1.497 lr 5.00e-04 1.34 it/s
+  step 450/3968 loss 8.29493 |g| 0.904 lr 4.93e-04 1.35 it/s
+  step 500/3968 loss 7.72757 |g| 1.764 lr 4.86e-04 1.35 it/s
