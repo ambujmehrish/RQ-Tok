@@ -3088,3 +3088,11 @@ The baseline's best top-1 (0.827) is 0.010 above ours.
 
 **Stage 2 for SmolVLM (proposed, needs the user's OK):** baseline + guidance 2 at 24% / 48% /
 93% of RMS 2.610 → token noise **0.63 / 1.26 / 2.43**, seed 0, `val_in100`, class accuracy.
+
+### Queued 2026-12-17 (user's OK): SmolVLM-500M, stage 2 (guided baseline)
+
+Requests `2026-12-17-smol-*` (9 jobs, H200, ~12 GPU-hours): Bifrost-1 + guidance 2 at token
+noise 0.63 / 1.26 / 2.43 = 24% / 48% / 93% of its held-out regression error RMS (2.610), test
+seed 0, `val_in100`, class accuracy (`in100_smol_bifrost_g20_n063/_n126/_n243`). Same relative
+doses as Qwen (0.33 / 0.66 / 1.27) and InternVL (0.09 / 0.17 / 0.33). Reading: the
+matched-setting rule of 2026-12-15, against ours at temperature 0.25 / 0.5 / 0.75 / 1.0.

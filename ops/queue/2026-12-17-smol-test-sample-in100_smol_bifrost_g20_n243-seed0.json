@@ -1,0 +1,23 @@
+{
+ "id": "2026-12-17-smol-test-sample-in100_smol_bifrost_g20_n243-seed0",
+ "what": "CROSS-FAMILY SmolVLM-500M TEST (10,000 images, 100 classes, seed 0): Bifrost-1 + guidance 2 + noise 2.43 (93% of its regression error)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "DATA": "${LEVELB_ROOT}/imagenet256_in100_smolvlm_500m",
+  "VLM": "HuggingFaceTB/SmolVLM-500M-Instruct",
+  "ARM": "bifrost",
+  "RUN": "branch_in100_smol_bifrost",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "CN": "${LEVELB_ROOT}/controlnet_in100_smol/final_controlnet.pt",
+  "SEED": "0",
+  "TOKEN_NOISE": "2.43",
+  "TAG": "in100_smol_bifrost_g20_n243"
+ },
+ "after": [
+  "2026-12-16-smol-controlnet-p2"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
