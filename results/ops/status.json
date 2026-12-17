@@ -499,7 +499,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "idle"
+    "state": "allocated"
    },
    {
     "gres": "gpu:h200:1",
@@ -541,7 +541,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "idle"
+    "state": "allocated"
    },
    {
     "gres": "gpu:h200:1",
@@ -754,7 +754,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "7:58:58",
+    "elapsed": "8:59:53",
     "jobid": "1511105",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -10689,5 +10689,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-17T17:46:46"
+ "updated": "2026-12-17T18:47:42"
 }
