@@ -17,3 +17,5 @@
   step 500/10000 loss 7.7023 (ce 2.8060 flow 4.8962) 3.75 it/s
   step 550/10000 loss 7.2058 (ce 2.8016 flow 4.4042) 3.75 it/s
   step 600/10000 loss 7.4192 (ce 2.8831 flow 4.5360) 3.75 it/s
+  step 650/10000 loss 6.3849 (ce 2.8792 flow 3.5057) 3.75 it/s
+  step 700/10000 loss 5.8274 (ce 2.7481 flow 3.0794) 3.75 it/s
