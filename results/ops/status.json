@@ -175,7 +175,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 24,
+   "PENDING": 23,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -412,6 +412,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:00:34",
+    "end": "2026-12-17T10:29:08",
+    "exit": "0:0",
+    "jobid": "1510989",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:39",
     "end": "2026-12-17T08:49:13",
     "exit": "0:0",
@@ -603,16 +611,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1511154",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-17T12:28:34",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1511107",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -626,7 +624,7 @@
     "jobid": "1510986",
     "name": "class-acc",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
+    "reason_or_nodelist": "(Resources)",
     "start": "2026-12-18T09:46:15",
     "state": "PENDING",
     "time_limit": "2:00:00"
@@ -637,7 +635,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-18T10:29:08",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -772,7 +770,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "41:06",
+    "elapsed": "46:27",
     "jobid": "1511105",
     "name": "levelb-controlnet",
     "nodes": "1",
@@ -782,7 +780,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "42:40",
+    "elapsed": "48:01",
     "jobid": "1511104",
     "name": "levelb-branch",
     "nodes": "1",
@@ -792,14 +790,14 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:21",
-    "jobid": "1510989",
-    "name": "class-acc",
+    "elapsed": "5:08",
+    "jobid": "1511154",
+    "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-17T10:28:34",
+    "start": "2026-12-17T10:29:08",
     "state": "RUNNING",
-    "time_limit": "2:00:00"
+    "time_limit": "1-00:00:00"
    }
   ]
  },
@@ -9947,14 +9945,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-16-ns-classacc-in100_adarq_xfns_g2_b050-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-17T10:34:15",
+   "finished": "2026-12-17T10:34:15",
    "invalid": null,
    "jobid": "1510989",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-16T10:21:04",
@@ -10689,7 +10687,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-17T09:37:18",
@@ -10727,5 +10725,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-17T10:28:55"
+ "updated": "2026-12-17T10:34:15"
 }
