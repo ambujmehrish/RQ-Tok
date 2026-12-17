@@ -208,3 +208,12 @@
   step 5075/5294 loss 0.49187 |g| 1.381 0.143 it/s
   step 5100/5294 loss 0.45358 |g| 1.547 0.143 it/s
   step 5125/5294 loss 0.42631 |g| 1.060 0.143 it/s
+  step 5150/5294 loss 0.48260 |g| 1.526 0.143 it/s
+  step 5175/5294 loss 0.47251 |g| 1.071 0.143 it/s
+  step 5200/5294 loss 0.48791 |g| 1.574 0.143 it/s
+  step 5225/5294 loss 0.47622 |g| 1.076 0.143 it/s
+  step 5250/5294 loss 0.49046 |g| 0.984 0.143 it/s
+  step 5275/5294 loss 0.47437 |g| 1.373 0.143 it/s
+  [heldout] step 5294 flow loss 0.49470
+[controlnet] finished 5294 steps -> /home/ambuj.mehrish/work/levelb/controlnet_in100_smol/final_controlnet.pt
+=== Stage 2 complete: /home/ambuj.mehrish/work/levelb/controlnet_in100_smol ===
