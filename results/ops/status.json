@@ -176,7 +176,7 @@
  "cluster": {
   "counts": {
    "PENDING": 19,
-   "RUNNING": 2
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -193,14 +193,6 @@
     "exit": "0:0",
     "jobid": "1510960",
     "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "06:05:48",
-    "end": "2026-12-16T16:26:52",
-    "exit": "0:0",
-    "jobid": "1510962",
-    "name": "levelb-sample",
     "state": "COMPLETED"
    },
    {
@@ -474,6 +466,14 @@
     "jobid": "1511107",
     "name": "levelb-adarq",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "06:00:18",
+    "end": "2026-12-17T16:29:26",
+    "exit": "0:0",
+    "jobid": "1511154",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -541,7 +541,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "allocated"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -565,17 +565,17 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1511156",
+    "jobid": "1511155",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-18T09:47:49",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1511155",
+    "jobid": "1511156",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
@@ -754,22 +754,12 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "5:56:57",
+    "elapsed": "6:42:37",
     "jobid": "1511105",
     "name": "levelb-controlnet",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
     "start": "2026-12-17T09:47:49",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "5:15:38",
-    "jobid": "1511154",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-17T10:29:08",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -10654,14 +10644,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-17-ns-sample-adarq_xfns_g2_b050-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-17T16:30:25",
+   "finished": "2026-12-17T16:30:25",
    "invalid": null,
    "jobid": "1511154",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-17T09:37:18",
@@ -10699,5 +10689,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-17T15:44:46"
+ "updated": "2026-12-17T16:30:25"
 }
