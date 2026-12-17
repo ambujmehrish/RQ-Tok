@@ -92,3 +92,27 @@
   step 2000/3968 loss 4.1686 (ce 2.9629 flow 1.2057) 1.30 it/s
   step 2050/3968 loss 4.2196 (ce 3.0031 flow 1.2166) 1.30 it/s
   step 2100/3968 loss 4.0649 (ce 2.8710 flow 1.1939) 1.30 it/s
+  step 2150/3968 loss 4.1490 (ce 2.9584 flow 1.1907) 1.30 it/s
+  step 2200/3968 loss 4.1677 (ce 2.9569 flow 1.2108) 1.30 it/s
+  step 2250/3968 loss 4.0849 (ce 2.9013 flow 1.1835) 1.30 it/s
+  step 2300/3968 loss 4.1020 (ce 2.9033 flow 1.1987) 1.30 it/s
+  step 2350/3968 loss 3.9786 (ce 2.8163 flow 1.1623) 1.30 it/s
+  step 2400/3968 loss 4.1852 (ce 2.9789 flow 1.2063) 1.30 it/s
+  step 2450/3968 loss 4.0595 (ce 2.8535 flow 1.2060) 1.30 it/s
+  step 2500/3968 loss 4.0625 (ce 2.8662 flow 1.1963) 1.30 it/s
+  step 2550/3968 loss 4.2961 (ce 3.0613 flow 1.2348) 1.30 it/s
+  step 2600/3968 loss 4.1003 (ce 2.9248 flow 1.1755) 1.30 it/s
+  step 2650/3968 loss 3.9688 (ce 2.8345 flow 1.1343) 1.30 it/s
+  step 2700/3968 loss 3.8935 (ce 2.7421 flow 1.1513) 1.30 it/s
+  step 2750/3968 loss 4.1480 (ce 2.9499 flow 1.1981) 1.30 it/s
+  step 2800/3968 loss 3.8498 (ce 2.7190 flow 1.1309) 1.30 it/s
+  step 2850/3968 loss 4.0778 (ce 2.8918 flow 1.1860) 1.30 it/s
+  step 2900/3968 loss 4.1124 (ce 2.9107 flow 1.2017) 1.30 it/s
+  step 2950/3968 loss 3.9523 (ce 2.7783 flow 1.1739) 1.30 it/s
+  step 3000/3968 loss 3.9903 (ce 2.8276 flow 1.1627) 1.30 it/s
+  step 3050/3968 loss 4.2061 (ce 2.9667 flow 1.2394) 1.30 it/s
+  step 3100/3968 loss 3.9858 (ce 2.8227 flow 1.1631) 1.30 it/s
+  step 3150/3968 loss 4.0822 (ce 2.8934 flow 1.1888) 1.30 it/s
+  step 3200/3968 loss 3.9082 (ce 2.7724 flow 1.1358) 1.30 it/s
+  step 3250/3968 loss 4.0949 (ce 2.9130 flow 1.1819) 1.30 it/s
+  step 3300/3968 loss 4.1221 (ce 2.9337 flow 1.1884) 1.30 it/s
