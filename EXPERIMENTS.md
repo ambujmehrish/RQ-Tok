@@ -3096,3 +3096,27 @@ noise 0.63 / 1.26 / 2.43 = 24% / 48% / 93% of its held-out regression error RMS 
 seed 0, `val_in100`, class accuracy (`in100_smol_bifrost_g20_n063/_n126/_n243`). Same relative
 doses as Qwen (0.33 / 0.66 / 1.27) and InternVL (0.09 / 0.17 / 0.33). Reading: the
 matched-setting rule of 2026-12-15, against ours at temperature 0.25 / 0.5 / 0.75 / 1.0.
+
+### Results 2026-12-18: full scale, ours at temperature 0.5 (measured matched point)
+
+`adarq_xfns_g2_b050`, seed 0, test (sampling job 1511154, scores 1511155 / 1511156; class
+accuracy 1511157 pending):
+
+| arm (full scale, seed 0) | FID | sFID | IS | P | R | top-1 | FID vs val |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 + guidance 2 + noise 0.66 | 13.05 | 20.32 | 242.3 | 0.913 | 0.378 | 0.869 | 14.90 |
+| **AdaRQ-Flow (final), temperature 0.5** | **12.46** | **19.41** | 238.6 | 0.919 | **0.396** | pending | 14.37 |
+| AdaRQ-Flow (final), temperature 0.25 | 13.92 | 20.30 | 253.8 | 0.930 | 0.357 | 0.880 | 16.11 |
+| AdaRQ-Flow (final), temperature 0.75 | 10.83 | 18.92 | 213.7 | 0.899 | 0.458 | 0.838 | 12.23 |
+
+Reading fixed on 2026-12-17: IS is matched (|ΔIS| = 3.7 ≤ 5); the top-1 half of the matching
+condition is pending. At matched IS ours is better beyond the seed s.d. on FID (−0.59; s.d.
+0.26), sFID (−0.91; s.d. 0.10) and recall (+0.018; s.d. 0.006); precision +0.006, IS −1.5%.
+The linear interpolation of 2026-12-17 (FID 13.03 / sFID 19.91) understated our curve: it is
+convex between 0.25 and 0.75. One seed on both rows. If the class accuracy comes out more than
+0.005 away from 0.869, the comparison is redone by interpolating between our 0.25 and 0.5
+points in top-1.
+
+SmolVLM-500M: ControlNet finished (part 1 20:14, part 2 04:11); ours at temperature 0.25 and
+0.5 sampling (jobs 1511108, 1511109); 0.75, 1.0, plain Bifrost-1 and the three guided-baseline
+runs pending (SLURM estimates the next starts for 2026-12-19 03:00–06:00).
