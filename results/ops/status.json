@@ -180,22 +180,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:00:45",
-    "end": "2026-12-17T11:22:37",
-    "exit": "0:0",
-    "jobid": "1510987",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:39",
-    "end": "2026-12-17T11:23:16",
-    "exit": "0:0",
-    "jobid": "1510990",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "10:21:28",
     "end": "2026-12-17T20:09:17",
     "exit": "0:0",
@@ -209,14 +193,6 @@
     "exit": "0:0",
     "jobid": "1511106",
     "name": "levelb-controlnet",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:45:34",
-    "end": "2026-12-17T11:21:52",
-    "exit": "0:0",
-    "jobid": "1511107",
-    "name": "levelb-adarq",
     "state": "COMPLETED"
    },
    {
@@ -283,13 +259,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -313,7 +289,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -325,19 +301,19 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc26",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc27",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -409,6 +385,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1511114",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1511219",
     "name": "adm-score",
     "nodes": "1",
@@ -463,16 +449,6 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1511114",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
@@ -558,7 +534,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:41",
+    "elapsed": "47:25",
     "jobid": "1511111",
     "name": "levelb-sample",
     "nodes": "1",
@@ -568,7 +544,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "49:49",
+    "elapsed": "1:35:33",
     "jobid": "1511110",
     "name": "levelb-sample",
     "nodes": "1",
@@ -10647,5 +10623,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-18T10:38:18"
+ "updated": "2026-12-18T11:24:02"
 }
