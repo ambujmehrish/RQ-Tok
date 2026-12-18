@@ -312,7 +312,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc27",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -338,7 +338,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-19T22:47:00",
+    "start": "2026-12-19T12:34:17",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -10602,5 +10602,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-18T23:35:24"
+ "updated": "2026-12-19T00:36:13"
 }
