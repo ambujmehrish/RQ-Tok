@@ -544,7 +544,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-19T00:35:00",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -10888,5 +10888,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-18T00:13:07"
+ "updated": "2026-12-18T01:14:04"
 }
