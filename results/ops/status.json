@@ -534,7 +534,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "47:25",
+    "elapsed": "1:48:20",
     "jobid": "1511111",
     "name": "levelb-sample",
     "nodes": "1",
@@ -544,7 +544,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:35:33",
+    "elapsed": "2:36:28",
     "jobid": "1511110",
     "name": "levelb-sample",
     "nodes": "1",
@@ -10623,5 +10623,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-18T11:24:02"
+ "updated": "2026-12-18T12:24:57"
 }
