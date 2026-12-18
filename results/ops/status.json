@@ -227,14 +227,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "06:00:18",
-    "end": "2026-12-17T16:29:26",
-    "exit": "0:0",
-    "jobid": "1511154",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:23:52",
     "end": "2026-12-18T04:06:03",
     "exit": "0:0",
@@ -334,7 +326,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc28",
-    "state": "mixed"
+    "state": "idle"
    }
   ],
   "squeue": [
@@ -10618,5 +10610,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-18T16:29:20"
+ "updated": "2026-12-18T17:30:13"
 }
