@@ -348,8 +348,8 @@
     "jobid": "1511112",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-19T03:03:23",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-19T05:03:00",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -534,7 +534,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:48:20",
+    "elapsed": "2:49:18",
     "jobid": "1511111",
     "name": "levelb-sample",
     "nodes": "1",
@@ -544,7 +544,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:36:28",
+    "elapsed": "3:37:26",
     "jobid": "1511110",
     "name": "levelb-sample",
     "nodes": "1",
@@ -10623,5 +10623,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-18T12:24:57"
+ "updated": "2026-12-18T13:25:55"
 }
