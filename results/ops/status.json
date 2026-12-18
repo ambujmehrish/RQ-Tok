@@ -219,14 +219,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "05:18:08",
-    "end": "2026-12-17T02:30:13",
-    "exit": "0:0",
-    "jobid": "1510970",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:25:22",
     "end": "2026-12-17T04:29:31",
     "exit": "0:0",
@@ -543,7 +535,7 @@
     "jobid": "1511155",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
+    "reason_or_nodelist": "(Resources)",
     "start": "2026-12-18T14:54:48",
     "state": "PENDING",
     "time_limit": "12:00:00"
@@ -10888,5 +10880,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-18T02:15:01"
+ "updated": "2026-12-18T03:15:56"
 }
