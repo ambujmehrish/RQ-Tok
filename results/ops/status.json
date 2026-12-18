@@ -175,31 +175,16 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 28
+   "PENDING": 26,
+   "RUNNING": 1
   },
   "ended_24h": [
-   {
-    "elapsed": "00:18:14",
-    "end": "2026-12-17T04:04:09",
-    "exit": "0:0",
-    "jobid": "1510959",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "00:00:52",
     "end": "2026-12-17T08:29:22",
     "exit": "0:0",
     "jobid": "1510960",
     "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "06:02:52",
-    "end": "2026-12-17T03:45:52",
-    "exit": "0:0",
-    "jobid": "1510966",
-    "name": "levelb-sample",
     "state": "COMPLETED"
    },
    {
@@ -441,6 +426,14 @@
     "jobid": "1511154",
     "name": "levelb-sample",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:23:52",
+    "end": "2026-12-18T04:06:03",
+    "exit": "0:0",
+    "jobid": "1511155",
+    "name": "adm-score",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -532,23 +525,13 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1511155",
+    "jobid": "1511156",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
     "start": "2026-12-18T14:54:48",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1511106",
-    "name": "levelb-controlnet",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-19T01:38:00",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
    },
    {
     "elapsed": "0:00",
@@ -573,16 +556,6 @@
    {
     "elapsed": "0:00",
     "jobid": "1511217",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1511156",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
@@ -808,6 +781,16 @@
     "reason_or_nodelist": "(Dependency)",
     "start": "N/A",
     "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:38",
+    "jobid": "1511106",
+    "name": "levelb-controlnet",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-18T04:06:03",
+    "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
   ]
@@ -10422,7 +10405,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-16T21:07:25",
@@ -10715,14 +10698,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-17-ns-score-adarq_xfns_g2_b050-seed0-adm": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-18T04:06:40",
+   "finished": "2026-12-18T04:06:40",
    "invalid": null,
    "jobid": "1511155",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-17T09:37:18",
@@ -10880,5 +10863,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-18T03:15:56"
+ "updated": "2026-12-18T04:06:40"
 }
