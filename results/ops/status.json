@@ -228,14 +228,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:14:04",
-    "end": "2026-12-17T06:44:26",
-    "exit": "0:0",
-    "jobid": "1510979",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:19:12",
     "end": "2026-12-17T08:48:34",
     "exit": "0:0",
@@ -248,22 +240,6 @@
     "end": "2026-12-17T10:27:23",
     "exit": "0:0",
     "jobid": "1510981",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:14:41",
-    "end": "2026-12-17T06:30:22",
-    "exit": "0:0",
-    "jobid": "1510982",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:18:41",
-    "end": "2026-12-17T06:40:00",
-    "exit": "0:0",
-    "jobid": "1510983",
     "name": "adm-score",
     "state": "COMPLETED"
    },
@@ -337,14 +313,6 @@
     "exit": "0:0",
     "jobid": "1510992",
     "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "01:02:20",
-    "end": "2026-12-17T06:21:19",
-    "exit": "0:0",
-    "jobid": "1511102",
-    "name": "precompute-backbone",
     "state": "COMPLETED"
    },
    {
@@ -591,6 +559,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1511157",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1511117",
     "name": "adm-score",
     "nodes": "1",
@@ -638,16 +616,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1511157",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
@@ -730,7 +698,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "24:48",
+    "elapsed": "1:25:39",
     "jobid": "1511109",
     "name": "levelb-sample",
     "nodes": "1",
@@ -740,7 +708,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:22:52",
+    "elapsed": "2:23:43",
     "jobid": "1511108",
     "name": "levelb-sample",
     "nodes": "1",
@@ -10819,5 +10787,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-18T06:19:01"
+ "updated": "2026-12-18T07:19:52"
 }
