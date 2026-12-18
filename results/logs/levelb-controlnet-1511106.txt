@@ -1,2 +1,6 @@
 Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 923.18it/s]
 Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 49.07it/s]
+[resume] step 5294 (epoch 1, pos 127056)
+[controlnet] 1,608,104,832 trainable | 5294 steps (2.0 epochs x 2647) | batch 48 (micro 48)
+[controlnet] finished 5294 steps -> /home/ambuj.mehrish/work/levelb/controlnet_in100_smol/final_controlnet.pt
+=== Stage 2 complete: /home/ambuj.mehrish/work/levelb/controlnet_in100_smol ===

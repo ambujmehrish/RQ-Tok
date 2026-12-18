@@ -175,7 +175,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 26,
+   "PENDING": 25,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -412,6 +412,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:03:55",
+    "end": "2026-12-18T04:09:58",
+    "exit": "0:0",
+    "jobid": "1511106",
+    "name": "levelb-controlnet",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:45:34",
     "end": "2026-12-17T11:21:52",
     "exit": "0:0",
@@ -525,16 +533,6 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1511156",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-18T14:54:48",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1511219",
     "name": "adm-score",
     "nodes": "1",
@@ -615,6 +613,36 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1511110",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-19T03:03:23",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1511109",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-18T16:09:59",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1511108",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-18T14:54:48",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1511222",
     "name": "class-acc",
     "nodes": "1",
@@ -648,7 +676,7 @@
     "jobid": "1511216",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
@@ -658,7 +686,7 @@
     "jobid": "1511215",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
@@ -668,7 +696,7 @@
     "jobid": "1511214",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
@@ -738,7 +766,7 @@
     "jobid": "1511112",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
@@ -748,50 +776,20 @@
     "jobid": "1511111",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1511110",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1511109",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1511108",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:38",
-    "jobid": "1511106",
-    "name": "levelb-controlnet",
+    "elapsed": "2:00",
+    "jobid": "1511156",
+    "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-18T04:06:03",
+    "start": "2026-12-18T04:09:59",
     "state": "RUNNING",
-    "time_limit": "1-00:00:00"
+    "time_limit": "12:00:00"
    }
   ]
  },
@@ -10398,14 +10396,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-16-smol-controlnet-p2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-18T04:11:59",
+   "finished": "2026-12-18T04:11:59",
    "invalid": null,
    "jobid": "1511106",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-16T21:07:25",
@@ -10720,7 +10718,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-17T09:37:18",
@@ -10863,5 +10861,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-18T04:06:40"
+ "updated": "2026-12-18T04:11:59"
 }
