@@ -326,7 +326,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc28",
-    "state": "idle"
+    "state": "mixed"
    }
   ],
   "squeue": [
@@ -10610,5 +10610,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-18T17:30:13"
+ "updated": "2026-12-18T18:31:04"
 }
