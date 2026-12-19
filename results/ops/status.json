@@ -177,14 +177,6 @@
   "counts": {},
   "ended_24h": [
    {
-    "elapsed": "04:51:32",
-    "end": "2026-12-18T14:40:01",
-    "exit": "0:0",
-    "jobid": "1511110",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "04:30:17",
     "end": "2026-12-18T15:06:54",
     "exit": "0:0",
@@ -390,7 +382,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -426,7 +418,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -10517,5 +10509,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-19T13:50:06"
+ "updated": "2026-12-19T14:51:34"
 }
