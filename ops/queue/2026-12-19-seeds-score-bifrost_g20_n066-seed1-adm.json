@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-19-seeds-score-bifrost_g20_n066-seed1-adm",
+ "what": "TEST bifrost_g20_n066 seed 1: FID/sFID/IS/P/R vs ADM ImageNet-256 reference",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/bifrost_g20_n066_seed1",
+  "REF": "adm"
+ },
+ "after": [
+  "2026-12-19-seeds-sample-bifrost_g20_n066-seed1"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

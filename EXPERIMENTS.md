@@ -3174,3 +3174,13 @@ Requests `2026-12-19-cons-*` (20 jobs, H200, ~32 GPU-hours), all test protocol, 
 
 After these, every table uses the final method, and both arms have guided points across the
 same range on every backbone. Still one seed per row except the full-scale main rows.
+
+### Queued 2026-12-19 (user's OK), held behind the consistency runs: seeds 1–2 of the matched full-scale rows
+
+Requests `2026-12-19-seeds-*` (16 jobs, H200, ~24 GPU-hours of sampling): seeds 1 and 2 of
+`adarq_xfns_g2_b050` (ours, temperature 0.5) and `bifrost_g20_n066` (baseline + guidance 2 +
+noise 0.66), test protocol, ADM and val scores, class accuracy. **Not released now:** each
+sampling job carries `after` = the six final jobs of `2026-12-19-cons-*` with `afterany`, so
+SLURM holds it (reason `Dependency`) until every consistency job has ended. With seed 0 these
+give mean ± s.d. for the matched comparison (seed 0: ours 12.46 / 19.41 / IS 238.6 / R 0.396 /
+top-1 0.866; baseline 13.05 / 20.32 / 242.3 / 0.378 / 0.869).
