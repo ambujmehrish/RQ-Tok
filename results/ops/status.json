@@ -175,7 +175,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 18,
+   "PENDING": 17,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -208,6 +208,14 @@
     "end": "2026-12-18T15:06:54",
     "exit": "0:0",
     "jobid": "1511111",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "03:52:14",
+    "end": "2026-12-19T04:41:15",
+    "exit": "0:0",
+    "jobid": "1511112",
     "name": "levelb-sample",
     "state": "COMPLETED"
    },
@@ -309,20 +317,10 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1511216",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-20T00:49:01",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1511157",
     "name": "class-acc",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
+    "reason_or_nodelist": "(Resources)",
     "start": "2026-12-20T02:23:01",
     "state": "PENDING",
     "time_limit": "2:00:00"
@@ -353,7 +351,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-20T04:41:15",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -402,7 +400,7 @@
     "jobid": "1511117",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
@@ -488,7 +486,17 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:13:04",
+    "elapsed": "3:40",
+    "jobid": "1511216",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-19T04:41:15",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "2:18:24",
     "jobid": "1511215",
     "name": "levelb-sample",
     "nodes": "1",
@@ -498,22 +506,12 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:16:34",
+    "elapsed": "2:21:54",
     "jobid": "1511214",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc15",
     "start": "2026-12-19T02:23:01",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "3:50:34",
-    "jobid": "1511112",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-19T00:49:01",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -10302,14 +10300,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-16-smol-test-sample-in100_smol_bifrost-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-19T04:44:54",
+   "finished": "2026-12-19T04:44:54",
    "invalid": null,
    "jobid": "1511112",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-16T21:07:25",
@@ -10534,7 +10532,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-17T20:09:14",
@@ -10587,5 +10585,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-19T04:39:34"
+ "updated": "2026-12-19T04:44:54"
 }
