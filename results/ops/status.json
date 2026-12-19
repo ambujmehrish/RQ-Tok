@@ -373,20 +373,20 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1511219",
+    "jobid": "1511218",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1511218",
+    "jobid": "1511219",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
+    "reason_or_nodelist": "(Dependency)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
@@ -472,7 +472,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:45:18",
+    "elapsed": "2:00:46",
     "jobid": "1511216",
     "name": "levelb-sample",
     "nodes": "1",
@@ -482,7 +482,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:18",
+    "elapsed": "16:46",
     "jobid": "1511113",
     "name": "adm-score",
     "nodes": "1",
@@ -492,7 +492,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "1:00",
+    "elapsed": "16:28",
     "jobid": "1511114",
     "name": "adm-score",
     "nodes": "1",
@@ -10571,5 +10571,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-19T06:26:32"
+ "updated": "2026-12-19T06:42:00"
 }
