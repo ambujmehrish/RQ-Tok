@@ -177,14 +177,6 @@
   "counts": {},
   "ended_24h": [
    {
-    "elapsed": "04:30:17",
-    "end": "2026-12-18T15:06:54",
-    "exit": "0:0",
-    "jobid": "1511111",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "03:52:14",
     "end": "2026-12-19T04:41:15",
     "exit": "0:0",
@@ -10509,5 +10501,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-19T14:51:34"
+ "updated": "2026-12-19T15:52:29"
 }
