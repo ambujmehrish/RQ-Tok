@@ -3120,3 +3120,40 @@ points in top-1.
 SmolVLM-500M: ControlNet finished (part 1 20:14, part 2 04:11); ours at temperature 0.25 and
 0.5 sampling (jobs 1511108, 1511109); 0.75, 1.0, plain Bifrost-1 and the three guided-baseline
 runs pending (SLURM estimates the next starts for 2026-12-19 03:00–06:00).
+
+### Results 2026-12-19: full-scale matched point confirmed; SmolVLM-500M complete
+
+**1. Full scale, ours at temperature 0.5: class accuracy** (job 1511157): top-1 0.866, baseline
++ guidance 2 + noise 0.66: 0.869 (|Δ| = 0.003 ≤ 0.005; |ΔIS| = 3.7 ≤ 5). **Matched on both
+axes, so the reading of 2026-12-18 stands:** ours 12.46 / 19.41 / R 0.396 against 13.05 /
+20.32 / 0.378 — better beyond the seed s.d. on FID (−0.59), sFID (−0.91) and recall (+0.018).
+One seed on both rows.
+
+**2. SmolVLM-500M, reduced recipe (test, seed 0, 10,000 images, `val_in100`)** — requests
+`2026-12-16-smol-*` and `2026-12-17-smol-*`; all guided rows use random-class guidance 2; the
+baseline's noise is 24% / 48% / 93% of its regression error RMS (2.610):
+
+| arm | setting | top-1 | FID | sFID | IS | P | R |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 (no guidance) | — | 0.758 | 29.58 | 66.85 | 61.2 | 0.785 | 0.182 |
+| Bifrost-1 + guidance | noise 0.63 | 0.800 | 27.09 | 63.21 | 63.8 | 0.814 | 0.193 |
+| Bifrost-1 + guidance | noise 1.26 | 0.784 | 25.56 | 60.31 | 64.7 | 0.815 | 0.237 |
+| Bifrost-1 + guidance | noise 2.43 | 0.747 | 22.48 | 55.71 | 62.0 | 0.793 | 0.324 |
+| AdaRQ-Flow (final) | temperature 0.25 | 0.808 | 25.16 | 59.05 | 65.2 | 0.830 | 0.230 |
+| AdaRQ-Flow (final) | temperature 0.5 | 0.808 | 24.30 | 57.88 | 65.5 | 0.830 | 0.238 |
+| AdaRQ-Flow (final) | temperature 0.75 | 0.802 | 23.46 | 56.17 | 65.2 | 0.822 | 0.259 |
+| AdaRQ-Flow (final) | temperature 1.0 | 0.785 | 22.13 | 54.82 | 64.5 | 0.819 | 0.300 |
+
+Rule of 2026-12-15 (our top-1 range 0.785–0.808):
+- baseline noise 0.63 (top-1 0.800): **covered.** Our curve interpolated between 0.75 and 1.0:
+  FID 23.30 / sFID 56.01 / recall 0.264 against 27.09 / 63.21 / 0.193 → **pass** (FID −3.80,
+  sFID −7.20, recall +0.071).
+- baseline noise 1.26 (0.784): 0.001 below our range, formally not covered; against ours at
+  1.0 (0.785): FID −3.43, sFID −5.49, recall +0.063.
+- baseline noise 2.43 (0.747): not covered (far below our range). Against ours at 1.0: ours
+  top-1 +0.038, FID −0.35, sFID −0.89, recall −0.024.
+Our best top-1 (0.808) is above the baseline's best (0.800); our IS and precision are higher
+at every point. All rows one seed.
+
+**All queued jobs are finished.** Not queued: InternVL rows with a no-semantic-loss head; extra
+seeds on the reduced recipe.
