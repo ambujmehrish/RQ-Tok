@@ -1,0 +1,1 @@
+top-1 0.7838  top-5 0.9424  (10000 images) -> /home/ambuj.mehrish/work/levelb/samples/in100_smol_bifrost_g20_n126_seed0/samples_10000.cls.metrics.json
