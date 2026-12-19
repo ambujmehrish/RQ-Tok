@@ -3157,3 +3157,20 @@ at every point. All rows one seed.
 
 **All queued jobs are finished.** Not queued: InternVL rows with a no-semantic-loss head; extra
 seeds on the reduced recipe.
+
+### Queued 2026-12-19 (user's OK): the runs needed for a consistent paper
+
+Requests `2026-12-19-cons-*` (20 jobs, H200, ~32 GPU-hours), all test protocol, seed 0:
+1. **InternVL2.5-1B with the final method:** head without the semantic loss
+   (`adarq_in100_ivl1b_xflow_nosem`, 896 × 4, 10,000 steps, otherwise as
+   `adarq_in100_ivl1b_xflow`), then ours at temperature 0.25 / 0.5 / 0.75 / 1.0
+   (`in100_ivl1b_adarq_xfns_g2_b025/_b050/_b075/_b100`). These replace the semantic-loss rows
+   of 2026-12-15/17 in the cross-family table; the old rows stay on record.
+2. **Reduced-recipe Qwen-3B, ours at temperature 1.0** (`in100_adarq_xfns_g2_b100`): extends
+   our curve below the baseline's noise-1.27 point (top-1 0.790), as on the other backbones.
+3. **Full scale, Bifrost-1 + guidance 2 + noise 1.27** (`bifrost_g20_n127`; 93% of the
+   regression error, the dose used on the reduced recipes): a baseline point near our
+   temperature-0.75 row (10.83 / 18.92 / IS 213.7 / top-1 0.838).
+
+After these, every table uses the final method, and both arms have guided points across the
+same range on every backbone. Still one seed per row except the full-scale main rows.
