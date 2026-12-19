@@ -259,13 +259,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -328,7 +328,7 @@
     "jobid": "1511216",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
+    "reason_or_nodelist": "(Resources)",
     "start": "2026-12-20T00:49:01",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
@@ -504,7 +504,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "11:21",
+    "elapsed": "1:12:10",
     "jobid": "1511215",
     "name": "levelb-sample",
     "nodes": "1",
@@ -514,7 +514,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "14:51",
+    "elapsed": "1:15:40",
     "jobid": "1511214",
     "name": "levelb-sample",
     "nodes": "1",
@@ -524,7 +524,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:48:51",
+    "elapsed": "2:49:40",
     "jobid": "1511112",
     "name": "levelb-sample",
     "nodes": "1",
@@ -10603,5 +10603,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-19T02:37:52"
+ "updated": "2026-12-19T03:38:40"
 }
