@@ -387,13 +387,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -429,7 +429,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -462,7 +462,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:37",
+    "elapsed": "11:01",
     "jobid": "1511219",
     "name": "adm-score",
     "nodes": "1",
@@ -10541,5 +10541,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-19T08:35:14"
+ "updated": "2026-12-19T08:45:38"
 }
