@@ -175,7 +175,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 21
+   "PENDING": 20,
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -300,13 +301,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc26",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -324,11 +325,21 @@
   "squeue": [
    {
     "elapsed": "0:00",
+    "jobid": "1511216",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-20T00:49:01",
+    "state": "PENDING",
+    "time_limit": "1-00:00:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1511215",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-19T22:57:00",
+    "start": "2026-12-19T12:40:41",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -339,26 +350,6 @@
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "2026-12-19T12:34:17",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1511112",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-19T11:09:46",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1511216",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -531,6 +522,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "48:03",
+    "jobid": "1511112",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-19T00:49:01",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
    }
   ]
  },
@@ -10324,7 +10325,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-16T21:07:25",
@@ -10602,5 +10603,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-19T00:36:13"
+ "updated": "2026-12-19T01:37:03"
 }
