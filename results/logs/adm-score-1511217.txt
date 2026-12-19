@@ -1,0 +1,11 @@
+  node vhpc15 | Intel(R) Xeon(R) 6760P | 8 threads | OpenBLAS core SkylakeX
+  merged 1 shard(s) -> /home/ambuj.mehrish/work/levelb/samples/in100_smol_bifrost_g20_n063_seed0/samples_10000.npz
+  10000 samples at 256 px
+2026-12-19 07:01:38.996600: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-19 07:01:48.797071: W tensorflow/core/framework/op_def_util.cc:369] Op BatchNormWithGlobalNormalization is deprecated. It will cease to work in GraphDef version 9. Use tf.nn.batch_normalization().
+warming up TensorFlow...
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-19 07:01:49.882161: I tensorflow/compiler/mlir/mlir_graph_optimization_pass.cc:388] MLIR V1 optimization pass is not enabled
+100%|██████████| 1/1 [00:01<00:00,  1.84s/it]100%|██████████| 1/1 [00:01<00:00,  1.84s/it]
+computing reference batch activations...
+  0%|          | 0/79 [00:00<?, ?it/s]  1%|▏         | 1/79 [00:03<03:54,  3.00s/it]  3%|▎         | 2/79 [00:06<03:58,  3.10s/it]  4%|▍         | 3/79 [00:09<03:54,  3.08s/it]  5%|▌         | 4/79 [00:12<03:46,  3.02s/it]  6%|▋         | 5/79 [00:15<03:51,  3.12s/it]  8%|▊         | 6/79 [00:19<04:05,  3.36s/it]  9%|▉         | 7/79 [00:22<04:03,  3.39s/it] 10%|█         | 8/79 [00:26<04:00,  3.39s/it] 11%|█▏        | 9/79 [00:29<04:07,  3.54s/it] 13%|█▎        | 10/79 [00:33<04:00,  3.48s/it] 14%|█▍        | 11/79 [00:36<03:56,  3.48s/it] 15%|█▌        | 12/79 [00:40<03:54,  3.50s/it] 16%|█▋        | 13/79 [00:44<03:54,  3.55s/it] 18%|█▊        | 14/79 [00:47<03:51,  3.56s/it] 19%|█▉        | 15/79 [00:51<03:47,  3.56s/it] 20%|██        | 16/79 [00:54<03:42,  3.54s/it] 22%|██▏       | 17/79 [00:58<03:43,  3.61s/it] 23%|██▎       | 18/79 [01:02<03:46,  3.71s/it]
