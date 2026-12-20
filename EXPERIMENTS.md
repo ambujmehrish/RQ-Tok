@@ -3184,3 +3184,11 @@ sampling job carries `after` = the six final jobs of `2026-12-19-cons-*` with `a
 SLURM holds it (reason `Dependency`) until every consistency job has ended. With seed 0 these
 give mean ± s.d. for the matched comparison (seed 0: ours 12.46 / 19.41 / IS 238.6 / R 0.396 /
 top-1 0.866; baseline 13.05 / 20.32 / 242.3 / 0.378 / 0.869).
+
+**2026-12-20 08:00 UTC (status):** the consistency runs are partly done but nothing is scored
+yet. InternVL head without the semantic loss (job 1511447): held-out flow 0.962 → 0.922 (with
+the semantic loss it ended at 1.005). Sampling finished: full-scale `bifrost_g20_n127`
+(01:21), `in100_adarq_xfns_g2_b100` (02:12), `in100_ivl1b_adarq_xfns_g2_b025` (01:21); InternVL
+0.5 running, 0.75 / 1.0 and all scoring jobs pending on priority. **The queue runner's last
+push was at 02:29 UTC** (hourly heartbeats missing since), so later results may exist on the
+cluster without having been pushed; the jobs already submitted to SLURM are unaffected.
