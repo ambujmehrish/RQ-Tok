@@ -3198,3 +3198,15 @@ UTC (29.5 h). No result of the consistency runs or the held seeds has reached th
 the last known state is the 02:29 snapshot. The runner on the login node needs to be checked
 and restarted (`scripts/ops/runner.sh` in tmux; its state file is outside the repository, so
 nothing is resubmitted).
+
+**2026-12-21 10:42 UTC: runner restarted by the user** (the login node had no tmux server left;
+first push 10:42). State on return:
+- `2026-12-19-cons-sample-in100_ivl1b_adarq_xfns_g2_b050-seed0` (job 1511451): **TIMEOUT**. Its
+  log stops at 6,176 / 10,000 images with no error; at the usual rate that is ~03:15 UTC on
+  2026-12-20, the hour the runner went silent — a stall during a cluster outage, then the 24 h
+  limit. Its score (1511458) is `DependencyNeverSatisfied`; its class accuracy waits on that.
+- No job of ours is running. Pending on `Priority`: InternVL 0.75 / 1.0 sampling and the
+  scoring jobs of the three finished samples. Nodes: vhpc15 `down*`, vhpc14 `draining`,
+  vhpc13 `allocated` (our jobs have only ever run on vhpc13–15).
+- To do (needs the user's OK): cancel the two stuck jobs and resubmit the InternVL
+  temperature-0.5 run under a new id.
