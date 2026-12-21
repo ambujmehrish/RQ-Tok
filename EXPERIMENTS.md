@@ -3192,3 +3192,9 @@ the semantic loss it ended at 1.005). Sampling finished: full-scale `bifrost_g20
 0.5 running, 0.75 / 1.0 and all scoring jobs pending on priority. **The queue runner's last
 push was at 02:29 UTC** (hourly heartbeats missing since), so later results may exist on the
 cluster without having been pushed; the jobs already submitted to SLURM are unaffected.
+
+**2026-12-21 08:00 UTC (status):** the queue runner has pushed nothing since 2026-12-20 02:29
+UTC (29.5 h). No result of the consistency runs or the held seeds has reached the repository;
+the last known state is the 02:29 snapshot. The runner on the login node needs to be checked
+and restarted (`scripts/ops/runner.sh` in tmux; its state file is outside the repository, so
+nothing is resubmitted).
