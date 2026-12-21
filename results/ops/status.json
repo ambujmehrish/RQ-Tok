@@ -183,7 +183,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 32
+   "PENDING": 31,
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -282,16 +283,6 @@
    }
   ],
   "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1511452",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-22T05:21:30",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
    {
     "elapsed": "0:00",
     "jobid": "1511453",
@@ -601,6 +592,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "56:05",
+    "jobid": "1511452",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-21T17:52:26",
+    "state": "RUNNING",
+    "time_limit": "1-00:00:00"
    }
   ]
  },
@@ -10883,7 +10884,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-19T20:06:24",
@@ -11296,5 +11297,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-21T17:47:42"
+ "updated": "2026-12-21T18:48:30"
 }
