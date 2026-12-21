@@ -3210,3 +3210,10 @@ first push 10:42). State on return:
   vhpc13 `allocated` (our jobs have only ever run on vhpc13–15).
 - To do (needs the user's OK): cancel the two stuck jobs and resubmit the InternVL
   temperature-0.5 run under a new id.
+
+**2026-12-21 (user's OK): InternVL temperature-0.5 run resubmitted.** The two jobs stuck behind
+the timed-out sampling job are cancelled (`ops/cancel/2026-12-21-cons-cancel-ivl1b-b050.json`)
+and the same run is requeued unchanged as `2026-12-21-cons-*` (sample → score → class
+accuracy; the sampler does not resume, so it starts from image 0). Side effect: the seed jobs'
+`afterany` hold on the cancelled class-accuracy job is released; they still wait for the other
+five consistency rows.
