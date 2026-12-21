@@ -175,209 +175,16 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 31,
-   "RUNNING": 1
+   "PENDING": 31
   },
   "ended_24h": [
    {
-    "elapsed": "03:52:14",
-    "end": "2026-12-19T04:41:15",
+    "elapsed": "1-09:53:43",
+    "end": "2026-12-21T11:14:22",
     "exit": "0:0",
-    "jobid": "1511112",
+    "jobid": "1511451",
     "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:18:13",
-    "end": "2026-12-19T06:43:28",
-    "exit": "0:0",
-    "jobid": "1511113",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:17:51",
-    "end": "2026-12-19T06:43:24",
-    "exit": "0:0",
-    "jobid": "1511114",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:17:13",
-    "end": "2026-12-19T07:00:37",
-    "exit": "0:0",
-    "jobid": "1511115",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:17:40",
-    "end": "2026-12-19T07:01:08",
-    "exit": "0:0",
-    "jobid": "1511116",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:17:11",
-    "end": "2026-12-19T07:17:48",
-    "exit": "0:0",
-    "jobid": "1511117",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:42",
-    "end": "2026-12-19T07:19:11",
-    "exit": "0:0",
-    "jobid": "1511118",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:41",
-    "end": "2026-12-19T07:19:52",
-    "exit": "0:0",
-    "jobid": "1511119",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:41",
-    "end": "2026-12-19T07:20:33",
-    "exit": "0:0",
-    "jobid": "1511120",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:33",
-    "end": "2026-12-19T07:21:06",
-    "exit": "0:0",
-    "jobid": "1511121",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:38",
-    "end": "2026-12-19T07:21:44",
-    "exit": "0:0",
-    "jobid": "1511122",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:35",
-    "end": "2026-12-19T06:25:33",
-    "exit": "0:0",
-    "jobid": "1511157",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "04:02:14",
-    "end": "2026-12-19T06:25:15",
-    "exit": "0:0",
-    "jobid": "1511214",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "03:58:26",
-    "end": "2026-12-19T06:24:57",
-    "exit": "0:0",
-    "jobid": "1511215",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "03:53:23",
-    "end": "2026-12-19T08:34:38",
-    "exit": "0:0",
-    "jobid": "1511216",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:17:21",
-    "end": "2026-12-19T07:18:29",
-    "exit": "0:0",
-    "jobid": "1511217",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:16:37",
-    "end": "2026-12-19T07:34:25",
-    "exit": "0:0",
-    "jobid": "1511218",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:15:31",
-    "end": "2026-12-19T08:50:09",
-    "exit": "0:0",
-    "jobid": "1511219",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:31",
-    "end": "2026-12-19T07:22:15",
-    "exit": "0:0",
-    "jobid": "1511220",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:35",
-    "end": "2026-12-19T07:35:00",
-    "exit": "0:0",
-    "jobid": "1511221",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:32",
-    "end": "2026-12-19T08:50:41",
-    "exit": "0:0",
-    "jobid": "1511222",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:40:30",
-    "end": "2026-12-19T20:46:54",
-    "exit": "0:0",
-    "jobid": "1511447",
-    "name": "levelb-adarq",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "05:12:33",
-    "end": "2026-12-20T01:18:58",
-    "exit": "0:0",
-    "jobid": "1511448",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "06:01:39",
-    "end": "2026-12-20T02:08:04",
-    "exit": "0:0",
-    "jobid": "1511449",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "04:33:44",
-    "end": "2026-12-20T01:20:39",
-    "exit": "0:0",
-    "jobid": "1511450",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
+    "state": "TIMEOUT"
    }
   ],
   "gpu_nodes": [
@@ -397,7 +204,7 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc4",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -409,25 +216,25 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "mixed"
+    "state": "allocated"
    },
    {
     "gres": "gpu:h200:1",
-    "in_service": true,
+    "in_service": false,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "draining"
    },
    {
     "gres": "gpu:h200:1",
-    "in_service": true,
+    "in_service": false,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "down*"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -439,7 +246,7 @@
     "gres": "gpu:a40:3",
     "in_service": true,
     "node": "vhpc24",
-    "state": "allocated"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -622,7 +429,7 @@
     "jobid": "1511458",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
@@ -776,16 +583,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "2:08:16",
-    "jobid": "1511451",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-20T01:20:39",
-    "state": "RUNNING",
-    "time_limit": "1-00:00:00"
    }
   ]
  },
@@ -11043,14 +10840,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-19-cons-sample-in100_ivl1b_adarq_xfns_g2_b050-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-21T11:42:05",
+   "finished": "2026-12-21T11:42:05",
    "invalid": null,
    "jobid": "1511451",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "TIMEOUT"
    ],
    "submit_error": null,
    "submitted": "2026-12-19T20:06:24",
@@ -11433,5 +11230,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-20T03:28:54"
+ "updated": "2026-12-21T11:42:05"
 }
