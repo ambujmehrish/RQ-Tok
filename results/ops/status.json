@@ -295,7 +295,7 @@
     "gres": "gpu:a40:3",
     "in_service": true,
     "node": "vhpc24",
-    "state": "allocated"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -584,7 +584,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:28:43",
+    "elapsed": "2:29:32",
     "jobid": "1511594",
     "name": "levelb-sample",
     "nodes": "1",
@@ -11287,5 +11287,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-22T05:58:31"
+ "updated": "2026-12-22T06:59:20"
 }
