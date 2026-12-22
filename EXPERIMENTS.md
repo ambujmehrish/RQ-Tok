@@ -3240,3 +3240,17 @@ Scored so far (test, seed 0; class accuracy of all three pending):
 Cluster: vhpc14 `drained`, vhpc15 `down*`; one job at a time on vhpc13. Done since the restart:
 InternVL sampling at 0.75 (21:31 UTC, 12-21) and 1.0 (02:35 UTC); the resubmitted 0.5 run is
 sampling (job 1511594, 3.5 h in). Seeds still held.
+
+**2026-12-22 17:09 UTC:** two more InternVL final-method scores (test, seed 0; class accuracy
+pending for every InternVL final-method row):
+
+| InternVL, ours (final) | FID | sFID | IS | P | R | with semantic loss (FID / sFID / R) |
+|---|---|---|---|---|---|---|
+| temperature 0.25 | 26.27 | 57.11 | 66.2 | 0.852 | 0.225 | 25.74 / 56.45 / 0.225 |
+| temperature 0.5 | sampled (08:11 UTC), score pending | | | | | 24.79 / 55.49 / 0.243 |
+| temperature 0.75 | 23.55 | 54.52 | 65.0 | 0.836 | 0.266 | 23.39 / 54.43 / 0.282 |
+| temperature 1.0 | 21.93 | 53.31 | 64.6 | 0.831 | 0.295 | 21.99 / 53.36 / 0.309 |
+
+No job of ours running at the snapshot (24 pending; vhpc13 shared, vhpc14 drained, vhpc15
+down). Outstanding: InternVL 0.5 score, five class accuracies, the full-scale noise-1.27 val
+score, then the 16 seed jobs.
