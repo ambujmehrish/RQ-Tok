@@ -312,7 +312,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -362,7 +362,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T09:41:20",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -372,7 +372,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T09:41:20",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -382,7 +382,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T09:41:20",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -472,7 +472,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T09:41:20",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -482,7 +482,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T09:41:20",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -11280,5 +11280,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-22T09:42:00"
+ "updated": "2026-12-22T10:02:27"
 }
