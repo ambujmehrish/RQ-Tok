@@ -3217,3 +3217,26 @@ and the same run is requeued unchanged as `2026-12-21-cons-*` (sample → score 
 accuracy; the sampler does not resume, so it starts from image 0). Side effect: the seed jobs'
 `afterany` hold on the cancelled class-accuracy job is released; they still wait for the other
 five consistency rows.
+
+### Results 2026-12-22 (partial; one H200 node in service): first consistency-run scores
+
+Scored so far (test, seed 0; class accuracy of all three pending):
+
+| row | FID | sFID | IS | P | R | top-1 |
+|---|---|---|---|---|---|---|
+| Full scale: Bifrost-1 + guidance 2 + noise 1.27 (`bifrost_g20_n127`) | 11.14 | 20.00 | 189.3 | 0.864 | 0.461 | pending |
+| Full scale: ours, temperature 0.75 (2026-12-17) | 10.83 | 18.92 | 213.7 | 0.899 | 0.458 | 0.838 |
+| Reduced Qwen-3B: ours, temperature 1.0 (`in100_adarq_xfns_g2_b100`) | 21.04 | 52.27 | 63.4 | 0.786 | 0.346 | pending |
+| Reduced Qwen-3B: baseline + guidance, noise 1.27 (2026-12-17) | 24.37 | 54.33 | 64.9 | 0.804 | 0.280 | 0.790 |
+| InternVL: ours (final, no semantic loss), temperature 0.25 | 26.27 | 57.11 | 66.2 | 0.852 | 0.225 | pending |
+| InternVL: ours with semantic loss, temperature 0.25 (2026-12-15) | 25.74 | 56.45 | 64.6 | 0.838 | 0.225 | 0.829 |
+
+- Full scale, diverse end: the baseline at noise 1.27 lands at IS 189.3, below our 0.75 row
+  (213.7), so the two are not matched; as they stand, ours is ahead on FID (−0.31), sFID
+  (−1.08), IS (+24.4) and precision (+0.035) with recall level (−0.003). The matched reading
+  needs the baseline's class accuracy.
+- The other two rows wait for class accuracy before the matched-setting rule is applied.
+
+Cluster: vhpc14 `drained`, vhpc15 `down*`; one job at a time on vhpc13. Done since the restart:
+InternVL sampling at 0.75 (21:31 UTC, 12-21) and 1.0 (02:35 UTC); the resubmitted 0.5 run is
+sampling (job 1511594, 3.5 h in). Seeds still held.
