@@ -3306,3 +3306,10 @@ noise-0.33 point (0.886) is above our best top-1.
 **4. Seeds:** released by SLURM once the consistency rows ended; `adarq_xfns_g2_b050` seed 1 is
 sampling (job 1511470, since 04:53 UTC); three more sampling runs follow, one at a time
 (vhpc14 `drained`, vhpc15 `down*`).
+
+**2026-12-23 15:09 UTC:** the login node was rebooted at 09:54 cluster time (`who -b`; the
+runner's last tick at 09:50 already saw no SLURM), which is why the runner stopped; restarted
+by the user, first push 15:09 UTC. `adarq_xfns_g2_b050` seed 1 finished sampling through the
+maintenance (job 1511470). vhpc14 and vhpc15 are back in service. Pending on priority: the
+other three seed sampling runs (SLURM estimates 23:43–00:27 UTC tonight), the seed-1 score and
+the InternVL temperature-0.5 class accuracy.
