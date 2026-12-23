@@ -3342,3 +3342,52 @@ those 256 images as a sanity number. Pass = all four finish, the recorded schedu
 in 8 / 32 steps, timings are recorded, and top-1 is in the normal range (64-step rows: 0.866
 and 0.869 on 10,000 images). The full study (8 / 16 / 32 steps, 10,000 images) is queued only
 after this passes and with the user's OK.
+
+### 2026-12-23: audit — no experiment runs on random or fixture data; verification tool and guard built
+
+Asked by the user: verify that every experiment runs on real data and add checks that enforce
+it. Code audit (all of `levelb/*.py`, the job scripts and the queue runner):
+
+- **Models.** Every experiment entry point calls `require_official_model` /
+  `require_official_flux`; only names in `OFFICIAL_VLMS` / `OFFICIAL_FLUX` load. The one
+  bypass, `ADARQ_ALLOW_STAND_INS=1`, is set only in the two `conftest.py` files; no job
+  script, queue request or runner sets it.
+- **Data.** `imagenet256` is built by `levelb.precompute` from the downloaded ImageNet parquet
+  shards and refuses any total other than 1,281,167 rows; class names are parsed from the
+  dataset's `classes.py`; the cross-family directories are cut from it by row
+  (`precompute_backbone`), with the backbone's own latents.
+- **Random numbers** in pipeline code are, without exception: flow / diffusion noise, MAR
+  masks and orders, epoch permutations and sub-samples of real row indices, guidance
+  negatives, and seeds. None generates images, latents, labels or prompts.
+- **Job scripts** contain no test paths, tiny models or CPU runs.
+- **Gaps found** (now addressed): the trainers checked only "rows match meta" and "1,000 class
+  names", so nothing *proved* at run time that a directory is the real dataset, and nothing
+  checked that a directory's backbone is the model being trained (a width mismatch would
+  stop it, equal widths would not).
+
+Built (code only; nothing run on the cluster yet):
+- `levelb/verify_data.py` + `scripts/levelb/verify_data.sbatch`: a data directory is compared
+  with its source. Full directory, against the downloaded ImageNet: class names =
+  `classes.py`; every label = the parquet label column; sampled crops = the dataset's images
+  decoded and cropped again (exact); latents = the frozen backbone run again on those crops
+  (cosine ≥ 0.999); crops are natural images (neighbouring-pixel correlation ≥ 0.5; noise is
+  ~0); splits disjoint and in range, a class subset holds exactly its classes; optionally a
+  few FLUX text embeddings recomputed. Cross-family directory, against the full one: rows,
+  labels, split, class names, text embeddings and sampled crops identical; latents = the named
+  backbone run again. Exit status 1 on any failure.
+- `levelb/provenance.py`: a passed verification writes `VERIFIED.json` with a fingerprint of
+  what was checked; `require_verified(data, vlm)` refuses a directory without a stamp, one
+  whose files changed since, or one whose backbone is not the model in use.
+- `upstream.stand_ins_allowed`: the unit-test switch is now refused inside any SLURM job.
+- `precompute.QwenLatents`: the Qwen latent extraction as one helper used by both the
+  ImageNet pass and the verifier (the exactness test of `test_precompute` still passes).
+- Tests (`test_verify_data.py`, 5): a correct directory passes; a changed label, a crop
+  replaced by noise, random latents, wrong class names and an overlapping split each fail the
+  matching check; the same for a cross-family directory; stamp / guard behaviour; the switch
+  is refused under `SLURM_JOB_ID`.
+
+Not done yet, on purpose: `require_verified` is **not wired into the trainers and samplers**.
+Jobs already waiting in the queue run the repository as it is when they start, and no data
+directory has a stamp until the verification has run on the cluster; wiring the guard first
+would make those jobs fail. Order: run the verification jobs (needs the user's OK), read the
+reports, then wire the guard into every entry point.

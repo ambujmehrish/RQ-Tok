@@ -48,6 +48,38 @@ def _shards(root: str) -> list[str]:
     return files
 
 
+class QwenLatents:
+    """Upstream's frozen Qwen2.5-VL visual tower on 256-px crops: uint8 [B, 256, 256, 3] ->
+    bf16 [B, 64, d], the post-merger latents of the same crop at 224 px. The one
+    implementation behind this module's pass over ImageNet and ``levelb.verify_data``."""
+
+    def __init__(self, name: str, device) -> None:
+        add_upstream_to_path()
+        from bifrost.models.qwen2_5_vl.modeling_qwen2_5_vl import (
+            Qwen2_5_VLForConditionalGeneration,
+        )
+        from transformers import AutoProcessor
+
+        vlm = Qwen2_5_VLForConditionalGeneration.from_pretrained(name, torch_dtype=torch.bfloat16)
+        self.visual = vlm.visual.to(device).eval()
+        self.width = int(vlm.config.hidden_size)
+        del vlm
+        self.proc = AutoProcessor.from_pretrained(name).image_processor
+        self.device = device
+
+    @torch.no_grad()
+    def __call__(self, crops: np.ndarray) -> torch.Tensor:
+        views = [inet.qwen_view(Image.fromarray(c)) for c in crops]
+        px = self.proc(images=views, return_tensors="pt")
+        grid = px["image_grid_thw"]
+        if not torch.all(grid == torch.tensor([1, 16, 16])):
+            raise SystemExit(f"unexpected Qwen grid {grid[0].tolist()} (need 1x16x16)")
+        z = self.visual(
+            px["pixel_values"].to(self.device, torch.bfloat16), grid_thw=grid.to(self.device)
+        )
+        return z.reshape(len(crops), TOKENS, self.width).to(torch.bfloat16).cpu()
+
+
 def _open(path: pathlib.Path, dtype, shape) -> np.memmap:
     if path.exists():
         arr = np.load(path, mmap_mode="r+")
@@ -81,10 +113,6 @@ def main() -> None:
 
     import pyarrow.parquet as pq
 
-    add_upstream_to_path()
-    from bifrost.models.qwen2_5_vl.modeling_qwen2_5_vl import Qwen2_5_VLForConditionalGeneration
-    from transformers import AutoProcessor
-
     files = _shards(args.imagenet)
     counts = [pq.ParquetFile(f).metadata.num_rows for f in files]
     total = sum(counts)
@@ -92,12 +120,8 @@ def main() -> None:
         raise SystemExit(f"train shards hold {total} rows, expected {args.expect_total}")
     offsets = np.concatenate([[0], np.cumsum(counts)])
 
-    dev = torch.device(args.device)
-    vlm = Qwen2_5_VLForConditionalGeneration.from_pretrained(args.vlm, torch_dtype=torch.bfloat16)
-    visual = vlm.visual.to(dev).eval()
-    width = int(vlm.config.hidden_size)
-    del vlm
-    proc = AutoProcessor.from_pretrained(args.vlm).image_processor
+    extract = QwenLatents(args.vlm, torch.device(args.device))
+    width = extract.width
 
     out = pathlib.Path(args.out)
     (out / "done").mkdir(parents=True, exist_ok=True)
@@ -121,13 +145,7 @@ def main() -> None:
             labels[a:b] = lab.astype(np.int16)
             for s in range(a, b, args.batch):
                 e = min(s + args.batch, b)
-                views = [inet.qwen_view(Image.fromarray(crops[i])) for i in range(s, e)]
-                px = proc(images=views, return_tensors="pt")
-                grid = px["image_grid_thw"]
-                if not torch.all(grid == torch.tensor([1, 16, 16])):
-                    raise SystemExit(f"unexpected Qwen grid {grid[0].tolist()} (need 1x16x16)")
-                z = visual(px["pixel_values"].to(dev, torch.bfloat16), grid_thw=grid.to(dev))
-                z = z.reshape(e - s, TOKENS, width).to(torch.bfloat16).cpu()
+                z = extract(crops[s:e])
                 lats[s:e] = z.view(torch.int16).numpy().view(np.uint16)  # exact bf16 bits
             crops.flush()
             lats.flush()
