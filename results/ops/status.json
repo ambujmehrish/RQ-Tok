@@ -183,38 +183,15 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 24
+   "PENDING": 23,
+   "RUNNING": 1
   },
   "ended_24h": [
-   {
-    "elapsed": "04:34:00",
-    "end": "2026-12-22T03:32:47",
-    "exit": "0:0",
-    "jobid": "1511453",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:22:58",
-    "end": "2026-12-22T03:55:45",
-    "exit": "0:0",
-    "jobid": "1511454",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "00:16:57",
     "end": "2026-12-22T04:29:48",
     "exit": "0:0",
     "jobid": "1511456",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:17:06",
-    "end": "2026-12-22T04:12:51",
-    "exit": "0:0",
-    "jobid": "1511457",
     "name": "adm-score",
     "state": "COMPLETED"
    },
@@ -332,21 +309,11 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1511455",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-23T04:52:55",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1511463",
     "name": "class-acc",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T16:52:00",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-23T15:54:43",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -356,7 +323,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T18:52:00",
+    "start": "2026-12-23T17:54:00",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -366,7 +333,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T20:52:00",
+    "start": "2026-12-23T19:54:00",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -569,6 +536,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "23:56",
+    "jobid": "1511455",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-23T03:54:43",
+    "state": "RUNNING",
+    "time_limit": "12:00:00"
    }
   ]
  },
@@ -10896,7 +10873,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-19T20:06:24",
@@ -11264,5 +11241,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-23T03:17:46"
+ "updated": "2026-12-23T04:18:38"
 }
