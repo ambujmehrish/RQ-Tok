@@ -23,6 +23,7 @@ import argparse
 import json
 import math
 import pathlib
+import time
 
 import numpy as np
 import torch
@@ -42,6 +43,14 @@ def _mask_by_order(mask_len, order, bsz, seq_len, device):
         index=order[:, : int(mask_len)],
         src=torch.ones(bsz, seq_len, device=device),
     ).bool()
+
+
+def _num_iter(mar_steps: int | None, n_tok: int) -> int:
+    """Decoding steps of the MAR loop: ``None`` = one per token (upstream's setting)."""
+    k = n_tok if mar_steps is None else int(mar_steps)
+    if not 1 <= k <= n_tok:
+        raise ValueError(f"mar_steps must be in 1..{n_tok}, got {mar_steps}")
+    return k
 
 
 def _prompt_inputs(model, conv, neg: list[str], prompts: list[str], dev):
@@ -86,9 +95,13 @@ def mar_decode(
     neg_fn=None,
     token_noise: float = 0.0,
     generator=None,
+    mar_steps: int | None = None,
 ) -> tuple[torch.Tensor, list[int]]:
     """Upstream's MAR loop. Returns tokens [B, N, d] and the number of tokens revealed per
-    step (upstream's guidance slicing is only valid when it is 1 at every step).
+    step. ``mar_steps`` (None = N, upstream's setting: one token per step): fewer decoding
+    steps on the same cosine schedule, several tokens per step, each predicted from the same
+    context (MAR's ``num_iter``); the guidance pair is split by halves, which for one token
+    per step is upstream's ``[:bsz]`` / ``[bsz:]`` slicing.
     ``neg_fn`` (None = upstream's empty prompt, computed once): returns the negative half's
     prompts, called every step. ``token_noise``: std of Gaussian noise added to each revealed
     token (0 = upstream; the "regression + noise" baseline)."""
@@ -96,6 +109,7 @@ def mar_decode(
     from bifrost.models.mar.utils import sample_orders
 
     n_tok = bb.NUM_TOKENS
+    num_iter = _num_iter(mar_steps, n_tok)
     bsz = len(prompts)
     dev = next(model.parameters()).device
     text, attn, pos_ids, img_pos = _prompt_inputs(model, conv, [""] * bsz, prompts, dev)
@@ -106,7 +120,7 @@ def mar_decode(
     tokens = model.mask_token.repeat(bsz, n_tok, 1)
     orders = sample_orders(bsz, n_tok).to(dev)
     revealed = []
-    for step in range(n_tok):
+    for step in range(num_iter):
         cur = tokens.clone()
         tokens = torch.cat([tokens, tokens], dim=0)
         mask = torch.cat([mask, mask], dim=0)
@@ -125,7 +139,7 @@ def mar_decode(
             t_emb=None,
         )
         pred = model.vision_head(out["hidden_states"][:, -n_tok:])
-        ratio = np.cos(math.pi / 2.0 * (step + 1) / n_tok)
+        ratio = np.cos(math.pi / 2.0 * (step + 1) / num_iter)
         mask_len = torch.tensor([np.floor(n_tok * ratio)], device=dev)
         mask_len = torch.maximum(
             torch.tensor([1.0], device=dev), torch.minimum(mask.sum(-1, keepdim=True) - 1, mask_len)
@@ -133,14 +147,16 @@ def mar_decode(
         mask_next = _mask_by_order(mask_len[0].item(), orders, bsz, n_tok, dev)
         to_pred = (
             mask[:bsz].bool()
-            if step >= n_tok - 1
+            if step >= num_iter - 1
             else torch.logical_xor(mask[:bsz].bool(), mask_next)
         )
         revealed.append(int(to_pred[0].sum()))
         mask = mask_next.float()
         to_pred2 = torch.cat([to_pred, to_pred], dim=0)
-        sel = pred[to_pred2.nonzero(as_tuple=True)]
-        sampled = sel[:bsz] + cfg_weight * (sel[bsz:] - sel[:bsz])
+        # rows: the negative half's revealed tokens (sample by sample), then the
+        # conditional half's, in the same order; every sample reveals the same count
+        unc, cond = pred[to_pred2.nonzero(as_tuple=True)].chunk(2, dim=0)
+        sampled = unc + cfg_weight * (cond - unc)
         if token_noise > 0:
             sampled = sampled + token_noise * torch.randn(
                 sampled.shape, device=dev, generator=generator
@@ -172,9 +188,10 @@ def mar_decode_adarq(
     null_denoise: bool = False,
     mean_beta: float | None = None,
     mean_draws: int = 4,
+    mar_steps: int | None = None,
 ):
     """The same MAR loop as ``mar_decode`` (unconditional + conditional halves, random
-    order, one token per step, cosine schedule); the revealed patch is produced by the
+    order, cosine schedule, ``mar_steps`` decoding steps); the revealed patch is produced by the
     AdaRQ heads instead of the linear head: codes depth by depth from guided logits, then
     the residual by Euler integration of the guided flow velocity. Returns tokens, the
     reveal count per step, and each patch's sampled depth. ``neg_fn`` as in ``mar_decode``.
@@ -187,6 +204,7 @@ def mar_decode_adarq(
     from bifrost.models.mar.utils import sample_orders
 
     n_tok = bb.NUM_TOKENS
+    num_iter = _num_iter(mar_steps, n_tok)
     bsz = len(prompts)
     dev = next(model.parameters()).device
     text, attn, pos_ids, img_pos = _prompt_inputs(model, conv, [""] * bsz, prompts, dev)
@@ -200,7 +218,7 @@ def mar_decode_adarq(
     if anchor is not None:
         model_b, beta = anchor
         text_b, attn_b, pos_b, img_pos_b = _prompt_inputs(model_b, conv, [], prompts, dev)
-    for step in range(n_tok):
+    for step in range(num_iter):
         cur = tokens.clone()
         masked_now = mask.bool()
         tokens = torch.cat([tokens, tokens], dim=0) + model.learnable_pos_emb
@@ -219,7 +237,7 @@ def mar_decode_adarq(
             t_emb=None,
         )
         hid = out["hidden_states"][:, -n_tok:]
-        ratio = np.cos(math.pi / 2.0 * (step + 1) / n_tok)
+        ratio = np.cos(math.pi / 2.0 * (step + 1) / num_iter)
         mask_len = torch.tensor([np.floor(n_tok * ratio)], device=dev)
         mask_len = torch.maximum(
             torch.tensor([1.0], device=dev), torch.minimum(mask.sum(-1, keepdim=True) - 1, mask_len)
@@ -227,7 +245,7 @@ def mar_decode_adarq(
         mask_next = _mask_by_order(mask_len[0].item(), orders, bsz, n_tok, dev)
         to_pred = (
             mask[:bsz].bool()
-            if step >= n_tok - 1
+            if step >= num_iter - 1
             else torch.logical_xor(mask[:bsz].bool(), mask_next)
         )
         revealed.append(int(to_pred[0].sum()))
@@ -284,6 +302,7 @@ def mar_decode_anchor(
     np_seed: int | None = None,
     flow_steps: int = 32,
     generator=None,
+    mar_steps: int | None = None,
     **code_opts,
 ):
     """Anchored bridge (``levelb.anchor_model``): the MAR loop with ONE conditional MLLM pass
@@ -296,6 +315,7 @@ def mar_decode_anchor(
     from bifrost.models.mar.utils import sample_orders
 
     n_tok = bb.NUM_TOKENS
+    num_iter = _num_iter(mar_steps, n_tok)
     bsz = len(prompts)
     dev = next(model.parameters()).device
     text, attn, pos_ids, img_pos = _prompt_inputs(model, conv, [], prompts, dev)
@@ -306,7 +326,7 @@ def mar_decode_anchor(
     orders = sample_orders(bsz, n_tok).to(dev)
     depths = torch.zeros(bsz, n_tok, dtype=torch.long, device=dev)
     revealed = []
-    for step in range(n_tok):
+    for step in range(num_iter):
         cur = tokens.clone()
         out = model.vision_language_model(
             inputs_embeds=torch.cat((text, tokens + model.learnable_pos_emb), dim=1),
@@ -319,13 +339,13 @@ def mar_decode_anchor(
             t_emb=None,
         )
         hid = out["hidden_states"][:, -n_tok:]
-        ratio = np.cos(math.pi / 2.0 * (step + 1) / n_tok)
+        ratio = np.cos(math.pi / 2.0 * (step + 1) / num_iter)
         mask_len = torch.tensor([np.floor(n_tok * ratio)], device=dev)
         mask_len = torch.maximum(
             torch.tensor([1.0], device=dev), torch.minimum(mask.sum(-1, keepdim=True) - 1, mask_len)
         )
         mask_next = _mask_by_order(mask_len[0].item(), orders, bsz, n_tok, dev)
-        to_pred = mask.bool() if step >= n_tok - 1 else torch.logical_xor(mask.bool(), mask_next)
+        to_pred = mask.bool() if step >= num_iter - 1 else torch.logical_xor(mask.bool(), mask_next)
         revealed.append(int(to_pred[0].sum()))
         mask = mask_next.float()
         where = to_pred.nonzero(as_tuple=True)
@@ -576,6 +596,13 @@ def main() -> None:
         help="bifrost: std of Gaussian noise added to each revealed token "
         "(the regression + noise baseline; 0 = upstream)",
     )
+    ap.add_argument(
+        "--mar-steps",
+        type=int,
+        default=None,
+        help="MLLM decoding steps (default: one per token, upstream's setting); fewer steps "
+        "reveal several tokens per step on the same cosine schedule",
+    )
     ap.add_argument("--steps", type=int, default=28)
     ap.add_argument("--cn-scale", type=float, default=0.7)
     ap.add_argument("--guidance", type=float, default=3.5)
@@ -663,9 +690,17 @@ def main() -> None:
     depth_hist = np.zeros(5, dtype=np.int64)  # index = sampled depth (1..4)
     # information of the code distributions, summed over patches: [decoding step, level]
     n_lvl = heads.D if heads is not None else 0
-    info_sum = {
-        key: np.zeros((bb.NUM_TOKENS, n_lvl)) for key in ("kl", "ent_cond", "ent_used", "n")
-    }
+    n_steps = _num_iter(args.mar_steps, bb.NUM_TOKENS)
+    info_sum = {key: np.zeros((n_steps, n_lvl)) for key in ("kl", "ent_cond", "ent_used", "n")}
+    schedule = None  # tokens revealed per decoding step (the same for every batch)
+    # wall-clock seconds of the two stages, summed over batches after the first (warm-up)
+    seconds = {"bridge": 0.0, "render": 0.0, "images": 0}
+
+    def _now() -> float:
+        if dev.type == "cuda":
+            torch.cuda.synchronize()
+        return time.perf_counter()
+
     for s in range(lo, hi, args.batch):
         e = min(s + args.batch, hi)
         lab = classes[s:e]
@@ -687,6 +722,7 @@ def main() -> None:
             imgs[s - lo : e - lo] = (np.clip(res, 0, 1) * 255).round().astype(np.uint8)
             print(f"  {e - lo}/{hi - lo} images", flush=True)
             continue
+        t_start = _now()
         neg_fn = None
         if args.neg_prompt == "random-class":
             neg_rng = np.random.default_rng(4 * bseed + 5)  # its own stream
@@ -701,6 +737,7 @@ def main() -> None:
                 np_seed=bseed,
                 flow_steps=args.flow_steps,
                 generator=torch.Generator(device=dev).manual_seed(4 * bseed + 3),
+                mar_steps=args.mar_steps,
                 code_temps=code_temps,
                 top_p=args.top_p,
                 greedy=args.greedy_codes,
@@ -720,6 +757,7 @@ def main() -> None:
                 neg_fn=neg_fn,
                 token_noise=args.token_noise,
                 generator=torch.Generator(device=dev).manual_seed(4 * bseed + 3),
+                mar_steps=args.mar_steps,
             )
         else:
             # separate streams (codes, halting, residuals); MAR orders use NumPy (np_seed)
@@ -750,6 +788,7 @@ def main() -> None:
                 mean_beta=args.res_beta,
                 mean_draws=args.res_mean_draws,
                 anchor=None if anchor_model is None else (anchor_model, args.anchor_beta),
+                mar_steps=args.mar_steps,
             )
             for k_step, st in enumerate(info_steps):
                 for key in info_sum:
@@ -757,11 +796,17 @@ def main() -> None:
             depth_sum += int(depth.sum())
             depth_n += depth.numel()
             depth_hist += np.bincount(depth.flatten().cpu().numpy(), minlength=5)[:5]
-        if set(revealed) != {1}:
-            raise RuntimeError(
-                f"MAR revealed {sorted(set(revealed))} tokens per step; "
-                "upstream's guidance slicing needs exactly 1"
-            )
+        # every token revealed exactly once, in the asked number of steps, on one schedule
+        if (
+            len(revealed) != n_steps
+            or sum(revealed) != bb.NUM_TOKENS
+            or min(revealed) < 1
+            or (schedule is not None and revealed != schedule)
+            or (n_steps == bb.NUM_TOKENS and set(revealed) != {1})
+        ):
+            raise RuntimeError(f"MAR revealed {revealed} tokens over {n_steps} steps")
+        schedule = revealed
+        t_bridge = _now()
         res = pipe(
             prompt_embeds=t5[idx].to(dev, dtype),
             pooled_prompt_embeds=pooled[idx].to(dev, dtype),
@@ -775,6 +820,11 @@ def main() -> None:
             output_type="np",
         ).images
         imgs[s - lo : e - lo] = (np.clip(res, 0, 1) * 255).round().astype(np.uint8)
+        if s > lo:  # the first batch carries warm-up
+            t_end = _now()
+            seconds["bridge"] += t_bridge - t_start
+            seconds["render"] += t_end - t_bridge
+            seconds["images"] += e - s
         print(f"  {e - lo}/{hi - lo} images", flush=True)
     np.savez(part, arr_0=imgs, labels=classes[lo:hi])
     (out / f"shard{args.shard:02d}of{args.nshards:02d}.json").write_text(
@@ -797,7 +847,17 @@ def main() -> None:
                     },
                     "n": info_sum["n"].astype(int).tolist(),
                 },
-                "revealed_per_step": "1 (asserted every batch)",
+                "revealed_per_step": schedule,
+                "seconds_per_image": None
+                if not seconds["images"]
+                else {
+                    "doc": "wall-clock per image, batches after the first: bridge = MLLM "
+                    "decoding incl. the heads, render = ControlNet + FLUX",
+                    "bridge": round(seconds["bridge"] / seconds["images"], 4),
+                    "render": round(seconds["render"] / seconds["images"], 4),
+                    "images": seconds["images"],
+                    "batch": args.batch,
+                },
             },
             indent=2,
         )

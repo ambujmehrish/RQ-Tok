@@ -80,6 +80,8 @@ if [ "$ARM" != "flux" ]; then EXTRA+=(--branch "$BRANCH" --controlnet "$CN"); fi
 [ -n "${TOP_P:-}" ] && EXTRA+=(--top-p "$TOP_P")
 [ "${GREEDY:-0}" = 1 ] && EXTRA+=(--greedy-codes)
 [ -n "${RESIDUAL_SCALE:-}" ] && EXTRA+=(--residual-scale "$RESIDUAL_SCALE")
+# MAR_STEPS=<k>: MLLM decoding steps (default: one per token); the decoding-steps study
+[ -n "${MAR_STEPS:-}" ] && EXTRA+=(--mar-steps "$MAR_STEPS")
 [ "${BALANCED:-0}" = 1 ] && EXTRA+=(--class-balanced)
 # guidance weight and its negative branch (NEG_PROMPT=random-class: guidance for a model
 # trained without prompt dropout); TOKEN_NOISE: the Bifrost-1 + noise baseline

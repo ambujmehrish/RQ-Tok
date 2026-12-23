@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-23-steps-smoke-sample-smoke_bifrost_g20_n066_k32",
+ "what": "CODE CHECK (256 images, seed 100, not a result): Bifrost-1 + guidance 2 + noise 0.66, 32 MLLM decoding steps (new --mar-steps option)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "TOKEN_NOISE": "0.66",
+  "SEED": "100",
+  "N": "256",
+  "MAR_STEPS": "32",
+  "TAG": "smoke_bifrost_g20_n066_k32"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

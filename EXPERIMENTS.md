@@ -3313,3 +3313,32 @@ by the user, first push 15:09 UTC. `adarq_xfns_g2_b050` seed 1 finished sampling
 maintenance (job 1511470). vhpc14 and vhpc15 are back in service. Pending on priority: the
 other three seed sampling runs (SLURM estimates 23:43–00:27 UTC tonight), the seed-1 score and
 the InternVL temperature-0.5 class accuracy.
+
+### Built 2026-12-23: decoding-steps option (`--mar-steps`), and a small code check queued (user's OK)
+
+Bifrost-1's paper has a decoding-steps study (its Sec. 5.4); our sampler always used one MLLM
+step per token (64), as upstream's released script does (`num_iter = num_visual_gen_tokens`).
+- `levelb/sample.py`: `--mar-steps K` (job scripts: `MAR_STEPS`) for both arms and the anchor
+  loop — MAR's `num_iter`: K steps on the same cosine schedule, several tokens revealed per
+  step, each from the same context. The guidance pair is split by halves (for one token per
+  step this is upstream's `[:bsz]` / `[bsz:]`). The per-batch check now requires every token
+  to be revealed exactly once in K steps on one schedule (and exactly 1 per step when K = 64).
+  The metadata records the schedule and wall-clock seconds per image for the bridge and for
+  the renderer (batches after the first).
+- Default behaviour unchanged: old and new code give bit-identical tokens at 64 steps in the
+  same process, for both arms (plain, guided + noise, AdaRQ with guidance and temperature).
+- Tests (`test_sample.py`): `test_fewer_decoding_steps` (schedule for 1 / 8 / 16 / 64 steps;
+  full coverage; an image's tokens do not depend on its batch mates at 8 steps with guidance;
+  weight 1 cancels the negatives), `test_fewer_decoding_steps_adarq` (schedule, a depth for
+  every token, code statistics per step; with the anchor at beta 0 the AdaRQ loop equals the
+  Bifrost-1 loop at 8 steps), `test_mar_steps_cli_records_schedule_and_time` (both arms through
+  the command line; 65 steps is refused). All 15 sampler tests and the generic-backbone sampler
+  test pass.
+
+**Code check on the cluster (not results):** requests `2026-12-23-steps-smoke-*` (8 jobs, H200,
+about 1 GPU-hour): 256 images, seed 100, at 8 and 32 decoding steps, for ours (final head,
+temperature 0.5) and the baseline (guidance 2, noise 0.66), each followed by class accuracy on
+those 256 images as a sanity number. Pass = all four finish, the recorded schedules sum to 64
+in 8 / 32 steps, timings are recorded, and top-1 is in the normal range (64-step rows: 0.866
+and 0.869 on 10,000 images). The full study (8 / 16 / 32 steps, 10,000 images) is queued only
+after this passes and with the user's OK.

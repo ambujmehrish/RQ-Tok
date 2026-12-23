@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-23-steps-smoke-classacc-smoke_adarq_xfns_g2_b050_k32",
+ "what": "CODE CHECK smoke_adarq_xfns_g2_b050_k32: requested-class top-1 of the 256 images (sanity only)",
+ "script": "scripts/levelb/class_accuracy.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/smoke_adarq_xfns_g2_b050_k32_seed100/shard00of01.npz"
+ },
+ "after": [
+  "2026-12-23-steps-smoke-sample-smoke_adarq_xfns_g2_b050_k32"
+ ],
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
