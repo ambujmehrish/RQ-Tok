@@ -183,7 +183,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 21,
+   "PENDING": 20,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -209,6 +209,14 @@
     "exit": "0:0",
     "jobid": "1511460",
     "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:37",
+    "end": "2026-12-23T05:35:34",
+    "exit": "0:0",
+    "jobid": "1511462",
+    "name": "class-acc",
     "state": "COMPLETED"
    },
    {
@@ -317,21 +325,11 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1511595",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-23T09:34:00",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1511465",
     "name": "class-acc",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T21:34:00",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-23T17:35:35",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -341,7 +339,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-23T23:34:00",
+    "start": "2026-12-23T19:35:00",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -431,7 +429,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-24T01:34:00",
+    "start": "2026-12-23T21:35:00",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -526,14 +524,14 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "0:14",
-    "jobid": "1511462",
-    "name": "class-acc",
+    "elapsed": "5:11",
+    "jobid": "1511595",
+    "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-23T05:34:57",
+    "start": "2026-12-23T05:35:35",
     "state": "RUNNING",
-    "time_limit": "2:00:00"
+    "time_limit": "12:00:00"
    }
   ]
  },
@@ -10659,14 +10657,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-19-cons-classacc-in100_adarq_xfns_g2_b100-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-23T05:40:45",
+   "finished": "2026-12-23T05:40:45",
    "invalid": null,
    "jobid": "1511462",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-19T20:06:24",
@@ -11221,7 +11219,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-21T11:47:32",
@@ -11229,5 +11227,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-23T05:35:11"
+ "updated": "2026-12-23T05:40:45"
 }
