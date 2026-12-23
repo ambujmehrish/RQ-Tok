@@ -3254,3 +3254,55 @@ pending for every InternVL final-method row):
 No job of ours running at the snapshot (24 pending; vhpc13 shared, vhpc14 drained, vhpc15
 down). Outstanding: InternVL 0.5 score, five class accuracies, the full-scale noise-1.27 val
 score, then the 16 seed jobs.
+
+### Results 2026-12-23: consistency runs scored (InternVL 0.5 class accuracy still pending)
+
+**1. InternVL2.5-1B with the final method (no semantic loss)** — test, seed 0, `val_in100`;
+head `adarq_in100_ivl1b_xflow_nosem`; these replace the semantic-loss rows in the paper's
+cross-family table:
+
+| arm | setting | top-1 | FID | sFID | IS | P | R |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 (no guidance) | — | 0.816 | 29.72 | 67.61 | 65.2 | 0.856 | 0.166 |
+| Bifrost-1 + guidance | noise 0.09 | 0.834 | 27.66 | 62.56 | 66.4 | 0.856 | 0.210 |
+| Bifrost-1 + guidance | noise 0.17 | 0.831 | 26.54 | 60.62 | 66.2 | 0.856 | 0.217 |
+| Bifrost-1 + guidance | noise 0.33 | 0.806 | 23.20 | 56.37 | 65.6 | 0.833 | 0.279 |
+| AdaRQ-Flow (final) | temperature 0.25 | 0.830 | 26.27 | 57.11 | 66.2 | 0.852 | 0.225 |
+| AdaRQ-Flow (final) | temperature 0.5 | pending | 25.42 | 55.96 | 65.1 | 0.852 | 0.233 |
+| AdaRQ-Flow (final) | temperature 0.75 | 0.819 | 23.55 | 54.52 | 65.0 | 0.836 | 0.266 |
+| AdaRQ-Flow (final) | temperature 1.0 | 0.805 | 21.93 | 53.31 | 64.6 | 0.831 | 0.295 |
+
+Rule of 2026-12-15 (our top-1 range 0.805–0.830):
+- baseline noise 0.33 (0.806): **covered**; ours interpolated between 0.75 and 1.0: FID 22.07 /
+  sFID 53.42 / recall 0.292 against 23.20 / 56.37 / 0.279 → **pass** (FID −1.13, sFID −2.95,
+  recall +0.013). With the semantic-loss head this margin was FID −0.23, sFID −2.26.
+- baseline noise 0.17 (0.8308): 0.0004 above our range, formally not covered; against ours at
+  0.25 (0.8304): FID −0.27, sFID −3.51, recall +0.008.
+- baseline noise 0.09 (0.834): not covered; against ours at 0.25 (top-1 −0.004): FID −1.39,
+  sFID −5.45, recall +0.015.
+
+**2. Reduced recipe, Qwen2.5-VL-3B, ours at temperature 1.0** (`in100_adarq_xfns_g2_b100`):
+top-1 0.773 / FID 21.04 / sFID 52.27 / IS 63.4 / P 0.786 / R 0.346. Our top-1 range is now
+0.773–0.817, so the baseline's noise-1.27 point (0.790: 24.37 / 54.33 / 0.280) is **covered**;
+ours interpolated between 0.75 and 1.0: FID 22.39 / sFID 53.70 / recall 0.310 → **pass** (FID
+−1.98, sFID −0.63, recall +0.030). Unchanged: noise 0.66 (0.818) is 0.001 above our range
+(nearest pair: FID −1.15, recall +0.021, sFID +0.79 worse); noise 0.33 (0.827) not covered.
+
+**3. Full scale, Bifrost-1 + guidance 2 + noise 1.27** (`bifrost_g20_n127`, seed 0): top-1
+0.795 / FID 11.14 / sFID 20.00 / IS 189.3 / P 0.864 / R 0.461 / FID vs val 12.06. Full-scale
+guided curves now (top-1 / FID / sFID / IS / R):
+
+| baseline, noise | | ours (final), temperature | |
+|---|---|---|---|
+| 0.33 (3 seeds) | 0.886 / 14.66 / 23.27 / 259.4 / 0.332 | 0.25 (3 seeds) | 0.875 / 13.69 / 20.40 / 251.4 / 0.362 |
+| 0.66 | 0.869 / 13.05 / 20.32 / 242.3 / 0.378 | 0.5 | 0.866 / 12.46 / 19.41 / 238.6 / 0.396 |
+| 1.27 | 0.795 / 11.14 / 20.00 / 189.3 / 0.461 | 0.75 | 0.838 / 10.83 / 18.92 / 213.7 / 0.458 |
+
+The noise-1.27 point (top-1 0.795) is below our measured range (0.838–0.880), so it is not
+covered. As they stand, ours at 0.75 has top-1 +0.043, IS +24.4, FID −0.31, sFID −1.08 and
+recall −0.003: ahead on fidelity with the distribution metrics level or better. The baseline's
+noise-0.33 point (0.886) is above our best top-1.
+
+**4. Seeds:** released by SLURM once the consistency rows ended; `adarq_xfns_g2_b050` seed 1 is
+sampling (job 1511470, since 04:53 UTC); three more sampling runs follow, one at a time
+(vhpc14 `drained`, vhpc15 `down*`).
