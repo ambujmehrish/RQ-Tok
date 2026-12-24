@@ -187,34 +187,10 @@
   },
   "ended_24h": [
    {
-    "elapsed": "01:39:36",
-    "end": "2026-12-23T05:34:19",
-    "exit": "0:0",
-    "jobid": "1511455",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:00:36",
     "end": "2026-12-23T05:53:39",
     "exit": "0:0",
     "jobid": "1511461",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:37",
-    "end": "2026-12-23T05:35:34",
-    "exit": "0:0",
-    "jobid": "1511462",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:38",
-    "end": "2026-12-23T05:34:57",
-    "exit": "0:0",
-    "jobid": "1511463",
     "name": "class-acc",
     "state": "COMPLETED"
    },
@@ -274,7 +250,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -344,7 +320,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-24T16:38:00",
+    "start": "2026-12-24T17:22:00",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -354,7 +330,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-24T15:04:00",
+    "start": "2026-12-24T16:38:00",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -364,7 +340,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-24T14:43:00",
+    "start": "2026-12-24T15:04:00",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -11400,5 +11376,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-24T04:50:17"
+ "updated": "2026-12-24T05:51:02"
 }
