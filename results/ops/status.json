@@ -254,7 +254,7 @@
     "gres": "gpu:a40:3",
     "in_service": true,
     "node": "vhpc24",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -11334,5 +11334,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-24T20:02:37"
+ "updated": "2026-12-24T21:03:27"
 }
