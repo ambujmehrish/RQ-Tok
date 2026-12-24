@@ -204,19 +204,19 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc4",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc11",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -240,25 +240,25 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
     "in_service": true,
     "node": "vhpc24",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc25",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc26",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -290,7 +290,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-24T18:21:00",
+    "start": "2026-12-24T18:00:00",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -300,7 +300,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-24T17:16:00",
+    "start": "2026-12-24T17:55:00",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -505,7 +505,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "4:31:03",
+    "elapsed": "5:31:55",
     "jobid": "1511471",
     "name": "levelb-sample",
     "nodes": "1",
@@ -11336,5 +11336,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-24T12:56:37"
+ "updated": "2026-12-24T13:57:28"
 }
