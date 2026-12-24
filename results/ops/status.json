@@ -187,43 +187,11 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:00:36",
-    "end": "2026-12-23T05:53:39",
-    "exit": "0:0",
-    "jobid": "1511461",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:35",
-    "end": "2026-12-23T05:52:31",
-    "exit": "0:0",
-    "jobid": "1511465",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:31",
-    "end": "2026-12-23T05:53:02",
-    "exit": "0:0",
-    "jobid": "1511466",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "05:58:05",
     "end": "2026-12-23T11:57:02",
     "exit": "0:0",
     "jobid": "1511470",
     "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:16:21",
-    "end": "2026-12-23T05:51:56",
-    "exit": "0:0",
-    "jobid": "1511595",
-    "name": "adm-score",
     "state": "COMPLETED"
    }
   ],
@@ -320,7 +288,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-24T17:22:00",
+    "start": "2026-12-24T17:51:00",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -330,7 +298,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-24T16:38:00",
+    "start": "2026-12-24T17:23:00",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -340,7 +308,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-24T15:04:00",
+    "start": "2026-12-24T17:22:00",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -11376,5 +11344,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-24T05:51:02"
+ "updated": "2026-12-24T06:51:48"
 }
