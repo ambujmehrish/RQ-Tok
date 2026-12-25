@@ -182,9 +182,7 @@
   }
  },
  "cluster": {
-  "counts": {
-   "RUNNING": 1
-  },
+  "counts": {},
   "ended_24h": [
    {
     "elapsed": "05:20:40",
@@ -287,6 +285,14 @@
     "end": "2026-12-25T18:32:48",
     "exit": "0:0",
     "jobid": "1511484",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:35",
+    "end": "2026-12-25T20:26:48",
+    "exit": "0:0",
+    "jobid": "1511485",
     "name": "class-acc",
     "state": "COMPLETED"
    },
@@ -398,7 +404,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -449,18 +455,7 @@
     "state": "allocated"
    }
   ],
-  "squeue": [
-   {
-    "elapsed": "0:02",
-    "jobid": "1511485",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-25T20:26:13",
-    "state": "RUNNING",
-    "time_limit": "2:00:00"
-   }
-  ]
+  "squeue": []
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -10922,14 +10917,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-19-seeds-classacc-bifrost_g20_n066-seed2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-25T20:31:36",
+   "finished": "2026-12-25T20:31:36",
    "invalid": null,
    "jobid": "1511485",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-19T20:21:52",
@@ -11282,5 +11277,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-25T20:26:15"
+ "updated": "2026-12-25T20:31:36"
 }
