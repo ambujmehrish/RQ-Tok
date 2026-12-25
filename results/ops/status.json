@@ -288,7 +288,7 @@
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-26T06:54:00",
+    "start": "2026-12-26T06:08:00",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -298,7 +298,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-26T05:41:00",
+    "start": "2026-12-26T04:54:57",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -308,7 +308,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-25T10:59:00",
+    "start": "2026-12-25T10:13:31",
     "state": "PENDING",
     "time_limit": "1-00:00:00"
    },
@@ -318,7 +318,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
+    "start": "2026-12-26T08:08:00",
     "state": "PENDING",
     "time_limit": "12:00:00"
    },
@@ -11334,5 +11334,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-25T08:13:36"
+ "updated": "2026-12-25T09:14:28"
 }
