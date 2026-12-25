@@ -1,0 +1,7 @@
+{
+  "top1": 0.88671875,
+  "top5": 0.98828125,
+  "n": 256,
+  "classifier": "torchvision resnet50 IMAGENET1K_V2",
+  "source": "/home/ambuj.mehrish/work/levelb/samples/smoke_adarq_xfns_g2_b050_k32_seed100/shard00of01.npz"
+}

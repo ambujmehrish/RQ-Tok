@@ -1,0 +1,1 @@
+top-1 0.8789  top-5 0.9844  (256 images) -> /home/ambuj.mehrish/work/levelb/samples/smoke_bifrost_g20_n066_k08_seed100/shard00of01.cls.metrics.json

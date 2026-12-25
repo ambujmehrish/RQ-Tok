@@ -1,0 +1,1 @@
+top-1 0.8867  top-5 0.9883  (256 images) -> /home/ambuj.mehrish/work/levelb/samples/smoke_adarq_xfns_g2_b050_k32_seed100/shard00of01.cls.metrics.json
