@@ -183,8 +183,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 3,
-   "RUNNING": 2
+   "PENDING": 2,
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -244,6 +244,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:39:36",
+    "end": "2026-12-25T18:32:10",
+    "exit": "0:0",
+    "jobid": "1511479",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:27",
     "end": "2026-12-25T16:31:47",
     "exit": "0:0",
@@ -256,6 +264,14 @@
     "end": "2026-12-25T16:32:21",
     "exit": "0:0",
     "jobid": "1511483",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:36",
+    "end": "2026-12-25T18:32:48",
+    "exit": "0:0",
+    "jobid": "1511484",
     "name": "class-acc",
     "state": "COMPLETED"
    },
@@ -379,7 +395,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -440,32 +456,12 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1511484",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "6:10",
+    "elapsed": "16:27",
     "jobid": "1511480",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
     "start": "2026-12-25T18:18:12",
-    "state": "RUNNING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "1:31:48",
-    "jobid": "1511479",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-25T16:52:34",
     "state": "RUNNING",
     "time_limit": "12:00:00"
    }
@@ -10916,14 +10912,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-19-seeds-classacc-bifrost_g20_n066-seed1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-25T18:34:38",
+   "finished": "2026-12-25T18:34:38",
    "invalid": null,
    "jobid": "1511484",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-19T20:21:52",
@@ -11081,14 +11077,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-19-seeds-score-bifrost_g20_n066-seed1-val": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-25T18:34:38",
+   "finished": "2026-12-25T18:34:38",
    "invalid": null,
    "jobid": "1511479",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-19T20:21:52",
@@ -11291,5 +11287,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-25T18:24:22"
+ "updated": "2026-12-25T18:34:38"
 }
