@@ -183,7 +183,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 16,
+   "PENDING": 15,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -224,6 +224,14 @@
     "end": "2026-12-25T14:06:58",
     "exit": "0:0",
     "jobid": "1512034",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:07:25",
+    "end": "2026-12-25T14:14:23",
+    "exit": "0:0",
+    "jobid": "1512035",
     "name": "levelb-sample",
     "state": "COMPLETED"
    }
@@ -317,20 +325,10 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1512036",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-26T09:27:42",
-    "state": "PENDING",
-    "time_limit": "1-00:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1511476",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
+    "reason_or_nodelist": "(Resources)",
     "start": "2026-12-26T12:55:51",
     "state": "PENDING",
     "time_limit": "12:00:00"
@@ -410,7 +408,7 @@
     "jobid": "1512039",
     "name": "class-acc",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
@@ -476,7 +474,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:13:23",
+    "elapsed": "1:18:39",
     "jobid": "1511473",
     "name": "levelb-sample",
     "nodes": "1",
@@ -486,7 +484,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "4:41:32",
+    "elapsed": "4:46:48",
     "jobid": "1511472",
     "name": "levelb-sample",
     "nodes": "1",
@@ -496,12 +494,12 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "2:16",
-    "jobid": "1512035",
+    "elapsed": "0:07",
+    "jobid": "1512036",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-25T14:06:58",
+    "start": "2026-12-25T14:14:23",
     "state": "RUNNING",
     "time_limit": "1-00:00:00"
    }
@@ -11297,14 +11295,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-23-steps-smoke-sample-smoke_bifrost_g20_n066_k08": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-25T14:14:29",
+   "finished": "2026-12-25T14:14:29",
    "invalid": null,
    "jobid": "1512035",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-23T16:40:03",
@@ -11319,7 +11317,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-23T16:40:03",
@@ -11327,5 +11325,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-25T14:09:14"
+ "updated": "2026-12-25T14:14:29"
 }

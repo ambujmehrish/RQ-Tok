@@ -17,3 +17,20 @@ vision_denoising_type:  mar
 Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.96it/s][ALoading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.96it/s]
 Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  6.04it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  6.03it/s]
   16/256 images
+  32/256 images
+  48/256 images
+  64/256 images
+  80/256 images
+  96/256 images
+  112/256 images
+  128/256 images
+  144/256 images
+  160/256 images
+  176/256 images
+  192/256 images
+  208/256 images
+  224/256 images
+  240/256 images
+  256/256 images
+wrote /home/ambuj.mehrish/work/levelb/samples/smoke_bifrost_g20_n066_k08_seed100/shard00of01.npz
+=== shard 0/1 of bifrost seed 100 done: /home/ambuj.mehrish/work/levelb/samples/smoke_bifrost_g20_n066_k08_seed100 ===
