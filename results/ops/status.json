@@ -351,46 +351,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1511481",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1511480",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1511479",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512038",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-26T04:48:00",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1512037",
     "name": "class-acc",
     "nodes": "1",
@@ -418,6 +378,46 @@
     "start": "2026-12-26T06:48:00",
     "state": "PENDING",
     "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512038",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-26T04:48:00",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1511481",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1511480",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1511479",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
    },
    {
     "elapsed": "0:00",
@@ -460,7 +460,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:54:37",
+    "elapsed": "2:25:07",
     "jobid": "1511473",
     "name": "levelb-sample",
     "nodes": "1",
@@ -470,7 +470,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "3:57",
+    "elapsed": "34:27",
     "jobid": "1511475",
     "name": "adm-score",
     "nodes": "1",
@@ -480,7 +480,7 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "2:06",
+    "elapsed": "32:36",
     "jobid": "1511477",
     "name": "adm-score",
     "nodes": "1",
@@ -11311,5 +11311,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-25T14:50:28"
+ "updated": "2026-12-25T15:20:58"
 }
