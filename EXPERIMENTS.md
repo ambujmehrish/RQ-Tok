@@ -3391,3 +3391,12 @@ Jobs already waiting in the queue run the repository as it is when they start, a
 directory has a stamp until the verification has run on the cluster; wiring the guard first
 would make those jobs fail. Order: run the verification jobs (needs the user's OK), read the
 reports, then wire the guard into every entry point.
+
+**2026-12-25 07:13 UTC (status):** `adarq_xfns_g2_b050` seed 2 finished sampling (job 1511471,
+13:28 UTC on 12-24); its scores are pending. It is the first cluster run on the sampler with
+the decoding-steps option, at the default 64 steps (schedule recorded: 1 token per step), and
+the first with timings: **bridge 0.903 s / image, renderer 1.235 s / image** (batch 16, H200,
+AdaRQ-Flow with guidance and residual temperature; 9,984 images after the first batch), i.e.
+the bridge is 42% of the sampling time at 64 steps. No job of ours running; 23 pending on
+priority (baseline seeds 1–2, three scoring chains, InternVL 0.5 class accuracy, the four
+decoding-steps code checks).
