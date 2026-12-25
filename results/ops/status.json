@@ -183,7 +183,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 2,
+   "PENDING": 1,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -248,6 +248,14 @@
     "end": "2026-12-25T18:32:10",
     "exit": "0:0",
     "jobid": "1511479",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:24:11",
+    "end": "2026-12-25T18:42:23",
+    "exit": "0:0",
+    "jobid": "1511480",
     "name": "adm-score",
     "state": "COMPLETED"
    },
@@ -437,16 +445,6 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1511481",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1511485",
     "name": "class-acc",
     "nodes": "1",
@@ -456,12 +454,12 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "16:27",
-    "jobid": "1511480",
+    "elapsed": "2:34",
+    "jobid": "1511481",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-25T18:18:12",
+    "start": "2026-12-25T18:42:23",
     "state": "RUNNING",
     "time_limit": "12:00:00"
    }
@@ -11092,14 +11090,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-19-seeds-score-bifrost_g20_n066-seed2-adm": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-25T18:44:56",
+   "finished": "2026-12-25T18:44:56",
    "invalid": null,
    "jobid": "1511480",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-19T20:21:52",
@@ -11114,7 +11112,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-19T20:21:52",
@@ -11287,5 +11285,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-25T18:34:38"
+ "updated": "2026-12-25T18:44:56"
 }
