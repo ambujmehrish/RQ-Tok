@@ -184,7 +184,7 @@
  "cluster": {
   "counts": {
    "PENDING": 5,
-   "RUNNING": 3
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -232,6 +232,14 @@
     "end": "2026-12-25T16:31:47",
     "exit": "0:0",
     "jobid": "1511482",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:34",
+    "end": "2026-12-25T16:32:21",
+    "exit": "0:0",
+    "jobid": "1511483",
     "name": "class-acc",
     "state": "COMPLETED"
    },
@@ -446,7 +454,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "3:36:15",
+    "elapsed": "3:41:32",
     "jobid": "1511473",
     "name": "levelb-sample",
     "nodes": "1",
@@ -456,7 +464,7 @@
     "time_limit": "1-00:00:00"
    },
    {
-    "elapsed": "1:55",
+    "elapsed": "7:12",
     "jobid": "1511478",
     "name": "adm-score",
     "nodes": "1",
@@ -464,16 +472,6 @@
     "start": "2026-12-25T16:30:11",
     "state": "RUNNING",
     "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:19",
-    "jobid": "1511483",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-25T16:31:47",
-    "state": "RUNNING",
-    "time_limit": "2:00:00"
    }
   ]
  },
@@ -10907,14 +10905,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-19-seeds-classacc-adarq_xfns_g2_b050-seed2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-25T16:37:22",
+   "finished": "2026-12-25T16:37:22",
    "invalid": null,
    "jobid": "1511483",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-19T20:21:52",
@@ -11297,5 +11295,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-25T16:32:05"
+ "updated": "2026-12-25T16:37:22"
 }
