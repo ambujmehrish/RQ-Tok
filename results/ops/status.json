@@ -207,13 +207,13 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc3",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc4",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -255,7 +255,7 @@
     "gres": "gpu:a40:3",
     "in_service": true,
     "node": "vhpc24",
-    "state": "idle"
+    "state": "allocated"
    },
    {
     "gres": "gpu:h200:1",
@@ -504,7 +504,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "1:48:25",
+    "elapsed": "2:49:15",
     "jobid": "1511472",
     "name": "levelb-sample",
     "nodes": "1",
@@ -11335,5 +11335,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-25T11:16:07"
+ "updated": "2026-12-25T12:16:56"
 }
