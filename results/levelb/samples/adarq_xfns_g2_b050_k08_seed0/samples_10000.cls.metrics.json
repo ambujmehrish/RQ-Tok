@@ -1,0 +1,7 @@
+{
+  "top1": 0.8739,
+  "top5": 0.9849,
+  "n": 10000,
+  "classifier": "torchvision resnet50 IMAGENET1K_V2",
+  "source": "/home/ambuj.mehrish/work/levelb/samples/adarq_xfns_g2_b050_k08_seed0/samples_10000.npz"
+}
