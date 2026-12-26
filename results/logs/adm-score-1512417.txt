@@ -1,0 +1,11 @@
+  node vhpc13 | Intel(R) Xeon(R) 6760P | 8 threads | OpenBLAS core SkylakeX
+  merged 1 shard(s) -> /home/ambuj.mehrish/work/levelb/samples/adarq_xfns_g2_b050_k08_seed0/samples_10000.npz
+  10000 samples at 256 px
+2026-12-26 15:56:20.667532: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX_VNNI AMX_TILE AMX_INT8 AMX_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-26 15:56:28.799620: W tensorflow/core/framework/op_def_util.cc:369] Op BatchNormWithGlobalNormalization is deprecated. It will cease to work in GraphDef version 9. Use tf.nn.batch_normalization().
+warming up TensorFlow...
+  0%|          | 0/1 [00:00<?, ?it/s]2026-12-26 15:56:30.689454: I tensorflow/compiler/mlir/mlir_graph_optimization_pass.cc:388] MLIR V1 optimization pass is not enabled
+100%|██████████| 1/1 [00:02<00:00,  2.63s/it]100%|██████████| 1/1 [00:02<00:00,  2.63s/it]
+computing reference batch activations...
+  0%|          | 0/157 [00:00<?, ?it/s]  1%|          | 1/157 [00:03<08:10,  3.14s/it]  1%|▏         | 2/157 [00:06<08:16,  3.20s/it]  2%|▏         | 3/157 [00:09<08:05,  3.15s/it]  3%|▎         | 4/157 [00:12<07:56,  3.12s/it]  3%|▎         | 5/157 [00:15<07:50,  3.09s/it]  4%|▍         | 6/157 [00:18<07:46,  3.09s/it]  4%|▍         | 7/157 [00:21<07:41,  3.08s/it]  5%|▌         | 8/157 [00:25<08:04,  3.25s/it]  6%|▌         | 9/157 [00:28<07:55,  3.21s/it]  6%|▋         | 10/157 [00:31<07:46,  3.17s/it]  7%|▋         | 11/157 [00:34<07:45,  3.19s/it]  8%|▊         | 12/157 [00:37<07:36,  3.15s/it]  8%|▊         | 13/157 [00:40<07:28,  3.11s/it]
