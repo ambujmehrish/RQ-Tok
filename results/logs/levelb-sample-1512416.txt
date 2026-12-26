@@ -471,3 +471,16 @@ vision_denoising_type:  mar
   7248/10000 images
   7264/10000 images
   7280/10000 images
+  7296/10000 images
+  7312/10000 images
+  7328/10000 images
+  7344/10000 images
+  7360/10000 images
+  7376/10000 images
+  7392/10000 images
+  7408/10000 images
+  7424/10000 images
+  7440/10000 images
+  7456/10000 images
+  7472/10000 images
+  7488/10000 images
