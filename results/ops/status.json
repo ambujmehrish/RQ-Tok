@@ -183,7 +183,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 12,
+   "PENDING": 11,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -306,6 +306,14 @@
     "jobid": "1512423",
     "name": "adm-score",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:22:01",
+    "end": "2026-12-26T17:26:42",
+    "exit": "0:0",
+    "jobid": "1512425",
+    "name": "adm-score",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -400,24 +408,24 @@
     "jobid": "1512422",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
+    "reason_or_nodelist": "(Resources)",
     "start": "2026-12-26T20:43:41",
     "state": "PENDING",
     "time_limit": "4:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512420",
+    "jobid": "1512424",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-26T18:34:41",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-26T21:26:42",
     "state": "PENDING",
     "time_limit": "4:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512424",
+    "jobid": "1512426",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
@@ -444,16 +452,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512426",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
    },
    {
     "elapsed": "0:00",
@@ -516,7 +514,7 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "3:58:59",
+    "elapsed": "4:19:25",
     "jobid": "1512416",
     "name": "levelb-sample",
     "nodes": "1",
@@ -526,17 +524,17 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "4:21",
-    "jobid": "1512425",
+    "elapsed": "2:46",
+    "jobid": "1512420",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-26T17:04:41",
+    "start": "2026-12-26T17:26:42",
     "state": "RUNNING",
-    "time_limit": "1:30:00"
+    "time_limit": "4:00:00"
    },
    {
-    "elapsed": "25:21",
+    "elapsed": "45:47",
     "jobid": "1512418",
     "name": "adm-score",
     "nodes": "1",
@@ -11623,7 +11621,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-26T08:20:31",
@@ -11691,14 +11689,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-26-steps-score-bifrost_g20_n066_k16-seed0-adm": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-26T17:29:28",
+   "finished": "2026-12-26T17:29:28",
    "invalid": null,
    "jobid": "1512425",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-26T08:20:31",
@@ -11751,5 +11749,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-26T17:09:02"
+ "updated": "2026-12-26T17:29:28"
 }
