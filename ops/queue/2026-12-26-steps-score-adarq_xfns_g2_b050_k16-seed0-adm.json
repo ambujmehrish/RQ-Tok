@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-26-steps-score-adarq_xfns_g2_b050_k16-seed0-adm",
+ "what": "TEST adarq_xfns_g2_b050_k16 seed 0: FID/sFID/IS/P/R vs ADM ImageNet-256 reference",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/adarq_xfns_g2_b050_k16_seed0",
+  "REF": "adm"
+ },
+ "after": [
+  "2026-12-26-steps-sample-adarq_xfns_g2_b050_k16-seed0"
+ ],
+ "sbatch": {
+  "time": "01:30:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

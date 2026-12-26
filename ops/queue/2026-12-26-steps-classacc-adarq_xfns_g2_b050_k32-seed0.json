@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-26-steps-classacc-adarq_xfns_g2_b050_k32-seed0",
+ "what": "TEST adarq_xfns_g2_b050_k32 seed 0: requested-class top-1/top-5 (ResNet-50)",
+ "script": "scripts/levelb/class_accuracy.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/adarq_xfns_g2_b050_k32_seed0/samples_10000.npz"
+ },
+ "after": [
+  "2026-12-26-steps-score-adarq_xfns_g2_b050_k32-seed0-val"
+ ],
+ "sbatch": {
+  "time": "00:20:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

@@ -3451,3 +3451,17 @@ new sampler at its default 64 steps (schedule recorded as one token per step).
 
 **All queued jobs are finished.** The full decoding-steps study (8 / 16 / 32 steps, 10,000
 images, both arms) is not queued; it needs the user's OK.
+
+### Queued 2026-12-26 (user's OK): decoding-steps study at full scale
+
+Requests `2026-12-26-steps-*` (24 jobs, H200, ~28 GPU-hours), the analogue of Bifrost-1's
+Sec. 5.4 on our protocol (class-conditional ImageNet, test, seed 0, 10,000 images, ADM and val
+scores, class accuracy): **8 / 16 / 32 MLLM decoding steps** for ours (final method, guidance
+2, temperature 0.5; `adarq_xfns_g2_b050_k08/_k16/_k32`) and for the baseline (Bifrost-1 +
+guidance 2 + noise 0.66; `bifrost_g20_n066_k08/_k16/_k32`). The 64-step rows are the 3-seed
+rows of 2026-12-26 (ours 12.44 / 19.58 / IS 237.1 / top-1 0.862, 0.90 s bridge time per image;
+baseline 12.89 / 20.39 / 239.0 / 0.866, 0.67 s). Reported per row: the six metrics and the
+bridge / renderer seconds per image. No pass criterion: a descriptive table (quality and cost
+against steps, both arms). First requests with realistic time limits (sampling 9 h, ADM score
+1.5 h, val score 4 h, class accuracy 20 min; measured: 5.3 h, 0.4 h, 1.7 h, under 1 min), so
+SLURM can fit the short jobs into gaps.

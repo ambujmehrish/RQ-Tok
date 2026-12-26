@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-26-steps-score-adarq_xfns_g2_b050_k08-seed0-val",
+ "what": "TEST adarq_xfns_g2_b050_k08 seed 0: FID vs ImageNet val reference",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/adarq_xfns_g2_b050_k08_seed0",
+  "REF": "val"
+ },
+ "after": [
+  "2026-12-26-steps-score-adarq_xfns_g2_b050_k08-seed0-adm"
+ ],
+ "sbatch": {
+  "time": "04:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
