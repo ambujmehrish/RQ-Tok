@@ -3400,3 +3400,54 @@ AdaRQ-Flow with guidance and residual temperature; 9,984 images after the first 
 the bridge is 42% of the sampling time at 64 steps. No job of ours running; 23 pending on
 priority (baseline seeds 1–2, three scoring chains, InternVL 0.5 class accuracy, the four
 decoding-steps code checks).
+
+### Results 2026-12-26: matched full-scale rows on 3 seeds; InternVL curve complete; decoding-steps code check
+
+**1. Matched comparison at full scale, 3 seeds** (Qwen2.5-VL-3B, ImageNet-1k, test, 10,000
+images per seed; requests `2026-12-19-seeds-*`). Ours = final method, guidance 2, temperature
+0.5; baseline = Bifrost-1 + guidance 2 + noise 0.66. Mean ± s.d. over seeds 0–2:
+
+| arm | FID | sFID | IS | P | R | top-1 | FID vs val |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 + guidance 2 + noise 0.66 | 12.89 ± 0.14 | 20.39 ± 0.06 | 239.0 ± 3.4 | 0.915 ± 0.001 | 0.381 ± 0.003 | 0.866 ± 0.003 | 14.68 ± 0.20 |
+| **AdaRQ-Flow (final), temperature 0.5** | **12.44 ± 0.17** | **19.58 ± 0.15** | 237.1 ± 1.7 | 0.920 ± 0.003 | **0.401 ± 0.006** | 0.862 ± 0.003 | 14.28 ± 0.28 |
+| difference (ours − baseline) | −0.44 | −0.80 | −1.9 | +0.005 | +0.020 | −0.003 | −0.39 |
+| difference / pooled s.d. | −2.8 | −6.9 | −0.7 | +2.6 | +4.2 | −1.1 | −1.6 |
+
+Per seed, ours (FID / sFID / IS / R / top-1): 12.46 / 19.41 / 238.6 / 0.396 / 0.866; 12.26 /
+19.67 / 235.2 / 0.408 / 0.861; 12.61 / 19.68 / 237.5 / 0.399 / 0.861. Baseline: 13.05 / 20.32 /
+242.3 / 0.378 / 0.869; 12.81 / 20.41 / 235.5 / 0.383 / 0.865; 12.80 / 20.43 / 239.3 / 0.381 /
+0.864.
+
+The rows are matched (|ΔIS| = 1.9 ≤ 5, |Δtop-1| = 0.003 ≤ 0.005). **At matched quality ours is
+better beyond the pooled seed s.d. on FID (−0.44, 2.8 s.d.), sFID (−0.80, 6.9 s.d.) and recall
+(+0.020, 4.2 s.d.)**; IS and top-1 are level (within about one s.d.), precision +0.005. Every
+one of our three seeds is below every baseline seed on FID and on sFID. The FID margin is
+smaller than seed 0 alone suggested (−0.59): the seed-0 baseline was its worst seed.
+
+**2. InternVL2.5-1B, final method, temperature 0.5: class accuracy** (job 1511596): top-1
+0.826. The curve is complete (top-1 / FID / sFID / R): 0.25 → 0.830 / 26.27 / 57.11 / 0.225;
+0.5 → 0.826 / 25.42 / 55.96 / 0.233; 0.75 → 0.819 / 23.55 / 54.52 / 0.266; 1.0 → 0.805 / 21.93
+/ 53.31 / 0.295. The reading of 2026-12-23 is unchanged.
+
+**3. Decoding-steps code check: passed** (`2026-12-23-steps-smoke-*`, 256 images, seed 100;
+not results). All four runs finished; the recorded schedules reveal 64 tokens in 8 steps (at
+most 12 per step) and in 32 steps (at most 3 per step); timings recorded; class accuracy in
+the normal range for 256 images.
+
+| arm | decoding steps | bridge s / image | renderer s / image | top-1 (256 images) |
+|---|---|---|---|---|
+| ours (temperature 0.5) | 8 | 0.142 | 1.226 | 0.883 |
+| ours | 32 | 0.469 | 1.226 | 0.887 |
+| ours | 64 (10,000 images, seed 2) | 0.903 | 1.235 | 0.861 |
+| baseline (noise 0.66) | 8 | 0.083 | 1.227 | 0.879 |
+| baseline | 32 | 0.329 | 1.227 | 0.887 |
+| baseline | 64 (10,000 images, seeds 1–2) | 0.665 | 1.242 | 0.864 |
+
+Cost at 64 steps (batch 16, H200): ours 2.14 s per image, baseline 1.91 s — the bridge is
+36% slower with our head (0.90 vs 0.67 s), the whole sampler 12% slower. The bridge time is
+close to linear in the number of steps for both arms. The seed runs of 12-24/25 ran on the
+new sampler at its default 64 steps (schedule recorded as one token per step).
+
+**All queued jobs are finished.** The full decoding-steps study (8 / 16 / 32 steps, 10,000
+images, both arms) is not queued; it needs the user's OK.
