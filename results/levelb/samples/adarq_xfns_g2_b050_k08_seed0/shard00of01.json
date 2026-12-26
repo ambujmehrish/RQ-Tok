@@ -1,0 +1,273 @@
+{
+  "arm": "adarq",
+  "heads": "/home/ambuj.mehrish/work/levelb/adarq_xflow_nosem/final_heads.pt",
+  "tok": "/home/ambuj.mehrish/work/levelb/adarq_tok",
+  "flow_steps": 32,
+  "code_temps": "1",
+  "top_p": null,
+  "greedy_codes": true,
+  "residual_scale": 1.0,
+  "class_balanced": false,
+  "branch": "/home/ambuj.mehrish/work/levelb/adarq_xflow_nosem/final_trainable.pt",
+  "controlnet": "/home/ambuj.mehrish/work/levelb/controlnet/final_controlnet.pt",
+  "data": "/home/ambuj.mehrish/work/levelb/imagenet256",
+  "vlm": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "processor": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "flux": "black-forest-labs/FLUX.1-dev",
+  "n": 10000,
+  "seed": 0,
+  "shard": 0,
+  "nshards": 1,
+  "batch": 16,
+  "cfg_weight": 2.0,
+  "flow_cfg_weight": null,
+  "null_denoise": false,
+  "res_beta": 0.5,
+  "res_mean_draws": 4,
+  "no_guide_halt": false,
+  "anchor_branch": null,
+  "anchor_beta": 1.0,
+  "dev_head": null,
+  "dev_beta": 1.0,
+  "neg_prompt": "random-class",
+  "token_noise": 0.0,
+  "mar_steps": 8,
+  "steps": 28,
+  "cn_scale": 0.7,
+  "guidance": 3.5,
+  "res": 256,
+  "device": "cuda",
+  "out": "/home/ambuj.mehrish/work/levelb/samples/adarq_xfns_g2_b050_k08_seed0",
+  "split": "split_seed0.npz",
+  "range": [
+    0,
+    10000
+  ],
+  "mean_depth": 1.848778125,
+  "depth_hist": [
+    366854,
+    113889,
+    48442,
+    110815
+  ],
+  "code_info_nats": {
+    "doc": "per [decoding step][level], mean over live patches: kl = KL(cond || negative branch), ent_cond = entropy of the conditional code distribution, ent_used = entropy of the guided one; n = patches",
+    "kl": [
+      [
+        3.2168,
+        2.2967,
+        1.6768,
+        1.4245
+      ],
+      [
+        0.2134,
+        0.2024,
+        0.2423,
+        0.2646
+      ],
+      [
+        0.2174,
+        0.2057,
+        0.2656,
+        0.2886
+      ],
+      [
+        0.2222,
+        0.2108,
+        0.2764,
+        0.3046
+      ],
+      [
+        0.219,
+        0.207,
+        0.2758,
+        0.3007
+      ],
+      [
+        0.2127,
+        0.2032,
+        0.271,
+        0.2991
+      ],
+      [
+        0.2099,
+        0.2018,
+        0.2675,
+        0.2931
+      ],
+      [
+        0.2221,
+        0.2114,
+        0.2796,
+        0.3064
+      ]
+    ],
+    "ent_cond": [
+      [
+        4.3633,
+        3.6211,
+        3.9447,
+        3.9033
+      ],
+      [
+        3.1633,
+        2.8228,
+        2.9392,
+        2.9805
+      ],
+      [
+        2.734,
+        2.5644,
+        2.6418,
+        2.666
+      ],
+      [
+        2.4912,
+        2.4168,
+        2.4818,
+        2.4874
+      ],
+      [
+        2.3743,
+        2.3452,
+        2.4041,
+        2.4117
+      ],
+      [
+        2.3104,
+        2.3096,
+        2.3733,
+        2.3669
+      ],
+      [
+        2.2806,
+        2.2884,
+        2.3441,
+        2.3384
+      ],
+      [
+        2.3132,
+        2.3043,
+        2.3648,
+        2.3531
+      ]
+    ],
+    "ent_used": [
+      [
+        1.5119,
+        1.4332,
+        2.1392,
+        2.394
+      ],
+      [
+        3.0344,
+        2.6551,
+        2.7493,
+        2.7767
+      ],
+      [
+        2.6852,
+        2.4858,
+        2.5219,
+        2.5451
+      ],
+      [
+        2.4749,
+        2.3687,
+        2.3947,
+        2.3893
+      ],
+      [
+        2.3712,
+        2.3121,
+        2.3277,
+        2.3253
+      ],
+      [
+        2.3105,
+        2.2822,
+        2.3035,
+        2.2926
+      ],
+      [
+        2.2817,
+        2.2582,
+        2.2746,
+        2.2647
+      ],
+      [
+        2.2947,
+        2.2604,
+        2.2778,
+        2.2579
+      ]
+    ],
+    "n": [
+      [
+        20000,
+        20000,
+        15583,
+        12510
+      ],
+      [
+        30000,
+        30000,
+        13608,
+        7811
+      ],
+      [
+        60000,
+        60000,
+        25169,
+        14454
+      ],
+      [
+        80000,
+        80000,
+        32918,
+        18605
+      ],
+      [
+        100000,
+        100000,
+        40816,
+        23200
+      ],
+      [
+        110000,
+        110000,
+        45207,
+        25381
+      ],
+      [
+        120000,
+        120000,
+        49775,
+        28324
+      ],
+      [
+        120000,
+        120000,
+        50070,
+        28972
+      ]
+    ]
+  },
+  "revealed_per_step": [
+    2,
+    3,
+    6,
+    8,
+    10,
+    11,
+    12,
+    12
+  ],
+  "seconds_per_image": {
+    "doc": "wall-clock per image, batches after the first: bridge = MLLM decoding incl. the heads, render = ControlNet + FLUX",
+    "bridge": 0.1442,
+    "render": 1.2389,
+    "images": 9984,
+    "batch": 16
+  }
+}
