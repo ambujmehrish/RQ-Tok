@@ -49,8 +49,11 @@ if [ ! -f "$COCO_ROOT/PROVENANCE.json" ]; then
   [ "$free_gb" -ge "$MIN_FREE_GB" ] || die "only ${free_gb} GB free under $COCO_ROOT (need $MIN_FREE_GB)"
   step "download"
   for f in zips/train2017.zip zips/val2017.zip annotations/annotations_trainval2017.zip; do
-    curl --fail --location --retry 8 --retry-delay 20 -C - -o "$COCO_ROOT/$(basename "$f")" "$BASE/$f" \
+    dst="$COCO_ROOT/$(basename "$f")"
+    [ -f "$dst" ] && continue   # complete (renamed only after a finished download)
+    curl --fail --location --retry 8 --retry-delay 20 -C - -o "$dst.part" "$BASE/$f" \
       || die "download of $f failed"
+    mv "$dst.part" "$dst"
   done
   step "test, unpack, count"
   python - "$COCO_ROOT" <<'PY'
