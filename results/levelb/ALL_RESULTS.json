@@ -2146,6 +2146,21 @@
    "token_noise": 0.66
   }
  },
+ "coco_fluxonly_seed0": {
+  "metrics": {},
+  "seconds_per_image": null,
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "flux",
+   "cfg_weight": 1.0,
+   "data": "coco256_val",
+   "dev_beta": 1.0,
+   "n": 5000,
+   "neg_prompt": "empty",
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz"
+  }
+ },
  "flux1024_seed0": {
   "metrics": {
    "adm": {
