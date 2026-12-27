@@ -191,7 +191,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 6,
+   "PENDING": 5,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -289,6 +289,14 @@
     "exit": "0:0",
     "jobid": "1512627",
     "name": "oracle-render",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:10:09",
+    "end": "2026-12-28T00:55:43",
+    "exit": "0:0",
+    "jobid": "1512628",
+    "name": "adm-score",
     "state": "COMPLETED"
    },
    {
@@ -394,25 +402,15 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1629G 2048G 2248G 620k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1630G 2048G 2248G 620k 0 0",
   "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1512629",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-28T02:15:34",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
    {
     "elapsed": "0:00",
     "jobid": "1512634",
     "name": "levelb-branch",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T03:45:00",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-28T02:25:43",
     "state": "PENDING",
     "time_limit": "9:00:00"
    },
@@ -422,9 +420,19 @@
     "name": "levelb-adarq",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T12:45:00",
+    "start": "2026-12-28T11:55:00",
     "state": "PENDING",
     "time_limit": "7:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512631",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-28T11:25:00",
+    "state": "PENDING",
+    "time_limit": "30:00"
    },
    {
     "elapsed": "0:00",
@@ -447,22 +455,12 @@
     "time_limit": "30:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1512631",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "30:00"
-   },
-   {
-    "elapsed": "2:20",
-    "jobid": "1512628",
+    "elapsed": "2:31",
+    "jobid": "1512629",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-28T00:45:34",
+    "start": "2026-12-28T00:55:43",
     "state": "RUNNING",
     "time_limit": "1:30:00"
    }
@@ -12014,14 +12012,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27b-t2i-ref-score-coco_fluxonly": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-28T00:58:13",
+   "finished": "2026-12-28T00:58:13",
    "invalid": null,
    "jobid": "1512628",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
@@ -12036,7 +12034,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
@@ -12104,5 +12102,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T00:47:53"
+ "updated": "2026-12-28T00:58:13"
 }

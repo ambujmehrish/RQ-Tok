@@ -2147,7 +2147,15 @@
   }
  },
  "coco_fluxonly_seed0": {
-  "metrics": {},
+  "metrics": {
+   "coco_val": {
+    "FID": 32.37292677151902,
+    "IS": 41.3134765625,
+    "Precision": 0.7476,
+    "Recall": 0.3566,
+    "sFID": 98.70722620385095
+   }
+  },
   "seconds_per_image": null,
   "settings": {
    "anchor_beta": 1.0,
