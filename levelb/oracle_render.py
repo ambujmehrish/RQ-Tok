@@ -279,10 +279,15 @@ def main() -> None:
     for s in range(lo, hi, args.batch):
         e = min(s + args.batch, hi)
         if t2i:
-            text, text_pooled, _ = pipe.encode_prompt(
-                prompt=captions[s:e], prompt_2=captions[s:e], device=dev,
-                max_sequence_length=MAX_SEQ,
-            )  # fmt: skip
+            with torch.no_grad():  # T5 with a graph kept fills the GPU (job 1512542)
+                text, text_pooled, _ = pipe.encode_prompt(
+                    prompt=captions[s:e],
+                    prompt_2=captions[s:e],
+                    device=dev,
+                    max_sequence_length=MAX_SEQ,
+                )
+            if text.requires_grad or text_pooled.requires_grad:
+                raise RuntimeError("caption embeddings carry a graph")
         else:
             idx = torch.from_numpy(labels[s:e])
             text, text_pooled = t5[idx], pooled[idx]

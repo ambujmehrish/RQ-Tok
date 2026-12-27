@@ -753,6 +753,8 @@ def main() -> None:
                 text, text_pooled, _ = pipe.encode_prompt(
                     prompt=names_b, prompt_2=names_b, device=dev, max_sequence_length=MAX_SEQ
                 )
+            if text.requires_grad or text_pooled.requires_grad:
+                raise RuntimeError("caption embeddings carry a graph")
         else:
             names_b = [names[int(c)] for c in lab]
             idx = torch.from_numpy(lab.astype(np.int64))
