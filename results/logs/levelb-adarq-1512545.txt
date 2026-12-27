@@ -18,3 +18,6 @@ vision_denoising_type:  mar
 [adarq] 2,815,065,092 trainable (heads 40,158,212 vs Bifrost-1 linear head 4,196,352) | 24 steps
   [heldout] step 12 {'heldout_loss': 3.6843628883361816, 'heldout_code_ce': 2.5793957710266113, 'heldout_flow': 1.1049670577049255, 'heldout_code_ce_hard': 2.5793957710266113}
   [heldout] step 24 {'heldout_loss': 3.643451690673828, 'heldout_code_ce': 2.550565242767334, 'heldout_flow': 1.0928864479064941, 'heldout_code_ce_hard': 2.550565242767334}
+[adarq] finished 24 steps -> /home/ambuj.mehrish/work/levelb/coco_smoke_adarq
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/coco_smoke_adarq ===

@@ -183,34 +183,9 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 8,
-   "RUNNING": 3
+   "PENDING": 2
   },
   "ended_24h": [
-   {
-    "elapsed": "01:45:37",
-    "end": "2026-12-26T18:29:18",
-    "exit": "0:0",
-    "jobid": "1512418",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "01:39:37",
-    "end": "2026-12-26T19:06:19",
-    "exit": "0:0",
-    "jobid": "1512420",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "01:41:14",
-    "end": "2026-12-26T19:15:17",
-    "exit": "0:0",
-    "jobid": "1512422",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "01:44:51",
     "end": "2026-12-26T20:14:09",
@@ -300,6 +275,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:35:58",
+    "end": "2026-12-27T19:08:53",
+    "exit": "1:0",
+    "jobid": "1512541",
+    "name": "levelb-sample",
+    "state": "FAILED"
+   },
+   {
     "elapsed": "00:01:10",
     "end": "2026-12-27T17:34:05",
     "exit": "1:0",
@@ -308,12 +291,44 @@
     "state": "FAILED"
    },
    {
+    "elapsed": "00:07:55",
+    "end": "2026-12-27T17:40:50",
+    "exit": "0:0",
+    "jobid": "1512545",
+    "name": "levelb-adarq",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:06:13",
     "end": "2026-12-27T17:40:18",
     "exit": "0:0",
     "jobid": "1512546",
     "name": "levelb-branch",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:02:56",
+    "end": "2026-12-27T17:43:46",
+    "exit": "1:0",
+    "jobid": "1512547",
+    "name": "levelb-adarq",
+    "state": "FAILED"
+   },
+   {
+    "elapsed": "00:03:09",
+    "end": "2026-12-27T17:43:27",
+    "exit": "0:0",
+    "jobid": "1512548",
+    "name": "levelb-branch",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:03:55",
+    "end": "2026-12-27T17:47:22",
+    "exit": "1:0",
+    "jobid": "1512550",
+    "name": "levelb-sample",
+    "state": "FAILED"
    }
   ],
   "gpu_nodes": [
@@ -351,19 +366,19 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -405,43 +420,13 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1512544",
+    "jobid": "1512543",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(DependencyNeverSatisfied)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512543",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512553",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "20:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512552",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "30:00"
    },
    {
     "elapsed": "0:00",
@@ -452,66 +437,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512550",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "40:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512549",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "40:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512547",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "40:00"
-   },
-   {
-    "elapsed": "0:05",
-    "jobid": "1512548",
-    "name": "levelb-branch",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-27T17:40:18",
-    "state": "RUNNING",
-    "time_limit": "40:00"
-   },
-   {
-    "elapsed": "7:28",
-    "jobid": "1512541",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-27T17:32:55",
-    "state": "RUNNING",
-    "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "7:28",
-    "jobid": "1512545",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-27T17:32:55",
-    "state": "RUNNING",
-    "time_limit": "1:30:00"
    }
   ]
  },
@@ -11763,14 +11688,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-ref-clip-coco_oracle_latent": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:21:41",
+   "finished": "2026-12-27T19:21:41",
    "invalid": null,
    "jobid": "1512552",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11778,14 +11703,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-ref-sample-coco_flux": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:21:41",
+   "finished": "2026-12-27T19:21:41",
    "invalid": null,
    "jobid": "1512541",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "FAILED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11823,14 +11748,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-ref-score-coco_oracle_latent": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:21:41",
+   "finished": "2026-12-27T19:21:41",
    "invalid": null,
    "jobid": "1512544",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11838,14 +11763,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-smoke-branch-adarq": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:21:41",
+   "finished": "2026-12-27T19:21:41",
    "invalid": null,
    "jobid": "1512545",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11868,14 +11793,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-smoke-clip": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:21:41",
+   "finished": "2026-12-27T19:21:41",
    "invalid": null,
    "jobid": "1512553",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11883,14 +11808,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-smoke-head-adarq": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:21:41",
+   "finished": "2026-12-27T19:21:41",
    "invalid": null,
    "jobid": "1512547",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "FAILED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11898,14 +11823,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-smoke-head-bifrost": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:21:41",
+   "finished": "2026-12-27T19:21:41",
    "invalid": null,
    "jobid": "1512548",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11913,14 +11838,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-smoke-sample-adarq": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:21:41",
+   "finished": "2026-12-27T19:21:41",
    "invalid": null,
    "jobid": "1512549",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11928,14 +11853,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-smoke-sample-bifrost": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:21:41",
+   "finished": "2026-12-27T19:21:41",
    "invalid": null,
    "jobid": "1512550",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "FAILED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11943,5 +11868,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-27T17:40:23"
+ "updated": "2026-12-27T19:21:41"
 }

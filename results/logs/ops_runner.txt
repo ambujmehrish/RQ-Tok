@@ -10581,3 +10581,345 @@ heartbeat push failed (retried next hour): TimeoutExpired: Command '['bash', 'sc
 2026-12-27T17:25:00 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=13 RUNNING=1
 2026-12-27T17:30:02 submitted=0 finished=0 collected=0 invalid=0 | cluster: PENDING=13 RUNNING=1
 2026-12-27T17:35:06 submitted=0 finished=2 collected=2 invalid=0 | cluster: PENDING=9 RUNNING=3
+2026-12-27T17:40:23 submitted=0 finished=1 collected=1 invalid=0 | cluster: PENDING=8 RUNNING=3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1717501.tmp'
+2026-12-27T17:45:50+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1718822.tmp'
+2026-12-27T17:50:53+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1719862.tmp'
+2026-12-27T17:55:55+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1721099.tmp'
+2026-12-27T18:00:58+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1722182.tmp'
+2026-12-27T18:06:01+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1723250.tmp'
+2026-12-27T18:11:04+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1724483.tmp'
+2026-12-27T18:16:06+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1725554.tmp'
+2026-12-27T18:21:09+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1726833.tmp'
+2026-12-27T18:26:12+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1728958.tmp'
+2026-12-27T18:31:14+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1730486.tmp'
+2026-12-27T18:36:17+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1732907.tmp'
+2026-12-27T18:41:22+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1734583.tmp'
+2026-12-27T18:46:25+01:00 tick exited with an error
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 883, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 872, in main
+    s = tick(a.repo, a.state, a.status)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 615, in tick
+    return _tick_locked(repo, state_path, status_path, run, environ, clock)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 768, in _tick_locked
+    atomic_write_json(state_path, state)
+  File "/home/ambuj.mehrish/projects/RQ-Tok/rqops/queue.py", line 377, in atomic_write_json
+    tmp.write_text(json.dumps(obj, indent=1, sort_keys=True), encoding="utf-8")
+  File "/usr/lib/python3.12/pathlib.py", line 1049, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/ambuj.mehrish/work/ops/state.json.1736020.tmp'
+2026-12-27T18:51:27+01:00 tick exited with an error
+2026-12-27T18:56:29+01:00 git update failed (local edits outside results/?)
+2026-12-27T19:01:31+01:00 git update failed (local edits outside results/?)
+2026-12-27T19:06:33+01:00 git update failed (local edits outside results/?)
+2026-12-27T19:11:36+01:00 git update failed (local edits outside results/?)
+2026-12-27T19:16:38+01:00 git update failed (local edits outside results/?)
