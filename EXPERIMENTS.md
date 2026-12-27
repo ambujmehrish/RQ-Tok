@@ -3465,3 +3465,39 @@ bridge / renderer seconds per image. No pass criterion: a descriptive table (qua
 against steps, both arms). First requests with realistic time limits (sampling 9 h, ADM score
 1.5 h, val score 4 h, class accuracy 20 min; measured: 5.3 h, 0.4 h, 1.7 h, under 1 min), so
 SLURM can fit the short jobs into gaps.
+
+### Results 2026-12-27: decoding-steps study (full scale, test, seed 0)
+
+Requests `2026-12-26-steps-*` (24 jobs, all finished in under a day; three nodes free).
+Qwen2.5-VL-3B, ImageNet-1k, 10,000 images, guidance 2; ours = final method at temperature 0.5,
+baseline = Bifrost-1 + noise 0.66. Every run revealed all 64 tokens in the asked number of
+steps. Seconds per image on an H200 at batch 16 (renderer: 1.22–1.24 s in every run). The
+64-step rows are the 3-seed means of 2026-12-26.
+
+| arm | steps | FID | sFID | IS | P | R | top-1 | FID vs val | bridge s / image |
+|---|---|---|---|---|---|---|---|---|---|
+| ours | 8 | 13.35 | 19.76 | 241.2 | 0.930 | 0.367 | 0.874 | 15.37 | 0.144 |
+| ours | 16 | 12.79 | 19.51 | 244.4 | 0.928 | 0.382 | 0.868 | 14.73 | 0.252 |
+| ours | 32 | 12.74 | 19.59 | 240.1 | 0.919 | 0.396 | 0.865 | 14.66 | 0.466 |
+| ours | 64 (3 seeds) | 12.44 ± 0.17 | 19.58 ± 0.15 | 237.1 | 0.920 | 0.401 | 0.862 | 14.28 | 0.903 |
+| baseline | 8 | 13.34 | 20.97 | 237.0 | 0.918 | 0.379 | 0.864 | 15.09 | 0.085 |
+| baseline | 16 | 13.00 | 20.38 | 243.5 | 0.916 | 0.376 | 0.864 | 14.89 | 0.165 |
+| baseline | 32 | 12.94 | 20.33 | 242.1 | 0.915 | 0.380 | 0.867 | 14.82 | 0.333 |
+| baseline | 64 (3 seeds) | 12.89 ± 0.14 | 20.39 ± 0.06 | 239.0 | 0.915 | 0.381 | 0.866 | 14.68 | 0.665 |
+
+- Both arms are robust down to 16 steps (FID within 0.35 of their 64-step mean, sFID
+  unchanged) and lose at 8 steps (FID +0.9 ours, +0.45 baseline; baseline sFID +0.6). This
+  matches Bifrost-1's own finding ("robust as long as the number of decoding steps is larger
+  than 8").
+- Ours changes character with fewer steps — recall falls (0.401 → 0.367) while precision and
+  top-1 rise (0.862 → 0.874): tokens revealed in the same step are sampled independently, and
+  the head falls back toward its conservative end. The baseline's recall is flat.
+- Ours against the baseline at equal steps: sFID lower at every step count (−0.74 to −1.21);
+  FID lower at 16 / 32 / 64 (−0.20 to −0.44) and level at 8 (+0.01); recall higher at 16 / 32
+  / 64 and lower at 8 (−0.012). The 8 / 16 / 32-step rows are one seed, so FID differences of
+  0.2 are within about one seed s.d.
+- Cost: our bridge is 1.4–1.7 × the baseline's at equal steps. Ours at 16 steps costs 0.25 s
+  per image — less than the baseline at 64 steps (0.67 s) — with FID 12.79 and sFID 19.51
+  against the baseline's 12.89 and 20.39.
+
+**All queued jobs are finished; nothing is running.**
