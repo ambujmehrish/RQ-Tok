@@ -30,3 +30,13 @@ vision_denoising_type:  mar
   step 950/7264 loss 3.5089 (ce 2.4266 flow 1.0823) 0.45 it/s
   step 1000/7264 loss 3.5057 (ce 2.4384 flow 1.0673) 0.46 it/s
   step 1050/7264 loss 3.4694 (ce 2.4028 flow 1.0667) 0.46 it/s
+  step 1100/7264 loss 3.5424 (ce 2.4918 flow 1.0506) 0.46 it/s
+  step 1150/7264 loss 3.4752 (ce 2.4034 flow 1.0718) 0.46 it/s
+  step 1200/7264 loss 3.4571 (ce 2.3909 flow 1.0662) 0.47 it/s
+  step 1250/7264 loss 3.5282 (ce 2.4661 flow 1.0622) 0.47 it/s
+  step 1300/7264 loss 3.4740 (ce 2.4033 flow 1.0706) 0.47 it/s
+  step 1350/7264 loss 3.5179 (ce 2.4475 flow 1.0705) 0.47 it/s
+  step 1400/7264 loss 3.5250 (ce 2.4671 flow 1.0579) 0.47 it/s
+  step 1450/7264 loss 3.4896 (ce 2.4214 flow 1.0681) 0.48 it/s
+  step 1500/7264 loss 3.4853 (ce 2.4179 flow 1.0674) 0.48 it/s
+  step 1550/7264 loss 3.5516 (ce 2.4834 flow 1.0681) 0.48 it/s

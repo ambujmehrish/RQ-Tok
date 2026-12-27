@@ -2161,6 +2161,16 @@
    "split": "split_seed0.npz"
   }
  },
+ "coco_oracle_seed0": {
+  "metrics": {},
+  "seconds_per_image": null,
+  "settings": {
+   "arm": "oracle:latent",
+   "data": "coco256_val",
+   "dev_beta": 1.0,
+   "n": 5000
+  }
+ },
  "flux1024_seed0": {
   "metrics": {
    "adm": {
