@@ -179,11 +179,19 @@
     "1511464"
    ],
    "skipped": {}
+  },
+  "2026-12-27b-t2i-cancel-stuck": {
+   "at": "2026-12-27T19:42:14",
+   "jobs": [
+    "1512543",
+    "1512551"
+   ],
+   "skipped": {}
   }
  },
  "cluster": {
   "counts": {
-   "PENDING": 2
+   "PENDING": 9
   },
   "ended_24h": [
    {
@@ -199,14 +207,6 @@
     "end": "2026-12-26T20:44:00",
     "exit": "0:0",
     "jobid": "1512426",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:26:21",
-    "end": "2026-12-26T19:41:38",
-    "exit": "0:0",
-    "jobid": "1512427",
     "name": "adm-score",
     "state": "COMPLETED"
    },
@@ -420,23 +420,93 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1512543",
+    "jobid": "1512629",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(DependencyNeverSatisfied)",
+    "reason_or_nodelist": "(Dependency)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512551",
+    "jobid": "1512628",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512632",
     "name": "clip-score",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512631",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512630",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "20:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512627",
+    "name": "oracle-render",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "5:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512626",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "5:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512625",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "40:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512624",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "40:00"
    }
   ]
  },
@@ -1154,7 +1224,16 @@
   "2026-12-27-t2i-smoke-head-adarq",
   "2026-12-27-t2i-smoke-head-bifrost",
   "2026-12-27-t2i-smoke-sample-adarq",
-  "2026-12-27-t2i-smoke-sample-bifrost"
+  "2026-12-27-t2i-smoke-sample-bifrost",
+  "2026-12-27b-t2i-check-clip",
+  "2026-12-27b-t2i-check-sample-adarq",
+  "2026-12-27b-t2i-check-sample-bifrost",
+  "2026-12-27b-t2i-ref-clip-coco_fluxonly",
+  "2026-12-27b-t2i-ref-clip-coco_oracle",
+  "2026-12-27b-t2i-ref-sample-coco_fluxonly",
+  "2026-12-27b-t2i-ref-sample-coco_oracle",
+  "2026-12-27b-t2i-ref-score-coco_fluxonly",
+  "2026-12-27b-t2i-ref-score-coco_oracle"
  ],
  "requests": {
   "2026-11-18-watch-flux1024": {
@@ -11733,14 +11812,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-ref-score-coco_flux": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:42:14",
+   "finished": "2026-12-27T19:42:14",
    "invalid": null,
    "jobid": "1512543",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11866,7 +11945,124 @@
    "submitted": "2026-12-27T15:48:40",
    "waiting_for": null,
    "waiting_for_nodes": null
+  },
+  "2026-12-27b-t2i-check-clip": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512630",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-27T19:42:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-27b-t2i-check-sample-adarq": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512624",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-27T19:42:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-27b-t2i-check-sample-bifrost": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512625",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-27T19:42:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-27b-t2i-ref-clip-coco_fluxonly": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512631",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-27T19:42:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-27b-t2i-ref-clip-coco_oracle": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512632",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-27T19:42:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-27b-t2i-ref-sample-coco_fluxonly": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512626",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-27T19:42:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-27b-t2i-ref-sample-coco_oracle": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512627",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-27T19:42:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-27b-t2i-ref-score-coco_fluxonly": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512628",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-27T19:42:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-27b-t2i-ref-score-coco_oracle": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512629",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-27T19:42:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-27T19:21:41"
+ "updated": "2026-12-27T19:42:14"
 }
