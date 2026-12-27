@@ -1,0 +1,27 @@
+{
+ "id": "2026-12-27-t2i-smoke-sample-adarq",
+ "what": "CODE CHECK (64 images, seed 100): our arm on COCO val captions, guidance 2, temperature 0.5",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "coco_smoke_adarq_xflow",
+  "TOK": "${LEVELB_ROOT}/coco_adarq_tok",
+  "DATA": "${LEVELB_ROOT}/coco256_val",
+  "N": "64",
+  "SEED": "100",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "RES_BETA": "0.5",
+  "TAG": "coco_smoke_adarq"
+ },
+ "sbatch": {
+  "time": "00:40:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-27-t2i-smoke-head-adarq"
+ ]
+}

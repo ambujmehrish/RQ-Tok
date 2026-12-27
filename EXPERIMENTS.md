@@ -3581,3 +3581,20 @@ conditions?** It is not a reproduction of Bifrost-1's Table 3 (9–62 M images, 
 3. The two reference rows (real results, no training involved), after 1: oracle and
    FLUX-only, 5,000 images each, FID + caption agreement.
 The real trainings and test runs are queued only after reading 2 and 3.
+
+### Queued 2026-12-27 (user's reply "Ik" to the request, read as OK): text-to-image, first stage
+
+Requests `2026-12-27-t2i-*` (14 jobs, H200, ~8 GPU-hours), as proposed above:
+1. `data`: COCO 2017 download, crops, Qwen latents, captions, FID references.
+2. Code check (not results), after the data: `smoke-branch-{bifrost,adarq}` (24 steps from the
+   ImageNet runs; the AdaRQ one also codes all COCO latents with the ImageNet tokenizer into
+   `coco_adarq_tok`, which the real run reuses), `smoke-head-{bifrost,adarq}` (24 head-only
+   steps), `smoke-sample-{bifrost,adarq}` (64 val captions, seed 100, guidance 2; noise 0.66 /
+   temperature 0.5), `smoke-clip`. Pass = every job finishes, losses finite, 64 tokens
+   revealed, prompts recorded, CLIP numbers written. The 24-step models are untrained for
+   captions: their scores mean nothing.
+3. Reference rows (test, 5,000 val captions, seed 0), after the data: `coco_oracle_latent`
+   (real val latents → ImageNet ControlNet + FLUX) and `coco_flux` (FLUX.1-dev alone), each
+   with FID / sFID / IS / P / R against the 5,000 val images and CLIP score / R@1 / R@5.
+The real trainings and the five test runs are not queued: after reading these, with the
+user's OK.

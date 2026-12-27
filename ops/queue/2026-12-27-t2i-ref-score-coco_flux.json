@@ -1,0 +1,18 @@
+{
+ "id": "2026-12-27-t2i-ref-score-coco_flux",
+ "what": "TEST coco_flux: FID/sFID/IS/P/R vs the 5,000 COCO val images",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/coco_flux_seed0",
+  "REF": "coco_val",
+  "NSAMPLES": "5000"
+ },
+ "sbatch": {
+  "time": "01:30:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-27-t2i-ref-sample-coco_flux"
+ ]
+}

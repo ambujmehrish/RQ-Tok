@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-27-t2i-smoke-head-bifrost",
+ "what": "CODE CHECK (24 steps): Bifrost-1 linear head continued alone (equal-budget stage), averaged",
+ "script": "scripts/levelb/train_branch.sbatch",
+ "env": {
+  "DATA": "${LEVELB_ROOT}/coco256",
+  "INIT_FROM": "${LEVELB_ROOT}/coco_smoke_bifrost",
+  "TRAIN_ONLY": "head",
+  "EMA": "0.9",
+  "TOTAL_STEPS": "24",
+  "WARMUP": "4",
+  "EVAL_EVERY": "12",
+  "EVAL_N": "64",
+  "OUT": "${LEVELB_ROOT}/coco_smoke_bifrost_eq"
+ },
+ "sbatch": {
+  "time": "00:40:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-27-t2i-smoke-branch-bifrost"
+ ]
+}

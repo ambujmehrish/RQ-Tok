@@ -1,0 +1,11 @@
+{
+ "id": "2026-12-27-t2i-data",
+ "what": "Text-to-image data: download COCO 2017, crops + Qwen-3B latents + captions (train 118,287 / val 5,000), FID references",
+ "script": "scripts/levelb/coco_setup.sbatch",
+ "env": {},
+ "sbatch": {
+  "time": "08:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

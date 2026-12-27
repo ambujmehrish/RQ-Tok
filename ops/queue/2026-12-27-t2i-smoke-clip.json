@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-27-t2i-smoke-clip",
+ "what": "CODE CHECK: caption agreement (CLIP ViT-L/14) of the two 64-image sets",
+ "script": "scripts/levelb/clip_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/coco_smoke_bifrost_seed100,${LEVELB_ROOT}/samples/coco_smoke_adarq_seed100"
+ },
+ "sbatch": {
+  "time": "00:20:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-27-t2i-smoke-sample-bifrost",
+  "2026-12-27-t2i-smoke-sample-adarq"
+ ]
+}

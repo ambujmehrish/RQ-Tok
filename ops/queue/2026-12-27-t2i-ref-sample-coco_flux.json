@@ -1,0 +1,20 @@
+{
+ "id": "2026-12-27-t2i-ref-sample-coco_flux",
+ "what": "TEST reference row (COCO val, 5,000, seed 0): FLUX.1-dev alone from the caption (no bridge)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "flux",
+  "DATA": "${LEVELB_ROOT}/coco256_val",
+  "N": "5000",
+  "SEED": "0",
+  "TAG": "coco_flux"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-27-t2i-data"
+ ]
+}

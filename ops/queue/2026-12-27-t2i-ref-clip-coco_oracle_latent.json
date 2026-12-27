@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-27-t2i-ref-clip-coco_oracle_latent",
+ "what": "TEST coco_oracle_latent: caption agreement (CLIP score, R@1, R@5)",
+ "script": "scripts/levelb/clip_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/coco_oracle_latent_seed0/samples_5000.npz"
+ },
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-27-t2i-ref-score-coco_oracle_latent"
+ ]
+}

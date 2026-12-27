@@ -1,0 +1,29 @@
+{
+ "id": "2026-12-27-t2i-smoke-head-adarq",
+ "what": "CODE CHECK (24 steps): fresh full-width clean-target flow head on the frozen COCO branch, averaged",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "DATA": "${LEVELB_ROOT}/coco256",
+  "TOK": "${LEVELB_ROOT}/coco_adarq_tok",
+  "INIT_FROM": "${LEVELB_ROOT}/coco_smoke_adarq",
+  "TRAIN_ONLY": "flow",
+  "FRESH_FLOW": "1",
+  "FLOW_WIDTH": "2048",
+  "FLOW_DEPTH": "4",
+  "FLOW_PARAM": "x",
+  "EMA": "0.9",
+  "TOTAL_STEPS": "24",
+  "WARMUP": "4",
+  "EVAL_EVERY": "12",
+  "EVAL_N": "64",
+  "OUT": "${LEVELB_ROOT}/coco_smoke_adarq_xflow"
+ },
+ "sbatch": {
+  "time": "00:40:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-27-t2i-smoke-branch-adarq"
+ ]
+}
