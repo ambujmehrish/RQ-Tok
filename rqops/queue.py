@@ -466,6 +466,17 @@ def gres_in_service(rows: list[dict] | None, gres: str) -> list[str]:
     return out
 
 
+def disk_quota(run: Run, env=None, cwd=None) -> str:
+    """The account's disk quota as ``quota -s`` prints it (informational). At the hard limit
+    every write fails — jobs at their final save, this runner at its state file (2026-12-27)
+    — so the usage has to be visible before requests that write a lot are queued."""
+    r = _call(run, ["quota", "-s"], env, cwd, timeout=60)
+    text = " ".join((r.stdout or "").split())
+    if r.returncode != 0 or not text:
+        return "unavailable: " + " ".join((r.stderr or r.stdout or "no output").split())[:200]
+    return text[:1500]
+
+
 def cluster_snapshot(run: Run, env=None, cwd=None) -> dict:
     """All of the user's jobs (informational): squeue now + sacct last 24 h."""
     snap: dict = {"squeue": [], "counts": {}, "ended_24h": []}
@@ -776,6 +787,7 @@ def _tick_locked(repo: Path, state_path: Path, status_path: Path, run: Run, envi
     snap["gpu_nodes"] = [r for r in node_rows or [] if "gpu" in r["gres"]]
     if node_err:
         snap["sinfo_error"] = node_err
+    snap["quota"] = disk_quota(run, environ, str(repo))
     summary["cluster"] = snap["counts"]
     status = {
         "updated": _iso(now),

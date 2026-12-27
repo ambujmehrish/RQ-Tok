@@ -3682,3 +3682,14 @@ jobs stuck behind the failed FLUX run (~7 GPU-hours):
   scoring. These models never saw captions: their scores mean nothing.
 Disk: ~3 GB. The real trainings (two branch runs, ~12 GB each once finished, ~42 GB while
 running) are not queued; they need the user's OK.
+
+**2026-12-27 19:00 UTC — standing instruction and disk budget.** User: "If space issue is
+resolved and it will not happen again queue the real coco training now", then "queue after
+code check". So the four training requests (Stage A and B, both arms; drafted and validated,
+not in `ops/queue`) go in once `2026-12-27b-t2i-check-*` has passed **and** the quota shows
+room. Budget: usage 1,614 GB after the cleanup; the restart adds ~5 GB; the trainings ~85 GB
+while running and ~55 GB once finished (checkpoints removed); five test runs ~10 GB. Peak
+about 1,720 GB against the soft limit of 2,048 GB. The runner's status now carries the
+account's `quota -s` line (`cluster.quota`), so the usage is checked before every queueing.
+The five test runs are a separate request (their noise doses need the trained baseline's
+held-out error).

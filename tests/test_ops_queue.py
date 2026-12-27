@@ -34,6 +34,7 @@ class FakeSlurm:
         self.step_lines = True
         self.sinfo_out = "vhpc13|idle|gpu:h200:1\nvhpc23|idle|gpu:rtx6000:2\nvhpc02|mixed|(null)\n"
         self.sinfo_fail = False
+        self.quota_out = None  # no quota command on this machine
 
     def __call__(self, cmd, env=None, cwd=None, timeout=None):
         self.calls.append({"cmd": list(cmd), "env": dict(env or {}), "cwd": cwd})
@@ -63,6 +64,10 @@ class FakeSlurm:
             if self.sinfo_fail:
                 return q.Result(1, "", "sinfo: error: Socket timed out")
             return q.Result(0, self.sinfo_out, "")
+        if cmd[0] == "quota":
+            if self.quota_out is None:
+                raise FileNotFoundError("quota")
+            return q.Result(0, self.quota_out, "")
         if cmd[0] == "scancel":
             if getattr(self, "scancel_fail", False):
                 return q.Result(1, "", "scancel: error: Kill job error")
@@ -660,3 +665,17 @@ def test_needs_gres_holds_until_a_node_is_in_service(repo):
     assert st["requests"]["a"]["jobid"] and st["requests"]["b"]["jobid"]
     assert st["requests"]["a"]["waiting_for_nodes"] is None
     assert do_tick(repo, fake)["submitted"] == 0  # never twice
+
+
+def test_disk_quota_is_reported(repo):
+    fake = FakeSlurm()
+    do_tick(repo, fake)  # a machine without the command: reported, the tick goes on
+    assert status(repo)["cluster"]["quota"].startswith("unavailable: FileNotFoundError")
+    fake.quota_out = (
+        "Disk quotas for user u (uid 1):\n"
+        "     Filesystem   space   quota   limit   grace   files   quota   limit   grace\n"
+        "vhpc-nfs:/mnt/vhpc\n"
+        "                  1614G   2048G   2248G            619k       0       0\n"
+    )
+    do_tick(repo, fake)
+    assert "vhpc-nfs:/mnt/vhpc 1614G 2048G 2248G 619k 0 0" in status(repo)["cluster"]["quota"]
