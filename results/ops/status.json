@@ -183,7 +183,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 9,
+   "PENDING": 8,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -306,6 +306,14 @@
     "jobid": "1512542",
     "name": "oracle-render",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "00:06:13",
+    "end": "2026-12-27T17:40:18",
+    "exit": "0:0",
+    "jobid": "1512546",
+    "name": "levelb-branch",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -467,16 +475,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512548",
-    "name": "levelb-branch",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "40:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1512547",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -486,17 +484,17 @@
     "time_limit": "40:00"
    },
    {
-    "elapsed": "1:01",
-    "jobid": "1512546",
+    "elapsed": "0:05",
+    "jobid": "1512548",
     "name": "levelb-branch",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-27T17:34:05",
+    "start": "2026-12-27T17:40:18",
     "state": "RUNNING",
     "time_limit": "40:00"
    },
    {
-    "elapsed": "2:11",
+    "elapsed": "7:28",
     "jobid": "1512541",
     "name": "levelb-sample",
     "nodes": "1",
@@ -506,7 +504,7 @@
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "2:11",
+    "elapsed": "7:28",
     "jobid": "1512545",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -11855,14 +11853,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-smoke-branch-bifrost": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T17:40:23",
+   "finished": "2026-12-27T17:40:23",
    "invalid": null,
    "jobid": "1512546",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11907,7 +11905,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11945,5 +11943,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-27T17:35:06"
+ "updated": "2026-12-27T17:40:23"
 }
