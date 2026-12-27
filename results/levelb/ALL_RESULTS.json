@@ -2080,7 +2080,18 @@
   }
  },
  "coco_check_adarq_seed100": {
-  "metrics": {},
+  "metrics": {
+   "clip": {
+    "clip_score": 25.123245239257812,
+    "r_at_1": 0.875,
+    "r_at_5": 1.0,
+    "real_images": {
+     "clip_score": 25.448528289794922,
+     "r_at_1": 0.90625,
+     "r_at_5": 1.0
+    }
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.8859,
    "render": 1.2297
@@ -2104,7 +2115,18 @@
   }
  },
  "coco_check_bifrost_seed100": {
-  "metrics": {},
+  "metrics": {
+   "clip": {
+    "clip_score": 25.92461395263672,
+    "r_at_1": 0.953125,
+    "r_at_5": 1.0,
+    "real_images": {
+     "clip_score": 25.448528289794922,
+     "r_at_1": 0.90625,
+     "r_at_5": 1.0
+    }
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.6574,
    "render": 1.2271

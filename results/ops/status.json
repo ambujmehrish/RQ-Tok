@@ -192,7 +192,7 @@
  "cluster": {
   "counts": {
    "PENDING": 4,
-   "RUNNING": 3
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -346,6 +346,14 @@
     "jobid": "1512625",
     "name": "levelb-sample",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:01:21",
+    "end": "2026-12-27T19:48:29",
+    "exit": "0:0",
+    "jobid": "1512630",
+    "name": "clip-score",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -383,7 +391,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -434,7 +442,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1616G 2048G 2248G 620k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1617G 2048G 2248G 620k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -477,17 +485,7 @@
     "time_limit": "30:00"
    },
    {
-    "elapsed": "0:23",
-    "jobid": "1512630",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-27T19:47:08",
-    "state": "RUNNING",
-    "time_limit": "20:00"
-   },
-   {
-    "elapsed": "1:54",
+    "elapsed": "7:11",
     "jobid": "1512627",
     "name": "oracle-render",
     "nodes": "1",
@@ -497,7 +495,7 @@
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "5:16",
+    "elapsed": "10:33",
     "jobid": "1512626",
     "name": "levelb-sample",
     "nodes": "1",
@@ -11945,14 +11943,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27b-t2i-check-clip": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:52:47",
+   "finished": "2026-12-27T19:52:47",
    "invalid": null,
    "jobid": "1512630",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
@@ -12080,5 +12078,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-27T19:47:31"
+ "updated": "2026-12-27T19:52:47"
 }
