@@ -38,6 +38,8 @@ from .sample import (
     load_bifrost_branch,
     load_pipeline,
     mar_decode_anchor,
+    reserve_space,
+    write_shard,
 )
 from .upstream import require_official_flux, require_official_model
 
@@ -273,6 +275,7 @@ def main() -> None:
         del mus, zs, mu_all, z_all, shaped
 
     imgs = np.zeros((hi - lo, args.res, args.res, 3), dtype=np.uint8)
+    hold = reserve_space(part, imgs.nbytes)
     err_sq = z_sq = rel_sum = 0.0
     n_patch = agree = n_codes = 0
     depth_hist = np.zeros(5, dtype=np.int64)
@@ -332,7 +335,7 @@ def main() -> None:
             f"only {code_agreement:.4f} of the codes match Stage 0's stored codes: "
             "wrong tokenizer or latents"
         )
-    np.savez(part, arr_0=imgs, labels=labels[lo:hi], rows=rows[lo:hi])
+    write_shard(part, hold, arr_0=imgs, labels=labels[lo:hi], rows=rows[lo:hi])
     (out / f"shard{args.shard:02d}of{args.nshards:02d}.json").write_text(
         json.dumps(
             {

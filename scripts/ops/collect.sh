@@ -30,6 +30,10 @@ mkdir -p results/logs results/ops
 
 if [ -z "$COMMIT_ONLY" ]; then
     bash scripts/levelb/collect_results.sh > /dev/null || { echo "collect_results.sh failed"; exit 1; }
+    # one file with every scored sample set (results/levelb/ALL_RESULTS.{json,md}); written
+    # here only, never by hand; a failure must not stop the collection itself
+    python3 scripts/levelb/consolidate_results.py > /dev/null 2>&1 \
+        || echo "collector: consolidate_results.py failed (the metrics files are still collected)"
     [ -f "$OPS_BASE/status.json" ] && cp "$OPS_BASE/status.json" results/ops/status.json
     find logs -maxdepth 1 -type f -mtime -7 -print0 2>/dev/null | while IFS= read -r -d '' f; do
         name=$(basename "$f"); dst="results/logs/${name%.*}.txt"

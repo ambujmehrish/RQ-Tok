@@ -1,0 +1,8 @@
+{
+ "id": "2026-12-27b-t2i-cancel-stuck",
+ "what": "cancel the score and CLIP jobs stuck behind the FLUX-only sampling job that failed at its final write (disk quota); resubmitted as 2026-12-27b-t2i-*",
+ "requests": [
+  "2026-12-27-t2i-ref-score-coco_flux",
+  "2026-12-27-t2i-ref-clip-coco_flux"
+ ]
+}

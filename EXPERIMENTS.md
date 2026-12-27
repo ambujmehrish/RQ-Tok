@@ -3630,3 +3630,55 @@ counted; provenance with sizes and SHA-256 recorded; `coco256` (train, 2,000 hel
 **Runner:** no commit since 16:40 UTC although `smoke-head-bifrost` should have ended within
 minutes; the hourly heartbeat is also overdue. The submitted jobs keep running under SLURM;
 only collection may have stopped.
+
+### 2026-12-27 18:45 UTC: disk quota hit; what was lost; fixes; restart
+
+**What happened.** At about 16:40 UTC the account reached its hard quota on `/home`
+(2,248 GB of 2,248 GB; soft limit 2,048 GB). The text-to-image first stage I queued caused
+it: ~75 GB of COCO data plus the 24-step code-check runs, each of which saved a full model
+and checkpoint (~42 GB per branch run). `coco_setup` checks free space on the filesystem,
+not the user's quota. From then on nothing could be written: the runner could not update
+its state or pull, and jobs failed at their writes.
+
+**Lost.** Only work of this stage, no earlier result:
+- `coco_flux` (job 1512541): all 5,000 images sampled, failed writing the file.
+- `smoke-head-adarq` (1512547): its 24 steps ran (fresh flow head: held-out flow 22.95 →
+  17.58, code CE unchanged at 2.551 as it must be with the code head frozen), failed saving.
+- `smoke-sample-bifrost` (1512550): 64 / 64 images sampled from COCO captions with guidance
+  and noise, failed writing.
+- `smoke-head-bifrost` (1512548) finished (held-out MSE 1.7756 → 1.7754).
+The remaining code checks and the oracle's two dependents were cancelled by the user
+(`scancel`), and the code-check folders deleted.
+
+**Cleanup by the user (commands I gave; no result file touched).** Deleted: the code-check
+run and sample folders; the unpacked COCO images (crops are stored; captions and provenance
+kept); `shard*.npz` of every sample set that has its merged `samples_*.npz` (duplicates:
+`samples` 437 → 220 GB); `ckpt.pt` of every finished run (model + optimiser state, needed
+only to resume). Usage 2,248 → **1,614 GB** (434 GB under the soft limit). All metrics were
+already in git (167 sample sets, 165 with metrics files).
+
+**Code-check verdict.** Seen working on the real models: the data job; Stage A of both arms
+on captions; Stage B training of both arms; caption sampling with the baseline arm; FLUX
+alone from captions (5,000 images). Not yet seen to finish: caption sampling with our arm,
+CLIP scoring and `REF=coco_val` scoring on the cluster, the fixed oracle script.
+
+**Fixes (commit with this entry; tests pass).**
+- Training job scripts: `ckpt.pt` is removed once the final files exist; a job started on a
+  finished folder exits at once instead of training into it.
+- Samplers: the output's space is reserved at the start (a full quota stops the job in the
+  first seconds, not after hours) and the shard is written under another name and renamed
+  when complete (a failed write cannot leave a file that looks finished).
+- `scripts/levelb/consolidate_results.py`: every scored sample set, with its settings and
+  all its metrics, in `results/levelb/ALL_RESULTS.json` and `.md`, generated from the metrics
+  files; the collector regenerates it at every collection (user: keep all results safe in
+  git). Checked against the recorded 3-seed rows.
+
+**Queued (user: "restart the work"): `2026-12-27b-t2i-*`**, 9 jobs + a cancel file for the two
+jobs stuck behind the failed FLUX run (~7 GPU-hours):
+- the two reference rows again, in new folders (`coco_oracle`, `coco_fluxonly`): sampling,
+  `coco_val` scores, caption agreement;
+- the unfinished part of the code check without any training output: 64 val captions with
+  each arm from its **ImageNet** weights (`branch_bifrost`; `adarq_xflow_nosem`), then CLIP
+  scoring. These models never saw captions: their scores mean nothing.
+Disk: ~3 GB. The real trainings (two branch runs, ~12 GB each once finished, ~42 GB while
+running) are not queued; they need the user's OK.

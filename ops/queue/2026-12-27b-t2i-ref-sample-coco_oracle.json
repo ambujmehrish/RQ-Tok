@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-27b-t2i-ref-sample-coco_oracle",
+ "what": "TEST reference row (COCO val, 5,000, seed 0): real val latents -> ControlNet + FLUX (renderer ceiling)",
+ "script": "scripts/levelb/oracle_render.sbatch",
+ "env": {
+  "MODE": "latent",
+  "DATA": "${LEVELB_ROOT}/coco256_val",
+  "N": "5000",
+  "SEED": "0",
+  "TAG": "coco_oracle"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

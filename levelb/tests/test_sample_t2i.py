@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import pathlib
 import subprocess
 import sys
 
@@ -138,3 +139,28 @@ def test_oracle_render_on_captions(tiny_flux, transformer, tmp_path):  # noqa: F
     assert set(np.load(held / "shard00of01.npz")["rows"].tolist()) <= {0, 1, 2, 3}
     bad = run("--mode", "anchors", "--branch", "x", "--out", str(tmp_path / "b"))
     assert bad.returncode != 0 and "class prompts" in bad.stderr
+
+
+def test_output_space_is_reserved_and_shards_are_written_whole(tmp_path, monkeypatch):
+    from levelb import sample as sm
+
+    part = tmp_path / "shard00of01.npz"
+    hold = sm.reserve_space(part, 40_000_000)
+    assert hold.name == "shard00of01.reserve" and hold.stat().st_size >= 40_000_000
+    imgs = np.zeros((2, 4, 4, 3), np.uint8)
+    sm.write_shard(part, hold, arr_0=imgs, labels=np.arange(2))
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["shard00of01.npz"]  # nothing left over
+    assert np.load(part)["labels"].tolist() == [0, 1]
+
+    # a write that fails half-way leaves no file under the shard's name
+    other = tmp_path / "shard00of02.npz"
+    hold = sm.reserve_space(other, 10)
+
+    def full_disk(path, **arrays):
+        pathlib.Path(path).write_bytes(b"half a file")
+        raise OSError(122, "Disk quota exceeded")
+
+    monkeypatch.setattr(sm.np, "savez", full_disk)
+    with pytest.raises(OSError, match="quota"):
+        sm.write_shard(other, hold, arr_0=imgs)
+    assert not other.exists() and not list(tmp_path.glob("shard00of02*"))

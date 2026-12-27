@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-27b-t2i-ref-clip-coco_fluxonly",
+ "what": "TEST coco_fluxonly: caption agreement (CLIP score, R@1, R@5)",
+ "script": "scripts/levelb/clip_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/coco_fluxonly_seed0/samples_5000.npz"
+ },
+ "sbatch": {
+  "time": "00:30:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-27b-t2i-ref-score-coco_fluxonly"
+ ]
+}

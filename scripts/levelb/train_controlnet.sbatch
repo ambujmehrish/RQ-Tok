@@ -51,6 +51,10 @@ export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
 
 # one job per output folder: a second copy of the same run would corrupt its checkpoint
 mkdir -p "$OUT"
+# a finished run keeps no checkpoint (removed at the end of this script): never train into it
+if [ -f "$OUT/final_controlnet.pt" ] && [ ! -f "$OUT/ckpt.pt" ]; then
+  echo "=== $OUT is already finished: nothing to do ==="; exit 0
+fi
 if [ -f "$OUT/RUNNING_JOB" ]; then
   other=$(cat "$OUT/RUNNING_JOB")
   if [ "$other" != "${SLURM_JOB_ID:-}" ] && squeue -h -t R -j "$other" 2>/dev/null | grep -q .; then
@@ -75,5 +79,11 @@ wait "$PID"; rc=$?
 [ "$rc" -gt 128 ] && { wait "$PID"; rc=$?; }
 set -e
 [ "$rc" -eq 0 ] || die "trainer exited with $rc"
-[ -f "$OUT/final_controlnet.pt" ] && echo "=== Stage 2 complete: $OUT ===" \
-  || echo "=== not finished yet: resubmit this job to continue ==="
+if [ -f "$OUT/final_controlnet.pt" ]; then
+  # the checkpoint (model + optimiser state, ~30 GB for a branch) only serves to resume an
+  # unfinished run; later stages read the final_* files (disk quota, 2026-12-27)
+  rm -f "$OUT/ckpt.pt"
+  echo "=== Stage 2 complete: $OUT ==="
+else
+  echo "=== not finished yet: resubmit this job to continue ==="
+fi

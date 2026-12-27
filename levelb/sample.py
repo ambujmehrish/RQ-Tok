@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import pathlib
 import time
 
@@ -728,6 +729,7 @@ def main() -> None:
         pipe = load_pipeline(args.flux, args.controlnet, width, dev, dtype)
 
     imgs = np.zeros((hi - lo, args.res, args.res, 3), dtype=np.uint8)
+    hold = reserve_space(part, imgs.nbytes)
     depth_sum, depth_n = 0, 0
     depth_hist = np.zeros(5, dtype=np.int64)  # index = sampled depth (1..4)
     # information of the code distributions, summed over patches: [decoding step, level]
@@ -881,7 +883,7 @@ def main() -> None:
             seconds["render"] += t_end - t_bridge
             seconds["images"] += e - s
         print(f"  {e - lo}/{hi - lo} images", flush=True)
-    np.savez(part, arr_0=imgs, labels=classes[lo:hi])
+    write_shard(part, hold, arr_0=imgs, labels=classes[lo:hi])
     (out / f"shard{args.shard:02d}of{args.nshards:02d}.json").write_text(
         json.dumps(
             {
@@ -919,6 +921,29 @@ def main() -> None:
         )
     )
     print(f"wrote {part}")
+
+
+def reserve_space(part: pathlib.Path, nbytes: int) -> pathlib.Path:
+    """Hold the space of the output from the start, so a full disk or quota stops the run
+    now and not after hours of sampling (job 1512541 lost 5,000 images at its final write).
+    Returns the placeholder; remove it right before writing ``part``."""
+    hold = part.with_suffix(".reserve")
+    block = bytes(1 << 24)
+    with open(hold, "wb") as f:
+        for _ in range(nbytes // len(block) + 1):
+            f.write(block)
+        f.flush()
+        os.fsync(f.fileno())
+    return hold
+
+
+def write_shard(part: pathlib.Path, hold: pathlib.Path, **arrays) -> None:
+    """Write the shard under another name and rename it when complete: a write that fails
+    half-way (disk quota) must not leave a file that a rerun takes for a finished shard."""
+    tmp = part.with_name("writing_" + part.name)
+    hold.unlink()
+    np.savez(tmp, **arrays)
+    tmp.replace(part)
 
 
 def merge(out_dir: str, nshards: int, n: int) -> pathlib.Path:

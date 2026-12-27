@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-27b-t2i-check-sample-bifrost",
+ "what": "CODE CHECK (64 COCO val captions, seed 100): baseline arm, ImageNet weights, guidance 2 + noise 0.66",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "branch_bifrost",
+  "DATA": "${LEVELB_ROOT}/coco256_val",
+  "N": "64",
+  "SEED": "100",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "TOKEN_NOISE": "0.66",
+  "TAG": "coco_check_bifrost"
+ },
+ "sbatch": {
+  "time": "00:40:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

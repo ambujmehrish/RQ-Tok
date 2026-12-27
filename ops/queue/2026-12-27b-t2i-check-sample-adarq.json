@@ -1,0 +1,23 @@
+{
+ "id": "2026-12-27b-t2i-check-sample-adarq",
+ "what": "CODE CHECK (64 COCO val captions, seed 100): our arm, ImageNet weights, guidance 2, temperature 0.5",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "adarq_xflow_nosem",
+  "DATA": "${LEVELB_ROOT}/coco256_val",
+  "N": "64",
+  "SEED": "100",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "RES_BETA": "0.5",
+  "TAG": "coco_check_adarq"
+ },
+ "sbatch": {
+  "time": "00:40:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
