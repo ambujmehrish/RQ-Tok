@@ -148,9 +148,46 @@ def test_continue_imagenet_run_on_captions_with_its_tokenizer(tiny_vlm, tmp_path
     ha, hb = torch.load(run_a / "final_heads.pt"), torch.load(run_b / "final_heads.pt")
     assert set(ha) == set(hb) and any(not torch.equal(ha[k], hb[k]) for k in ha)  # trained on
 
+    # the head-only stage on the caption run: a fresh, wider clean-target flow head, averaged
+    run_c = tmp_path / "run_c"
+    head = [*train, "--data", str(coco), "--tok", str(tok_b), "--out", str(run_c)]
+    head += ["--init-from", str(run_b), "--train-only", "flow", "--fresh-flow", "--flow-width"]
+    head += ["48", "--ema", "0.9", "--total-steps", "6"]
+    r = subprocess.run(head, check=True, capture_output=True, text=True)
+    assert "finished 6 steps" in r.stdout
+    hc = torch.load(run_c / "final_heads.pt")
+    kept = [k for k in hb if not k.startswith(("flow.", "res_cond."))]
+    assert kept and all(torch.equal(hb[k], hc[k]) for k in kept)  # codes head untouched
+    tb, tc = torch.load(run_b / "final_trainable.pt"), torch.load(run_c / "final_trainable.pt")
+    assert all(torch.equal(tb[k], tc[k]) for k in tb)  # branch frozen, handed on
+
     # a tokenizer of another latent width is refused
     wide = tmp_path / "wide"
     caption_data(wide, n=8, width=HIDDEN * 2)
     bad = subprocess.run([*tok_cmd, "--data", str(wide), "--out", str(tmp_path / "t"),
                           "--from-tok", str(tok_a)], capture_output=True, text=True)  # fmt: skip
     assert bad.returncode != 0 and "latent width" in bad.stderr
+
+
+def test_bifrost_branch_continues_on_captions_then_head_only(tiny_vlm, tmp_path):  # noqa: F811
+    """The baseline's text-to-image recipe: the class-prompt run continues on captions (all
+    of the branch), then its linear head alone for the equal-budget stage (averaged)."""
+    from .test_train_branch import _data
+
+    inet_dir, coco = tmp_path / "inet", tmp_path / "coco"
+    inet_dir.mkdir()
+    _data(inet_dir)
+    caption_data(coco, n=16)
+    run_a, run_b, run_c = tmp_path / "a", tmp_path / "b", tmp_path / "c"
+    _run(inet_dir, run_a, tiny_vlm)
+    r = _run(coco, run_b, tiny_vlm, "--init-from", str(run_a))
+    assert "finished 3 steps" in r.stdout  # 12 caption rows / 4
+    a, b = torch.load(run_a / "final_trainable.pt"), torch.load(run_b / "final_trainable.pt")
+    assert set(a) == set(b)
+    assert any("vision_branch_" in k and not torch.equal(a[k], b[k]) for k in a)  # branch moved
+    r = _run(coco, run_c, tiny_vlm, "--init-from", str(run_b), "--train-only", "head",
+             "--total-steps", "6", "--ema", "0.9")  # fmt: skip
+    assert "finished 6 steps" in r.stdout
+    c = torch.load(run_c / "final_trainable.pt")
+    assert all(torch.equal(b[k], c[k]) for k in b if not k.startswith("vision_head."))
+    assert not torch.equal(b["vision_head.weight"], c["vision_head.weight"])
