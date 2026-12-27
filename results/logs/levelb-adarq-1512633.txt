@@ -43,3 +43,40 @@ vision_denoising_type:  mar
   step 1600/7264 loss 3.5084 (ce 2.4510 flow 1.0574) 0.48 it/s
   step 1650/7264 loss 3.4511 (ce 2.3955 flow 1.0556) 0.48 it/s
   step 1700/7264 loss 3.4738 (ce 2.4351 flow 1.0387) 0.48 it/s
+  step 1750/7264 loss 3.5380 (ce 2.4701 flow 1.0678) 0.48 it/s
+  step 1800/7264 loss 3.5231 (ce 2.4656 flow 1.0575) 0.48 it/s
+  step 1850/7264 loss 3.3679 (ce 2.3121 flow 1.0558) 0.49 it/s
+  step 1900/7264 loss 3.4442 (ce 2.3847 flow 1.0595) 0.49 it/s
+  step 1950/7264 loss 3.4197 (ce 2.3614 flow 1.0583) 0.49 it/s
+  step 2000/7264 loss 3.4493 (ce 2.3813 flow 1.0679) 0.49 it/s
+  step 2050/7264 loss 3.4019 (ce 2.3509 flow 1.0510) 0.48 it/s
+  step 2100/7264 loss 3.4016 (ce 2.3563 flow 1.0453) 0.48 it/s
+  step 2150/7264 loss 3.4613 (ce 2.3908 flow 1.0705) 0.48 it/s
+  step 2200/7264 loss 3.4815 (ce 2.4283 flow 1.0532) 0.48 it/s
+  step 2250/7264 loss 3.4902 (ce 2.4179 flow 1.0723) 0.48 it/s
+  step 2300/7264 loss 3.4550 (ce 2.3882 flow 1.0669) 0.48 it/s
+  step 2350/7264 loss 3.4212 (ce 2.3517 flow 1.0695) 0.48 it/s
+  step 2400/7264 loss 3.4365 (ce 2.3681 flow 1.0684) 0.48 it/s
+  step 2450/7264 loss 3.4615 (ce 2.4006 flow 1.0609) 0.48 it/s
+  step 2500/7264 loss 3.3932 (ce 2.3418 flow 1.0514) 0.49 it/s
+  step 2550/7264 loss 3.4173 (ce 2.3625 flow 1.0548) 0.49 it/s
+  step 2600/7264 loss 3.4151 (ce 2.3617 flow 1.0534) 0.49 it/s
+  step 2650/7264 loss 3.3832 (ce 2.3289 flow 1.0543) 0.49 it/s
+  step 2700/7264 loss 3.4468 (ce 2.3895 flow 1.0573) 0.49 it/s
+  step 2750/7264 loss 3.2839 (ce 2.2195 flow 1.0644) 0.49 it/s
+  step 2800/7264 loss 3.2654 (ce 2.2116 flow 1.0538) 0.49 it/s
+  step 2850/7264 loss 3.2524 (ce 2.2039 flow 1.0485) 0.49 it/s
+  step 2900/7264 loss 3.3910 (ce 2.3204 flow 1.0706) 0.49 it/s
+  step 2950/7264 loss 3.2342 (ce 2.1803 flow 1.0539) 0.49 it/s
+  step 3000/7264 loss 3.2041 (ce 2.1454 flow 1.0587) 0.49 it/s
+  step 3050/7264 loss 3.3494 (ce 2.2848 flow 1.0647) 0.49 it/s
+  step 3100/7264 loss 3.3821 (ce 2.3179 flow 1.0642) 0.49 it/s
+  step 3150/7264 loss 3.3739 (ce 2.3173 flow 1.0567) 0.49 it/s
+  step 3200/7264 loss 3.3397 (ce 2.2716 flow 1.0680) 0.49 it/s
+  step 3250/7264 loss 3.2571 (ce 2.1949 flow 1.0622) 0.49 it/s
+  step 3300/7264 loss 3.3265 (ce 2.2807 flow 1.0458) 0.49 it/s
+  step 3350/7264 loss 3.3504 (ce 2.2776 flow 1.0729) 0.49 it/s
+  step 3400/7264 loss 3.3300 (ce 2.2871 flow 1.0429) 0.49 it/s
+  step 3450/7264 loss 3.2721 (ce 2.2101 flow 1.0620) 0.50 it/s
+  step 3500/7264 loss 3.3255 (ce 2.2747 flow 1.0508) 0.50 it/s
+  step 3550/7264 loss 3.3424 (ce 2.2813 flow 1.0611) 0.50 it/s
