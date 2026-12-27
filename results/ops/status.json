@@ -191,7 +191,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 7,
+   "PENDING": 6,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -298,6 +298,14 @@
     "jobid": "1512630",
     "name": "clip-score",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "04:06:57",
+    "end": "2026-12-28T00:45:34",
+    "exit": "0:0",
+    "jobid": "1512633",
+    "name": "levelb-adarq",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -386,25 +394,15 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1661G 2048G 2248G 620k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1629G 2048G 2248G 620k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
     "jobid": "1512629",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T07:08:00",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512628",
-    "name": "adm-score",
-    "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-28T05:38:37",
+    "start": "2026-12-28T02:15:34",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -414,24 +412,24 @@
     "name": "levelb-branch",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T08:38:00",
+    "start": "2026-12-28T03:45:00",
     "state": "PENDING",
     "time_limit": "9:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512636",
-    "name": "levelb-branch",
+    "jobid": "1512635",
+    "name": "levelb-adarq",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-28T12:45:00",
     "state": "PENDING",
     "time_limit": "7:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512635",
-    "name": "levelb-adarq",
+    "jobid": "1512636",
+    "name": "levelb-branch",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
     "start": "N/A",
@@ -459,14 +457,14 @@
     "time_limit": "30:00"
    },
    {
-    "elapsed": "4:03:47",
-    "jobid": "1512633",
-    "name": "levelb-adarq",
+    "elapsed": "2:20",
+    "jobid": "1512628",
+    "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-27T20:38:37",
+    "start": "2026-12-28T00:45:34",
     "state": "RUNNING",
-    "time_limit": "9:00:00"
+    "time_limit": "1:30:00"
    }
   ]
  },
@@ -12023,7 +12021,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
@@ -12046,14 +12044,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27c-t2i-train-branch-adarq": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-28T00:47:53",
+   "finished": "2026-12-28T00:47:53",
    "invalid": null,
    "jobid": "1512633",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T20:38:37",
@@ -12106,5 +12104,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T00:42:23"
+ "updated": "2026-12-28T00:47:53"
 }
