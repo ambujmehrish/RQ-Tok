@@ -2079,6 +2079,51 @@
    "residual_scale": 1.0
   }
  },
+ "coco_check_adarq_seed100": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 0.8859,
+   "render": 1.2297
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "adarq",
+   "branch": "adarq_xflow_nosem",
+   "cfg_weight": 2.0,
+   "data": "coco256_val",
+   "dev_beta": 1.0,
+   "greedy_codes": true,
+   "heads": "adarq_xflow_nosem",
+   "mean_depth": 1.803466796875,
+   "n": 64,
+   "neg_prompt": "random-class",
+   "res_beta": 0.5,
+   "residual_scale": 1.0,
+   "seed": 100,
+   "split": "split_seed0.npz"
+  }
+ },
+ "coco_check_bifrost_seed100": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 0.6574,
+   "render": 1.2271
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "bifrost",
+   "branch": "branch_bifrost",
+   "cfg_weight": 2.0,
+   "data": "coco256_val",
+   "dev_beta": 1.0,
+   "n": 64,
+   "neg_prompt": "random-class",
+   "residual_scale": 1.0,
+   "seed": 100,
+   "split": "split_seed0.npz",
+   "token_noise": 0.66
+  }
+ },
  "flux1024_seed0": {
   "metrics": {
    "adm": {

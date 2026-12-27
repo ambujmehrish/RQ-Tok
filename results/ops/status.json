@@ -191,7 +191,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 9
+   "PENDING": 4,
+   "RUNNING": 3
   },
   "ended_24h": [
    {
@@ -329,6 +330,22 @@
     "jobid": "1512550",
     "name": "levelb-sample",
     "state": "FAILED"
+   },
+   {
+    "elapsed": "00:04:53",
+    "end": "2026-12-27T19:47:08",
+    "exit": "0:0",
+    "jobid": "1512624",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:03:22",
+    "end": "2026-12-27T19:45:37",
+    "exit": "0:0",
+    "jobid": "1512625",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -366,19 +383,19 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -417,6 +434,7 @@
     "state": "allocated"
    }
   ],
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1616G 2048G 2248G 620k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -459,54 +477,34 @@
     "time_limit": "30:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "0:23",
     "jobid": "1512630",
     "name": "clip-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-27T19:47:08",
+    "state": "RUNNING",
     "time_limit": "20:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "1:54",
     "jobid": "1512627",
     "name": "oracle-render",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-27T19:45:37",
+    "state": "RUNNING",
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "5:16",
     "jobid": "1512626",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-27T19:42:15",
+    "state": "RUNNING",
     "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512625",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "40:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512624",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "40:00"
    }
   ]
  },
@@ -11752,14 +11750,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-ref-clip-coco_flux": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:47:31",
+   "finished": "2026-12-27T19:47:31",
    "invalid": null,
    "jobid": "1512551",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "CANCELLED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11953,33 +11951,39 @@
    "jobid": "1512630",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "RUNNING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
    "waiting_for": null,
    "waiting_for_nodes": null
   },
   "2026-12-27b-t2i-check-sample-adarq": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:47:31",
+   "finished": "2026-12-27T19:47:31",
    "invalid": null,
    "jobid": "1512624",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "COMPLETED"
+   ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
    "waiting_for": null,
    "waiting_for_nodes": null
   },
   "2026-12-27b-t2i-check-sample-bifrost": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T19:47:31",
+   "finished": "2026-12-27T19:47:31",
    "invalid": null,
    "jobid": "1512625",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "COMPLETED"
+   ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
    "waiting_for": null,
@@ -11992,7 +11996,9 @@
    "jobid": "1512631",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
    "waiting_for": null,
@@ -12005,7 +12011,9 @@
    "jobid": "1512632",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
    "waiting_for": null,
@@ -12018,7 +12026,9 @@
    "jobid": "1512626",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "RUNNING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
    "waiting_for": null,
@@ -12031,7 +12041,9 @@
    "jobid": "1512627",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "RUNNING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
    "waiting_for": null,
@@ -12044,7 +12056,9 @@
    "jobid": "1512628",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
    "waiting_for": null,
@@ -12057,12 +12071,14 @@
    "jobid": "1512629",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
    "waiting_for": null,
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-27T19:42:14"
+ "updated": "2026-12-27T19:47:31"
 }
