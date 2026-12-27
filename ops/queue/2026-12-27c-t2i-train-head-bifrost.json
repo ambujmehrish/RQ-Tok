@@ -1,0 +1,23 @@
+{
+ "id": "2026-12-27c-t2i-train-head-bifrost",
+ "what": "Text-to-image Stage B, Bifrost-1: linear head continued alone, 10,000 steps, EMA 0.9997 (equal budget)",
+ "script": "scripts/levelb/train_branch.sbatch",
+ "env": {
+  "DATA": "${LEVELB_ROOT}/coco256",
+  "INIT_FROM": "${LEVELB_ROOT}/coco_branch_bifrost",
+  "TRAIN_ONLY": "head",
+  "EMA": "0.9997",
+  "TOTAL_STEPS": "10000",
+  "LR": "5e-4",
+  "WARMUP": "1000",
+  "OUT": "${LEVELB_ROOT}/coco_bifrost_eq"
+ },
+ "sbatch": {
+  "time": "07:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-27c-t2i-train-branch-bifrost"
+ ]
+}

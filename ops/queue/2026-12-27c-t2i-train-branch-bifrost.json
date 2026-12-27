@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-27c-t2i-train-branch-bifrost",
+ "what": "Text-to-image Stage A, Bifrost-1: branch continued from ImageNet on COCO captions, 8 epochs (7,264 steps)",
+ "script": "scripts/levelb/train_branch.sbatch",
+ "env": {
+  "DATA": "${LEVELB_ROOT}/coco256",
+  "INIT_FROM": "${LEVELB_ROOT}/branch_bifrost",
+  "EPOCHS": "8",
+  "WARMUP": "400",
+  "OUT": "${LEVELB_ROOT}/coco_branch_bifrost"
+ },
+ "sbatch": {
+  "time": "09:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

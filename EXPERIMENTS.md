@@ -3693,3 +3693,31 @@ about 1,720 GB against the soft limit of 2,048 GB. The runner's status now carri
 account's `quota -s` line (`cluster.quota`), so the usage is checked before every queueing.
 The five test runs are a separate request (their noise doses need the trained baseline's
 held-out error).
+
+### 2026-12-27 19:35 UTC: text-to-image code check passed; real trainings queued
+
+**Code check (`2026-12-27b-t2i-check-*`): passed.** Both arms sampled 64 COCO val captions
+from their ImageNet weights with guidance (jobs 1512625, 1512624): 64 tokens revealed in 64
+steps, prompts recorded, files written whole; bridge 0.66 s (baseline) and 0.89 s (ours) per
+image, renderer 1.23 s. CLIP scoring (job 1512630) wrote its metrics. For the record only —
+these models never trained on captions, so the numbers say nothing about the arms (FLUX reads
+the caption itself): baseline 25.93 / R@1 0.953, ours 25.12 / 0.875, the real images of those
+64 rows 25.45 / 0.906; R@5 1.0 for all.
+The cancel request for the two stuck jobs was applied (1512543, 1512551).
+
+**Reference rows** sampling: oracle 1,760 / 5,000 (the memory fix works), FLUX-only 2,112 /
+5,000 at 19:23 UTC.
+
+**Disk:** 1,617 GB of 2,048 GB (soft), from the runner's status.
+
+**Queued (standing instruction "queue after code check"): `2026-12-27c-t2i-train-*`,** four
+requests, ~15 GPU-hours, as fixed in the design:
+- `train-branch-bifrost`: `branch_bifrost` → COCO captions, 8 epochs (7,264 steps), warmup
+  400 → `coco_branch_bifrost`;
+- `train-branch-adarq`: `branch_adarq` → COCO captions with `coco_adarq_tok` (ImageNet
+  tokenizer), 8 epochs, warmup 400 → `coco_branch_adarq`;
+- `train-head-bifrost` (after its branch): linear head alone, 10,000 steps, lr 5e-4, warmup
+  1,000, EMA 0.9997 → `coco_bifrost_eq`;
+- `train-head-adarq` (after its branch): fresh flow head 2048 × 4, clean-target, same budget
+  → `coco_adarq_xflow`.
+The five test runs are not queued (user: ask for approval later).

@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-27c-t2i-train-branch-adarq",
+ "what": "Text-to-image Stage A, ours: branch + code head continued from ImageNet on COCO captions (ImageNet tokenizer), 8 epochs",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "DATA": "${LEVELB_ROOT}/coco256",
+  "TOK": "${LEVELB_ROOT}/coco_adarq_tok",
+  "FROM_TOK": "${LEVELB_ROOT}/adarq_tok",
+  "INIT_FROM": "${LEVELB_ROOT}/branch_adarq",
+  "EPOCHS": "8",
+  "WARMUP": "400",
+  "OUT": "${LEVELB_ROOT}/coco_branch_adarq"
+ },
+ "sbatch": {
+  "time": "09:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
