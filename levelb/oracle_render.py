@@ -30,9 +30,15 @@ import torch
 from . import bifrost_build as bb
 from .adarq_tokenizer import make_quantizer
 from .class_accuracy import heldout_rows
-from .flux_text import from_bits
+from .flux_text import MAX_SEQ, from_bits
 from .precompute import read_latents
-from .sample import _prompt_inputs, load_bifrost_branch, load_pipeline, mar_decode_anchor
+from .sample import (
+    _prompt_inputs,
+    caption_prompts,
+    load_bifrost_branch,
+    load_pipeline,
+    mar_decode_anchor,
+)
 from .upstream import require_official_flux, require_official_model
 
 MODEL_MODES = ("anchors", "dev")  # modes that run the frozen Bifrost-1 branch
@@ -176,7 +182,13 @@ def main() -> None:
     ap.add_argument("--dev-beta", type=float, default=1.0, help="dev: scale of the deviation")
     ap.add_argument("--tok", default=None, help="Stage-0 dir (all modes but latent)")
     ap.add_argument("--controlnet", required=True, help="final_controlnet.pt of Stage 2")
-    ap.add_argument("--data", required=True, help="imagenet256 dir")
+    ap.add_argument("--data", required=True, help="imagenet256 dir, or a caption directory")
+    ap.add_argument(
+        "--caption-rows",
+        choices=["all", "heldout"],
+        default="all",
+        help="caption directory: all rows (a test directory) or the split's held-out rows",
+    )
     ap.add_argument("--flux", default="black-forest-labs/FLUX.1-dev")
     ap.add_argument("--n", type=int, default=2000, help="images, class-balanced")
     ap.add_argument("--seed", type=int, default=100)
@@ -205,10 +217,20 @@ def main() -> None:
     root = pathlib.Path(args.data)
     meta = json.loads((root / "meta.json").read_text())
     width = int(meta["latent_width"])
-    t5 = from_bits(np.load(root / "flux_t5.npy"))
-    pooled = from_bits(np.load(root / "flux_pooled.npy"))
-    rows = heldout_rows(root, args.n)
-    labels = np.asarray(np.load(root / "labels_train.npy", mmap_mode="r")[rows]).astype(np.int64)
+    t2i = meta.get("prompts") == "captions"
+    if t2i:
+        # a caption directory (text-to-image): real images' latents with their own first
+        # caption as FLUX's text; `labels` holds the rows
+        if args.mode in MODEL_MODES:
+            raise SystemExit(f"--mode {args.mode} is for class prompts")
+        rows, captions = caption_prompts(root, args.caption_rows, args.n)
+        labels, t5, pooled = rows.astype(np.int64), None, None
+    else:
+        t5 = from_bits(np.load(root / "flux_t5.npy"))
+        pooled = from_bits(np.load(root / "flux_pooled.npy"))
+        rows = heldout_rows(root, args.n)
+        labels = np.asarray(np.load(root / "labels_train.npy", mmap_mode="r")[rows])
+        labels = labels.astype(np.int64)
     lat = np.load(root / "latents_train.npy", mmap_mode="r")
     lo, hi = args.shard * args.n // args.nshards, (args.shard + 1) * args.n // args.nshards
     out = pathlib.Path(args.out)
@@ -256,7 +278,14 @@ def main() -> None:
     depth_hist = np.zeros(5, dtype=np.int64)
     for s in range(lo, hi, args.batch):
         e = min(s + args.batch, hi)
-        idx = torch.from_numpy(labels[s:e])
+        if t2i:
+            text, text_pooled, _ = pipe.encode_prompt(
+                prompt=captions[s:e], prompt_2=captions[s:e], device=dev,
+                max_sequence_length=MAX_SEQ,
+            )  # fmt: skip
+        else:
+            idx = torch.from_numpy(labels[s:e])
+            text, text_pooled = t5[idx], pooled[idx]
         z = read_latents(lat[rows[s:e]]).float().to(dev)
         if args.mode == "anchors":
             prompts = [names[int(c)] for c in labels[s:e]]
@@ -279,8 +308,8 @@ def main() -> None:
             n_codes += codes.numel()
         g = torch.Generator(device=dev).manual_seed(args.seed * 1_000_003 + s)
         res = pipe(
-            prompt_embeds=t5[idx].to(dev, dtype),
-            pooled_prompt_embeds=pooled[idx].to(dev, dtype),
+            prompt_embeds=text.to(dev, dtype),
+            pooled_prompt_embeds=text_pooled.to(dev, dtype),
             control_image=bridge.to(dtype),
             num_inference_steps=args.steps,
             controlnet_conditioning_scale=args.cn_scale,
@@ -305,7 +334,10 @@ def main() -> None:
                 **vars(args),
                 "arm": f"oracle:{args.mode}",
                 "range": [lo, hi],
-                "source": "real held-out latents, class-balanced (class_accuracy --heldout rows)",
+                "source": f"real latents of the caption directory's {args.caption_rows} rows"
+                if t2i
+                else "real held-out latents, class-balanced (class_accuracy --heldout rows)",
+                "prompts": captions[lo:hi] if t2i else None,
                 "mean_relative_residual": rel_sum / n_patch,
                 "energy_unexplained": err_sq / z_sq,
                 "mean_depth": float((depth_hist * np.arange(5)).sum() / depth_hist.sum())

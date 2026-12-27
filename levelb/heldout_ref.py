@@ -19,15 +19,27 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument(
+        "--rows",
+        choices=["heldout", "all"],
+        default="heldout",
+        help="all: every image of the directory (a test directory such as COCO val, whose "
+        "images are never trained on)",
+    )
     args = ap.parse_args()
     root = pathlib.Path(args.data)
     crops = np.load(root / "crops_train.npy", mmap_mode="r")
-    held = np.sort(np.load(root / "split_seed0.npz")["heldout"])
-    arr = np.ascontiguousarray(crops[held])
+    if args.rows == "all":
+        if (root / "split_seed0.npz").exists():
+            raise SystemExit(f"{root} has a training split: --rows all is for test directories")
+        arr = np.ascontiguousarray(crops)
+    else:
+        held = np.sort(np.load(root / "split_seed0.npz")["heldout"])
+        arr = np.ascontiguousarray(crops[held])
     if arr.shape[1:] != (256, 256, 3) or arr.dtype != np.uint8:
         raise SystemExit(f"unexpected crops {arr.dtype}{arr.shape}")
     np.savez(args.out, arr_0=arr)
-    print(f"wrote {args.out}: {arr.shape[0]} held-out images")
+    print(f"wrote {args.out}: {arr.shape[0]} {args.rows} images")
 
 
 if __name__ == "__main__":

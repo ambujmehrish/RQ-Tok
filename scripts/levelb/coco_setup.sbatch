@@ -90,4 +90,10 @@ for split in train val; do
   python -m levelb.precompute_coco --coco "$COCO_ROOT" --split "$split" --out "$out"
   cp "$COCO_ROOT/PROVENANCE.json" "$out/coco_provenance.json"
 done
+# FID references (ADM-evaluator format): the 5,000 val images (test) and the training
+# directory's 2,000 held-out images (tuning only)
+[ -f "$LEVELB_ROOT/coco256_val/ref_5000.npz" ] || python -m levelb.heldout_ref \
+    --data "$LEVELB_ROOT/coco256_val" --rows all --out "$LEVELB_ROOT/coco256_val/ref_5000.npz"
+[ -f "$LEVELB_ROOT/coco256/ref_heldout_2000.npz" ] || python -m levelb.heldout_ref \
+    --data "$LEVELB_ROOT/coco256" --rows heldout --out "$LEVELB_ROOT/coco256/ref_heldout_2000.npz"
 echo "=== COCO data ready: $LEVELB_ROOT/coco256 (train), $LEVELB_ROOT/coco256_val (val) ==="

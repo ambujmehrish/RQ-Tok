@@ -63,7 +63,10 @@ gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 ||
 [[ "$gpu" == *H200* ]] || die "expected an H200, got '${gpu:-no GPU}'"
 export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
 
+# DATA=<a caption directory> (text-to-image): real images' latents with their own captions;
+# CAPTION_ROWS=heldout for a training directory's held-out rows (default: all rows)
+[ -n "${CAPTION_ROWS:-}" ] && EXTRA+=(--caption-rows "$CAPTION_ROWS")
 python -m levelb.oracle_render --mode "$MODE" "${EXTRA[@]+"${EXTRA[@]}"}" --controlnet "$CN" \
-    --data "$LEVELB_ROOT/imagenet256" --n "$N" --seed "$SEED" --out "$OUT" \
+    --data "${DATA:-$LEVELB_ROOT/imagenet256}" --n "$N" --seed "$SEED" --out "$OUT" \
     --batch "${BATCH:-16}"
 echo "=== oracle render $MODE done: $OUT ==="

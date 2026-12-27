@@ -71,3 +71,14 @@ def require_official_flux(name: str) -> None:
     if name in OFFICIAL_FLUX or stand_ins_allowed():
         return
     raise SystemExit(f"{name!r} is not {OFFICIAL_FLUX[0]}; real runs use the real model only")
+
+
+OFFICIAL_CLIP = ("openai/clip-vit-large-patch14",)
+
+
+def require_official_clip(name: str) -> None:
+    """Caption agreement is scored with OpenAI's CLIP ViT-L/14 only; tiny fixtures are for
+    the unit tests."""
+    if name in OFFICIAL_CLIP or stand_ins_allowed():
+        return
+    raise SystemExit(f"{name!r} is not {OFFICIAL_CLIP[0]}; real runs use the real model only")

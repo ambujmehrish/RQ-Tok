@@ -101,6 +101,9 @@ if [ -n "${ANCHOR_BETA:-}" ]; then
   [ -f "$AB" ] || die "$AB missing: the Bifrost-1 branch has not finished"
   EXTRA+=(--anchor-branch "$AB" --anchor-beta "$ANCHOR_BETA")
 fi
+# text-to-image (DATA=<a caption directory, levelb.precompute_coco>): CAPTION_ROWS=heldout
+# takes the prompts from the training directory's held-out rows (tuning); default: all rows
+[ -n "${CAPTION_ROWS:-}" ] && EXTRA+=(--caption-rows "$CAPTION_ROWS")
 # cross-family study: DATA=<backbone data dir>, VLM=<hub id> (also the --processor)
 [ -n "${VLM:-}" ] && EXTRA+=(--vlm "$VLM" --processor "$VLM")
 python -m levelb.sample --arm "$ARM" "${EXTRA[@]+"${EXTRA[@]}"}" \

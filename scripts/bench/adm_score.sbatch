@@ -74,9 +74,13 @@ else
   # NSAMPLES: the protocol scores exactly 10,000; a smaller validation pilot (e.g. 2,000) may
   # only be scored against the held-out validation reference, never a test reference
   NSAMPLES="${NSAMPLES:-10000}"
-  if [ "$NSAMPLES" != 10000 ] && [ "$REF" != heldout ]; then
-    die "NSAMPLES=$NSAMPLES is a validation pilot: only REF=heldout is allowed"
-  fi
+  # text-to-image: the COCO val2017 test set is its 5,000 images (REF=coco_val, exactly
+  # 5,000 samples, one per image); REF=coco_heldout is the tuning reference
+  case "$REF" in
+    coco_val) [ "$NSAMPLES" = 5000 ] || die "REF=coco_val scores exactly 5,000 samples (NSAMPLES=5000)" ;;
+    coco_heldout|heldout) ;;
+    *) [ "$NSAMPLES" = 10000 ] || die "NSAMPLES=$NSAMPLES is a validation pilot: only REF=heldout is allowed" ;;
+  esac
   if [ -d "$SAMPLES" ]; then
     # a levelb.sample folder: merge its shards (all of them, in order) into samples_<N>.npz
     python - "$SAMPLES" "$NSAMPLES" <<'PY'
@@ -138,9 +142,11 @@ case "$REF" in
   adm512) REF_NPZ="$ADM_DIR/VIRTUAL_imagenet512.npz" ;;
   valsquash) REF_NPZ="$REFS/val_squash_50000.npz" ;;
   heldout) REF_NPZ="$REFS/heldout_10000.npz" ;;
+  coco_val) REF_NPZ="$LEVELB_ROOT/coco256_val/ref_5000.npz" ;;
+  coco_heldout) REF_NPZ="$LEVELB_ROOT/coco256/ref_heldout_2000.npz" ;;
   # class-subset test references (levelb.val_ref --classes-from), e.g. REF=val_in100
   val_*) REF_NPZ="$REFS/${REF}.npz" ;;
-  *) die "REF must be adm, val, val_<subset>, adm64, adm128, adm512, valsquash or heldout" ;;
+  *) die "REF must be adm, val, val_<subset>, coco_val, coco_heldout, adm64, adm128, adm512, valsquash or heldout" ;;
 esac
 [ -f "$REF_NPZ" ] || die "$REF_NPZ missing"
 [ -f "$SAMPLES" ] || die "$SAMPLES missing"

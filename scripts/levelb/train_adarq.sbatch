@@ -61,8 +61,16 @@ echo "${SLURM_JOB_ID:-local}" > "$OUT/RUNNING_JOB"
 
 # SLURM signals the batch shell (B:USR1); forward it so Python checkpoints and exits.
 if [ ! -f "$TOK/tokenizer.pt" ]; then
-  echo "### Stage 0: fitting the adaptive RVQ tokenizer on the train split"
-  python -m levelb.adarq_tokenizer --data "$DATA" --out "$TOK"
+  if [ -n "${FROM_TOK:-}" ]; then
+    # a run that continues heads trained with another tokenizer (text-to-image: the ImageNet
+    # one) codes its own data with that tokenizer, unchanged
+    [ -f "$FROM_TOK/tokenizer.pt" ] || die "$FROM_TOK/tokenizer.pt missing"
+    echo "### Stage 0: coding $DATA with the tokenizer of $FROM_TOK"
+    python -m levelb.adarq_tokenizer --data "$DATA" --out "$TOK" --from-tok "$FROM_TOK"
+  else
+    echo "### Stage 0: fitting the adaptive RVQ tokenizer on the train split"
+    python -m levelb.adarq_tokenizer --data "$DATA" --out "$TOK"
+  fi
 fi
 # batch 128 does not fit 141 GB in one pass (3B frozen + 2.8B trainable branch);
 # accumulate micro-batches of MICRO (default 32): the update equals the full-batch one

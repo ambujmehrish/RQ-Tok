@@ -100,3 +100,41 @@ def test_caption_reaches_flux(tiny_flux, tmp_path):  # noqa: F811
                           "--device", "cpu", "--out", str(tmp_path / "x")],
                          capture_output=True, text=True)  # fmt: skip
     assert bad.returncode != 0 and "class prompts" in bad.stderr
+
+
+def test_oracle_render_on_captions(tiny_flux, transformer, tmp_path):  # noqa: F811
+    """The renderer check of the text-to-image experiment: real latents of a caption
+    directory, each with its own caption, through the latent ControlNet + FLUX."""
+    import torch
+
+    from levelb import controlnet_build as cb
+
+    coco = tmp_path / "coco"
+    caps = caption_data(coco, n=8)
+    cdir = tmp_path / "cn"
+    cdir.mkdir()
+    cn = cb.build_controlnet(transformer, HIDDEN, num_double=1, num_single=1)
+    torch.save(cn.state_dict(), cdir / "final_controlnet.pt")
+    (cdir / "config.json").write_text(json.dumps({"num_double": 1, "num_single": 1}))
+    base = [sys.executable, "-m", "levelb.oracle_render", "--controlnet",
+            str(cdir / "final_controlnet.pt"), "--data", str(coco), "--flux", tiny_flux, "--n",
+            "3", "--batch", "2", "--steps", "2", "--res", "32", "--device", "cpu"]  # fmt: skip
+
+    def run(*extra):
+        return subprocess.run([*base, *extra], capture_output=True, text=True)
+
+    out = tmp_path / "o"
+    r = run("--mode", "latent", "--out", str(out))
+    assert r.returncode == 0, r.stderr[-2000:]
+    z = np.load(out / "shard00of01.npz")
+    meta = json.loads((out / "shard00of01.json").read_text())
+    rows, prompts = caption_prompts(coco, "all", 3)
+    assert z["arr_0"].shape == (3, 32, 32, 3) and z["rows"].tolist() == rows.tolist()
+    assert z["labels"].tolist() == rows.tolist()  # what levelb.clip_score reads
+    assert meta["prompts"] == prompts == [caps[int(i)][0] for i in rows]
+    assert meta["energy_unexplained"] == 0.0  # the true latents themselves
+    held = tmp_path / "h"
+    assert run("--mode", "latent", "--caption-rows", "heldout", "--out", str(held)).returncode == 0
+    assert set(np.load(held / "shard00of01.npz")["rows"].tolist()) <= {0, 1, 2, 3}
+    bad = run("--mode", "anchors", "--branch", "x", "--out", str(tmp_path / "b"))
+    assert bad.returncode != 0 and "class prompts" in bad.stderr
