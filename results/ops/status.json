@@ -185,22 +185,6 @@
   "counts": {},
   "ended_24h": [
    {
-    "elapsed": "03:52:48",
-    "end": "2026-12-26T12:13:19",
-    "exit": "0:0",
-    "jobid": "1512411",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "04:07:33",
-    "end": "2026-12-26T12:28:05",
-    "exit": "0:0",
-    "jobid": "1512412",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "04:49:31",
     "end": "2026-12-26T13:10:03",
     "exit": "0:0",
@@ -11669,5 +11653,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-27T11:45:40"
+ "updated": "2026-12-27T12:46:25"
 }
