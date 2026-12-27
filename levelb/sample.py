@@ -30,7 +30,7 @@ import torch
 from einops import rearrange
 
 from . import bifrost_build as bb
-from .flux_text import from_bits
+from .flux_text import MAX_SEQ, from_bits
 from .splits import active_classes, split_name
 from .upstream import add_upstream_to_path, require_official_flux, require_official_model
 
@@ -83,6 +83,29 @@ def random_other_classes(
     off = rng.integers(1, len(pool), size=len(labels))
     return [names[int(pool[(where[int(c)] + int(o)) % len(pool)])]
             for c, o in zip(labels, off, strict=True)]  # fmt: skip
+
+
+def random_other_captions(captions: list[str], position, rng: np.random.Generator) -> list[str]:
+    """The guidance negative of text-to-image mode: for each image the caption of another,
+    random image of the prompt set (never its own row). Called once per decoding step."""
+    off = rng.integers(1, len(captions), size=len(position))
+    return [captions[(int(i) + int(o)) % len(captions)] for i, o in zip(position, off, strict=True)]
+
+
+def caption_prompts(root: pathlib.Path, which: str, n: int) -> tuple[np.ndarray, list[str]]:
+    """Text-to-image mode: (rows of the caption directory, their prompts). The prompt set is
+    the same for every seed: the first ``n`` rows of a fixed shuffle of all rows (``all``; a
+    test directory) or of the split's held-out rows (``heldout``; tuning on a training
+    directory). Each image is asked for with its first caption."""
+    captions = json.loads((root / "captions.json").read_text())
+    if which == "heldout":
+        rows = np.sort(np.load(root / "split_seed0.npz")["heldout"])
+    else:
+        rows = np.arange(len(captions))
+    if not 0 < n <= len(rows):
+        raise SystemExit(f"--n {n}: {root} has {len(rows)} {which} rows")
+    rows = rows[np.random.default_rng(0).permutation(len(rows))[:n]]
+    return rows, [captions[int(i)][0] for i in rows]
 
 
 @torch.no_grad()
@@ -453,19 +476,18 @@ def load_bifrost_branch(vlm: str, width: int, ckpt: str, device):
     return model.to(device).eval()
 
 
-def load_flux_only(flux_id: str, device, dtype):
+def load_flux_only(flux_id: str, device, dtype, with_text: bool = False):
     """The backbone alone: diffusers' FluxPipeline. Text encoders are not loaded — the
-    same precomputed class-prompt embeddings as the other arms are passed in."""
+    same precomputed class-prompt embeddings as the other arms are passed in — unless
+    ``with_text`` (text-to-image mode encodes each caption)."""
     from diffusers import FluxPipeline
 
-    pipe = FluxPipeline.from_pretrained(
-        flux_id,
-        text_encoder=None,
-        text_encoder_2=None,
-        tokenizer=None,
-        tokenizer_2=None,
-        torch_dtype=dtype,
+    skip = (
+        {}
+        if with_text
+        else dict.fromkeys(("text_encoder", "text_encoder_2", "tokenizer", "tokenizer_2"))
     )
+    pipe = FluxPipeline.from_pretrained(flux_id, torch_dtype=dtype, **skip)
     pipe.set_progress_bar_config(disable=True)
     return pipe.to(device)
 
@@ -533,7 +555,19 @@ def main() -> None:
     )
     ap.add_argument("--branch", default=None, help="final_trainable.pt of Stage 1")
     ap.add_argument("--controlnet", default=None, help="final_controlnet.pt of Stage 2")
-    ap.add_argument("--data", required=True, help="imagenet256 dir (class names, FLUX text)")
+    ap.add_argument(
+        "--data",
+        required=True,
+        help="imagenet256 dir (class names, FLUX text), or a caption directory "
+        "(levelb.precompute_coco): text-to-image mode, prompts = the images' first captions",
+    )
+    ap.add_argument(
+        "--caption-rows",
+        choices=["all", "heldout"],
+        default="all",
+        help="text-to-image mode: prompts from all rows (a test directory) or from the "
+        "split's held-out rows (tuning on a training directory)",
+    )
     ap.add_argument("--vlm", default="Qwen/Qwen2.5-VL-3B-Instruct")
     ap.add_argument("--processor", default="Qwen/Qwen2.5-VL-3B-Instruct")
     ap.add_argument("--flux", default="black-forest-labs/FLUX.1-dev")
@@ -619,24 +653,32 @@ def main() -> None:
     root = pathlib.Path(args.data)
     meta = json.loads((root / "meta.json").read_text())
     width = int(meta["latent_width"])
-    t5 = from_bits(np.load(root / "flux_t5.npy"))
-    pooled = from_bits(np.load(root / "flux_pooled.npy"))
-    names = json.loads((root / "class_names.json").read_text())
-
-    # a class-subset split (LEVELB_SPLIT) restricts the requested classes and the guidance
-    # negatives to its classes; the default split draws from all 1000
-    pool = active_classes(root)
-    allowed = np.arange(1000) if pool is None else pool
-    if args.class_balanced:
-        if args.n % len(allowed):
-            raise SystemExit(f"--class-balanced needs --n to be a multiple of {len(allowed)}")
-        classes = np.random.default_rng(args.seed).permutation(
-            np.repeat(allowed, args.n // len(allowed))
-        )
-    elif pool is None:
-        classes = np.random.default_rng(args.seed).integers(0, 1000, args.n)
+    t2i = meta.get("prompts") == "captions"
+    if t2i:
+        # text-to-image: `classes` holds the caption-directory rows, `names` their prompts
+        # by position; FLUX's text conditioning is encoded per batch from the same caption
+        if args.class_balanced or args.arm == "anchor":
+            raise SystemExit("--class-balanced / --arm anchor are for class prompts")
+        classes, names = caption_prompts(root, args.caption_rows, args.n)
+        t5 = pooled = pool = None
     else:
-        classes = pool[np.random.default_rng(args.seed).integers(0, len(pool), args.n)]
+        t5 = from_bits(np.load(root / "flux_t5.npy"))
+        pooled = from_bits(np.load(root / "flux_pooled.npy"))
+        names = json.loads((root / "class_names.json").read_text())
+        # a class-subset split (LEVELB_SPLIT) restricts the requested classes and the
+        # guidance negatives to its classes; the default split draws from all 1000
+        pool = active_classes(root)
+        allowed = np.arange(1000) if pool is None else pool
+        if args.class_balanced:
+            if args.n % len(allowed):
+                raise SystemExit(f"--class-balanced needs --n to be a multiple of {len(allowed)}")
+            classes = np.random.default_rng(args.seed).permutation(
+                np.repeat(allowed, args.n // len(allowed))
+            )
+        elif pool is None:
+            classes = np.random.default_rng(args.seed).integers(0, 1000, args.n)
+        else:
+            classes = pool[np.random.default_rng(args.seed).integers(0, len(pool), args.n)]
     code_temps = [float(t) for t in args.code_temps.split(",")]
     lo, hi = args.shard * args.n // args.nshards, (args.shard + 1) * args.n // args.nshards
     out = pathlib.Path(args.out)
@@ -652,7 +694,7 @@ def main() -> None:
     if args.arm != "flux" and not (args.branch and args.controlnet):
         raise SystemExit(f"--arm {args.arm} needs --branch and --controlnet")
     if args.arm == "flux":
-        pipe = load_flux_only(args.flux, dev, dtype)
+        pipe = load_flux_only(args.flux, dev, dtype, with_text=t2i)
     elif args.arm == "adarq":
         if not (args.heads and args.tok):
             raise SystemExit("--arm adarq needs --heads and --tok")
@@ -705,13 +747,21 @@ def main() -> None:
         e = min(s + args.batch, hi)
         lab = classes[s:e]
         bseed = args.seed * 1_000_003 + s
-        names_b = [names[int(c)] for c in lab]
-        idx = torch.from_numpy(lab.astype(np.int64))
+        if t2i:
+            names_b = names[s:e]
+            with torch.no_grad():
+                text, text_pooled, _ = pipe.encode_prompt(
+                    prompt=names_b, prompt_2=names_b, device=dev, max_sequence_length=MAX_SEQ
+                )
+        else:
+            names_b = [names[int(c)] for c in lab]
+            idx = torch.from_numpy(lab.astype(np.int64))
+            text, text_pooled = t5[idx], pooled[idx]
         g = torch.Generator(device=dev).manual_seed(bseed)
         if args.arm == "flux":
             res = pipe(
-                prompt_embeds=t5[idx].to(dev, dtype),
-                pooled_prompt_embeds=pooled[idx].to(dev, dtype),
+                prompt_embeds=text.to(dev, dtype),
+                pooled_prompt_embeds=text_pooled.to(dev, dtype),
                 num_inference_steps=args.steps,
                 guidance_scale=args.guidance,
                 generator=g,
@@ -726,7 +776,10 @@ def main() -> None:
         neg_fn = None
         if args.neg_prompt == "random-class":
             neg_rng = np.random.default_rng(4 * bseed + 5)  # its own stream
-            neg_fn = lambda lab=lab, r=neg_rng: random_other_classes(names, lab, r, pool)  # noqa: E731
+            if t2i:
+                neg_fn = lambda at=range(s, e), r=neg_rng: random_other_captions(names, at, r)  # noqa: E731
+            else:
+                neg_fn = lambda lab=lab, r=neg_rng: random_other_classes(names, lab, r, pool)  # noqa: E731
         if dev_head is not None:
             tokens, revealed, depth = mar_decode_anchor(
                 model,
@@ -808,8 +861,8 @@ def main() -> None:
         schedule = revealed
         t_bridge = _now()
         res = pipe(
-            prompt_embeds=t5[idx].to(dev, dtype),
-            pooled_prompt_embeds=pooled[idx].to(dev, dtype),
+            prompt_embeds=text.to(dev, dtype),
+            pooled_prompt_embeds=text_pooled.to(dev, dtype),
             control_image=tokens.to(dtype),
             num_inference_steps=args.steps,
             controlnet_conditioning_scale=args.cn_scale,
@@ -833,6 +886,7 @@ def main() -> None:
                 **vars(args),
                 "split": split_name(),
                 "range": [lo, hi],
+                "prompts": names[lo:hi] if t2i else None,
                 "mean_depth": (depth_sum / depth_n) if depth_n else None,
                 "depth_hist": depth_hist[1:].tolist() if depth_n else None,
                 "code_info_nats": None

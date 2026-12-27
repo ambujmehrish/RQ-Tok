@@ -1,0 +1,102 @@
+"""levelb.sample in text-to-image mode: prompts are the captions of a caption directory
+(tiny models, code test only)."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+
+import numpy as np
+import pytest
+
+from levelb.sample import caption_prompts, random_other_captions
+
+from .test_bifrost_build import HIDDEN, tiny_vlm  # noqa: F401  (fixture)
+from .test_caption_prompts import caption_data
+from .test_controlnet import tiny_flux, transformer  # noqa: F401  (fixtures)
+from .test_sample import _adarq_setup, _setup
+
+
+def _sample(arm, data, out, flux, *extra, n=3, seed=0):
+    cmd = [sys.executable, "-m", "levelb.sample", "--arm", arm, "--data", str(data), "--flux",
+           flux, "--n", str(n), "--seed", str(seed), "--batch", "2", "--steps", "2", "--res",
+           "32", "--device", "cpu", "--out", str(out), *extra]  # fmt: skip
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-2000:]
+    return np.load(out / "shard00of01.npz"), json.loads((out / "shard00of01.json").read_text())
+
+
+def test_prompt_set_and_negatives(tmp_path):
+    caps = caption_data(tmp_path / "d", n=12)
+    rows, prompts = caption_prompts(tmp_path / "d", "all", 12)
+    assert sorted(rows.tolist()) == list(range(12))  # all rows: every image asked for once
+    assert prompts == [caps[int(i)][0] for i in rows]  # by its first caption
+    sub_rows, sub = caption_prompts(tmp_path / "d", "all", 5)
+    assert sub_rows.tolist() == rows[:5].tolist() and sub == prompts[:5]  # a fixed prefix
+    held, held_prompts = caption_prompts(tmp_path / "d", "heldout", 4)
+    assert sorted(held.tolist()) == [0, 1, 2, 3]  # the split's held-out rows only
+    assert held_prompts == [caps[int(i)][0] for i in held]
+    with pytest.raises(SystemExit, match="has 4 heldout rows"):
+        caption_prompts(tmp_path / "d", "heldout", 5)
+
+    rng = np.random.default_rng(0)
+    for _ in range(200):
+        neg = random_other_captions(prompts, range(3, 9), rng)
+        assert all(a != b for a, b in zip(neg, prompts[3:9], strict=True))
+    seen = {random_other_captions(prompts, [0], rng)[0] for _ in range(300)}
+    assert seen == set(prompts[1:])  # any other image's caption
+
+
+def test_bifrost_arm_on_captions(tiny_vlm, tiny_flux, transformer, tmp_path):  # noqa: F811
+    _, branch, cn = _setup(tmp_path, tiny_vlm, tiny_flux, transformer)
+    coco = tmp_path / "coco"
+    caps = caption_data(coco, n=8)
+    common = ("--branch", str(branch), "--controlnet", str(cn), "--vlm", tiny_vlm)
+    a, meta = _sample("bifrost", coco, tmp_path / "a", tiny_flux, *common)
+    rows, prompts = caption_prompts(coco, "all", 3)
+    assert a["arr_0"].shape == (3, 32, 32, 3) and a["labels"].tolist() == rows.tolist()
+    assert meta["prompts"] == prompts == [caps[int(i)][0] for i in rows]
+    b, _ = _sample("bifrost", coco, tmp_path / "b", tiny_flux, *common)
+    assert np.array_equal(a["arr_0"], b["arr_0"])  # reproducible
+    c, _ = _sample("bifrost", coco, tmp_path / "c", tiny_flux, *common, seed=1)
+    assert c["labels"].tolist() == rows.tolist()  # the prompt set does not depend on the seed
+    assert not np.array_equal(a["arr_0"], c["arr_0"])
+    # tuning set: the training directory's held-out rows; guidance with other captions
+    g, gmeta = _sample("bifrost", coco, tmp_path / "g", tiny_flux, *common, "--caption-rows",
+                       "heldout", "--neg-prompt", "random-class", "--cfg-weight", "2.0",
+                       "--token-noise", "0.5")  # fmt: skip
+    assert set(g["labels"].tolist()) <= {0, 1, 2, 3} and len(gmeta["prompts"]) == 3
+
+
+def test_adarq_arm_on_captions(tiny_vlm, tiny_flux, transformer, tmp_path):  # noqa: F811
+    _, _, cn = _setup(tmp_path, tiny_vlm, tiny_flux, transformer)
+    tok, run = _adarq_setup(tmp_path, tiny_vlm)
+    coco = tmp_path / "coco"
+    caption_data(coco, n=8)
+    z, meta = _sample("adarq", coco, tmp_path / "s", tiny_flux, "--branch",
+                      str(run / "final_trainable.pt"), "--heads", str(run / "final_heads.pt"),
+                      "--tok", str(tok), "--controlnet", str(cn), "--vlm", tiny_vlm,
+                      "--flow-steps", "2", "--neg-prompt", "random-class", "--cfg-weight", "2.0",
+                      "--greedy-codes", "--res-beta", "0.5", "--mar-steps", "8")  # fmt: skip
+    assert z["arr_0"].shape == (3, 32, 32, 3) and 1.0 <= meta["mean_depth"] <= 4.0
+    assert sum(meta["revealed_per_step"]) == 64 and len(meta["prompts"]) == 3
+
+
+def test_caption_reaches_flux(tiny_flux, tmp_path):  # noqa: F811
+    """--arm flux on a caption directory: FLUX's text conditioning is the caption itself
+    (the same seeds with other captions give other images)."""
+    one, two, same = tmp_path / "one", tmp_path / "two", tmp_path / "same"
+    caption_data(one, n=8)
+    caption_data(same, n=8)
+    caption_data(two, n=8, word="a very different subject entirely")
+    a, meta = _sample("flux", one, tmp_path / "a", tiny_flux)
+    b, _ = _sample("flux", same, tmp_path / "b", tiny_flux)
+    c, _ = _sample("flux", two, tmp_path / "c", tiny_flux)
+    assert a["arr_0"].shape == (3, 32, 32, 3) and len(meta["prompts"]) == 3
+    assert np.array_equal(a["arr_0"], b["arr_0"]) and not np.array_equal(a["arr_0"], c["arr_0"])
+    bad = subprocess.run([sys.executable, "-m", "levelb.sample", "--arm", "flux", "--data",
+                          str(one), "--flux", tiny_flux, "--n", "10", "--class-balanced",
+                          "--device", "cpu", "--out", str(tmp_path / "x")],
+                         capture_output=True, text=True)  # fmt: skip
+    assert bad.returncode != 0 and "class prompts" in bad.stderr
