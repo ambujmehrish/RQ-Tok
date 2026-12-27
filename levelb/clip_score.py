@@ -2,6 +2,7 @@
 """Caption agreement of generated images (text-to-image mode).
 
     python -m levelb.clip_score --samples <folder>/samples_5000.npz --data $LEVELB_ROOT/coco256_val
+    python -m levelb.clip_score --samples <folder> --data ...     # the sampler's shards, in order
 
 For every generated image and the caption it was asked for (the sampler's rule: the row's
 first caption; checked against the prompts the sampler recorded):
@@ -75,9 +76,27 @@ def recorded_prompts(folder: pathlib.Path) -> list[str]:
     return prompts
 
 
+def load_samples(path: pathlib.Path) -> tuple[np.ndarray, np.ndarray, pathlib.Path]:
+    """(images, rows, where the metrics go) of a merged ``samples_<N>.npz`` or of a sample
+    folder (all its shards, in order)."""
+    if path.is_file():
+        blob = np.load(path)
+        return blob["arr_0"], blob["labels"], path.with_name(path.stem + ".clip.metrics.json")
+    shards = sorted(path.glob("shard*of*.npz"))
+    totals = {int(p.stem.split("of")[1]) for p in shards}
+    if len(totals) != 1 or len(shards) != totals.pop():
+        raise SystemExit(f"{path}: incomplete or mixed shard sets: {[p.name for p in shards]}")
+    parts = [np.load(p) for p in shards]
+    images = np.concatenate([p["arr_0"] for p in parts])
+    rows = np.concatenate([p["labels"] for p in parts])
+    return images, rows, path / f"samples_{len(rows)}.clip.metrics.json"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--samples", required=True, help="merged samples_<N>.npz of levelb.sample")
+    ap.add_argument(
+        "--samples", required=True, help="merged samples_<N>.npz of levelb.sample, or its folder"
+    )
     ap.add_argument("--data", required=True, help="the caption directory the samples used")
     ap.add_argument("--clip", default=CLIP)
     ap.add_argument("--batch", type=int, default=128)
@@ -88,13 +107,13 @@ def main() -> None:
     from transformers import CLIPModel, CLIPProcessor
 
     path, root = pathlib.Path(args.samples), pathlib.Path(args.data)
-    blob = np.load(path)
-    images, rows = blob["arr_0"], blob["labels"].astype(np.int64)
+    images, rows, default_out = load_samples(path)
+    rows = rows.astype(np.int64)
     captions = json.loads((root / "captions.json").read_text())
     if rows.min() < 0 or rows.max() >= len(captions) or len(np.unique(rows)) != len(rows):
         raise SystemExit(f"{path}: labels are not distinct rows of {root}")
     prompts = [captions[int(i)][0] for i in rows]
-    if prompts != recorded_prompts(path.parent):
+    if prompts != recorded_prompts(path if path.is_dir() else path.parent):
         raise SystemExit(f"{path}: the sampler's recorded prompts are not {root}'s captions")
     crops = np.load(root / "crops_train.npy", mmap_mode="r")
     real = np.stack([crops[int(i)] for i in rows])
@@ -114,7 +133,7 @@ def main() -> None:
         **agreement(embed_images(model, processor, images, dev, args.batch), txt),
         "real_images": agreement(embed_images(model, processor, real, dev, args.batch), txt),
     }
-    out = pathlib.Path(args.out) if args.out else path.with_name(path.stem + ".clip.metrics.json")
+    out = pathlib.Path(args.out) if args.out else default_out
     out.write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2))
 

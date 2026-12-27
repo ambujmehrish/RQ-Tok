@@ -101,6 +101,9 @@ FT=()
 # EPOCHS: the budget in epochs of the active split (LEVELB_SPLIT), e.g. the cross-family recipe
 [ -n "${EPOCHS:-}" ] && FT+=(--epochs "$EPOCHS")
 [ -n "${WARMUP:-}" ] && FT+=(--warmup "$WARMUP")
+# code checks only (a few steps of a run, e.g. the text-to-image smoke): EVAL_EVERY, EVAL_N
+[ -n "${EVAL_EVERY:-}" ] && FT+=(--eval-every "$EVAL_EVERY")
+[ -n "${EVAL_N:-}" ] && FT+=(--eval-n "$EVAL_N")
 python -m levelb.train_adarq --data "$DATA" --tok "$TOK" --out "$OUT" --micro-batch "${MICRO:-32}" \
     "${VLMARGS[@]+"${VLMARGS[@]}"}" \
     ${TOTAL_STEPS:+--total-steps "$TOTAL_STEPS"} ${SOFT:+--soft-targets} "${FT[@]+"${FT[@]}"}" &

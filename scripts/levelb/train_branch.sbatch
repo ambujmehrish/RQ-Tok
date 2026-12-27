@@ -79,6 +79,9 @@ CTL=()
 [ -n "${HEAD:-}" ] && CTL+=(--head "$HEAD")
 [ -n "${HEAD_WIDTH:-}" ] && CTL+=(--head-width "$HEAD_WIDTH")
 [ -n "${HEAD_DEPTH:-}" ] && CTL+=(--head-depth "$HEAD_DEPTH")
+# code checks only (a few steps of a run, e.g. the text-to-image smoke): EVAL_EVERY, EVAL_N
+[ -n "${EVAL_EVERY:-}" ] && CTL+=(--eval-every "$EVAL_EVERY")
+[ -n "${EVAL_N:-}" ] && CTL+=(--eval-n "$EVAL_N")
 python -m levelb.train_branch --data "$DATA" --out "$OUT" --micro-batch "${MICRO:-32}" \
     "${VLMARGS[@]+"${VLMARGS[@]}"}" \
     "${CTL[@]+"${CTL[@]}"}" &

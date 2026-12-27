@@ -3501,3 +3501,83 @@ steps. Seconds per image on an H200 at batch 16 (renderer: 1.22–1.24 s in ever
   against the baseline's 12.89 and 20.39.
 
 **All queued jobs are finished; nothing is running.**
+
+### 2026-12-27: text-to-image on COCO — design fixed in advance; code built; nothing queued
+
+Decided by the user ("Lets finish text to image", "Lets start with coco"). The paper's scope
+objection: every result so far is class-conditional ImageNet. This experiment asks one thing:
+**does the head's advantage carry over from class names to free-form captions, under equal
+conditions?** It is not a reproduction of Bifrost-1's Table 3 (9–62 M images, 448–1024 px).
+
+**Design (fixed before any run).**
+- Data: COCO 2017 captions, official archives. Train: 118,287 images (5 captions each),
+  2,000 held out for training-time checks. Test: the 5,000 val2017 images, never trained on.
+  Same recipe as ImageNet: 256-px centre crops, 64 Qwen2.5-VL-3B latents per image.
+- Both arms continue from their ImageNet weights, same data, same steps; the only difference
+  between arms stays the head and its loss.
+  - Stage A (branch, 8 epochs = 7,264 steps, batch 128, lr 5e-4, warmup 400; a random one of
+    the image's captions per step): Bifrost-1 from `branch_bifrost`; ours from `branch_adarq`
+    with the COCO latents coded by the **ImageNet tokenizer, unchanged** (`--from-tok`).
+  - Stage B (head only, branch frozen, 10,000 steps, lr 5e-4, warmup 1,000, EMA 0.9997 — the
+    reduced recipe's head stage): ours = a fresh full-width clean-target flow head (2048 × 4);
+    Bifrost-1 = its linear head continued for the same 10,000 steps (equal budget).
+- Renderer: the existing ImageNet latent ControlNet + FLUX.1-dev, shared by both arms; FLUX's
+  text input is the same caption the bridge gets.
+- Test protocol: one image per val2017 image, asked for with its first caption; seed 0;
+  5,000 images; 64 decoding steps. Scores: FID / sFID / IS / precision / recall against the
+  5,000 real val crops (ADM evaluator; "COCO val2017 5k", not COCO-30k), and caption agreement
+  with OpenAI CLIP ViT-L/14: CLIP score (100 × cosine) and R@1 / R@5 (the image's own caption
+  among all 5,000 prompts).
+- Settings, fixed now, no tuning (so no validation runs): Bifrost-1 as published (no guidance,
+  no noise); Bifrost-1 + guidance 2 + noise at 48% and at 93% of its own held-out regression
+  RMS on COCO; ours with guidance 2, greedy codes, residual temperature 0.5 and 1.0. Guidance
+  negative: the caption of another, random image of the prompt set.
+- Reading, as in the cross-family study with R@1 in the place of top-1: at each guided
+  baseline point inside our R@1 range, our FID and sFID interpolated linearly in R@1 between
+  our two points must be lower. A baseline point outside our range is "not covered". One
+  seed: a margin is treated as real only if it is large against the full-scale seed s.d.
+  (FID 0.17, sFID 0.15) — seeds 1–2 of the matched pair only after reading seed 0.
+- Reference rows (no trained part of ours): real val latents through the ControlNet (the
+  renderer's ceiling on COCO) and FLUX.1-dev alone from the caption.
+- Left out: GenEval / DPG-Bench (a 256-px model trained on short COCO captions fails them
+  for reasons unrelated to the head).
+- Estimate from measured speeds: data ~2 h; training ~15 GPU-h (branch 0.47 steps/s, heads
+  ~0.75); five test runs ~14.5 h; two reference rows ~3.5 h; scoring ~3.5 h. About 40 GPU-h.
+
+**Built (all with unit tests; lint clean; committed).**
+- `levelb/precompute_coco.py`, `scripts/levelb/coco_setup.sbatch`: download, archive test,
+  image counts, provenance (sizes, SHA-256); crops, latents, `captions.json`, image ids,
+  split; FID references (`coco256_val/ref_5000.npz`, `coco256/ref_heldout_2000.npz`).
+- `train_branch.LatentData`: a caption directory gives one of the image's captions per step,
+  drawn from the trainer's checkpointed generator (a resumed run sees the same captions:
+  tested bit-exact for the branch trainer); held-out checks use the first caption.
+- `adarq_tokenizer --from-tok`: codes another directory with an existing tokenizer (codebooks,
+  tau and residual scale unchanged; reports mean depth and residual RMS on the new data).
+  Found on the way: `load_books` was defined below the script entry point (harmless until
+  now); the entry point is at the end of the file now.
+- `sample.py`: a caption directory as `--data` switches to text-to-image mode (first captions
+  as prompts, the same prompt set for every seed, FLUX text encoded per batch, other-caption
+  guidance negatives, prompts recorded in the shard metadata); `oracle_render.py` likewise.
+- `levelb/clip_score.py`, `scripts/levelb/clip_score.sbatch`; `adm_score.sbatch`:
+  `REF=coco_val` (exactly 5,000 samples) and `REF=coco_heldout`.
+- Regression: the existing trainer (19) and sampler (14) tests still pass; default ImageNet
+  behaviour is unchanged.
+
+**Checked here on real data (sandbox, CPU; not experiments).**
+- 96 real val2017 images and the official caption file (5,000 captioned val images, as the
+  script expects; 481 captions for the 96; one greyscale image, handled).
+- `precompute_coco` end to end with the real Qwen2.5-VL-3B: latents [96, 64, 2048], finite,
+  RMS 2.00, variance 3.14 per dimension (ImageNet: 3.45).
+- `clip_score` with the real CLIP ViT-L/14: real photos against their own first captions
+  24.78 / R@1 0.885 / R@5 0.990 (of 96); each photo against another photo's caption 8.15 /
+  0.000 / 0.021; noise images 11.01 / 0.010 / 0.042.
+- Not checkable here (too large for this machine): the trainers and the sampler on the real
+  Qwen-3B and FLUX. Hence a cluster code check first (below).
+
+**Proposed first requests (need the user's OK; nothing queued).**
+1. `coco_setup` (data).
+2. Code check, a few minutes each, after 1: Stage A for both arms at 24 steps, Stage B for
+   both at 24 steps, 64 test images per arm with guidance, CLIP scoring of both.
+3. The two reference rows (real results, no training involved), after 1: oracle and
+   FLUX-only, 5,000 images each, FID + caption agreement.
+The real trainings and test runs are queued only after reading 2 and 3.

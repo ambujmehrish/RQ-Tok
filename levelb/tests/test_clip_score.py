@@ -116,6 +116,23 @@ def test_cli(tiny_clip, tmp_path):
     real = agreement(embed_images(model, proc, crops[rows], "cpu", 4), txt)
     assert got["real_images"]["clip_score"] == pytest.approx(real["clip_score"], abs=1e-3)
 
+    # a sample folder (the sampler's shards, in order) gives the same numbers
+    np.savez(folder / "shard00of02.npz", arr_0=images[:2], labels=np.asarray(rows[:2]))
+    np.savez(folder / "shard01of02.npz", arr_0=images[2:], labels=np.asarray(rows[2:]))
+    (folder / "samples_4.clip.metrics.json").unlink()
+    r = subprocess.run([sys.executable, "-m", "levelb.clip_score", "--samples", str(folder),
+                        "--data", str(data), "--clip", tiny_clip, "--device", "cpu"],
+                       capture_output=True, text=True)  # fmt: skip
+    assert r.returncode == 0, r.stderr[-1500:]
+    again = json.loads((folder / "samples_4.clip.metrics.json").read_text())
+    assert again["clip_score"] == pytest.approx(got["clip_score"], abs=1e-4) and again["n"] == 4
+    (folder / "shard01of02.npz").rename(folder / "shard01of03.npz")
+    r = subprocess.run([sys.executable, "-m", "levelb.clip_score", "--samples", str(folder),
+                        "--data", str(data), "--clip", tiny_clip, "--device", "cpu"],
+                       capture_output=True, text=True)  # fmt: skip
+    assert r.returncode != 0 and "incomplete or mixed" in r.stderr
+    (folder / "shard01of03.npz").rename(folder / "shard01of02.npz")
+
     # prompts recorded by the sampler must be the directory's captions for those rows
     (folder / "shard01of02.json").write_text(json.dumps({"prompts": ["something else", "x"]}))
     bad = _score(data, folder, tiny_clip)

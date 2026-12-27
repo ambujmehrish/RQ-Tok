@@ -41,6 +41,6 @@ gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 ||
 export HF_HUB_OFFLINE=0 TRANSFORMERS_OFFLINE=0   # the CLIP weights
 export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
 IFS=, read -r -a LIST <<< "$SAMPLES"
-for s in "${LIST[@]}"; do [ -f "$s" ] || die "$s missing"; done
+for s in "${LIST[@]}"; do [ -e "$s" ] || die "$s missing"; done   # a merged npz or a sample folder
 for s in "${LIST[@]}"; do python -m levelb.clip_score --samples "$s" --data "$DATA"; done
 echo "=== caption agreement done ==="
