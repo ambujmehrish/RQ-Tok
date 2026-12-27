@@ -412,7 +412,7 @@
     "gres": "gpu:a40:3",
     "in_service": true,
     "node": "vhpc24",
-    "state": "allocated"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -11645,5 +11645,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-27T13:47:09"
+ "updated": "2026-12-27T14:47:55"
 }
