@@ -49,9 +49,9 @@ class CodedData(LatentData):
         if self.codes.shape[0] != self.lat.shape[0]:
             raise SystemExit("codes and latents have different row counts")
 
-    def batch(self, idx):
+    def batch(self, idx, rng=None):
         idx = np.sort(idx)
-        prompts, lat = super().batch(idx)
+        prompts, lat = super().batch(idx, rng)
         return prompts, lat, torch.from_numpy(np.asarray(self.codes[idx], dtype=np.int64))
 
 
@@ -450,7 +450,7 @@ def main() -> None:
         if sem is not None:
             acc["sem"] = 0.0
         for s in range(0, len(part), micro):
-            prompts, lat, codes = data.batch(part[s : s + micro])
+            prompts, lat, codes = data.batch(part[s : s + micro], rng)
             sub_res = _step_loss(
                 model,
                 heads,

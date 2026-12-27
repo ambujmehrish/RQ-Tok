@@ -63,24 +63,43 @@ def set_rng_state(state: dict) -> None:
 
 
 class LatentData:
-    """Precomputed latents + class prompts, read by index from the memmapped arrays."""
+    """Precomputed latents + prompts, read by index from the memmapped arrays.
+
+    Prompts are the class names (ImageNet directories) or, for a caption directory
+    (``meta["prompts"] == "captions"``, ``levelb.precompute_coco``), one of the image's own
+    captions: a random one when the caller passes its checkpointed ``rng`` (training), the
+    first one otherwise (held-out checks are then the same from run to run)."""
 
     def __init__(self, root: str | pathlib.Path):
         root = pathlib.Path(root)
         meta = json.loads((root / "meta.json").read_text())
         self.lat = np.load(root / "latents_train.npy", mmap_mode="r")
-        self.lab = np.load(root / "labels_train.npy", mmap_mode="r")
-        self.names = json.loads((root / "class_names.json").read_text())
         self.train, self.heldout, self.classes = load_split(root)
-        if self.lat.shape[0] != meta["rows"] or len(self.names) != 1000:
+        self.captions = self.lab = self.names = None
+        if meta.get("prompts") == "captions":
+            self.captions = json.loads((root / "captions.json").read_text())
+            if len(self.captions) != meta["rows"] or not all(self.captions):
+                raise SystemExit(f"{root}: every row needs at least one caption")
+        else:
+            self.lab = np.load(root / "labels_train.npy", mmap_mode="r")
+            self.names = json.loads((root / "class_names.json").read_text())
+            if len(self.names) != 1000:
+                raise SystemExit(f"{root}: latents/rows/class-name mismatch")
+        if self.lat.shape[0] != meta["rows"]:
             raise SystemExit(f"{root}: latents/rows/class-name mismatch")
         self.width = int(meta["latent_width"])
 
-    def batch(self, idx: np.ndarray) -> tuple[list[str], torch.Tensor]:
+    def prompts(self, idx: np.ndarray, rng: np.random.Generator | None = None) -> list[str]:
+        if self.captions is None:
+            return [self.names[int(c)] for c in self.lab[idx]]
+        if rng is None:
+            return [self.captions[int(i)][0] for i in idx]
+        return [self.captions[int(i)][int(rng.integers(len(self.captions[int(i)])))] for i in idx]
+
+    def batch(self, idx: np.ndarray, rng: np.random.Generator | None = None):
         idx = np.sort(idx)  # sequential-ish memmap reads
         lat = read_latents(self.lat[idx])
-        prompts = [self.names[int(c)] for c in self.lab[idx]]
-        return prompts, lat
+        return self.prompts(idx, rng), lat
 
 
 def lr_lambda(step: int, warmup: int, total: int) -> float:
@@ -359,7 +378,7 @@ def main() -> None:
         loss_sum = 0.0
         for s in range(0, len(part), micro):
             sub_idx, sub_mask = part[s : s + micro], mask[s : s + micro]
-            prompts, lat = data.batch(sub_idx)
+            prompts, lat = data.batch(sub_idx, rng)
             flow = {
                 k: v.to(device, non_blocking=True) if torch.is_tensor(v) else v
                 for k, v in bb.t2i_flow(conv, prompts, lat, sub_mask).items()

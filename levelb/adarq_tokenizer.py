@@ -118,6 +118,63 @@ def choose_tau(ratios: torch.Tensor, target: float, iters: int = 60) -> float:
     return hi
 
 
+def _encode_all(qa, lat, width: int, out: pathlib.Path, depth: int, batch: int, dev) -> None:
+    codes = np.lib.format.open_memmap(
+        out / "codes_train.npy", mode="w+", dtype=np.int16, shape=(lat.shape[0], TOKENS, depth)
+    )
+    with torch.no_grad():
+        for s in range(0, lat.shape[0], batch):
+            e = min(s + batch, lat.shape[0])
+            x = read_latents(lat[s:e]).float().reshape(-1, width).to(dev)
+            codes[s:e] = qa(x, update_codebook=False).codes.reshape(e - s, TOKENS, -1).cpu()
+            if s % (100 * batch) == 0:
+                print(f"  encoded {e}/{lat.shape[0]}", flush=True)
+    codes.flush()
+
+
+def encode_with(args, root, out, lat, held, width: int, dev) -> None:
+    """``--from-tok``: the codes of another data directory under an existing tokenizer."""
+    src = pathlib.Path(args.from_tok) / "tokenizer.pt"
+    blob = torch.load(src, map_location="cpu", weights_only=False)
+    if int(blob["width"]) != width:
+        raise SystemExit(f"{src}: width {blob['width']} != the data's latent width {width}")
+    _, res_rms, tau, qa = load_books(str(src))
+    qa = qa.to(dev)
+    depth = int(blob["max_depth"])
+    # how the borrowed codebooks fit this data (reported; the stored scale is not changed)
+    res_sq, n_res, d_sum, d_n = 0.0, 0, 0.0, 0
+    with torch.no_grad():
+        for s in range(0, len(held[: args.val_images]), args.encode_batch):
+            o = qa(_patches(lat, held[s : s + args.encode_batch], dev), update_codebook=False)
+            res_sq += float(o.res.pow(2).sum())
+            n_res += o.res.numel()
+            used = o.depths.float()
+            d_sum += float(used.sum())
+            d_n += used.numel()
+    here_rms, here_depth = (res_sq / n_res) ** 0.5, d_sum / d_n
+    _encode_all(qa, lat, width, out, depth, args.encode_batch, dev)
+    torch.save(blob, out / "tokenizer.pt")
+    (out / "tokenizer.json").write_text(
+        json.dumps(
+            {
+                **vars(args),
+                "split": split_name(),
+                "tau": tau,
+                "res_rms": res_rms,
+                "from_tok": str(src),
+                "heldout_mean_depth_here": here_depth,
+                "heldout_residual_rms_here": here_rms,
+            },
+            indent=2,
+        )
+    )
+    print(
+        f"[tokenizer] encoded with {src}: tau {tau:.5f}, residual RMS {res_rms:.4f} (as fitted); "
+        f"on this data's held-out rows: mean depth {here_depth:.3f}, residual RMS {here_rms:.4f} "
+        f"-> {out}"
+    )
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", required=True)
@@ -131,6 +188,12 @@ def main() -> None:
     ap.add_argument("--encode-batch", type=int, default=512)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument(
+        "--from-tok",
+        default=None,
+        help="encode --data with an existing tokenizer (its codebooks, tau and residual scale "
+        "unchanged) instead of fitting one: for a run that continues heads trained with it",
+    )
     args = ap.parse_args()
 
     root, out = pathlib.Path(args.data), pathlib.Path(args.out)
@@ -140,6 +203,9 @@ def main() -> None:
     lat = np.load(root / "latents_train.npy", mmap_mode="r")
     train, held, _ = load_split(root)
     width = int(meta["latent_width"])
+    if args.from_tok:
+        encode_with(args, root, out, lat, held, width, dev)
+        return
 
     q = fit(
         lat,
@@ -175,20 +241,7 @@ def main() -> None:
             n_res += o.res.numel()
     res_rms = (res_sq / n_res) ** 0.5
 
-    codes = np.lib.format.open_memmap(
-        out / "codes_train.npy",
-        mode="w+",
-        dtype=np.int16,
-        shape=(lat.shape[0], TOKENS, args.max_depth),
-    )
-    with torch.no_grad():
-        for s in range(0, lat.shape[0], args.encode_batch):
-            e = min(s + args.encode_batch, lat.shape[0])
-            x = read_latents(lat[s:e]).float().reshape(-1, width).to(dev)
-            codes[s:e] = qa(x, update_codebook=False).codes.reshape(e - s, TOKENS, -1).cpu()
-            if s % (100 * args.encode_batch) == 0:
-                print(f"  encoded {e}/{lat.shape[0]}", flush=True)
-    codes.flush()
+    _encode_all(qa, lat, width, out, args.max_depth, args.encode_batch, dev)
     torch.save(
         {
             "state_dict": qa.state_dict(),
@@ -215,10 +268,6 @@ def main() -> None:
     print(f"[tokenizer] tau {tau:.5f}, residual RMS {res_rms:.4f} -> {out}")
 
 
-if __name__ == "__main__":
-    main()
-
-
 def load_books(path: str) -> tuple[torch.Tensor, float, float, AdaptiveResidualQuantizer]:
     """Stage-0 artefact -> (codebooks [D, K, d], residual RMS, tau, quantizer)."""
     blob = torch.load(path, map_location="cpu", weights_only=False)
@@ -228,3 +277,7 @@ def load_books(path: str) -> tuple[torch.Tensor, float, float, AdaptiveResidualQ
     q.load_state_dict(blob["state_dict"])
     books = torch.stack([q._book(k).embed.detach().clone() for k in range(q.max_depth)])
     return books, float(blob["res_rms"]), float(blob["tau"]), q.eval()
+
+
+if __name__ == "__main__":
+    main()
