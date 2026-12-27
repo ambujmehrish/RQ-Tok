@@ -58,3 +58,50 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
   rows 40960-43008 of 118287 | chunk 21/58 | 29.0 rows/s
   rows 43008-45056 of 118287 | chunk 22/58 | 29.0 rows/s
   rows 45056-47104 of 118287 | chunk 23/58 | 29.0 rows/s
+  rows 47104-49152 of 118287 | chunk 24/58 | 29.0 rows/s
+  rows 49152-51200 of 118287 | chunk 25/58 | 29.0 rows/s
+  rows 51200-53248 of 118287 | chunk 26/58 | 29.0 rows/s
+  rows 53248-55296 of 118287 | chunk 27/58 | 29.0 rows/s
+  rows 55296-57344 of 118287 | chunk 28/58 | 29.0 rows/s
+  rows 57344-59392 of 118287 | chunk 29/58 | 29.0 rows/s
+  rows 59392-61440 of 118287 | chunk 30/58 | 29.0 rows/s
+  rows 61440-63488 of 118287 | chunk 31/58 | 28.9 rows/s
+  rows 63488-65536 of 118287 | chunk 32/58 | 29.0 rows/s
+  rows 65536-67584 of 118287 | chunk 33/58 | 29.0 rows/s
+  rows 67584-69632 of 118287 | chunk 34/58 | 29.0 rows/s
+  rows 69632-71680 of 118287 | chunk 35/58 | 29.0 rows/s
+  rows 71680-73728 of 118287 | chunk 36/58 | 29.0 rows/s
+  rows 73728-75776 of 118287 | chunk 37/58 | 29.0 rows/s
+  rows 75776-77824 of 118287 | chunk 38/58 | 29.0 rows/s
+  rows 77824-79872 of 118287 | chunk 39/58 | 29.0 rows/s
+  rows 79872-81920 of 118287 | chunk 40/58 | 29.0 rows/s
+  rows 81920-83968 of 118287 | chunk 41/58 | 29.0 rows/s
+  rows 83968-86016 of 118287 | chunk 42/58 | 29.0 rows/s
+  rows 86016-88064 of 118287 | chunk 43/58 | 28.9 rows/s
+  rows 88064-90112 of 118287 | chunk 44/58 | 29.0 rows/s
+  rows 90112-92160 of 118287 | chunk 45/58 | 29.0 rows/s
+  rows 92160-94208 of 118287 | chunk 46/58 | 29.0 rows/s
+  rows 94208-96256 of 118287 | chunk 47/58 | 28.9 rows/s
+  rows 96256-98304 of 118287 | chunk 48/58 | 29.0 rows/s
+  rows 98304-100352 of 118287 | chunk 49/58 | 28.9 rows/s
+  rows 100352-102400 of 118287 | chunk 50/58 | 29.0 rows/s
+  rows 102400-104448 of 118287 | chunk 51/58 | 29.0 rows/s
+  rows 104448-106496 of 118287 | chunk 52/58 | 29.0 rows/s
+  rows 106496-108544 of 118287 | chunk 53/58 | 29.0 rows/s
+  rows 108544-110592 of 118287 | chunk 54/58 | 29.0 rows/s
+  rows 110592-112640 of 118287 | chunk 55/58 | 29.0 rows/s
+  rows 112640-114688 of 118287 | chunk 56/58 | 29.0 rows/s
+  rows 114688-116736 of 118287 | chunk 57/58 | 29.0 rows/s
+  rows 116736-118287 of 118287 | chunk 58/58 | 29.0 rows/s
+done: 118287 images, 591753 captions -> /home/ambuj.mehrish/work/levelb/coco256
+
+=== precompute val -> /home/ambuj.mehrish/work/levelb/coco256_val ===
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  5.44it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.95it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  6.67it/s]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+  rows 0-2048 of 5000 | chunk 1/3 | 28.8 rows/s
+  rows 2048-4096 of 5000 | chunk 2/3 | 28.7 rows/s
+  rows 4096-5000 of 5000 | chunk 3/3 | 28.9 rows/s
+done: 5000 images, 25014 captions -> /home/ambuj.mehrish/work/levelb/coco256_val
+wrote /home/ambuj.mehrish/work/levelb/coco256_val/ref_5000.npz: 5000 all images
+wrote /home/ambuj.mehrish/work/levelb/coco256/ref_heldout_2000.npz: 2000 heldout images
+=== COCO data ready: /home/ambuj.mehrish/work/levelb/coco256 (train), /home/ambuj.mehrish/work/levelb/coco256_val (val) ===

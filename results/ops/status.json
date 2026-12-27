@@ -183,18 +183,10 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 13,
-   "RUNNING": 1
+   "PENDING": 9,
+   "RUNNING": 3
   },
   "ended_24h": [
-   {
-    "elapsed": "04:24:00",
-    "end": "2026-12-26T17:34:03",
-    "exit": "0:0",
-    "jobid": "1512416",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "01:45:37",
     "end": "2026-12-26T18:29:18",
@@ -220,26 +212,10 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:21:55",
-    "end": "2026-12-26T17:04:41",
-    "exit": "0:0",
-    "jobid": "1512423",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:44:51",
     "end": "2026-12-26T20:14:09",
     "exit": "0:0",
     "jobid": "1512424",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:22:01",
-    "end": "2026-12-26T17:26:42",
-    "exit": "0:0",
-    "jobid": "1512425",
     "name": "adm-score",
     "state": "COMPLETED"
    },
@@ -314,6 +290,22 @@
     "jobid": "1512434",
     "name": "class-acc",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:44:15",
+    "end": "2026-12-27T17:32:55",
+    "exit": "0:0",
+    "jobid": "1512540",
+    "name": "coco-setup",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:01:10",
+    "end": "2026-12-27T17:34:05",
+    "exit": "1:0",
+    "jobid": "1512542",
+    "name": "oracle-render",
+    "state": "FAILED"
    }
   ],
   "gpu_nodes": [
@@ -357,13 +349,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -408,7 +400,7 @@
     "jobid": "1512544",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(DependencyNeverSatisfied)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
@@ -494,54 +486,34 @@
     "time_limit": "40:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "1:01",
     "jobid": "1512546",
     "name": "levelb-branch",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-27T17:34:05",
+    "state": "RUNNING",
     "time_limit": "40:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1512545",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512542",
-    "name": "oracle-render",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "0:00",
+    "elapsed": "2:11",
     "jobid": "1512541",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-27T17:32:55",
+    "state": "RUNNING",
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "1:00:47",
-    "jobid": "1512540",
-    "name": "coco-setup",
+    "elapsed": "2:11",
+    "jobid": "1512545",
+    "name": "levelb-adarq",
     "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-27T15:48:40",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-27T17:32:55",
     "state": "RUNNING",
-    "time_limit": "8:00:00"
+    "time_limit": "1:30:00"
    }
   ]
  },
@@ -11763,14 +11735,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-data": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T17:35:06",
+   "finished": "2026-12-27T17:35:06",
    "invalid": null,
    "jobid": "1512540",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11815,7 +11787,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11823,14 +11795,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27-t2i-ref-sample-coco_oracle_latent": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-27T17:35:06",
+   "finished": "2026-12-27T17:35:06",
    "invalid": null,
    "jobid": "1512542",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "FAILED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11875,7 +11847,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11890,7 +11862,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T15:48:40",
@@ -11973,5 +11945,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-27T16:49:27"
+ "updated": "2026-12-27T17:35:06"
 }
