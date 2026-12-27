@@ -3598,3 +3598,35 @@ Requests `2026-12-27-t2i-*` (14 jobs, H200, ~8 GPU-hours), as proposed above:
    with FID / sFID / IS / P / R against the 5,000 val images and CLIP score / R@1 / R@5.
 The real trainings and the five test runs are not queued: after reading these, with the
 user's OK.
+
+### 2026-12-27 17:55 UTC: text-to-image first stage — data done, one failure (mine, fixed), rest in progress
+
+Last runner snapshot 16:40 UTC (see the note at the end).
+
+**Data (job 1512540, 1 h 47 min): done.** Archives tested; 118,287 train and 5,000 val images
+counted; provenance with sizes and SHA-256 recorded; `coco256` (train, 2,000 held out),
+`coco256_val`, and the two FID references written. Latent extraction ~29 rows/s.
+
+**Code check so far (24-step runs: not results).**
+- `smoke-branch-bifrost` (job 1512546) finished: the ImageNet Bifrost-1 branch on COCO
+  captions, held-out MSE 1.780 → 1.776 (its ImageNet held-out MSE: 1.717).
+- `smoke-branch-adarq` (job 1512545) ran its 24 steps: the ImageNet tokenizer on COCO's
+  held-out latents gives **mean depth 2.03 and residual RMS 1.382** (ImageNet: 2.0 and 1.401)
+  — the codebooks transfer; held-out code CE 2.58 → 2.55, flow 1.105 → 1.093.
+- `smoke-head-bifrost` started; the head, sampling and CLIP checks follow.
+
+**Reference rows.**
+- `coco_flux` (job 1512541) sampling, 368 / 5,000 at the snapshot.
+- **`coco_oracle_latent` (job 1512542) FAILED at its first batch: CUDA out of memory in T5.**
+  My bug: in `oracle_render.py` the caption encoding ran with gradients enabled (the sampler
+  wraps it in `no_grad`, the oracle script's main loop is not under one), so T5-XXL kept the
+  graph of a 16 × 512-token batch (~137 GB). The tiny text encoder of the unit tests cannot
+  show a memory problem. Fixed (commit fc584d5): `no_grad` around the encoding, and both
+  scripts now raise if caption embeddings carry a graph — checked that this guard fails on
+  the old code and passes on the fixed one; sampler and oracle tests pass (11).
+  Its two dependents (score 1512544, CLIP 1512552) can never start; they and a requeue of the
+  three need the user's OK.
+
+**Runner:** no commit since 16:40 UTC although `smoke-head-bifrost` should have ended within
+minutes; the hourly heartbeat is also overdue. The submitted jobs keep running under SLURM;
+only collection may have stopped.
