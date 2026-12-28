@@ -697,7 +697,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -730,7 +730,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1705G 2048G 2248G 621k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1707G 2048G 2248G 621k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -761,6 +761,26 @@
     "start": "2026-12-29T00:26:45",
     "state": "PENDING",
     "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512663",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-29T01:01:00",
+    "state": "PENDING",
+    "time_limit": "30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512662",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-29T00:31:00",
+    "state": "PENDING",
+    "time_limit": "30:00"
    },
    {
     "elapsed": "0:00",
@@ -981,26 +1001,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512663",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T01:01:00",
-    "state": "PENDING",
-    "time_limit": "30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512662",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T00:31:00",
-    "state": "PENDING",
-    "time_limit": "30:00"
    },
    {
     "elapsed": "0:00",
@@ -1433,7 +1433,7 @@
     "time_limit": "30:00"
    },
    {
-    "elapsed": "53:53",
+    "elapsed": "1:54:41",
     "jobid": "1512677",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1443,7 +1443,7 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "18:49",
+    "elapsed": "1:19:37",
     "jobid": "1512661",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -1453,7 +1453,7 @@
     "time_limit": "7:00:00"
    },
    {
-    "elapsed": "1:48:07",
+    "elapsed": "2:48:55",
     "jobid": "1512672",
     "name": "levelb-sample",
     "nodes": "1",
@@ -15244,5 +15244,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T16:20:37"
+ "updated": "2026-12-28T17:21:26"
 }
