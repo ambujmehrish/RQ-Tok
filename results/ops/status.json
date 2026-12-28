@@ -408,7 +408,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "allocated"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -444,7 +444,7 @@
   "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1651G 2048G 2248G 620k 0 0",
   "squeue": [
    {
-    "elapsed": "4:33",
+    "elapsed": "19:57",
     "jobid": "1512636",
     "name": "levelb-branch",
     "nodes": "1",
@@ -12091,5 +12091,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T07:34:28"
+ "updated": "2026-12-28T07:49:53"
 }
