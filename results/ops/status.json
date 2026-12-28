@@ -858,6 +858,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1512670",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "30:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1512669",
     "name": "clip-score",
     "nodes": "1",
@@ -878,16 +888,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512670",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "30:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1512686",
     "name": "adm-score",
     "nodes": "1",
@@ -899,6 +899,16 @@
    {
     "elapsed": "0:00",
     "jobid": "1512747",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512748",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
@@ -1075,16 +1085,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512748",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
    },
    {
     "elapsed": "0:00",
@@ -1307,7 +1307,7 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "3:45",
+    "elapsed": "54:34",
     "jobid": "1512753",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1317,7 +1317,7 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "1:28:17",
+    "elapsed": "2:19:06",
     "jobid": "1512752",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1327,7 +1327,7 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "2:51:18",
+    "elapsed": "3:42:07",
     "jobid": "1512751",
     "name": "levelb-sample",
     "nodes": "1",
@@ -15118,5 +15118,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T23:38:54"
+ "updated": "2026-12-29T00:29:42"
 }
