@@ -1,0 +1,14 @@
+{
+  "clip": "openai/clip-vit-large-patch14",
+  "data": "/home/ambuj.mehrish/work/levelb/coco256_val",
+  "n": 5000,
+  "doc": "clip_score = 100 x mean cosine(image, its caption); r_at_k = the image's own caption is among its k nearest of the set's prompts",
+  "clip_score": 25.599245071411133,
+  "r_at_1": 0.3935999870300293,
+  "r_at_5": 0.6650000214576721,
+  "real_images": {
+    "clip_score": 25.088109970092773,
+    "r_at_1": 0.3765999972820282,
+    "r_at_5": 0.616599977016449
+  }
+}
