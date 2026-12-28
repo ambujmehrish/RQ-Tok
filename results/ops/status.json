@@ -260,66 +260,10 @@
   },
   "ended_24h": [
    {
-    "elapsed": "01:44:15",
-    "end": "2026-12-27T17:32:55",
-    "exit": "0:0",
-    "jobid": "1512540",
-    "name": "coco-setup",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:35:58",
     "end": "2026-12-27T19:08:53",
     "exit": "1:0",
     "jobid": "1512541",
-    "name": "levelb-sample",
-    "state": "FAILED"
-   },
-   {
-    "elapsed": "00:01:10",
-    "end": "2026-12-27T17:34:05",
-    "exit": "1:0",
-    "jobid": "1512542",
-    "name": "oracle-render",
-    "state": "FAILED"
-   },
-   {
-    "elapsed": "00:07:55",
-    "end": "2026-12-27T17:40:50",
-    "exit": "0:0",
-    "jobid": "1512545",
-    "name": "levelb-adarq",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:06:13",
-    "end": "2026-12-27T17:40:18",
-    "exit": "0:0",
-    "jobid": "1512546",
-    "name": "levelb-branch",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:02:56",
-    "end": "2026-12-27T17:43:46",
-    "exit": "1:0",
-    "jobid": "1512547",
-    "name": "levelb-adarq",
-    "state": "FAILED"
-   },
-   {
-    "elapsed": "00:03:09",
-    "end": "2026-12-27T17:43:27",
-    "exit": "0:0",
-    "jobid": "1512548",
-    "name": "levelb-branch",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:03:55",
-    "end": "2026-12-27T17:47:22",
-    "exit": "1:0",
-    "jobid": "1512550",
     "name": "levelb-sample",
     "state": "FAILED"
    },
@@ -1433,7 +1377,7 @@
     "time_limit": "30:00"
    },
    {
-    "elapsed": "1:54:41",
+    "elapsed": "2:55:31",
     "jobid": "1512677",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1443,7 +1387,7 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "1:19:37",
+    "elapsed": "2:20:27",
     "jobid": "1512661",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -1453,7 +1397,7 @@
     "time_limit": "7:00:00"
    },
    {
-    "elapsed": "2:48:55",
+    "elapsed": "3:49:45",
     "jobid": "1512672",
     "name": "levelb-sample",
     "nodes": "1",
@@ -15244,5 +15188,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T17:21:26"
+ "updated": "2026-12-28T18:22:16"
 }
