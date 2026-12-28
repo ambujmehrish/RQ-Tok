@@ -207,3 +207,10 @@ vision_denoising_type:  mar
   step 9750/10000 loss 3.0334 (ce 2.3717 flow 0.6617) 1.18 it/s
   step 9800/10000 loss 2.9748 (ce 2.3142 flow 0.6606) 1.18 it/s
   step 9850/10000 loss 2.9816 (ce 2.3118 flow 0.6698) 1.18 it/s
+  step 9900/10000 loss 2.9809 (ce 2.3242 flow 0.6567) 1.18 it/s
+  step 9950/10000 loss 3.0867 (ce 2.4143 flow 0.6724) 1.18 it/s
+  step 10000/10000 loss 3.0612 (ce 2.4014 flow 0.6597) 1.18 it/s
+  [heldout] step 10000 {'heldout_loss': 3.1189485397338865, 'heldout_code_ce': 2.4420493640899656, 'heldout_flow': 0.6768991713523864, 'heldout_code_ce_hard': 2.4420493640899656}
+[adarq] finished 10000 steps -> /home/ambuj.mehrish/work/levelb/coco_adarq_xflow_e2
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/coco_adarq_xflow_e2 ===
