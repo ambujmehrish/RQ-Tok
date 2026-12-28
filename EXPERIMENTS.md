@@ -3869,3 +3869,29 @@ started are cancelled (`2026-12-28b-xs-cancel-reorder`) and requeued **unchanged
 (`after: train-head-adarq-e2`, `afterany`). Kept as they were, to fill free nodes meanwhile:
 the temperature-1.0 chain (`2026-12-28-fs-*`) and one cross-family chain
 (`in100_bifrost_g20_n127` seed 1). No setting of any run changed.
+
+### Results 2026-12-28 17:45 UTC: text-to-image, first test scores (partial)
+
+Runner alive; disk 1,718 GB of 2,048 GB. The reorder was applied at 13:53 UTC (51 jobs
+cancelled and requeued as `2026-12-28b-xs-*`). COCO val2017, 5,000 captions, seed 0, against
+the 5,000 real val crops; CLIP scores of all rows and the two guided baseline rows pending.
+
+| row | FID | sFID | IS | P | R |
+|---|---|---|---|---|---|
+| oracle (real latents) | 11.29 | 69.84 | 36.9 | 0.945 | 0.891 |
+| FLUX.1-dev alone | 32.37 | 98.71 | 41.3 | 0.748 | 0.357 |
+| Bifrost-1 as published (`coco_bifrost`) | 22.96 | 84.62 | 40.3 | 0.761 | 0.478 |
+| Bifrost-1 + guidance 2 + noise 0.62 | pending | | | | |
+| Bifrost-1 + guidance 2 + noise 1.21 | pending | | | | |
+| ours, 8-epoch branch, temperature 0.5 (`coco_adarq_g2_b050`) | 21.43 | 76.05 | 40.4 | 0.811 | 0.480 |
+| ours, 8-epoch branch, temperature 1.0 (`coco_adarq_g2_b100`) | 18.38 | 76.85 | 37.8 | 0.795 | 0.515 |
+| ours, 2-epoch branch (selected), temperature 0.5 / 1.0 | queued | | | | |
+
+No reading yet: the matched comparison needs the guided baseline rows and R@1.
+
+**Head stage on the selected 2-epoch branch** (`coco_adarq_xflow_e2`, job 1512661): held-out
+flow 0.745 (step 5,000) → 0.677 (8-epoch branch: 0.745 → 0.680); code CE 2.442 (fixed). Its
+two test runs are eligible and waiting for a node.
+
+**Other queues:** full-scale temperature 1.0 sampling (job 1512672, 4 h in); cross-family
+seeds: one chain kept, 51 requeued jobs pending.
