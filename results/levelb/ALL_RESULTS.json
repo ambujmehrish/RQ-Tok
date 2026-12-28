@@ -2170,7 +2170,15 @@
   }
  },
  "coco_oracle_seed0": {
-  "metrics": {},
+  "metrics": {
+   "coco_val": {
+    "FID": 11.289840400646199,
+    "IS": 36.92008972167969,
+    "Precision": 0.9454,
+    "Recall": 0.891,
+    "sFID": 69.83770910587691
+   }
+  },
   "seconds_per_image": null,
   "settings": {
    "arm": "oracle:latent",

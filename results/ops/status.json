@@ -191,7 +191,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 5,
+   "PENDING": 4,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -296,6 +296,14 @@
     "end": "2026-12-28T00:55:43",
     "exit": "0:0",
     "jobid": "1512628",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:09:33",
+    "end": "2026-12-28T01:05:16",
+    "exit": "0:0",
+    "jobid": "1512629",
     "name": "adm-score",
     "state": "COMPLETED"
    },
@@ -406,23 +414,23 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1512634",
-    "name": "levelb-branch",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-28T02:25:43",
-    "state": "PENDING",
-    "time_limit": "9:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1512635",
     "name": "levelb-adarq",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T11:55:00",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-28T10:05:16",
     "state": "PENDING",
     "time_limit": "7:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512632",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-28T17:35:00",
+    "state": "PENDING",
+    "time_limit": "30:00"
    },
    {
     "elapsed": "0:00",
@@ -430,7 +438,7 @@
     "name": "clip-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T11:25:00",
+    "start": "2026-12-28T17:05:00",
     "state": "PENDING",
     "time_limit": "30:00"
    },
@@ -445,24 +453,14 @@
     "time_limit": "7:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1512632",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "30:00"
-   },
-   {
-    "elapsed": "2:31",
-    "jobid": "1512629",
-    "name": "adm-score",
+    "elapsed": "3:21",
+    "jobid": "1512634",
+    "name": "levelb-branch",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-28T00:55:43",
+    "start": "2026-12-28T01:05:16",
     "state": "RUNNING",
-    "time_limit": "1:30:00"
+    "time_limit": "9:00:00"
    }
   ]
  },
@@ -12027,14 +12025,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27b-t2i-ref-score-coco_oracle": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-28T01:08:36",
+   "finished": "2026-12-28T01:08:36",
    "invalid": null,
    "jobid": "1512629",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
@@ -12064,7 +12062,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T20:38:37",
@@ -12102,5 +12100,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T00:58:13"
+ "updated": "2026-12-28T01:08:36"
 }
