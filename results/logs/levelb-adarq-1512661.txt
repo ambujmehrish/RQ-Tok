@@ -11,3 +11,25 @@ vision_denoising_type:  mar
 [adarq] 105,435,136 trainable (heads 105,435,136 vs Bifrost-1 linear head 4,196,352) | 10000 steps
   step 50/10000 loss 36.3060 (ce 2.3866 flow 33.9194) 1.15 it/s
   step 100/10000 loss 26.4673 (ce 2.2827 flow 24.1845) 1.17 it/s
+  step 150/10000 loss 18.5933 (ce 2.2270 flow 16.3663) 1.18 it/s
+  step 200/10000 loss 12.1371 (ce 2.1783 flow 9.9588) 1.18 it/s
+  step 250/10000 loss 8.2740 (ce 2.2542 flow 6.0198) 1.18 it/s
+  step 300/10000 loss 6.8176 (ce 2.1464 flow 4.6712) 1.18 it/s
+  step 350/10000 loss 5.8580 (ce 2.1176 flow 3.7403) 1.18 it/s
+  step 400/10000 loss 5.2806 (ce 2.2025 flow 3.0781) 1.18 it/s
+  step 450/10000 loss 5.1629 (ce 2.2189 flow 2.9440) 1.19 it/s
+  step 500/10000 loss 4.6576 (ce 2.1822 flow 2.4754) 1.19 it/s
+  step 550/10000 loss 4.4793 (ce 2.2168 flow 2.2624) 1.19 it/s
+  step 600/10000 loss 4.3615 (ce 2.1758 flow 2.1856) 1.19 it/s
+  step 650/10000 loss 4.2688 (ce 2.1807 flow 2.0881) 1.19 it/s
+  step 700/10000 loss 3.8949 (ce 2.1794 flow 1.7155) 1.19 it/s
+  step 750/10000 loss 3.9166 (ce 2.1555 flow 1.7611) 1.19 it/s
+  step 800/10000 loss 3.8130 (ce 2.1877 flow 1.6253) 1.19 it/s
+  step 850/10000 loss 3.8739 (ce 2.2595 flow 1.6144) 1.19 it/s
+  step 900/10000 loss 3.8536 (ce 2.2005 flow 1.6531) 1.19 it/s
+  step 950/10000 loss 3.7880 (ce 2.1432 flow 1.6447) 1.19 it/s
+  step 1000/10000 loss 3.7372 (ce 2.1612 flow 1.5760) 1.19 it/s
+  step 1050/10000 loss 3.5159 (ce 2.1283 flow 1.3876) 1.19 it/s
+  step 1100/10000 loss 3.5544 (ce 2.2312 flow 1.3232) 1.19 it/s
+  step 1150/10000 loss 3.8049 (ce 2.1434 flow 1.6615) 1.19 it/s
+  step 1200/10000 loss 3.4638 (ce 2.1317 flow 1.3321) 1.19 it/s
