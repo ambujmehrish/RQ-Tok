@@ -146,3 +146,13 @@ vision_denoising_type:  mar
   step 6800/7264 loss 1.59274 |g| 0.183 lr 3.38e-05 0.52 it/s
   step 6850/7264 loss 1.58113 |g| 0.175 lr 3.02e-05 0.52 it/s
   step 6900/7264 loss 1.50606 |g| 0.152 lr 2.65e-05 0.52 it/s
+  step 6950/7264 loss 1.55961 |g| 0.160 lr 2.29e-05 0.52 it/s
+  step 7000/7264 loss 1.64548 |g| 0.181 lr 1.92e-05 0.52 it/s
+  step 7050/7264 loss 1.46087 |g| 0.191 lr 1.56e-05 0.52 it/s
+  step 7100/7264 loss 1.58275 |g| 0.165 lr 1.19e-05 0.52 it/s
+  step 7150/7264 loss 1.62833 |g| 0.177 lr 8.30e-06 0.52 it/s
+  step 7200/7264 loss 1.65781 |g| 0.179 lr 4.66e-06 0.52 it/s
+  step 7250/7264 loss 1.49300 |g| 0.170 lr 1.02e-06 0.52 it/s
+  [heldout] step 7264 mse 1.67814
+[branch] finished 7264 steps -> /home/ambuj.mehrish/work/levelb/coco_branch_bifrost/final_trainable.pt
+=== Stage 1 complete: /home/ambuj.mehrish/work/levelb/coco_branch_bifrost ===
