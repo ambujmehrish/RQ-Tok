@@ -3895,3 +3895,27 @@ two test runs are eligible and waiting for a node.
 
 **Other queues:** full-scale temperature 1.0 sampling (job 1512672, 4 h in); cross-family
 seeds: one chain kept, 51 requeued jobs pending.
+
+### Results 2026-12-28 21:45 UTC: text-to-image, fixed-design rows (CLIP of the guided baseline rows pending)
+
+Runner alive; disk 1,724 GB of 2,048 GB. COCO val2017, 5,000 captions, seed 0.
+
+| row | FID | sFID | IS | P | R | CLIP | R@1 | R@5 |
+|---|---|---|---|---|---|---|---|---|
+| real val images | – | – | – | – | – | 25.09 | 0.377 | 0.617 |
+| oracle (real latents) | 11.29 | 69.84 | 36.9 | 0.945 | 0.891 | 25.29 | 0.416 | 0.665 |
+| FLUX.1-dev alone | 32.37 | 98.71 | 41.3 | 0.748 | 0.357 | 25.52 | 0.522 | 0.770 |
+| Bifrost-1 as published | 22.96 | 84.62 | 40.3 | 0.761 | 0.478 | 25.89 | 0.446 | 0.710 |
+| Bifrost-1 + guidance 2 + noise 0.62 | 19.74 | 77.98 | 38.5 | 0.775 | 0.519 | pending | | |
+| Bifrost-1 + guidance 2 + noise 1.21 | 17.85 | 78.38 | 37.7 | 0.758 | 0.550 | pending | | |
+| ours, 8-epoch branch, temperature 0.5 | 21.43 | 76.05 | 40.4 | 0.811 | 0.480 | 25.60 | 0.394 | 0.665 |
+| ours, 8-epoch branch, temperature 1.0 | 18.38 | 76.85 | 37.8 | 0.795 | 0.515 | 25.25 | 0.365 | 0.633 |
+| ours, 2-epoch branch (selected), 0.5 / 1.0 | sampled / sampling | | | | | | | |
+
+As measured, before the matched reading (which needs the guided rows' R@1): our 8-epoch
+(over-fitted) rows have higher FID than the guided baseline rows (21.43 / 18.38 against 19.74 /
+17.85), lower sFID (76.1 / 76.8 against 78.0 / 78.4), higher precision, lower recall, and a
+lower R@1 than the baseline as published (0.394 / 0.365 against 0.446).
+
+Other queues: full-scale temperature 1.0 sampled (scores pending); cross-family seeds: one
+chain done, two sampling, 49 pending.
