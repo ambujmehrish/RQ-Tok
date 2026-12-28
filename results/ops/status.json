@@ -255,7 +255,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 72,
+   "PENDING": 71,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -449,6 +449,14 @@
     "exit": "0:0",
     "jobid": "1512654",
     "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:10:52",
+    "end": "2026-12-28T15:51:20",
+    "exit": "0:0",
+    "jobid": "1512655",
+    "name": "adm-score",
     "state": "COMPLETED"
    },
    {
@@ -681,7 +689,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -714,25 +722,15 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1704G 2048G 2248G 621k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1705G 2048G 2248G 621k 0 0",
   "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1512656",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-28T17:10:28",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
    {
     "elapsed": "0:00",
     "jobid": "1512661",
     "name": "levelb-adarq",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T18:40:00",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-28T17:21:21",
     "state": "PENDING",
     "time_limit": "7:00:00"
    },
@@ -752,7 +750,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T00:26:45",
+    "start": "2026-12-29T00:21:00",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -762,7 +760,7 @@
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T01:02:00",
+    "start": "2026-12-29T00:26:45",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -985,6 +983,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512662",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-29T01:02:00",
+    "state": "PENDING",
+    "time_limit": "30:00"
    },
    {
     "elapsed": "0:00",
@@ -1427,17 +1435,7 @@
     "time_limit": "30:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1512662",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "30:00"
-   },
-   {
-    "elapsed": "17:48",
+    "elapsed": "28:09",
     "jobid": "1512677",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1447,17 +1445,17 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "4:05",
-    "jobid": "1512655",
+    "elapsed": "3:33",
+    "jobid": "1512656",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-28T15:40:28",
+    "start": "2026-12-28T15:51:21",
     "state": "RUNNING",
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "1:12:02",
+    "elapsed": "1:22:23",
     "jobid": "1512672",
     "name": "levelb-sample",
     "nodes": "1",
@@ -13538,14 +13536,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-28-t2i-score-coco_adarq_g2_b050": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-28T15:54:54",
+   "finished": "2026-12-28T15:54:54",
    "invalid": null,
    "jobid": "1512655",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-28T08:15:22",
@@ -13560,7 +13558,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-28T08:15:22",
@@ -15248,5 +15246,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T15:44:32"
+ "updated": "2026-12-28T15:54:54"
 }
