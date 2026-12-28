@@ -2142,7 +2142,15 @@
   }
  },
  "coco_bifrost_g20_n062_seed0": {
-  "metrics": {},
+  "metrics": {
+   "coco_val": {
+    "FID": 19.744858730795727,
+    "IS": 38.52926254272461,
+    "Precision": 0.775,
+    "Recall": 0.5188,
+    "sFID": 77.98124914019104
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.6654,
    "render": 1.2397

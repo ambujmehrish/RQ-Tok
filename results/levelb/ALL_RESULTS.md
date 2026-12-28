@@ -62,7 +62,7 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | bifrost_widehead_seed0 | adm | 17.10 | 28.33 | 269.7 | 0.942 | 0.242 | 0.894 | 19.37 |  |  |  |
 | coco_adarq_g2_b050_seed0 | coco_val | 21.43 | 76.05 | 40.4 | 0.811 | 0.480 |  |  |  |  |  |
 | coco_adarq_g2_b100_seed0 | coco_val | 18.38 | 76.85 | 37.8 | 0.795 | 0.515 |  |  |  |  |  |
-| coco_bifrost_g20_n062_seed0 |  |  |  |  |  |  |  |  |  |  |  |
+| coco_bifrost_g20_n062_seed0 | coco_val | 19.74 | 77.98 | 38.5 | 0.775 | 0.519 |  |  |  |  |  |
 | coco_bifrost_g20_n121_seed0 |  |  |  |  |  |  |  |  |  |  |  |
 | coco_bifrost_seed0 | coco_val | 22.96 | 84.62 | 40.3 | 0.761 | 0.478 |  |  |  |  |  |
 | coco_check_adarq_seed100 |  |  |  |  |  |  |  |  |  | 25.12 | 0.875 |
