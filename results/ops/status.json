@@ -417,7 +417,7 @@
     "jobid": "1512635",
     "name": "levelb-adarq",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
+    "reason_or_nodelist": "(Resources)",
     "start": "2026-12-28T10:05:16",
     "state": "PENDING",
     "time_limit": "7:00:00"
@@ -437,7 +437,7 @@
     "jobid": "1512631",
     "name": "clip-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
+    "reason_or_nodelist": "(Priority)",
     "start": "2026-12-28T17:05:00",
     "state": "PENDING",
     "time_limit": "30:00"
@@ -453,7 +453,7 @@
     "time_limit": "7:00:00"
    },
    {
-    "elapsed": "1:39:50",
+    "elapsed": "2:40:38",
     "jobid": "1512634",
     "name": "levelb-branch",
     "nodes": "1",
@@ -12100,5 +12100,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T02:45:05"
+ "updated": "2026-12-28T03:45:53"
 }
