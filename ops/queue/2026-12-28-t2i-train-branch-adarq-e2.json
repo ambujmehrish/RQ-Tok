@@ -1,0 +1,20 @@
+{
+ "id": "2026-12-28-t2i-train-branch-adarq-e2",
+ "what": "Text-to-image Stage A, ours, 2 epoch(s) (over-fitting check): from ImageNet on COCO captions, held-out eval every quarter epoch",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "DATA": "${LEVELB_ROOT}/coco256",
+  "TOK": "${LEVELB_ROOT}/coco_adarq_tok",
+  "INIT_FROM": "${LEVELB_ROOT}/branch_adarq",
+  "EPOCHS": "2",
+  "WARMUP": "200",
+  "EVAL_EVERY": "227",
+  "EVAL_N": "2000",
+  "OUT": "${LEVELB_ROOT}/coco_branch_adarq_e2"
+ },
+ "sbatch": {
+  "time": "03:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

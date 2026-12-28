@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-28-t2i-sample-coco_adarq_g2_b050",
+ "what": "TEST (COCO val, 5,000 captions, seed 0): ours (8-epoch branch, as designed), guidance 2, temperature 0.5",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "coco_adarq_xflow",
+  "TOK": "${LEVELB_ROOT}/coco_adarq_tok",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "RES_BETA": "0.5",
+  "DATA": "${LEVELB_ROOT}/coco256_val",
+  "N": "5000",
+  "SEED": "0",
+  "TAG": "coco_adarq_g2_b050"
+ },
+ "sbatch": {
+  "time": "06:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

@@ -3754,3 +3754,33 @@ COCO scenes (FID 11.3; FLUX alone 32.4), so the shared renderer is usable as it 
 **Open decision (user).** The design fixed 8 epochs for both arms and no tuning. Under it our
 arm goes to test with an over-fitted code head. Whether that hurts greedy decoding is not
 known before sampling. Options are in the report to the user; nothing is queued.
+
+### Queued 2026-12-28 07:15 UTC (user: "yes run both. But we need to address overfiting")
+
+Requests `2026-12-28-t2i-*`, 13 now; two more follow when the baseline's head stage ends.
+
+**A. The test runs as designed** (COCO val, 5,000 captions, seed 0; `coco_val` scores + CLIP):
+- ours, 8-epoch branch (`coco_adarq_xflow`), guidance 2, greedy codes, temperature 0.5 and
+  1.0: `coco_adarq_g2_b050`, `coco_adarq_g2_b100` — queued;
+- Bifrost-1 as published (`coco_bifrost_eq`, no guidance, no noise): `coco_bifrost` — queued
+  behind its head training;
+- Bifrost-1 + guidance 2 + noise at 48% and 93% of its final held-out RMS: queued at the
+  next check-in, when that number exists (approved with the rest).
+
+**B. Over-fitting of our code head: shorter Stage A, chosen on held-out data.** Our Stage A
+again from `branch_adarq` for **1 epoch (908 steps, warmup 100) and 2 epochs (1,816 steps,
+warmup 200)**, held-out loss every quarter epoch (227 steps) on all 2,000 held-out rows, each
+followed by the same head stage (fresh 2048 × 4 flow head, 10,000 steps, EMA 0.9997):
+`coco_branch_adarq_e1/_e2` → `coco_adarq_xflow_e1/_e2`.
+- **Selection rule, fixed now, validation rows only:** among Stage-A lengths 1, 2 and 8
+  epochs, the variant with the lowest final held-out loss of Stage A (code CE + flow) is our
+  arm's "selected" variant; it gets the same two test runs (temperature 0.5, 1.0). The
+  8-epoch runs stay in the table as the fixed-design result.
+- The same rule applied to the baseline leaves it at 8 epochs: its held-out MSE fell all the
+  way (1.780 → 1.685 → 1.678).
+- This is a declared change to the 12-27 design (which fixed 8 epochs and no tuning), made
+  after seeing the held-out curves and before any test result of either arm.
+- If the held-out code CE is above its starting value (2.58) even after 1 epoch, early
+  stopping is not enough and the code head needs regularisation (label smoothing, a lower
+  branch learning rate): a code change, to be proposed then.
+Disk: about +50 GB (two branch runs and two head runs, checkpoints removed at the end).

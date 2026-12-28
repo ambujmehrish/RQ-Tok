@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-28-t2i-sample-coco_bifrost",
+ "what": "TEST (COCO val, 5,000 captions, seed 0): Bifrost-1 as published (no guidance, no noise)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "coco_bifrost_eq",
+  "DATA": "${LEVELB_ROOT}/coco256_val",
+  "N": "5000",
+  "SEED": "0",
+  "TAG": "coco_bifrost"
+ },
+ "sbatch": {
+  "time": "06:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-27c-t2i-train-head-bifrost"
+ ]
+}
