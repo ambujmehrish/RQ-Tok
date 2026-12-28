@@ -255,7 +255,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 60,
+   "PENDING": 59,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -618,6 +618,14 @@
     "jobid": "1512745",
     "name": "levelb-sample",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "03:05:07",
+    "end": "2026-12-28T23:35:08",
+    "exit": "0:0",
+    "jobid": "1512746",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -706,7 +714,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1724G 2048G 2248G 621k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1726G 2048G 2248G 621k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -714,7 +722,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T20:30:00",
+    "start": "2026-12-29T17:35:00",
     "state": "PENDING",
     "time_limit": "9:00:00"
    },
@@ -744,7 +752,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T11:30:00",
+    "start": "2026-12-29T08:35:09",
     "state": "PENDING",
     "time_limit": "9:00:00"
    },
@@ -763,18 +771,8 @@
     "jobid": "1512754",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T05:47:36",
-    "state": "PENDING",
-    "time_limit": "9:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512753",
-    "name": "levelb-sample",
-    "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-29T02:30:01",
+    "start": "2026-12-29T05:47:36",
     "state": "PENDING",
     "time_limit": "9:00:00"
    },
@@ -860,16 +858,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512670",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "30:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1512669",
     "name": "clip-score",
     "nodes": "1",
@@ -887,6 +875,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512670",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "30:00"
    },
    {
     "elapsed": "0:00",
@@ -1083,7 +1081,7 @@
     "jobid": "1512748",
     "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
+    "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
@@ -1309,7 +1307,17 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "1:17:55",
+    "elapsed": "3:45",
+    "jobid": "1512753",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-28T23:35:09",
+    "state": "RUNNING",
+    "time_limit": "9:00:00"
+   },
+   {
+    "elapsed": "1:28:17",
     "jobid": "1512752",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1319,7 +1327,7 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "2:40:56",
+    "elapsed": "2:51:18",
     "jobid": "1512751",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1327,16 +1335,6 @@
     "start": "2026-12-28T20:47:36",
     "state": "RUNNING",
     "time_limit": "9:00:00"
-   },
-   {
-    "elapsed": "2:58:31",
-    "jobid": "1512746",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-28T20:30:01",
-    "state": "RUNNING",
-    "time_limit": "6:00:00"
    }
   ]
  },
@@ -13290,14 +13288,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-28-t2i-sample-coco_adarq_e2_g2_b100": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-28T23:38:54",
+   "finished": "2026-12-28T23:38:54",
    "invalid": null,
    "jobid": "1512746",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-28T14:32:30",
@@ -14647,7 +14645,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-28T14:53:04",
@@ -15120,5 +15118,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T23:28:31"
+ "updated": "2026-12-28T23:38:54"
 }
