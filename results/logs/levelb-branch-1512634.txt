@@ -108,3 +108,41 @@ vision_denoising_type:  mar
   step 4950/7264 loss 1.61220 |g| 0.158 lr 1.69e-04 0.53 it/s
   step 5000/7264 loss 1.68155 |g| 0.153 lr 1.65e-04 0.53 it/s
   [heldout] step 5000 mse 1.68468
+  step 5050/7264 loss 1.63771 |g| 0.179 lr 1.61e-04 0.53 it/s
+  step 5100/7264 loss 1.56865 |g| 0.211 lr 1.58e-04 0.53 it/s
+  step 5150/7264 loss 1.62253 |g| 0.166 lr 1.54e-04 0.53 it/s
+  step 5200/7264 loss 1.51792 |g| 0.163 lr 1.50e-04 0.53 it/s
+  step 5250/7264 loss 1.64920 |g| 0.172 lr 1.47e-04 0.53 it/s
+  step 5300/7264 loss 1.60154 |g| 0.168 lr 1.43e-04 0.53 it/s
+  step 5350/7264 loss 1.57337 |g| 0.152 lr 1.39e-04 0.53 it/s
+  step 5400/7264 loss 1.68657 |g| 0.172 lr 1.36e-04 0.53 it/s
+  step 5450/7264 loss 1.54932 |g| 0.169 lr 1.32e-04 0.53 it/s
+  step 5500/7264 loss 1.51342 |g| 0.154 lr 1.28e-04 0.53 it/s
+  step 5550/7264 loss 1.67499 |g| 0.177 lr 1.25e-04 0.53 it/s
+  step 5600/7264 loss 1.57578 |g| 0.169 lr 1.21e-04 0.53 it/s
+  step 5650/7264 loss 1.62159 |g| 0.181 lr 1.18e-04 0.53 it/s
+  step 5700/7264 loss 1.56165 |g| 0.163 lr 1.14e-04 0.53 it/s
+  step 5750/7264 loss 1.63195 |g| 0.166 lr 1.10e-04 0.53 it/s
+  step 5800/7264 loss 1.57979 |g| 0.260 lr 1.07e-04 0.53 it/s
+  step 5850/7264 loss 1.56578 |g| 0.161 lr 1.03e-04 0.53 it/s
+  step 5900/7264 loss 1.55624 |g| 0.178 lr 9.94e-05 0.53 it/s
+  step 5950/7264 loss 1.60596 |g| 0.161 lr 9.57e-05 0.53 it/s
+  step 6000/7264 loss 1.58411 |g| 0.164 lr 9.21e-05 0.53 it/s
+  step 6050/7264 loss 1.60438 |g| 0.179 lr 8.84e-05 0.52 it/s
+  step 6100/7264 loss 1.64295 |g| 0.156 lr 8.48e-05 0.52 it/s
+  step 6150/7264 loss 1.47577 |g| 0.193 lr 8.11e-05 0.52 it/s
+  step 6200/7264 loss 1.62591 |g| 0.169 lr 7.75e-05 0.52 it/s
+  step 6250/7264 loss 1.58764 |g| 0.165 lr 7.39e-05 0.52 it/s
+  step 6300/7264 loss 1.59289 |g| 0.166 lr 7.02e-05 0.52 it/s
+  step 6350/7264 loss 1.46805 |g| 0.157 lr 6.66e-05 0.52 it/s
+  step 6400/7264 loss 1.53946 |g| 0.171 lr 6.29e-05 0.52 it/s
+  step 6450/7264 loss 1.56847 |g| 0.157 lr 5.93e-05 0.52 it/s
+  step 6500/7264 loss 1.61668 |g| 0.168 lr 5.57e-05 0.52 it/s
+  step 6550/7264 loss 1.46693 |g| 0.183 lr 5.20e-05 0.52 it/s
+  step 6600/7264 loss 1.65270 |g| 0.158 lr 4.84e-05 0.52 it/s
+  step 6650/7264 loss 1.58761 |g| 0.171 lr 4.47e-05 0.52 it/s
+  step 6700/7264 loss 1.61749 |g| 0.185 lr 4.11e-05 0.52 it/s
+  step 6750/7264 loss 1.56189 |g| 0.158 lr 3.74e-05 0.52 it/s
+  step 6800/7264 loss 1.59274 |g| 0.183 lr 3.38e-05 0.52 it/s
+  step 6850/7264 loss 1.58113 |g| 0.175 lr 3.02e-05 0.52 it/s
+  step 6900/7264 loss 1.50606 |g| 0.152 lr 2.65e-05 0.52 it/s
