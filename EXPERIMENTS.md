@@ -3721,3 +3721,36 @@ requests, ~15 GPU-hours, as fixed in the design:
 - `train-head-adarq` (after its branch): fresh flow head 2048 × 4, clean-target, same budget
   → `coco_adarq_xflow`.
 The five test runs are not queued (user: ask for approval later).
+
+### Results 2026-12-28 07:10 UTC: text-to-image reference rows; trainings (3 of 4 done)
+
+Runner alive; disk 1,651 GB of 2,048 GB. Finished runs removed their checkpoints.
+
+**Reference rows** (COCO val2017, 5,000 captions, seed 0; FID etc. against the 5,000 real val
+crops; CLIP ViT-L/14). No trained part of either arm is involved.
+
+| row | FID | sFID | IS | P | R | CLIP | R@1 | R@5 |
+|---|---|---|---|---|---|---|---|---|
+| real val images against their own captions | – | – | – | – | – | 25.09 | 0.377 | 0.617 |
+| oracle: real val latents → ImageNet ControlNet + FLUX | 11.29 | 69.84 | 36.9 | 0.945 | 0.891 | 25.29 | 0.416 | 0.665 |
+| FLUX.1-dev alone from the caption | 32.37 | 98.71 | 41.3 | 0.748 | 0.357 | 25.52 | 0.522 | 0.770 |
+
+The gate set on 12-27 is passed: with real latents the ImageNet-trained ControlNet renders
+COCO scenes (FID 11.3; FLUX alone 32.4), so the shared renderer is usable as it is.
+
+**Trainings (`2026-12-27c-t2i-train-*`).**
+- Stage A, Bifrost-1 (job 1512634, 7,264 steps, 0.53 steps/s): held-out MSE 1.780 (start) →
+  1.685 (step 5,000) → **1.678**; training loss ~1.6 throughout.
+- Stage A, ours (job 1512633, 0.50 steps/s): held-out flow 1.105 → 1.059 → 1.056, but
+  **held-out code CE rose: 2.58 (start) → 2.76 (step 5,000) → 2.95 (end), while the training
+  CE fell 2.59 → 1.55.** The code head memorised the training images (a caption names its
+  image almost uniquely; a class name stands for 1,300 images, which is why ImageNet never
+  showed this). The regression arm shows no such gap.
+- Stage B, ours (job 1512635, 10,000 steps, 1.18 steps/s): held-out flow 0.745 (step 5,000)
+  → 0.680; code CE fixed at 2.954 (code head frozen).
+- Stage B, Bifrost-1 (job 1512636): running, step 1,450 / 10,000 at 1.31 steps/s at 06:50 UTC
+  (ends about 08:40 UTC). Its final held-out MSE sets the noise doses of the test runs.
+
+**Open decision (user).** The design fixed 8 epochs for both arms and no tuning. Under it our
+arm goes to test with an over-fitted code head. Whether that hurts greedy decoding is not
+known before sampling. Options are in the report to the user; nothing is queued.
