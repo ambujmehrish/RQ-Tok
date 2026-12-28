@@ -191,7 +191,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 2,
+   "PENDING": 1,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -338,6 +338,14 @@
     "jobid": "1512634",
     "name": "levelb-branch",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "02:24:01",
+    "end": "2026-12-28T07:28:19",
+    "exit": "0:0",
+    "jobid": "1512635",
+    "name": "levelb-adarq",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -426,37 +434,27 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1642G 2048G 2248G 620k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1651G 2048G 2248G 620k 0 0",
   "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1512632",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-28T12:04:18",
-    "state": "PENDING",
-    "time_limit": "30:00"
-   },
    {
     "elapsed": "0:00",
     "jobid": "1512636",
     "name": "levelb-branch",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T12:34:00",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-28T07:58:22",
     "state": "PENDING",
     "time_limit": "7:00:00"
    },
    {
-    "elapsed": "1:44:14",
-    "jobid": "1512635",
-    "name": "levelb-adarq",
+    "elapsed": "0:49",
+    "jobid": "1512632",
+    "name": "clip-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-28T05:04:18",
+    "start": "2026-12-28T07:28:22",
     "state": "RUNNING",
-    "time_limit": "7:00:00"
+    "time_limit": "30:00"
    }
   ]
  },
@@ -11968,7 +11966,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T19:42:14",
@@ -12066,14 +12064,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27c-t2i-train-head-adarq": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-28T07:29:10",
+   "finished": "2026-12-28T07:29:10",
    "invalid": null,
    "jobid": "1512635",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T20:38:37",
@@ -12096,5 +12094,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T06:48:32"
+ "updated": "2026-12-28T07:29:10"
 }

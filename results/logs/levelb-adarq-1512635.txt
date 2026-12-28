@@ -155,3 +155,62 @@ vision_denoising_type:  mar
   step 7150/10000 loss 2.4624 (ce 1.7591 flow 0.7033) 1.18 it/s
   step 7200/10000 loss 2.4192 (ce 1.7054 flow 0.7138) 1.18 it/s
   step 7250/10000 loss 2.2306 (ce 1.5442 flow 0.6864) 1.18 it/s
+  step 7300/10000 loss 2.2691 (ce 1.5687 flow 0.7004) 1.18 it/s
+  step 7350/10000 loss 2.2721 (ce 1.5775 flow 0.6946) 1.18 it/s
+  step 7400/10000 loss 2.3213 (ce 1.6115 flow 0.7098) 1.18 it/s
+  step 7450/10000 loss 2.4565 (ce 1.7647 flow 0.6918) 1.18 it/s
+  step 7500/10000 loss 2.2114 (ce 1.5155 flow 0.6959) 1.18 it/s
+  step 7550/10000 loss 2.2352 (ce 1.5406 flow 0.6946) 1.18 it/s
+  step 7600/10000 loss 2.2563 (ce 1.5620 flow 0.6943) 1.18 it/s
+  step 7650/10000 loss 2.3082 (ce 1.5942 flow 0.7139) 1.18 it/s
+  step 7700/10000 loss 2.3600 (ce 1.6644 flow 0.6956) 1.18 it/s
+  step 7750/10000 loss 2.2695 (ce 1.5804 flow 0.6892) 1.18 it/s
+  step 7800/10000 loss 2.3798 (ce 1.6809 flow 0.6989) 1.18 it/s
+  step 7850/10000 loss 2.2990 (ce 1.5585 flow 0.7405) 1.18 it/s
+  step 7900/10000 loss 2.4058 (ce 1.6933 flow 0.7125) 1.18 it/s
+  step 7950/10000 loss 2.3782 (ce 1.6723 flow 0.7059) 1.18 it/s
+  step 8000/10000 loss 2.2713 (ce 1.5715 flow 0.6998) 1.18 it/s
+  step 8050/10000 loss 2.3332 (ce 1.6406 flow 0.6926) 1.18 it/s
+  step 8100/10000 loss 2.3887 (ce 1.6849 flow 0.7038) 1.18 it/s
+  step 8150/10000 loss 2.2965 (ce 1.6178 flow 0.6787) 1.18 it/s
+  step 8200/10000 loss 2.3228 (ce 1.6441 flow 0.6786) 1.18 it/s
+  step 8250/10000 loss 2.3998 (ce 1.6961 flow 0.7037) 1.18 it/s
+  step 8300/10000 loss 2.4491 (ce 1.7591 flow 0.6899) 1.18 it/s
+  step 8350/10000 loss 2.2650 (ce 1.5826 flow 0.6825) 1.18 it/s
+  step 8400/10000 loss 2.3875 (ce 1.6955 flow 0.6920) 1.18 it/s
+  step 8450/10000 loss 2.4305 (ce 1.7228 flow 0.7077) 1.18 it/s
+  step 8500/10000 loss 2.3528 (ce 1.6606 flow 0.6922) 1.18 it/s
+  step 8550/10000 loss 2.2844 (ce 1.5874 flow 0.6970) 1.18 it/s
+  step 8600/10000 loss 2.3110 (ce 1.6177 flow 0.6933) 1.18 it/s
+  step 8650/10000 loss 2.3920 (ce 1.7045 flow 0.6874) 1.18 it/s
+  step 8700/10000 loss 2.2427 (ce 1.5643 flow 0.6784) 1.18 it/s
+  step 8750/10000 loss 2.4048 (ce 1.7161 flow 0.6887) 1.18 it/s
+  step 8800/10000 loss 2.1307 (ce 1.4470 flow 0.6836) 1.18 it/s
+  step 8850/10000 loss 2.2416 (ce 1.5500 flow 0.6915) 1.18 it/s
+  step 8900/10000 loss 2.1820 (ce 1.5016 flow 0.6804) 1.18 it/s
+  step 8950/10000 loss 2.3965 (ce 1.7129 flow 0.6836) 1.18 it/s
+  step 9000/10000 loss 2.1651 (ce 1.4911 flow 0.6740) 1.18 it/s
+  step 9050/10000 loss 2.2173 (ce 1.5391 flow 0.6782) 1.18 it/s
+  step 9100/10000 loss 2.2389 (ce 1.5645 flow 0.6743) 1.18 it/s
+  step 9150/10000 loss 2.4137 (ce 1.7326 flow 0.6811) 1.18 it/s
+  step 9200/10000 loss 2.4253 (ce 1.7592 flow 0.6660) 1.18 it/s
+  step 9250/10000 loss 2.3187 (ce 1.6474 flow 0.6713) 1.18 it/s
+  step 9300/10000 loss 2.3676 (ce 1.6763 flow 0.6913) 1.18 it/s
+  step 9350/10000 loss 2.2357 (ce 1.5570 flow 0.6787) 1.18 it/s
+  step 9400/10000 loss 2.2406 (ce 1.5695 flow 0.6711) 1.18 it/s
+  step 9450/10000 loss 2.2526 (ce 1.5723 flow 0.6804) 1.18 it/s
+  step 9500/10000 loss 2.2945 (ce 1.6212 flow 0.6734) 1.18 it/s
+  step 9550/10000 loss 2.2370 (ce 1.5641 flow 0.6729) 1.18 it/s
+  step 9600/10000 loss 2.2996 (ce 1.6238 flow 0.6758) 1.18 it/s
+  step 9650/10000 loss 2.2470 (ce 1.5783 flow 0.6687) 1.18 it/s
+  step 9700/10000 loss 2.3405 (ce 1.6713 flow 0.6691) 1.18 it/s
+  step 9750/10000 loss 2.3029 (ce 1.6392 flow 0.6637) 1.18 it/s
+  step 9800/10000 loss 2.2030 (ce 1.5393 flow 0.6637) 1.18 it/s
+  step 9850/10000 loss 2.2779 (ce 1.6053 flow 0.6726) 1.18 it/s
+  step 9900/10000 loss 2.1953 (ce 1.5356 flow 0.6597) 1.18 it/s
+  step 9950/10000 loss 2.3415 (ce 1.6667 flow 0.6748) 1.18 it/s
+  step 10000/10000 loss 2.2940 (ce 1.6316 flow 0.6624) 1.18 it/s
+  [heldout] step 10000 {'heldout_loss': 3.634340784072876, 'heldout_code_ce': 2.9538838768005373, 'heldout_flow': 0.6804569234848022, 'heldout_code_ce_hard': 2.9538838768005373}
+[adarq] finished 10000 steps -> /home/ambuj.mehrish/work/levelb/coco_adarq_xflow
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/coco_adarq_xflow ===
