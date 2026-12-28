@@ -335,13 +335,13 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc3",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc4",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -410,7 +410,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1630G 2048G 2248G 620k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1661G 2048G 2248G 620k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -418,19 +418,9 @@
     "name": "levelb-adarq",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T10:35:00",
-    "state": "PENDING",
-    "time_limit": "7:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512631",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
     "start": "2026-12-28T10:05:16",
     "state": "PENDING",
-    "time_limit": "30:00"
+    "time_limit": "7:00:00"
    },
    {
     "elapsed": "0:00",
@@ -439,6 +429,16 @@
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "2026-12-28T17:35:00",
+    "state": "PENDING",
+    "time_limit": "30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512631",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-28T17:05:00",
     "state": "PENDING",
     "time_limit": "30:00"
    },
@@ -453,7 +453,7 @@
     "time_limit": "7:00:00"
    },
    {
-    "elapsed": "38:58",
+    "elapsed": "1:39:50",
     "jobid": "1512634",
     "name": "levelb-branch",
     "nodes": "1",
@@ -12100,5 +12100,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T01:44:13"
+ "updated": "2026-12-28T02:45:05"
 }
