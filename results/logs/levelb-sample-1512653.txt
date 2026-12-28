@@ -309,3 +309,27 @@ vision_denoising_type:  mar
   4624/5000 images
   4640/5000 images
   4656/5000 images
+  4672/5000 images
+  4688/5000 images
+  4704/5000 images
+  4720/5000 images
+  4736/5000 images
+  4752/5000 images
+  4768/5000 images
+  4784/5000 images
+  4800/5000 images
+  4816/5000 images
+  4832/5000 images
+  4848/5000 images
+  4864/5000 images
+  4880/5000 images
+  4896/5000 images
+  4912/5000 images
+  4928/5000 images
+  4944/5000 images
+  4960/5000 images
+  4976/5000 images
+  4992/5000 images
+  5000/5000 images
+wrote /home/ambuj.mehrish/work/levelb/samples/coco_adarq_g2_b100_seed0/shard00of01.npz
+=== shard 0/1 of adarq seed 0 done: /home/ambuj.mehrish/work/levelb/samples/coco_adarq_g2_b100_seed0 ===
