@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-28-t2i-cancel-head-e1",
+ "what": "cancel the head stage of the 1-epoch branch: the fixed rule selected the 2-epoch branch (held-out loss 3.495 vs 3.502), so this run is not needed",
+ "requests": [
+  "2026-12-28-t2i-train-head-adarq-e1"
+ ]
+}

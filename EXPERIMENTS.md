@@ -3824,3 +3824,37 @@ the merge step), so the ten runs add about 20 GB.
 **Queued 2026-12-28 (user: "Queue seed 2"):** cross-family matched rows, seed 2
 (`2026-12-28-xs-*-seed2`, the same nine rows as seed 1, ~50 GPU-hours). With seeds 0–2 each
 backbone's matched comparison gets a mean ± s.d. as at full scale.
+
+### Results 2026-12-28 13:30 UTC: over-fitting — shorter Stage A of our arm; selection
+
+Runner alive; disk 1,698 GB of 2,048 GB; three nodes ours, 70 jobs pending.
+
+**Held-out loss of our Stage A on COCO (2,000 held-out rows; start = ImageNet weights).**
+
+| run | steps | held-out code CE | held-out flow | held-out loss | training code CE at the end |
+|---|---|---|---|---|---|
+| start (ImageNet weights) | 0 | 2.58 | 1.105 | 3.68 | – |
+| 1 epoch (`coco_branch_adarq_e1`, job 1512658) | 908 | 2.446 | 1.056 | 3.502 | 2.46 |
+| **2 epochs (`coco_branch_adarq_e2`, job 1512659)** | 1,816 | **2.442** | 1.053 | **3.495** | 2.42 |
+| 8 epochs (`coco_branch_adarq`), step 5,000 | 5,000 | 2.765 | 1.059 | 3.824 | 1.93 |
+| 8 epochs, end | 7,264 | 2.954 | 1.056 | 4.009 | 1.55 |
+
+Quarter-epoch curves: 1 epoch 2.495 → 2.476 → 2.458 → 2.446; 2 epochs 2.501 → 2.488 → 2.477 →
+2.466 → 2.465 → 2.457 → 2.447 → 2.442 (still falling at its end; training and held-out CE
+level, no gap). So early stopping removes the over-fitting: the held-out code CE is below
+its starting value at 1 and 2 epochs and far above it at 8.
+
+**Selection (rule fixed on 12-28, validation rows only): the 2-epoch branch** (3.495 < 3.502
+< 4.009). Its minimum lies somewhere between 2 epochs and step 5,000; lengths in between
+were not run.
+
+**Queued / cancelled:**
+- `coco_adarq_e2_g2_b050`, `coco_adarq_e2_g2_b100` (ours on the 2-epoch branch, guidance 2,
+  temperature 0.5 / 1.0; COCO val 5,000, seed 0; `coco_val` scores + CLIP), behind
+  `train-head-adarq-e2` — covered by the user's approval of the retrain option.
+- Cancel request for `train-head-adarq-e1` (the head stage of the unselected 1-epoch
+  branch; pending, not started): saves ~2.4 GPU-hours and 14 GB.
+
+**Test runs, state:** ours 8-epoch at temperature 0.5 and 1.0 finished sampling (mean code
+depth 1.85 / 1.97; bridge 0.89 s, renderer 1.24 s per image), scores pending; the three
+baseline runs are sampling. No test metric yet.
