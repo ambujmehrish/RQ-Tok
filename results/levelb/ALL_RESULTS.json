@@ -1414,6 +1414,29 @@
    "split": "split_seed0.npz"
   }
  },
+ "adarq_xfns_g2_b100_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 0.904,
+   "render": 1.2256
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "adarq",
+   "branch": "adarq_xflow_nosem",
+   "cfg_weight": 2.0,
+   "data": "imagenet256",
+   "dev_beta": 1.0,
+   "greedy_codes": true,
+   "heads": "adarq_xflow_nosem",
+   "mean_depth": 2.0294453125,
+   "n": 10000,
+   "neg_prompt": "random-class",
+   "res_beta": 1.0,
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz"
+  }
+ },
  "adarq_xfw1024_g2_b025_seed0": {
   "metrics": {
    "adm": {
