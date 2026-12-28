@@ -3795,3 +3795,28 @@ Disk: about +50 GB (two branch runs and two head runs, checkpoints removed at th
 - State at 08:41 UTC: only `sample-coco_adarq_g2_b050` runs (vhpc13); vhpc14 and vhpc15 are
   taken by another user's jobs and our other 12 jobs wait on priority — the two retrains
   (`train-branch-adarq-e1/-e2`) have not started. Disk 1,672 GB of 2,048 GB.
+
+### Queued 2026-12-28 10:00 UTC (user: "queue temperature 1.0 and the cross-family seeds")
+
+**1. Full scale, final method at temperature 1.0** (`2026-12-28-fs-*`): Qwen2.5-VL-3B,
+ImageNet-1k, test, seed 0, 10,000 images, guidance 2, greedy codes — the settings of
+`adarq_xfns_g2_b075` with `RES_BETA=1.0` → `adarq_xfns_g2_b100`; ADM and val scores, class
+accuracy. Purpose: our curve does not yet reach the baseline's noise-1.27 point (top-1 0.795;
+our lowest is 0.838 at temperature 0.75), so that point is "not covered".
+
+**2. Cross-family matched rows, seed 1** (`2026-12-28-xs-*`, 9 runs): for each backbone the
+baseline point that our curve covers and the two of our points that bracket it, built from
+the exact seed-0 requests with only the seed changed (10,000 images, `val_in100` scores,
+class accuracy):
+- Qwen-3B reduced: baseline noise 1.27; ours temperature 0.75 and 1.0;
+- InternVL2.5-1B: baseline noise 0.33; ours 0.75 and 1.0;
+- SmolVLM-500M: baseline noise 0.63; ours 0.75 and 1.0.
+Reading: the matched comparison of each backbone repeated on seed 1 (ours interpolated in
+top-1 at the baseline's top-1); with seed 0 this gives the margin twice and its difference.
+**Cost correction:** I told the user "about 25 GPU-hours per extra seed"; the nine runs are
+about 45 GPU-hours of sampling plus ~5 of scoring. Only seed 1 is queued for that reason;
+seed 2 (another ~50 GPU-hours) needs the user's word.
+
+These wait behind the text-to-image jobs submitted earlier. Disk: the scoring job now
+removes the shard copies after a verified merge (2 GB saved per 10,000-image set; tested on
+the merge step), so the ten runs add about 20 GB.

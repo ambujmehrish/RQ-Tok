@@ -126,6 +126,13 @@ np.savez(part, arr_0=mm, labels=labels)
 part.replace(out)
 del mm
 tmp.unlink()
+# the merged file now holds every image: the shard copies are duplicates (2 GB per 10,000
+# images; disk quota, 2026-12-27). Checked before removal; the shard .json files stay.
+with np.load(out) as z:
+    if z["arr_0"].shape[0] != n or len(z["labels"]) != n:
+        sys.exit(f"{out}: merged file is not complete; shards kept")
+for p in shards:
+    p.unlink()
 print(f"  merged {len(shards)} shard(s) -> {out}")
 PY
     SAMPLES="$SAMPLES/samples_${NSAMPLES}.npz"

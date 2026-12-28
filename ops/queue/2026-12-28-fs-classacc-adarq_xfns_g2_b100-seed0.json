@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-28-fs-classacc-adarq_xfns_g2_b100-seed0",
+ "what": "TEST adarq_xfns_g2_b100 seed 0: requested-class top-1/top-5 (ResNet-50)",
+ "script": "scripts/levelb/class_accuracy.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/adarq_xfns_g2_b100_seed0/samples_10000.npz"
+ },
+ "sbatch": {
+  "time": "00:20:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-28-fs-score-adarq_xfns_g2_b100-seed0-val"
+ ]
+}
