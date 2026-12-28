@@ -1,0 +1,36 @@
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py:283: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  init_trainable = torch.load(src / "final_trainable.pt", map_location="cpu")
+/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+2026-12-28 10:05:10 PID=946976 __init__.py:49 setup_logging() INFO → 'standard' logger initialized.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.67s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.50s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:03<00:00,  1.52s/it]
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/train_adarq.py:307: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  src_heads = torch.load(pathlib.Path(args.init_from) / "final_heads.pt", map_location="cpu")
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+vision_denoising_type:  mar
+[adarq] 2,815,065,092 trainable (heads 40,158,212 vs Bifrost-1 linear head 4,196,352) | 908 steps
+  step 50/908 loss 3.6449 (ce 2.5590 flow 1.0860) 0.45 it/s
+  step 100/908 loss 3.5997 (ce 2.5259 flow 1.0738) 0.42 it/s
+  step 150/908 loss 3.6073 (ce 2.5372 flow 1.0701) 0.42 it/s
+  step 200/908 loss 3.5935 (ce 2.5197 flow 1.0737) 0.42 it/s
+  [heldout] step 227 {'heldout_loss': 3.567419162750244, 'heldout_code_ce': 2.495440591812134, 'heldout_flow': 1.071978554725647, 'heldout_code_ce_hard': 2.495440591812134}
+  step 250/908 loss 3.6607 (ce 2.5843 flow 1.0764) 0.41 it/s
+  step 300/908 loss 3.5712 (ce 2.4890 flow 1.0822) 0.41 it/s
+  step 350/908 loss 3.5439 (ce 2.4668 flow 1.0771) 0.42 it/s
+  step 400/908 loss 3.5916 (ce 2.5248 flow 1.0668) 0.42 it/s
+  step 450/908 loss 3.6094 (ce 2.5440 flow 1.0655) 0.42 it/s
+  [heldout] step 454 {'heldout_loss': 3.5414112358093264, 'heldout_code_ce': 2.4762947025299074, 'heldout_flow': 1.0651165447235107, 'heldout_code_ce_hard': 2.4762947025299074}
+  step 500/908 loss 3.5417 (ce 2.4857 flow 1.0560) 0.42 it/s
+  step 550/908 loss 3.5912 (ce 2.5220 flow 1.0692) 0.43 it/s
+  step 600/908 loss 3.5658 (ce 2.5025 flow 1.0633) 0.43 it/s
+  step 650/908 loss 3.5402 (ce 2.4831 flow 1.0571) 0.44 it/s
+  [heldout] step 681 {'heldout_loss': 3.518119316101074, 'heldout_code_ce': 2.458025011062622, 'heldout_flow': 1.0600943069458009, 'heldout_code_ce_hard': 2.458025011062622}
+  step 700/908 loss 3.5142 (ce 2.4589 flow 1.0553) 0.44 it/s
+  step 750/908 loss 3.5102 (ce 2.4415 flow 1.0688) 0.44 it/s
+  step 800/908 loss 3.5132 (ce 2.4536 flow 1.0595) 0.44 it/s
+  step 850/908 loss 3.5908 (ce 2.5284 flow 1.0624) 0.45 it/s
+  step 900/908 loss 3.5114 (ce 2.4558 flow 1.0556) 0.45 it/s
+  [heldout] step 908 {'heldout_loss': 3.502300914764404, 'heldout_code_ce': 2.445979944229126, 'heldout_flow': 1.0563209676742553, 'heldout_code_ce_hard': 2.445979944229126}
+[adarq] finished 908 steps -> /home/ambuj.mehrish/work/levelb/coco_branch_adarq_e1
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/coco_branch_adarq_e1 ===
