@@ -260,14 +260,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "01:36:22",
-    "end": "2026-12-27T21:18:37",
-    "exit": "0:0",
-    "jobid": "1512626",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:45:12",
     "end": "2026-12-27T21:30:49",
     "exit": "0:0",
@@ -878,16 +870,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512669",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "30:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1512670",
     "name": "clip-score",
     "nodes": "1",
@@ -898,13 +880,13 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512686",
-    "name": "adm-score",
+    "jobid": "1512669",
+    "name": "clip-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "N/A",
     "state": "PENDING",
-    "time_limit": "2:00:00"
+    "time_limit": "30:00"
    },
    {
     "elapsed": "0:00",
@@ -915,6 +897,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512686",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
    },
    {
     "elapsed": "0:00",
@@ -1327,7 +1319,7 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "3:13",
+    "elapsed": "38:52",
     "jobid": "1512751",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1337,7 +1329,7 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "20:48",
+    "elapsed": "56:27",
     "jobid": "1512746",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1347,7 +1339,7 @@
     "time_limit": "6:00:00"
    },
    {
-    "elapsed": "1:46:49",
+    "elapsed": "2:22:28",
     "jobid": "1512745",
     "name": "levelb-sample",
     "nodes": "1",
@@ -15138,5 +15130,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T20:50:49"
+ "updated": "2026-12-28T21:26:28"
 }
