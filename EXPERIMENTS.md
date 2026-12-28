@@ -3858,3 +3858,14 @@ were not run.
 **Test runs, state:** ours 8-epoch at temperature 0.5 and 1.0 finished sampling (mean code
 depth 1.85 / 1.97; bridge 0.89 s, renderer 1.24 s per image), scores pending; the three
 baseline runs are sampling. No test metric yet.
+
+**2026-12-28 14:00 UTC — queue order.** The COCO test runs of the selected 2-epoch branch
+were submitted after the 58 cross-family / temperature-1.0 jobs and would have run behind
+them (days). The user's `scontrol update ... nice=1000` was refused by the cluster's submit
+rule for every job ("You must request a time limit within 4 hours for interactive jobs");
+nothing changed. Reordered from here instead: the 51 cross-family seed jobs that had not
+started are cancelled (`2026-12-28b-xs-cancel-reorder`) and requeued **unchanged** as
+`2026-12-28b-xs-*`, their 17 sampling jobs gated behind the selected head stage
+(`after: train-head-adarq-e2`, `afterany`). Kept as they were, to fill free nodes meanwhile:
+the temperature-1.0 chain (`2026-12-28-fs-*`) and one cross-family chain
+(`in100_bifrost_g20_n127` seed 1). No setting of any run changed.
