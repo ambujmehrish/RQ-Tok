@@ -417,10 +417,20 @@
     "jobid": "1512635",
     "name": "levelb-adarq",
     "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-28T10:35:00",
+    "state": "PENDING",
+    "time_limit": "7:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512631",
+    "name": "clip-score",
+    "nodes": "1",
     "reason_or_nodelist": "(Resources)",
     "start": "2026-12-28T10:05:16",
     "state": "PENDING",
-    "time_limit": "7:00:00"
+    "time_limit": "30:00"
    },
    {
     "elapsed": "0:00",
@@ -429,16 +439,6 @@
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "2026-12-28T17:35:00",
-    "state": "PENDING",
-    "time_limit": "30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512631",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T17:05:00",
     "state": "PENDING",
     "time_limit": "30:00"
    },
@@ -453,7 +453,7 @@
     "time_limit": "7:00:00"
    },
    {
-    "elapsed": "3:21",
+    "elapsed": "38:58",
     "jobid": "1512634",
     "name": "levelb-branch",
     "nodes": "1",
@@ -12100,5 +12100,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T01:08:36"
+ "updated": "2026-12-28T01:44:13"
 }
