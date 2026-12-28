@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-28-xs-sample-in100_adarq_xfns_g2_b100-seed2",
+ "what": "TEST (10,000, seed 2): cross-family matched row, Qwen-3B reduced, ours, temperature 1.0",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "LEVELB_SPLIT": "split_in100.npz",
+  "ARM": "adarq",
+  "RUN": "adarq_in100_xflow_nosem",
+  "TOK": "${LEVELB_ROOT}/adarq_tok_in100",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "RES_BETA": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "CN": "${LEVELB_ROOT}/controlnet_in100/final_controlnet.pt",
+  "SEED": "2",
+  "TAG": "in100_adarq_xfns_g2_b100"
+ },
+ "sbatch": {
+  "time": "09:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

@@ -3820,3 +3820,7 @@ seed 2 (another ~50 GPU-hours) needs the user's word.
 These wait behind the text-to-image jobs submitted earlier. Disk: the scoring job now
 removes the shard copies after a verified merge (2 GB saved per 10,000-image set; tested on
 the merge step), so the ten runs add about 20 GB.
+
+**Queued 2026-12-28 (user: "Queue seed 2"):** cross-family matched rows, seed 2
+(`2026-12-28-xs-*-seed2`, the same nine rows as seed 1, ~50 GPU-hours). With seeds 0–2 each
+backbone's matched comparison gets a mean ± s.d. as at full scale.
