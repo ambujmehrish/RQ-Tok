@@ -426,7 +426,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1640G 2048G 2248G 620k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1642G 2048G 2248G 620k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -449,7 +449,7 @@
     "time_limit": "7:00:00"
    },
    {
-    "elapsed": "2:47",
+    "elapsed": "43:24",
     "jobid": "1512635",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -12096,5 +12096,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T05:07:05"
+ "updated": "2026-12-28T05:47:42"
 }
