@@ -29,3 +29,30 @@ vision_denoising_type:  mar
   step 750/1816 loss 3.5351 (ce 2.4611 flow 1.0740) 0.52 it/s
   step 800/1816 loss 3.5387 (ce 2.4736 flow 1.0650) 0.52 it/s
   step 850/1816 loss 3.6137 (ce 2.5457 flow 1.0680) 0.52 it/s
+  step 900/1816 loss 3.5360 (ce 2.4751 flow 1.0609) 0.52 it/s
+  [heldout] step 908 {'heldout_loss': 3.5277577629089354, 'heldout_code_ce': 2.4662302379608154, 'heldout_flow': 1.0615275201797485, 'heldout_code_ce_hard': 2.4662302379608154}
+  step 950/1816 loss 3.4748 (ce 2.3971 flow 1.0777) 0.52 it/s
+  step 1000/1816 loss 3.4729 (ce 2.4105 flow 1.0625) 0.52 it/s
+  step 1050/1816 loss 3.4347 (ce 2.3732 flow 1.0614) 0.52 it/s
+  step 1100/1816 loss 3.5071 (ce 2.4615 flow 1.0456) 0.52 it/s
+  [heldout] step 1135 {'heldout_loss': 3.524368453979492, 'heldout_code_ce': 2.464899757385254, 'heldout_flow': 1.0594686994552611, 'heldout_code_ce_hard': 2.464899757385254}
+  step 1150/1816 loss 3.4359 (ce 2.3699 flow 1.0660) 0.52 it/s
+  step 1200/1816 loss 3.4151 (ce 2.3549 flow 1.0601) 0.52 it/s
+  step 1250/1816 loss 3.4846 (ce 2.4282 flow 1.0563) 0.52 it/s
+  step 1300/1816 loss 3.4299 (ce 2.3657 flow 1.0642) 0.52 it/s
+  step 1350/1816 loss 3.4687 (ce 2.4051 flow 1.0635) 0.52 it/s
+  [heldout] step 1362 {'heldout_loss': 3.5141878166198732, 'heldout_code_ce': 2.4570062732696534, 'heldout_flow': 1.0571815357208252, 'heldout_code_ce_hard': 2.4570062732696534}
+  step 1400/1816 loss 3.4702 (ce 2.4196 flow 1.0506) 0.52 it/s
+  step 1450/1816 loss 3.4386 (ce 2.3782 flow 1.0604) 0.52 it/s
+  step 1500/1816 loss 3.4283 (ce 2.3691 flow 1.0592) 0.52 it/s
+  step 1550/1816 loss 3.4965 (ce 2.4365 flow 1.0600) 0.52 it/s
+  [heldout] step 1589 {'heldout_loss': 3.501658046722412, 'heldout_code_ce': 2.4469103565216064, 'heldout_flow': 1.05474769115448, 'heldout_code_ce_hard': 2.4469103565216064}
+  step 1600/1816 loss 3.4525 (ce 2.4035 flow 1.0490) 0.52 it/s
+  step 1650/1816 loss 3.3896 (ce 2.3429 flow 1.0467) 0.52 it/s
+  step 1700/1816 loss 3.4137 (ce 2.3838 flow 1.0299) 0.52 it/s
+  step 1750/1816 loss 3.4798 (ce 2.4210 flow 1.0588) 0.52 it/s
+  step 1800/1816 loss 3.4634 (ce 2.4151 flow 1.0484) 0.52 it/s
+  [heldout] step 1816 {'heldout_loss': 3.4951058864593505, 'heldout_code_ce': 2.4420493640899656, 'heldout_flow': 1.0530565128326417, 'heldout_code_ce_hard': 2.4420493640899656}
+[adarq] finished 1816 steps -> /home/ambuj.mehrish/work/levelb/coco_branch_adarq_e2
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/coco_branch_adarq_e2 ===
