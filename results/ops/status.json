@@ -191,8 +191,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 12,
-   "RUNNING": 1
+   "PENDING": 17,
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -450,7 +450,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1672G 2048G 2248G 620k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1674G 2048G 2248G 620k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -458,7 +458,7 @@
     "name": "levelb-adarq",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T21:30:49",
+    "start": "2026-12-28T15:53:22",
     "state": "PENDING",
     "time_limit": "3:00:00"
    },
@@ -467,20 +467,30 @@
     "jobid": "1512658",
     "name": "levelb-adarq",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T21:18:37",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-28T15:39:52",
     "state": "PENDING",
     "time_limit": "3:00:00"
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512653",
-    "name": "levelb-sample",
+    "jobid": "1512668",
+    "name": "adm-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-28T15:39:52",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
     "state": "PENDING",
-    "time_limit": "6:00:00"
+    "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512667",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:30:00"
    },
    {
     "elapsed": "0:00",
@@ -518,7 +528,47 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T21:39:00",
+    "start": "2026-12-28T18:39:00",
+    "state": "PENDING",
+    "time_limit": "6:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512670",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512669",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512666",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "6:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512665",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
     "state": "PENDING",
     "time_limit": "6:00:00"
    },
@@ -573,7 +623,17 @@
     "time_limit": "7:00:00"
    },
    {
-    "elapsed": "1:48",
+    "elapsed": "8:45",
+    "jobid": "1512653",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-28T09:53:22",
+    "state": "RUNNING",
+    "time_limit": "6:00:00"
+   },
+   {
+    "elapsed": "22:15",
     "jobid": "1512652",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1315,12 +1375,18 @@
   "2026-12-28-t2i-clip-coco_adarq_g2_b050",
   "2026-12-28-t2i-clip-coco_adarq_g2_b100",
   "2026-12-28-t2i-clip-coco_bifrost",
+  "2026-12-28-t2i-clip-coco_bifrost_g20_n062",
+  "2026-12-28-t2i-clip-coco_bifrost_g20_n121",
   "2026-12-28-t2i-sample-coco_adarq_g2_b050",
   "2026-12-28-t2i-sample-coco_adarq_g2_b100",
   "2026-12-28-t2i-sample-coco_bifrost",
+  "2026-12-28-t2i-sample-coco_bifrost_g20_n062",
+  "2026-12-28-t2i-sample-coco_bifrost_g20_n121",
   "2026-12-28-t2i-score-coco_adarq_g2_b050",
   "2026-12-28-t2i-score-coco_adarq_g2_b100",
   "2026-12-28-t2i-score-coco_bifrost",
+  "2026-12-28-t2i-score-coco_bifrost_g20_n062",
+  "2026-12-28-t2i-score-coco_bifrost_g20_n121",
   "2026-12-28-t2i-train-branch-adarq-e1",
   "2026-12-28-t2i-train-branch-adarq-e2",
   "2026-12-28-t2i-train-head-adarq-e1",
@@ -12277,6 +12343,32 @@
    "waiting_for": null,
    "waiting_for_nodes": null
   },
+  "2026-12-28-t2i-clip-coco_bifrost_g20_n062": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512669",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-28T10:02:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-28-t2i-clip-coco_bifrost_g20_n121": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512670",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-28T10:02:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
   "2026-12-28-t2i-sample-coco_adarq_g2_b050": {
    "collected": null,
    "finished": null,
@@ -12300,7 +12392,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-28T08:15:22",
@@ -12319,6 +12411,32 @@
    ],
    "submit_error": null,
    "submitted": "2026-12-28T08:15:22",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-28-t2i-sample-coco_bifrost_g20_n062": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512665",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-28T10:02:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-28-t2i-sample-coco_bifrost_g20_n121": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512666",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-28T10:02:06",
    "waiting_for": null,
    "waiting_for_nodes": null
   },
@@ -12364,6 +12482,32 @@
    ],
    "submit_error": null,
    "submitted": "2026-12-28T08:15:22",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-28-t2i-score-coco_bifrost_g20_n062": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512667",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-28T10:02:06",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-28-t2i-score-coco_bifrost_g20_n121": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1512668",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-28T10:02:06",
    "waiting_for": null,
    "waiting_for_nodes": null
   },
@@ -12428,5 +12572,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T09:41:39"
+ "updated": "2026-12-28T10:02:06"
 }
