@@ -1,0 +1,21 @@
+{
+ "id": "2026-12-28-t2i-sample-coco_bifrost_g20_n121",
+ "what": "TEST (COCO val, 5,000 captions, seed 0): Bifrost-1 + guidance 2 + noise 1.21 (of held-out RMS 1.296)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "coco_bifrost_eq",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "TOKEN_NOISE": "1.21",
+  "DATA": "${LEVELB_ROOT}/coco256_val",
+  "N": "5000",
+  "SEED": "0",
+  "TAG": "coco_bifrost_g20_n121"
+ },
+ "sbatch": {
+  "time": "06:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

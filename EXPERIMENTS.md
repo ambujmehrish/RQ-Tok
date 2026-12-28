@@ -3784,3 +3784,14 @@ followed by the same head stage (fresh 2048 × 4 flow head, 10,000 steps, EMA 0.
   stopping is not enough and the code head needs regularisation (label smoothing, a lower
   branch learning rate): a code change, to be proposed then.
 Disk: about +50 GB (two branch runs and two head runs, checkpoints removed at the end).
+
+### 2026-12-28 09:00 UTC: baseline head done; guided baseline runs queued; cluster shared again
+
+- `train-head-bifrost` (job 1512636) finished: held-out MSE 1.687 (step 5,000) → **1.680**
+  (Stage A ended at 1.678: the equal-budget head stage changes nothing, as on ImageNet).
+  Held-out RMS 1.296 → noise doses **0.62 (48%) and 1.21 (93%)**.
+- Queued (approved on 12-28 with the other test runs): `coco_bifrost_g20_n062` and
+  `coco_bifrost_g20_n121` (guidance 2, COCO val 5,000, seed 0; `coco_val` scores + CLIP).
+- State at 08:41 UTC: only `sample-coco_adarq_g2_b050` runs (vhpc13); vhpc14 and vhpc15 are
+  taken by another user's jobs and our other 12 jobs wait on priority — the two retrains
+  (`train-branch-adarq-e1/-e2`) have not started. Disk 1,672 GB of 2,048 GB.
