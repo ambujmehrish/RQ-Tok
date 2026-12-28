@@ -2102,6 +2102,29 @@
    "residual_scale": 1.0
   }
  },
+ "coco_adarq_e2_g2_b050_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 0.951,
+   "render": 1.2421
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "adarq",
+   "branch": "coco_adarq_xflow_e2",
+   "cfg_weight": 2.0,
+   "data": "coco256_val",
+   "dev_beta": 1.0,
+   "greedy_codes": true,
+   "heads": "coco_adarq_xflow_e2",
+   "mean_depth": 1.76484375,
+   "n": 5000,
+   "neg_prompt": "random-class",
+   "res_beta": 0.5,
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz"
+  }
+ },
  "coco_adarq_g2_b050_seed0": {
   "metrics": {
    "clip": {
