@@ -191,7 +191,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 13,
+   "PENDING": 12,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -354,6 +354,14 @@
     "jobid": "1512635",
     "name": "levelb-adarq",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "02:09:56",
+    "end": "2026-12-28T09:39:52",
+    "exit": "0:0",
+    "jobid": "1512636",
+    "name": "levelb-branch",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -442,7 +450,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1651G 2048G 2248G 620k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1672G 2048G 2248G 620k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -469,18 +477,8 @@
     "jobid": "1512653",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-28T20:29:00",
-    "state": "PENDING",
-    "time_limit": "6:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512652",
-    "name": "levelb-sample",
-    "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-28T14:29:56",
+    "start": "2026-12-28T15:39:52",
     "state": "PENDING",
     "time_limit": "6:00:00"
    },
@@ -513,6 +511,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512654",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-28T21:39:00",
+    "state": "PENDING",
+    "time_limit": "6:00:00"
    },
    {
     "elapsed": "0:00",
@@ -565,24 +573,14 @@
     "time_limit": "7:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1512654",
+    "elapsed": "1:48",
+    "jobid": "1512652",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "6:00:00"
-   },
-   {
-    "elapsed": "1:46:17",
-    "jobid": "1512636",
-    "name": "levelb-branch",
-    "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-28T07:29:56",
+    "start": "2026-12-28T09:39:52",
     "state": "RUNNING",
-    "time_limit": "7:00:00"
+    "time_limit": "6:00:00"
    }
   ]
  },
@@ -12220,14 +12218,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-27c-t2i-train-head-bifrost": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-28T09:41:39",
+   "finished": "2026-12-28T09:41:39",
    "invalid": null,
    "jobid": "1512636",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-27T20:38:37",
@@ -12287,7 +12285,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-28T08:15:22",
@@ -12430,5 +12428,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-28T09:16:12"
+ "updated": "2026-12-28T09:41:39"
 }
