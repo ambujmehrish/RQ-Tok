@@ -10,3 +10,10 @@ Using a slow image processor as `use_fast` is unset and a slow processor was sav
 vision_denoising_type:  mar
 [adarq] 2,815,065,092 trainable (heads 40,158,212 vs Bifrost-1 linear head 4,196,352) | 1816 steps
   step 50/1816 loss 3.6566 (ce 2.5711 flow 1.0855) 0.53 it/s
+  step 100/1816 loss 3.5932 (ce 2.5224 flow 1.0708) 0.53 it/s
+  step 150/1816 loss 3.6021 (ce 2.5317 flow 1.0704) 0.53 it/s
+  step 200/1816 loss 3.5977 (ce 2.5213 flow 1.0764) 0.53 it/s
+  [heldout] step 227 {'heldout_loss': 3.575659107208252, 'heldout_code_ce': 2.500710342407227, 'heldout_flow': 1.0749487581253052, 'heldout_code_ce_hard': 2.500710342407227}
+  step 250/1816 loss 3.6706 (ce 2.5910 flow 1.0796) 0.52 it/s
+  step 300/1816 loss 3.5810 (ce 2.4959 flow 1.0851) 0.52 it/s
+  step 350/1816 loss 3.5561 (ce 2.4763 flow 1.0798) 0.52 it/s
