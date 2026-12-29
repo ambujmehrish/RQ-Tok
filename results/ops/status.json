@@ -295,7 +295,7 @@
  "cluster": {
   "counts": {
    "PENDING": 34,
-   "RUNNING": 3
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -881,6 +881,22 @@
     "jobid": "1512788",
     "name": "class-acc",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:37",
+    "end": "2026-12-29T10:52:24",
+    "exit": "0:0",
+    "jobid": "1512789",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:36",
+    "end": "2026-12-29T10:52:28",
+    "exit": "0:0",
+    "jobid": "1512790",
+    "name": "class-acc",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -924,13 +940,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -1312,7 +1328,7 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "35:03",
+    "elapsed": "40:22",
     "jobid": "1512674",
     "name": "adm-score",
     "nodes": "1",
@@ -1320,26 +1336,6 @@
     "start": "2026-12-29T10:17:10",
     "state": "RUNNING",
     "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:21",
-    "jobid": "1512790",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-29T10:51:52",
-    "state": "RUNNING",
-    "time_limit": "20:00"
-   },
-   {
-    "elapsed": "0:26",
-    "jobid": "1512789",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-29T10:51:47",
-    "state": "RUNNING",
-    "time_limit": "20:00"
    }
   ]
  },
@@ -14451,14 +14447,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-28b-xs-classacc-in100_bifrost_g20_n127-seed2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-29T10:57:31",
+   "finished": "2026-12-29T10:57:31",
    "invalid": null,
    "jobid": "1512789",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-28T14:53:04",
@@ -14466,14 +14462,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-28b-xs-classacc-in100_ivl1b_adarq_xfns_g2_b075-seed1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-29T10:57:31",
+   "finished": "2026-12-29T10:57:31",
    "invalid": null,
    "jobid": "1512790",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-28T14:53:04",
@@ -15651,5 +15647,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-29T10:52:12"
+ "updated": "2026-12-29T10:57:31"
 }
