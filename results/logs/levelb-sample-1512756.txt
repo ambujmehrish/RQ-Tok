@@ -486,3 +486,36 @@ Sliding Window Attention is enabled but not implemented for `eager`; unexpected 
   7504/10000 images
   7520/10000 images
   7536/10000 images
+  7552/10000 images
+  7568/10000 images
+  7584/10000 images
+  7600/10000 images
+  7616/10000 images
+  7632/10000 images
+  7648/10000 images
+  7664/10000 images
+  7680/10000 images
+  7696/10000 images
+  7712/10000 images
+  7728/10000 images
+  7744/10000 images
+  7760/10000 images
+  7776/10000 images
+  7792/10000 images
+  7808/10000 images
+  7824/10000 images
+  7840/10000 images
+  7856/10000 images
+  7872/10000 images
+  7888/10000 images
+  7904/10000 images
+  7920/10000 images
+  7936/10000 images
+  7952/10000 images
+  7968/10000 images
+  7984/10000 images
+  8000/10000 images
+  8016/10000 images
+  8032/10000 images
+  8048/10000 images
+  8064/10000 images
