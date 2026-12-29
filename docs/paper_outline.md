@@ -107,7 +107,7 @@ Open:
 ## 7. Limitations and cautions
 
 - Main evidence is ImageNet class-conditional; text-to-image is one small experiment (section
-  8). One prior method (Bifrost-1), FLUX.1-dev.
+  9). One prior method (Bifrost-1), FLUX.1-dev.
 - **Theory T2 must be worded carefully.** In latent space, isotropic noise can remove at most
   about a third of the Fréchet gap of a Gaussian proxy (ρ = 0.66). In image-space FID, noise +
   guidance closes most of the gap at full scale. Different spaces, so no contradiction, but the
@@ -118,7 +118,22 @@ Open:
 - IS 5.7% below plain Bifrost-1 at temperature 0.25; guidance needs a second MLLM pass; head
   105 M vs 4 M; no efficiency claim.
 
-## 8. Text-to-image (COCO): how it is presented (user decisions 2026-12-29)
+## 8. What is called the baseline (user decision 2026-12-29)
+
+"We report baseline as in published paper not the baselines we created."
+- **Baseline = Bifrost-1 as published**: regression head, no token noise, no bridge guidance,
+  default sampling settings — run by us on our protocol (ImageNet 16.98 / 28.30 / 266.5, 3
+  seeds; COCO 22.96 / 84.62). The paper's own printed numbers (ImageNet 25.77 / 53.67 / 98.57;
+  COCO-30k 23.02, zero-shot) appear as a separate, clearly labelled row; never mixed.
+- **Guidance + token noise on Bifrost-1 is ours**, not a baseline: it is reported in the
+  analysis as our training-free fix (the path table of section 2, steps 1–2), on ImageNet,
+  across backbones and on COCO.
+- **Consequence for the wording of claims:** the gain over the baseline has two parts, and
+  the analysis table must show both — baseline → fix, and fix → AdaRQ-Flow. The learned head
+  is credited only with the second part (full scale at matched quality: FID −0.44, sFID
+  −0.80, recall +0.020 on 3 seeds; cross-family: larger; COCO: level on FID).
+
+## 9. Text-to-image (COCO): how it is presented (user decisions 2026-12-29)
 
 Experiment: both arms continued from their ImageNet weights on COCO captions (118k images,
 256 px), tested on the 5,000 val2017 captions, seed 0, settings carried over from ImageNet and
