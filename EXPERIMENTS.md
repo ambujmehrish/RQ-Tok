@@ -3938,3 +3938,15 @@ waits for the pending text-to-image and full-scale scoring jobs. The three sampl
 that are running and the chains already sampled are untouched. No run setting changed.
 Cross-family seeds so far: sampled seed 1 Qwen (all three rows) and seed 2 Qwen temperature
 0.75; none scored yet.
+
+**2026-12-29 07:55 UTC.** The reorder was applied at 06:36 UTC and scoring has resumed.
+Caption agreement of the guided baseline rows: noise 0.62 → CLIP 25.76, R@1 0.446, R@5
+0.724; noise 1.21 → 25.60, 0.437, 0.706.
+
+**Reading of the fixed design (8-epoch branch of ours), by the rule set on 12-27:** our two
+points span R@1 0.365–0.394; both guided baseline points (0.446, 0.437) lie above that range,
+so neither is "covered" and the rule gives no matched comparison. Stated plainly: with the
+8-epoch branch **the baseline is ahead** — its guided rows have lower FID (19.74 / 17.85
+against our 21.43 / 18.38), higher recall and clearly higher caption agreement (R@1 0.44–0.45
+against 0.37–0.39); ours is ahead only on sFID (76.1 / 76.8 against 78.0 / 78.4) and precision.
+One seed. The selected 2-epoch rows are sampled and next to be scored.
