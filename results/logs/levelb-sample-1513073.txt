@@ -148,3 +148,12 @@ vision_denoising_type:  mar
   2080/2212 images
   2096/2212 images
   2112/2212 images
+  2128/2212 images
+  2144/2212 images
+  2160/2212 images
+  2176/2212 images
+  2192/2212 images
+  2208/2212 images
+  2212/2212 images
+wrote /home/ambuj.mehrish/work/levelb/samples/geneval_coco_bifrost_g20_n062_seed0/shard00of01.npz
+=== shard 0/1 of bifrost seed 0 done: /home/ambuj.mehrish/work/levelb/samples/geneval_coco_bifrost_g20_n062_seed0 ===

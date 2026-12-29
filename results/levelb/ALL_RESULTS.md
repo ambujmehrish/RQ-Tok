@@ -78,6 +78,7 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | geneval_coco_adarq_e2_g2_b100_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
 | geneval_coco_adarq_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
 | geneval_coco_adarq_g2_b100_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
+| geneval_coco_bifrost_g20_n062_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
 | geneval_coco_bifrost_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
 | in100_adarq_xf_g2_b025_seed0 | val_in100 | 25.12 | 57.32 | 64.3 | 0.808 | 0.262 | 0.803 |  |  |  |  |  |
 | in100_adarq_xfns_g2_b025_seed0 | val_in100 | 25.37 | 58.24 | 65.4 | 0.815 | 0.252 | 0.817 |  |  |  |  |  |
@@ -103,7 +104,7 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | in100_ivl1b_adarq_xfns_g2_b075_seed0 | val_in100 | 23.55 | 54.52 | 65.0 | 0.836 | 0.266 | 0.819 |  |  |  |  |  |
 | in100_ivl1b_adarq_xfns_g2_b075_seed1 | val_in100 | 23.69 | 54.57 | 64.8 | 0.845 | 0.265 | 0.811 |  |  |  |  |  |
 | in100_ivl1b_adarq_xfns_g2_b100_seed0 | val_in100 | 21.93 | 53.31 | 64.6 | 0.831 | 0.295 | 0.805 |  |  |  |  |  |
-| in100_ivl1b_adarq_xfns_g2_b100_seed1 | val_in100 | 22.06 | 53.44 | 64.3 | 0.829 | 0.285 |  |  |  |  |  |  |
+| in100_ivl1b_adarq_xfns_g2_b100_seed1 | val_in100 | 22.06 | 53.44 | 64.3 | 0.829 | 0.285 | 0.802 |  |  |  |  |  |
 | in100_ivl1b_bifrost_g20_n009_seed0 | val_in100 | 27.66 | 62.56 | 66.4 | 0.856 | 0.210 | 0.834 |  |  |  |  |  |
 | in100_ivl1b_bifrost_g20_n017_seed0 | val_in100 | 26.54 | 60.62 | 66.2 | 0.856 | 0.217 | 0.831 |  |  |  |  |  |
 | in100_ivl1b_bifrost_g20_n033_seed0 | val_in100 | 23.20 | 56.37 | 65.6 | 0.833 | 0.279 | 0.806 |  |  |  |  |  |
@@ -112,7 +113,7 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | in100_smol_adarq_xfns_g2_b025_seed0 | val_in100 | 25.16 | 59.05 | 65.2 | 0.830 | 0.230 | 0.808 |  |  |  |  |  |
 | in100_smol_adarq_xfns_g2_b050_seed0 | val_in100 | 24.30 | 57.88 | 65.5 | 0.830 | 0.238 | 0.808 |  |  |  |  |  |
 | in100_smol_adarq_xfns_g2_b075_seed0 | val_in100 | 23.46 | 56.17 | 65.2 | 0.822 | 0.259 | 0.802 |  |  |  |  |  |
-| in100_smol_adarq_xfns_g2_b075_seed1 | val_in100 | 23.29 | 56.19 | 64.7 | 0.828 | 0.255 |  |  |  |  |  |  |
+| in100_smol_adarq_xfns_g2_b075_seed1 | val_in100 | 23.29 | 56.19 | 64.7 | 0.828 | 0.255 | 0.799 |  |  |  |  |  |
 | in100_smol_adarq_xfns_g2_b100_seed0 | val_in100 | 22.13 | 54.82 | 64.5 | 0.819 | 0.300 | 0.785 |  |  |  |  |  |
 | in100_smol_bifrost_g20_n063_seed0 | val_in100 | 27.09 | 63.21 | 63.8 | 0.814 | 0.193 | 0.800 |  |  |  |  |  |
 | in100_smol_bifrost_g20_n063_seed1 |  |  |  |  |  |  |  |  |  |  |  |  |

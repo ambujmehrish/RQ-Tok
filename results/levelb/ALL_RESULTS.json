@@ -2703,6 +2703,26 @@
    "split": "split_seed0.npz"
   }
  },
+ "geneval_coco_bifrost_g20_n062_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 0.666,
+   "render": 1.2395
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "bifrost",
+   "branch": "coco_bifrost_eq",
+   "cfg_weight": 2.0,
+   "data": "geneval_prompts",
+   "dev_beta": 1.0,
+   "n": 2212,
+   "neg_prompt": "random-class",
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz",
+   "token_noise": 0.62
+  }
+ },
  "geneval_coco_bifrost_seed0": {
   "metrics": {},
   "seconds_per_image": {
@@ -3501,6 +3521,10 @@
  },
  "in100_ivl1b_adarq_xfns_g2_b100_seed1": {
   "metrics": {
+   "cls": {
+    "top1": 0.8016,
+    "top5": 0.9464
+   },
    "val_in100": {
     "FID": 22.062987728122835,
     "IS": 64.28668212890625,
@@ -3777,6 +3801,10 @@
  },
  "in100_smol_adarq_xfns_g2_b075_seed1": {
   "metrics": {
+   "cls": {
+    "top1": 0.7993,
+    "top5": 0.954
+   },
    "val_in100": {
     "FID": 23.292801540327275,
     "IS": 64.67613983154297,
