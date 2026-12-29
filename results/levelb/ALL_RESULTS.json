@@ -1415,7 +1415,15 @@
   }
  },
  "adarq_xfns_g2_b100_seed0": {
-  "metrics": {},
+  "metrics": {
+   "adm": {
+    "FID": 9.876206843868715,
+    "IS": 187.78970336914062,
+    "Precision": 0.8647,
+    "Recall": 0.5066,
+    "sFID": 19.73401657270415
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.904,
    "render": 1.2256
