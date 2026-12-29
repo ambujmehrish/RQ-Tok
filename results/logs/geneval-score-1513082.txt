@@ -1,0 +1,3 @@
+2212 images -> /home/ambuj.mehrish/work/levelb/samples/geneval_coco_bifrost_g20_n121_seed0/geneval_images (553 prompts x 4)
+Function 'load_models' executed in 8.340s
+load checkpoint from local path: /home/ambuj.mehrish/work/bench/geneval_models/mask2former_swin-s-p4-w7-224_lsj_8x2_50e_coco.pth

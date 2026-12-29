@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 22,
+   "PENDING": 21,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -833,6 +833,14 @@
     "jobid": "1513080",
     "name": "geneval-score",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:10:44",
+    "end": "2026-12-29T22:04:13",
+    "exit": "0:0",
+    "jobid": "1513081",
+    "name": "geneval-score",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -995,21 +1003,11 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513082",
-    "name": "geneval-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-29T23:23:29",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513083",
     "name": "geneval-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-30T01:13:00",
+    "start": "2026-12-29T23:54:00",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -1018,8 +1016,8 @@
     "jobid": "1513036",
     "name": "class-acc",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-30T00:53:00",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-29T23:34:13",
     "state": "PENDING",
     "time_limit": "20:00"
    },
@@ -1144,17 +1142,17 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "3:29",
-    "jobid": "1513081",
+    "elapsed": "3:21",
+    "jobid": "1513082",
     "name": "geneval-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-29T21:53:29",
+    "start": "2026-12-29T22:04:13",
     "state": "RUNNING",
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "4:25",
+    "elapsed": "15:01",
     "jobid": "1513029",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1164,7 +1162,7 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "13:19",
+    "elapsed": "23:55",
     "jobid": "1513028",
     "name": "levelb-sample",
     "nodes": "1",
@@ -15215,14 +15213,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-29-ge-score-coco_bifrost_g20_n062": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-29T22:07:33",
+   "finished": "2026-12-29T22:07:33",
    "invalid": null,
    "jobid": "1513081",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T13:45:07",
@@ -15237,7 +15235,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T13:45:07",
@@ -15755,5 +15753,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-29T21:56:57"
+ "updated": "2026-12-29T22:07:33"
 }

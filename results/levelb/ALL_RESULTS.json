@@ -2752,7 +2752,19 @@
   }
  },
  "geneval_coco_bifrost_g20_n062_seed0": {
-  "metrics": {},
+  "metrics": {
+   "geneval": {
+    "geneval_overall": 0.46956652070348875,
+    "geneval_tasks": {
+     "color_attr": 0.1675,
+     "colors": 0.7021276595744681,
+     "counting": 0.353125,
+     "position": 0.155,
+     "single_object": 0.975,
+     "two_object": 0.46464646464646464
+    }
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.666,
    "render": 1.2395

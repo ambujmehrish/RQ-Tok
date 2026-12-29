@@ -78,7 +78,7 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | geneval_coco_adarq_e2_g2_b100_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.376 |
 | geneval_coco_adarq_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.408 |
 | geneval_coco_adarq_g2_b100_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.388 |
-| geneval_coco_bifrost_g20_n062_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
+| geneval_coco_bifrost_g20_n062_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.470 |
 | geneval_coco_bifrost_g20_n121_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
 | geneval_coco_bifrost_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.478 |
 | geneval_coco_fluxonly_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
