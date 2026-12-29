@@ -2657,6 +2657,29 @@
    "split": "split_seed0.npz"
   }
  },
+ "geneval_coco_adarq_g2_b050_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 0.9277,
+   "render": 1.2332
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "adarq",
+   "branch": "coco_adarq_xflow",
+   "cfg_weight": 2.0,
+   "data": "geneval_prompts",
+   "dev_beta": 1.0,
+   "greedy_codes": true,
+   "heads": "coco_adarq_xflow",
+   "mean_depth": 1.8847974118444846,
+   "n": 2212,
+   "neg_prompt": "random-class",
+   "res_beta": 0.5,
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz"
+  }
+ },
  "in100_adarq_xf_g2_b025_seed0": {
   "metrics": {
    "cls": {
