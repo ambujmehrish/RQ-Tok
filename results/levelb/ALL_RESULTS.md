@@ -75,7 +75,7 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | flux1024_seed0 | adm | 23.17 | 49.48 | 167.4 | 0.864 | 0.176 |  |  |  |  |  |  |
 | flux_seed0 | adm | 24.81 | 52.11 | 156.6 | 0.871 | 0.184 |  | 25.41 | 27.80 |  |  |  |
 | geneval_coco_adarq_e2_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.414 |
-| geneval_coco_adarq_e2_g2_b100_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
+| geneval_coco_adarq_e2_g2_b100_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.376 |
 | geneval_coco_adarq_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
 | geneval_coco_adarq_g2_b100_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
 | geneval_coco_bifrost_g20_n062_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |

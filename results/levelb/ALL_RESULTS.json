@@ -2647,7 +2647,19 @@
   }
  },
  "geneval_coco_adarq_e2_g2_b100_seed0": {
-  "metrics": {},
+  "metrics": {
+   "geneval": {
+    "geneval_overall": 0.3764397521312415,
+    "geneval_tasks": {
+     "color_attr": 0.0875,
+     "colors": 0.48404255319148937,
+     "counting": 0.21875,
+     "position": 0.065,
+     "single_object": 0.94375,
+     "two_object": 0.4595959595959596
+    }
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.9242,
    "render": 1.2368
