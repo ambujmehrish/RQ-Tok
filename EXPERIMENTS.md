@@ -3950,3 +3950,66 @@ so neither is "covered" and the rule gives no matched comparison. Stated plainly
 against our 21.43 / 18.38), higher recall and clearly higher caption agreement (R@1 0.44–0.45
 against 0.37–0.39); ours is ahead only on sFID (76.1 / 76.8 against 78.0 / 78.4) and precision.
 One seed. The selected 2-epoch rows are sampled and next to be scored.
+
+### Results 2026-12-29 11:10 UTC: text-to-image complete; full-scale temperature 1.0; first cross-family seeds
+
+Runner alive, no failed job, disk 1,737 GB of 2,048 GB. The three-lane order works: all
+earlier runs were scored within hours of the reorder.
+
+**1. Text-to-image, COCO val2017, 5,000 captions, seed 0 (complete).**
+
+| row | FID | sFID | IS | P | R | CLIP | R@1 | R@5 |
+|---|---|---|---|---|---|---|---|---|
+| real val images | – | – | – | – | – | 25.09 | 0.377 | 0.617 |
+| oracle (real latents) | 11.29 | 69.84 | 36.9 | 0.945 | 0.891 | 25.29 | 0.416 | 0.665 |
+| FLUX.1-dev alone | 32.37 | 98.71 | 41.3 | 0.748 | 0.357 | 25.52 | 0.522 | 0.770 |
+| Bifrost-1 as published | 22.96 | 84.62 | 40.3 | 0.761 | 0.478 | 25.89 | 0.446 | 0.710 |
+| Bifrost-1 + guidance 2 + noise 0.62 | 19.74 | 77.98 | 38.5 | 0.775 | 0.519 | 25.76 | 0.446 | 0.724 |
+| Bifrost-1 + guidance 2 + noise 1.21 | 17.85 | 78.38 | 37.7 | 0.758 | 0.550 | 25.60 | 0.437 | 0.706 |
+| ours, 8-epoch branch (fixed design), temperature 0.5 | 21.43 | 76.05 | 40.4 | 0.811 | 0.480 | 25.60 | 0.394 | 0.665 |
+| ours, 8-epoch branch, temperature 1.0 | 18.38 | 76.85 | 37.8 | 0.795 | 0.515 | 25.25 | 0.365 | 0.633 |
+| ours, 2-epoch branch (selected), temperature 0.5 | 21.48 | 76.20 | 39.2 | 0.806 | 0.484 | 25.61 | 0.394 | 0.657 |
+| ours, 2-epoch branch (selected), temperature 1.0 | 17.77 | 76.31 | 36.7 | 0.777 | 0.519 | 25.20 | 0.363 | 0.630 |
+
+Reading by the fixed rule: our R@1 range is 0.363–0.394 for both variants; both guided
+baseline points (0.446, 0.437) lie above it → **not covered, for the 8-epoch and for the
+selected 2-epoch variant alike.** As measured:
+- Early stopping changed almost nothing at test: R@1 0.394 / 0.363 (2 epochs) against
+  0.394 / 0.365 (8 epochs); FID 21.48 / 17.77 against 21.43 / 18.38. **The over-fitted code
+  head was not the reason for our lower caption agreement.**
+- Against the baseline's guided rows: FID level at the diverse end (17.77 against 17.85)
+  and worse at the conservative end (21.48 against 19.74); sFID lower for ours at both
+  (76.2–76.3 against 78.0–78.4); precision higher, recall lower; R@1 lower by 0.05–0.07.
+- Against Bifrost-1 as published: ours has lower FID (21.5 / 17.8 against 22.96) and sFID
+  (76.2 against 84.6), lower R@1 (0.39 / 0.36 against 0.446).
+- **No advantage of our head on captions at this scale** (118k images, one seed): parity or
+  worse on FID, better on sFID, lower caption agreement.
+- A fact about the R@1 axis that the reference rows show: real photographs score 0.377, the
+  oracle 0.416, and FLUX alone — which ignores the image latents — 0.522. R@1 here rises as
+  the bridge's latents constrain FLUX less, so above the real-image level it is not evidence
+  of a better bridge. Our rows sit at the real-image level, the baseline's above the oracle.
+
+**2. Full scale, final method at temperature 1.0** (`adarq_xfns_g2_b100`, seed 0): FID 9.88,
+sFID 19.73, IS 187.8, P 0.865, R 0.507, top-1 0.803, FID vs val 10.56. The baseline's
+noise-1.27 point: 11.14 / 20.00 / 189.3 / 0.864 / 0.461 / 0.795. By the letter of the
+full-scale rule the two are not "matched" (top-1 differs by 0.008 > 0.005, in our favour; IS
+by 1.5), and the baseline's top-1 (0.795) is still just below our range (0.803–0.875), so no
+interpolation. As measured, ours is better or level on every metric: FID −1.26, sFID −0.27,
+recall +0.046, top-1 +0.008, IS −1.5, precision level.
+
+**3. Cross-family seeds: Qwen-3B reduced recipe, matched comparison on three seeds**
+(baseline: guidance 2 + noise 1.27; ours interpolated in top-1 between temperature 0.75 and
+1.0; the baseline's top-1 is inside our range on every seed).
+
+| seed | baseline top-1 | baseline FID / sFID / R | ours interpolated FID / sFID / R | ΔFID | ΔsFID | ΔR |
+|---|---|---|---|---|---|---|
+| 0 | 0.790 | 24.37 / 54.33 / 0.280 | 22.39 / 53.70 / 0.310 | −1.99 | −0.62 | +0.030 |
+| 1 | 0.779 | 24.18 / 54.10 / 0.278 | 21.32 / 53.07 / 0.327 | −2.86 | −1.03 | +0.049 |
+| 2 | 0.788 | 24.26 / 54.12 / 0.291 | 21.46 / 52.89 / 0.341 | −2.80 | −1.23 | +0.050 |
+| mean ± s.d. | | 24.27 ± 0.10 / 54.18 ± 0.13 | 21.72 ± 0.58 / 53.22 ± 0.43 | **−2.55 ± 0.49** | **−0.96 ± 0.31** | +0.043 ± 0.011 |
+
+The margin repeats on every seed. Rows (top-1 / FID / sFID / R): seed 1 baseline 0.779 / 24.18
+/ 54.10 / 0.278, ours 0.75 → 0.791 / 22.05 / 53.91 / 0.295, 1.0 → 0.769 / 20.66 / 52.31 /
+0.357; seed 2 baseline 0.788 / 24.26 / 54.12 / 0.291, ours 0.75 → 0.798 / 22.44 / 53.73 / 0.319,
+1.0 → 0.783 / 20.97 / 52.48 / 0.352. InternVL and SmolVLM seeds: in the three lanes (three
+sampling now, 30 jobs pending); InternVL seed 1 temperature 0.75: 0.811 / 23.69 / 54.57 / 0.265.
