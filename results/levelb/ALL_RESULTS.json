@@ -2717,7 +2717,19 @@
   }
  },
  "geneval_coco_adarq_g2_b100_seed0": {
-  "metrics": {},
+  "metrics": {
+   "geneval": {
+    "geneval_overall": 0.3884446862239415,
+    "geneval_tasks": {
+     "color_attr": 0.1,
+     "colors": 0.5079787234042553,
+     "counting": 0.271875,
+     "position": 0.0975,
+     "single_object": 0.959375,
+     "two_object": 0.3939393939393939
+    }
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.9212,
    "render": 1.2359
@@ -2780,7 +2792,19 @@
   }
  },
  "geneval_coco_bifrost_seed0": {
-  "metrics": {},
+  "metrics": {
+   "geneval": {
+    "geneval_overall": 0.47781048517085756,
+    "geneval_tasks": {
+     "color_attr": 0.165,
+     "colors": 0.6835106382978723,
+     "counting": 0.365625,
+     "position": 0.1425,
+     "single_object": 0.9875,
+     "two_object": 0.5227272727272727
+    }
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.6425,
    "render": 1.2364

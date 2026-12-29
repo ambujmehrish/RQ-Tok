@@ -1,0 +1,15 @@
+{
+  "geneval_overall": 0.47781048517085756,
+  "geneval_tasks": {
+    "position": 0.1425,
+    "color_attr": 0.165,
+    "colors": 0.6835106382978723,
+    "two_object": 0.5227272727272727,
+    "counting": 0.365625,
+    "single_object": 0.9875
+  },
+  "images": 2212,
+  "prompts": 553,
+  "correct_images": 0.46112115732368897,
+  "doc": "GenEval (official evaluator): overall = mean of the six task accuracies"
+}
