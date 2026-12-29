@@ -4078,3 +4078,42 @@ GenEval: prompt directory built (job 1513067); the two rows of our selected vers
 sampling, six rows pending; no score yet. Cross-family seeds: InternVL seed 1 has the
 baseline (top-1 0.808, FID 23.17, sFID 55.99, R 0.277) and ours at 0.75 (0.811 / 23.69 / 54.57 /
 0.265), ours at 1.0 sampled and waiting for its score; SmolVLM seed 1 in progress.
+
+### Results 2026-12-29 21:50 UTC: GenEval (all eight rows); InternVL seed 1
+
+Runner alive, no failed job, disk 1,746 GB of 2,048 GB. All 17 GenEval jobs finished.
+
+**GenEval** (official evaluator; 553 prompts × 4 images at 256 px, seed 0; each row with its
+COCO sampling settings, untuned). COCO columns from the 5,000 val2017 captions.
+
+| row | overall | single | two obj. | counting | colours | position | colour attr. | COCO FID | COCO sFID |
+|---|---|---|---|---|---|---|---|---|---|
+| FLUX.1-dev alone (reference) | 0.589 | 0.984 | 0.692 | 0.541 | 0.758 | 0.138 | 0.420 | 32.37 | 98.71 |
+| **Bifrost-1 as published (baseline)** | **0.478** | 0.988 | 0.523 | 0.366 | 0.684 | 0.142 | 0.165 | 22.96 | 84.62 |
+| Bifrost-1 + our fix (guidance 2, noise 0.62) | 0.470 | 0.975 | 0.465 | 0.353 | 0.702 | 0.155 | 0.168 | 19.74 | 77.98 |
+| Bifrost-1 + our fix (guidance 2, noise 1.21) | 0.435 | 0.950 | 0.424 | 0.328 | 0.636 | 0.120 | 0.150 | 17.85 | 78.38 |
+| ours, selected (2-epoch), temperature 0.5 | 0.414 | 0.966 | 0.482 | 0.269 | 0.540 | 0.110 | 0.117 | 21.48 | 76.20 |
+| ours, selected (2-epoch), temperature 1.0 | 0.376 | 0.944 | 0.460 | 0.219 | 0.484 | 0.065 | 0.087 | 17.77 | 76.31 |
+| ours, 8-epoch, temperature 0.5 | 0.408 | 0.956 | 0.439 | 0.300 | 0.572 | 0.083 | 0.098 | 21.43 | 76.05 |
+| ours, 8-epoch, temperature 1.0 | 0.388 | 0.959 | 0.394 | 0.272 | 0.508 | 0.098 | 0.100 | 18.38 | 76.85 |
+
+As measured:
+- **On GenEval the baseline as published is ahead of our method: 0.478 against 0.414 (temperature
+  0.5) and 0.376 (1.0)** — 0.06 to 0.10, well beyond the 0.02 we set as "level". The gap is in
+  counting, colours, position and colour attribution; single objects are level, two objects
+  slightly lower.
+- Our training-free fix keeps the baseline's GenEval at the low noise dose (0.470) and loses
+  0.04 at the high one (0.435).
+- FLUX alone scores highest (0.589): as with the caption-retrieval measure, every bridge row
+  follows the prompt less than FLUX does by itself, and the more the bridge's latents
+  determine the image, the lower the score.
+- So under Bifrost-1's own protocol the two measures disagree: ours is ahead on COCO FID
+  (21.48 / 17.77 against 22.96) and sFID, and **behind on GenEval**. The statement "better than
+  the baseline on their protocol" holds for COCO FID only.
+
+**Cross-family, InternVL2.5-1B seed 1** (matched: ours interpolated at the baseline's top-1
+0.808, inside our range 0.802–0.811): baseline 23.17 / 55.99 / R 0.277; ours 23.09 / 54.15 /
+0.272 → ΔFID −0.08, ΔsFID −1.84, ΔR −0.005. Rows: ours 0.75 → 0.811 / 23.69 / 54.57 / 0.265;
+1.0 → 0.802 / 22.06 / 53.44 / 0.285. With seed 0 (−1.13 / −2.95 / +0.013): **ΔFID −0.60 ± 0.74
+(not separated from zero on two seeds), ΔsFID −2.39 ± 0.78.** Seed 2 and SmolVLM seeds 1–2
+are running (18 jobs pending).
