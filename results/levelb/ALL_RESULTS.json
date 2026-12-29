@@ -2142,7 +2142,15 @@
   }
  },
  "coco_adarq_e2_g2_b100_seed0": {
-  "metrics": {},
+  "metrics": {
+   "coco_val": {
+    "FID": 17.769558956436526,
+    "IS": 36.72336959838867,
+    "Precision": 0.7768,
+    "Recall": 0.5192,
+    "sFID": 76.3116356791129
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.9468,
    "render": 1.2265
