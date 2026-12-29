@@ -641,3 +641,5 @@ vision_denoising_type:  mar
   9968/10000 images
   9984/10000 images
   10000/10000 images
+wrote /home/ambuj.mehrish/work/levelb/samples/in100_bifrost_g20_n127_seed2/shard00of01.npz
+=== shard 0/1 of bifrost seed 2 done: /home/ambuj.mehrish/work/levelb/samples/in100_bifrost_g20_n127_seed2 ===

@@ -2111,7 +2111,15 @@
   }
  },
  "coco_adarq_e2_g2_b050_seed0": {
-  "metrics": {},
+  "metrics": {
+   "coco_val": {
+    "FID": 21.4790499799617,
+    "IS": 39.1726188659668,
+    "Precision": 0.8056,
+    "Recall": 0.4836,
+    "sFID": 76.19827866157698
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.951,
    "render": 1.2421
@@ -2932,6 +2940,27 @@
    "neg_prompt": "random-class",
    "residual_scale": 1.0,
    "seed": 1,
+   "split": "split_in100.npz",
+   "token_noise": 1.27
+  }
+ },
+ "in100_bifrost_g20_n127_seed2": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 0.6649,
+   "render": 1.2446
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "bifrost",
+   "branch": "branch_in100_bifrost",
+   "cfg_weight": 2.0,
+   "data": "imagenet256",
+   "dev_beta": 1.0,
+   "n": 10000,
+   "neg_prompt": "random-class",
+   "residual_scale": 1.0,
+   "seed": 2,
    "split": "split_in100.npz",
    "token_noise": 1.27
   }
