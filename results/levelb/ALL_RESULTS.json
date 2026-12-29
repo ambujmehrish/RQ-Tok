@@ -2611,6 +2611,29 @@
    "n": 10000
   }
  },
+ "geneval_coco_adarq_e2_g2_b050_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 0.9263,
+   "render": 1.2339
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "adarq",
+   "branch": "coco_adarq_xflow_e2",
+   "cfg_weight": 2.0,
+   "data": "geneval_prompts",
+   "dev_beta": 1.0,
+   "greedy_codes": true,
+   "heads": "coco_adarq_xflow_e2",
+   "mean_depth": 1.7654907888788427,
+   "n": 2212,
+   "neg_prompt": "random-class",
+   "res_beta": 0.5,
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz"
+  }
+ },
  "in100_adarq_xf_g2_b025_seed0": {
   "metrics": {
    "cls": {
