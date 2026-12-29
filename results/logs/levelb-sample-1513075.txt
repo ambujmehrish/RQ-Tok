@@ -137,3 +137,13 @@
   2064/2212 images
   2080/2212 images
   2096/2212 images
+  2112/2212 images
+  2128/2212 images
+  2144/2212 images
+  2160/2212 images
+  2176/2212 images
+  2192/2212 images
+  2208/2212 images
+  2212/2212 images
+wrote /home/ambuj.mehrish/work/levelb/samples/geneval_coco_fluxonly_seed0/shard00of01.npz
+=== shard 0/1 of flux seed 0 done: /home/ambuj.mehrish/work/levelb/samples/geneval_coco_fluxonly_seed0 ===

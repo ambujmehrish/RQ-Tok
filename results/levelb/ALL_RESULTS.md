@@ -76,11 +76,12 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | flux_seed0 | adm | 24.81 | 52.11 | 156.6 | 0.871 | 0.184 |  | 25.41 | 27.80 |  |  |  |
 | geneval_coco_adarq_e2_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.414 |
 | geneval_coco_adarq_e2_g2_b100_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.376 |
-| geneval_coco_adarq_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
+| geneval_coco_adarq_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.408 |
 | geneval_coco_adarq_g2_b100_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
 | geneval_coco_bifrost_g20_n062_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
 | geneval_coco_bifrost_g20_n121_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
 | geneval_coco_bifrost_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
+| geneval_coco_fluxonly_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |
 | in100_adarq_xf_g2_b025_seed0 | val_in100 | 25.12 | 57.32 | 64.3 | 0.808 | 0.262 | 0.803 |  |  |  |  |  |
 | in100_adarq_xfns_g2_b025_seed0 | val_in100 | 25.37 | 58.24 | 65.4 | 0.815 | 0.252 | 0.817 |  |  |  |  |  |
 | in100_adarq_xfns_g2_b050_seed0 | val_in100 | 24.05 | 55.93 | 65.3 | 0.813 | 0.282 | 0.809 |  |  |  |  |  |
