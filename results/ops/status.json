@@ -260,27 +260,11 @@
   },
   "ended_24h": [
    {
-    "elapsed": "00:01:39",
-    "end": "2026-12-28T05:04:18",
-    "exit": "0:0",
-    "jobid": "1512631",
-    "name": "clip-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:01:34",
     "end": "2026-12-28T07:29:56",
     "exit": "0:0",
     "jobid": "1512632",
     "name": "clip-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "03:57:23",
-    "end": "2026-12-28T05:02:39",
-    "exit": "0:0",
-    "jobid": "1512634",
-    "name": "levelb-branch",
     "state": "COMPLETED"
    },
    {
@@ -649,7 +633,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -1279,7 +1263,7 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "14:54",
+    "elapsed": "1:15:44",
     "jobid": "1512755",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1289,7 +1273,7 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "1:45:53",
+    "elapsed": "2:46:43",
     "jobid": "1512754",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1299,7 +1283,7 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "4:58:42",
+    "elapsed": "5:59:32",
     "jobid": "1512753",
     "name": "levelb-sample",
     "nodes": "1",
@@ -15090,5 +15074,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-29T04:33:50"
+ "updated": "2026-12-29T05:34:40"
 }
