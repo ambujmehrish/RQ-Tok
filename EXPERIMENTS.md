@@ -4057,3 +4057,11 @@ defaults unchanged (28 FLUX steps, ControlNet scale 0.7, guidance 3.5); models t
 eight rows sampling (553 × 4 images, seed 0, the row's exact COCO settings) and scoring:
 Bifrost-1 as published; + guidance 2 + noise 0.62 / 1.21; ours selected (2-epoch) at 0.5 /
 1.0; ours 8-epoch at 0.5 / 1.0; FLUX.1-dev alone.
+
+**Decision 2026-12-29 (user): COCO stays untuned.** "Leave coco untuned we r already better
+on their protocol." The text-to-image comparison is reported under Bifrost-1's own protocol
+(default settings, COCO FID; GenEval pending), with the rows as they are; no sampling
+settings are tuned on COCO for either arm. Under that protocol: Bifrost-1 as published FID
+22.96 / sFID 84.62; ours (selected) 21.48 / 76.20 at temperature 0.5 and 17.77 / 76.31 at
+1.0. The guidance + noise rows (our training-free fix: 19.74 / 17.85) and the
+caption-retrieval column stay in the record.
