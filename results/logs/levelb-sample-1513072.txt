@@ -21,3 +21,13 @@ vision_denoising_type:  mar
   48/2212 images
   64/2212 images
   80/2212 images
+  96/2212 images
+  112/2212 images
+  128/2212 images
+  144/2212 images
+  160/2212 images
+  176/2212 images
+  192/2212 images
+  208/2212 images
+  224/2212 images
+  240/2212 images
