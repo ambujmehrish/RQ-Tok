@@ -1,0 +1,2 @@
+553 prompts x 4 -> /home/ambuj.mehrish/work/levelb/geneval_prompts
+=== GenEval prompts ready: /home/ambuj.mehrish/work/levelb/geneval_prompts ===
