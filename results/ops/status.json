@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 21,
+   "PENDING": 19,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -352,14 +352,6 @@
     "exit": "0:0",
     "jobid": "1512696",
     "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "03:06:37",
-    "end": "2026-12-28T22:10:37",
-    "exit": "0:0",
-    "jobid": "1512745",
-    "name": "levelb-sample",
     "state": "COMPLETED"
    },
    {
@@ -723,6 +715,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:00:39",
+    "end": "2026-12-29T22:16:11",
+    "exit": "0:0",
+    "jobid": "1513036",
+    "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:05",
     "end": "2026-12-29T15:55:08",
     "exit": "0:0",
@@ -839,6 +839,14 @@
     "end": "2026-12-29T22:04:13",
     "exit": "0:0",
     "jobid": "1513081",
+    "name": "geneval-score",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:11:19",
+    "end": "2026-12-29T22:15:32",
+    "exit": "0:0",
+    "jobid": "1513082",
     "name": "geneval-score",
     "state": "COMPLETED"
    }
@@ -1003,23 +1011,13 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513083",
-    "name": "geneval-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T23:54:00",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513036",
-    "name": "class-acc",
+    "jobid": "1513038",
+    "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-29T23:34:13",
+    "start": "2026-12-29T23:46:11",
     "state": "PENDING",
-    "time_limit": "20:00"
+    "time_limit": "9:00:00"
    },
    {
     "elapsed": "0:00",
@@ -1103,16 +1101,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513038",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "9:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513037",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1142,17 +1130,7 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "3:21",
-    "jobid": "1513082",
-    "name": "geneval-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-29T22:04:13",
-    "state": "RUNNING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "15:01",
+    "elapsed": "25:22",
     "jobid": "1513029",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1162,7 +1140,17 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "23:55",
+    "elapsed": "1:44",
+    "jobid": "1513083",
+    "name": "geneval-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-29T22:16:11",
+    "state": "RUNNING",
+    "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "34:16",
     "jobid": "1513028",
     "name": "levelb-sample",
     "nodes": "1",
@@ -15228,14 +15216,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-29-ge-score-coco_bifrost_g20_n121": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-29T22:17:54",
+   "finished": "2026-12-29T22:17:54",
    "invalid": null,
    "jobid": "1513082",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T13:45:07",
@@ -15250,7 +15238,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T13:45:07",
@@ -15393,14 +15381,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-29-xs-classacc-in100_smol_bifrost_g20_n063-seed1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-29T22:17:54",
+   "finished": "2026-12-29T22:17:54",
    "invalid": null,
    "jobid": "1513036",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15753,5 +15741,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-29T22:07:33"
+ "updated": "2026-12-29T22:17:54"
 }
