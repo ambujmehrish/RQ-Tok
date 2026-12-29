@@ -1,0 +1,19 @@
+Loading pipeline components...:   0%|          | 0/7 [00:00<?, ?it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][A
+Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  8.06it/s][A
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  8.11it/s][ALoading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  8.09it/s]
+Loading pipeline components...:  29%|██▊       | 2/7 [00:00<00:00,  7.05it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s][ALoading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 51.49it/s]
+Loading pipeline components...:  43%|████▎     | 3/7 [00:00<00:00,  7.88it/s]You set `add_prefix_space`. The tokenizer needs to be converted from the slow tokenizers
+Loading pipeline components...:  57%|█████▋    | 4/7 [00:00<00:00,  3.74it/s]Loading pipeline components...:  71%|███████▏  | 5/7 [00:01<00:00,  4.42it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  6.39it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  5.76it/s]
+  16/2212 images
+  32/2212 images
+  48/2212 images
+  64/2212 images
+  80/2212 images
+  96/2212 images
+  112/2212 images
+  128/2212 images
+  144/2212 images
+  160/2212 images
+  176/2212 images

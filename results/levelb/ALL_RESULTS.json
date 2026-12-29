@@ -2703,6 +2703,25 @@
    "split": "split_seed0.npz"
   }
  },
+ "geneval_coco_bifrost_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 0.6425,
+   "render": 1.2364
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "bifrost",
+   "branch": "coco_bifrost_eq",
+   "cfg_weight": 1.0,
+   "data": "geneval_prompts",
+   "dev_beta": 1.0,
+   "n": 2212,
+   "neg_prompt": "empty",
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz"
+  }
+ },
  "in100_adarq_xf_g2_b025_seed0": {
   "metrics": {
    "cls": {
