@@ -1,0 +1,27 @@
+{
+ "id": "2026-12-29-ge-sample-coco_adarq_g2_b100",
+ "what": "GenEval (553 prompts x 4, seed 0): ours (8-epoch branch), temperature 1.0",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "coco_adarq_xflow",
+  "TOK": "${LEVELB_ROOT}/coco_adarq_tok",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "RES_BETA": "1.0",
+  "DATA": "${LEVELB_ROOT}/geneval_prompts",
+  "N": "2212",
+  "SEED": "0",
+  "TAG": "geneval_coco_adarq_g2_b100"
+ },
+ "sbatch": {
+  "time": "03:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-29-ge-prompts"
+ ]
+}

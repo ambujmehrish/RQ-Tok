@@ -4013,3 +4013,47 @@ The margin repeats on every seed. Rows (top-1 / FID / sFID / R): seed 1 baseline
 0.357; seed 2 baseline 0.788 / 24.26 / 54.12 / 0.291, ours 0.75 → 0.798 / 22.44 / 53.73 / 0.319,
 1.0 → 0.783 / 20.97 / 52.48 / 0.352. InternVL and SmolVLM seeds: in the three lanes (three
 sampling now, 30 jobs pending); InternVL seed 1 temperature 0.75: 0.811 / 23.69 / 54.57 / 0.265.
+
+### 2026-12-29 13:30 UTC: Bifrost-1's own text-to-image protocol; GenEval built and queued
+
+**What Bifrost-1 reports (arXiv 2508.05954, Sec. 4 and Table 3).** On COCO one number: FID
+on "30k randomly sampled images from MSCOCO validation set", called visual quality; prompt
+following is measured on GenEval and DPG-Bench; original prompts, no rewriting; inference
+defaults unchanged (28 FLUX steps, ControlNet scale 0.7, guidance 3.5); models trained on
+9 M / 62 M BLIP3-o images (COCO is zero-shot): COCO FID 23.02 (3B), 34.35 (7B). No CLIP score.
+- Already the same in our runs: the sampling defaults (our "as published" row), original
+  captions, COCO FID for every row.
+- Cannot be the same: the 30k set — a 30k validation sample is the 2014 split, most of which
+  is inside COCO train2017 that we trained on; the only clean test images are val2017's
+  5,000. And we train on COCO's 118k images, not on millions.
+- Under their metric (COCO FID): Bifrost-1 as published 22.96; + guidance and noise 19.74 /
+  17.85; ours (selected) 21.48 / 17.77. Our caption-retrieval column is our own addition; it
+  stays in the record.
+
+**GenEval (user: "Add GenEval").** Prompt following as in their paper, for both arms.
+- `levelb/geneval_io.py`: prompt directory for the sampler (row r asks for prompt r // 4;
+  2,212 rows), export of the sampled images into the evaluator's layout (every prompt four
+  images, checked against the recorded prompts and the official metadata), and the
+  evaluator's results as `samples_2212.geneval.metrics.json` (overall = mean of the six task
+  accuracies; must agree with the official summary). `scripts/levelb/geneval_prompts.sbatch`,
+  `scripts/levelb/geneval_score.sbatch` (official `evaluate_images.py` of the pinned,
+  calibrated checkout from Level A: 0.804 on the released Bifrost-1 7B, paper 0.81).
+- `sample.random_other_captions`: a prompt that occurs several times in the prompt set
+  (GenEval: four times) is no longer drawn as its own guidance negative; without repeats the
+  draw is unchanged (tested), so the COCO runs are unaffected.
+- Checked here: on the official prompt file at the pinned commit (553 prompts; 100 position,
+  100 colour attribution, 99 two objects, 94 colours, 80 single object, 80 counting) the
+  export gives 553 folders / 2,212 PNGs with the official metadata, and the summary equals
+  the official `summary_scores.py` on results in the evaluator's format. **Found before the
+  cluster:** the evaluator's environment is Python 3.9 and the module used a 3.10 feature;
+  fixed, guarded by a test, and all three steps were run under Python 3.9.25 with numpy
+  1.24 / PIL 9.5 (identical output). Not checkable here: the evaluator itself and sampling
+  on the real models (same sampler path as the COCO runs).
+- Caveat stated in advance: images are 256 px and the models saw only COCO captions, so
+  absolute scores will be far below the paper's (their models: millions of images, higher
+  resolution); the comparison between arms is what counts. FLUX reads the prompt in both.
+
+**Queued: `2026-12-29-ge-*`, 17 jobs (~10 GPU-hours):** the prompt directory, then for
+eight rows sampling (553 × 4 images, seed 0, the row's exact COCO settings) and scoring:
+Bifrost-1 as published; + guidance 2 + noise 0.62 / 1.21; ours selected (2-epoch) at 0.5 /
+1.0; ours 8-epoch at 0.5 / 1.0; FLUX.1-dev alone.

@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-29-ge-score-coco_adarq_g2_b050",
+ "what": "GenEval coco_adarq_g2_b050: official evaluator, overall and per-task scores",
+ "script": "scripts/levelb/geneval_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/geneval_coco_adarq_g2_b050_seed0"
+ },
+ "sbatch": {
+  "time": "01:30:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-29-ge-sample-coco_adarq_g2_b050"
+ ]
+}

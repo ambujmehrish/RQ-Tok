@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-29-ge-sample-coco_bifrost_g20_n121",
+ "what": "GenEval (553 prompts x 4, seed 0): Bifrost-1 + guidance 2 + noise 1.21",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "coco_bifrost_eq",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "TOKEN_NOISE": "1.21",
+  "DATA": "${LEVELB_ROOT}/geneval_prompts",
+  "N": "2212",
+  "SEED": "0",
+  "TAG": "geneval_coco_bifrost_g20_n121"
+ },
+ "sbatch": {
+  "time": "03:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-29-ge-prompts"
+ ]
+}

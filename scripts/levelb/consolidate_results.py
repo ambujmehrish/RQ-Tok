@@ -21,7 +21,7 @@ SETTINGS = ("arm", "n", "seed", "cfg_weight", "neg_prompt", "token_noise", "res_
             "greedy_codes", "residual_scale", "mar_steps", "flow_cfg_weight", "anchor_beta",
             "dev_beta", "data", "split", "branch", "heads", "mean_depth")  # fmt: skip
 NUMBERS = ("FID", "sFID", "IS", "Precision", "Recall", "top1", "top5", "clip_score", "r_at_1",
-           "r_at_5")  # fmt: skip
+           "r_at_5", "geneval_overall")  # fmt: skip
 TEST = ("adm", "val", "coco_val")
 
 
@@ -40,8 +40,9 @@ def main() -> None:
             ref = re.sub(r"^(samples_\d+|shard\d+of\d+)\.", "", f.name)[: -len(".metrics.json")]
             blob = json.loads(f.read_text())
             keep = {k: blob[k] for k in NUMBERS if isinstance(blob.get(k), (int, float))}
-            if isinstance(blob.get("real_images"), dict):
-                keep["real_images"] = blob["real_images"]
+            for extra in ("real_images", "geneval_tasks"):
+                if isinstance(blob.get(extra), dict):
+                    keep[extra] = blob[extra]
             if keep:
                 metrics[ref] = keep
         shard = sorted(d.glob("shard*of*.json"))
@@ -66,8 +67,8 @@ def main() -> None:
         " reference and the sampling settings: `ALL_RESULTS.json`.",
         "",
         "| set | test ref | FID | sFID | IS | P | R | top-1 | FID vs val | heldout FID | CLIP "
-        "| R@1 |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| R@1 | GenEval |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for name, r in rows.items():
         m = r["metrics"]
@@ -79,7 +80,8 @@ def main() -> None:
             f" | {cell(m, ref, 'IS', '{:.1f}')} | {cell(m, ref, 'Precision', '{:.3f}')}"
             f" | {cell(m, ref, 'Recall', '{:.3f}')} | {cell(m, cls, 'top1', '{:.3f}')}"
             f" | {cell(m, 'val', 'FID', '{:.2f}')} | {cell(m, 'heldout', 'FID', '{:.2f}')}"
-            f" | {cell(m, clip, 'clip_score', '{:.2f}')} | {cell(m, clip, 'r_at_1', '{:.3f}')} |"
+            f" | {cell(m, clip, 'clip_score', '{:.2f}')} | {cell(m, clip, 'r_at_1', '{:.3f}')}"
+            f" | {cell(m, 'geneval', 'geneval_overall', '{:.3f}')} |"
         )
     (ROOT / "ALL_RESULTS.md").write_text("\n".join(lines) + "\n")
     scored = sum(bool(r["metrics"]) for r in rows.values())

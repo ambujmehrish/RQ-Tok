@@ -47,6 +47,19 @@ def test_prompt_set_and_negatives(tmp_path):
         assert all(a != b for a, b in zip(neg, prompts[3:9], strict=True))
     seen = {random_other_captions(prompts, [0], rng)[0] for _ in range(300)}
     assert seen == set(prompts[1:])  # any other image's caption
+    # without repeated prompts the draw is the plain offset rule (earlier runs unchanged)
+    a, b = np.random.default_rng(5), np.random.default_rng(5)
+    off = b.integers(1, len(prompts), size=4)
+    assert random_other_captions(prompts, [0, 3, 7, 11], a) == [
+        prompts[(i + int(o)) % len(prompts)] for i, o in zip([0, 3, 7, 11], off, strict=True)
+    ]
+    # a prompt asked for several times (GenEval: four each) is never its own negative
+    rep = [p for p in ("a cat", "a dog", "a bench") for _ in range(4)]
+    for _ in range(300):
+        neg = random_other_captions(rep, range(12), rng)
+        assert all(x != y for x, y in zip(neg, rep, strict=True))
+    with pytest.raises(ValueError, match="one prompt only"):
+        random_other_captions(["x", "x"], [0], rng)
 
 
 def test_bifrost_arm_on_captions(tiny_vlm, tiny_flux, transformer, tmp_path):  # noqa: F811

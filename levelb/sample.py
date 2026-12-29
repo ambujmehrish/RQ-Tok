@@ -88,9 +88,22 @@ def random_other_classes(
 
 def random_other_captions(captions: list[str], position, rng: np.random.Generator) -> list[str]:
     """The guidance negative of text-to-image mode: for each image the caption of another,
-    random image of the prompt set (never its own row). Called once per decoding step."""
-    off = rng.integers(1, len(captions), size=len(position))
-    return [captions[(int(i) + int(o)) % len(captions)] for i, o in zip(position, off, strict=True)]
+    random image of the prompt set — never its own row, and never a row with the same text
+    (a prompt set can hold a prompt several times: GenEval asks for each one four times; the
+    draw then moves on to the next different prompt). Called once per decoding step."""
+    n = len(captions)
+    off = rng.integers(1, n, size=len(position))
+    out = []
+    for i, o in zip(position, off, strict=True):
+        j = (int(i) + int(o)) % n
+        for _ in range(n):
+            if captions[j] != captions[int(i)]:
+                break
+            j = (j + 1) % n
+        else:
+            raise ValueError("the prompt set holds one prompt only: no guidance negative")
+        out.append(captions[j])
+    return out
 
 
 def caption_prompts(root: pathlib.Path, which: str, n: int) -> tuple[np.ndarray, list[str]]:

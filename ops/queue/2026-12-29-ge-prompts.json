@@ -1,0 +1,11 @@
+{
+ "id": "2026-12-29-ge-prompts",
+ "what": "GenEval prompt directory (553 prompts x 4 rows) from the pinned official prompt file",
+ "script": "scripts/levelb/geneval_prompts.sbatch",
+ "env": {},
+ "sbatch": {
+  "time": "00:10:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

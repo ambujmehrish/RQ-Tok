@@ -1,0 +1,20 @@
+{
+ "id": "2026-12-29-ge-sample-coco_fluxonly",
+ "what": "GenEval (553 prompts x 4, seed 0): FLUX.1-dev alone (reference)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "flux",
+  "DATA": "${LEVELB_ROOT}/geneval_prompts",
+  "N": "2212",
+  "SEED": "0",
+  "TAG": "geneval_coco_fluxonly"
+ },
+ "sbatch": {
+  "time": "03:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-29-ge-prompts"
+ ]
+}
