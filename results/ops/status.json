@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 19,
+   "PENDING": 18,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -849,6 +849,14 @@
     "jobid": "1513082",
     "name": "geneval-score",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:11:22",
+    "end": "2026-12-29T22:27:33",
+    "exit": "0:0",
+    "jobid": "1513083",
+    "name": "geneval-score",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -937,7 +945,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1746G 2048G 2248G 626k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1746G 2048G 2248G 622k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -1008,16 +1016,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513038",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-29T23:46:11",
-    "state": "PENDING",
-    "time_limit": "9:00:00"
    },
    {
     "elapsed": "0:00",
@@ -1130,7 +1128,7 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "25:22",
+    "elapsed": "35:44",
     "jobid": "1513029",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1140,22 +1138,22 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "1:44",
-    "jobid": "1513083",
-    "name": "geneval-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-29T22:16:11",
-    "state": "RUNNING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "34:16",
+    "elapsed": "44:38",
     "jobid": "1513028",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
     "start": "2026-12-29T21:43:39",
+    "state": "RUNNING",
+    "time_limit": "9:00:00"
+   },
+   {
+    "elapsed": "0:44",
+    "jobid": "1513038",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-29T22:27:33",
     "state": "RUNNING",
     "time_limit": "9:00:00"
    }
@@ -15231,14 +15229,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-29-ge-score-coco_fluxonly": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-29T22:28:16",
+   "finished": "2026-12-29T22:28:16",
    "invalid": null,
    "jobid": "1513083",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T13:45:07",
@@ -15478,7 +15476,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15741,5 +15739,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-29T22:17:54"
+ "updated": "2026-12-29T22:28:16"
 }
