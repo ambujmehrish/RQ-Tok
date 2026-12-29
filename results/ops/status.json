@@ -355,22 +355,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "02:42:34",
-    "end": "2026-12-28T15:26:45",
-    "exit": "0:0",
-    "jobid": "1512665",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "02:42:53",
-    "end": "2026-12-28T15:40:28",
-    "exit": "0:0",
-    "jobid": "1512666",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:11:30",
     "end": "2026-12-28T18:48:05",
     "exit": "0:0",
@@ -427,76 +411,12 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512675",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512676",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
     "elapsed": "05:20:50",
     "end": "2026-12-28T20:47:35",
     "exit": "0:0",
     "jobid": "1512677",
     "name": "levelb-sample",
     "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512678",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512679",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512680",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512681",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512682",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512683",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
    },
    {
     "elapsed": "00:16:50",
@@ -521,78 +441,6 @@
     "jobid": "1512696",
     "name": "class-acc",
     "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512716",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512717",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512718",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512719",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512720",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512721",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512722",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512723",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-28T14:53:06",
-    "exit": "0:0",
-    "jobid": "1512724",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
    },
    {
     "elapsed": "03:06:37",
@@ -965,6 +813,16 @@
   "squeue": [
    {
     "elapsed": "0:00",
+    "jobid": "1513067",
+    "name": "geneval-prompts",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-29T21:00:36",
+    "state": "PENDING",
+    "time_limit": "10:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1513049",
     "name": "adm-score",
     "nodes": "1",
@@ -1072,16 +930,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513067",
-    "name": "geneval-prompts",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-29T21:00:36",
-    "state": "PENDING",
-    "time_limit": "10:00"
    },
    {
     "elapsed": "0:00",
@@ -1434,7 +1282,7 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "2:45:20",
+    "elapsed": "3:46:10",
     "jobid": "1513019",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1444,7 +1292,7 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "2:45:20",
+    "elapsed": "3:46:10",
     "jobid": "1513020",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1454,7 +1302,7 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "2:45:20",
+    "elapsed": "3:46:10",
     "jobid": "1513021",
     "name": "levelb-sample",
     "nodes": "1",
@@ -16045,5 +15893,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-29T14:45:55"
+ "updated": "2026-12-29T15:46:45"
 }
