@@ -2837,7 +2837,15 @@
   }
  },
  "in100_adarq_xfns_g2_b100_seed2": {
-  "metrics": {},
+  "metrics": {
+   "val_in100": {
+    "FID": 20.96825000743587,
+    "IS": 63.56295394897461,
+    "Precision": 0.7922,
+    "Recall": 0.3524,
+    "sFID": 52.476916850377734
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.9076,
    "render": 1.2373
@@ -3246,6 +3254,30 @@
    "neg_prompt": "random-class",
    "res_beta": 0.75,
    "residual_scale": 1.0,
+   "split": "split_in100.npz"
+  }
+ },
+ "in100_ivl1b_adarq_xfns_g2_b075_seed1": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 0.5066,
+   "render": 1.2167
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "adarq",
+   "branch": "adarq_in100_ivl1b_xflow_nosem",
+   "cfg_weight": 2.0,
+   "data": "imagenet256_in100_internvl2_5_1b",
+   "dev_beta": 1.0,
+   "greedy_codes": true,
+   "heads": "adarq_in100_ivl1b_xflow_nosem",
+   "mean_depth": 1.691190625,
+   "n": 10000,
+   "neg_prompt": "random-class",
+   "res_beta": 0.75,
+   "residual_scale": 1.0,
+   "seed": 1,
    "split": "split_in100.npz"
   }
  },
