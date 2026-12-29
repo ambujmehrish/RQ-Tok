@@ -3665,7 +3665,15 @@
   }
  },
  "in100_smol_adarq_xfns_g2_b075_seed1": {
-  "metrics": {},
+  "metrics": {
+   "val_in100": {
+    "FID": 23.292801540327275,
+    "IS": 64.67613983154297,
+    "Precision": 0.8276,
+    "Recall": 0.2548,
+    "sFID": 56.19321299763976
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.5043,
    "render": 1.2281

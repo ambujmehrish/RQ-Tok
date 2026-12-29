@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 40,
+   "PENDING": 39,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -747,6 +747,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:18:11",
+    "end": "2026-12-29T17:09:47",
+    "exit": "0:0",
+    "jobid": "1513024",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:35",
     "end": "2026-12-29T16:13:47",
     "exit": "0:0",
@@ -849,7 +857,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1739G 2048G 2248G 622k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1740G 2048G 2248G 622k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -877,7 +885,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-30T00:51:00",
+    "start": "2026-12-29T23:09:00",
     "state": "PENDING",
     "time_limit": "3:00:00"
    },
@@ -897,7 +905,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T21:51:00",
+    "start": "2026-12-29T20:09:48",
     "state": "PENDING",
     "time_limit": "3:00:00"
    },
@@ -906,18 +914,8 @@
     "jobid": "1513070",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T20:03:25",
-    "state": "PENDING",
-    "time_limit": "3:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513069",
-    "name": "levelb-sample",
-    "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-29T18:51:36",
+    "start": "2026-12-29T20:03:25",
     "state": "PENDING",
     "time_limit": "3:00:00"
    },
@@ -1003,11 +1001,21 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1513027",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-30T02:29:00",
+    "state": "PENDING",
+    "time_limit": "20:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1513025",
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-30T03:51:00",
+    "start": "2026-12-30T02:09:00",
     "state": "PENDING",
     "time_limit": "20:00"
    },
@@ -1242,17 +1250,17 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1513027",
-    "name": "class-acc",
+    "elapsed": "4:50",
+    "jobid": "1513069",
+    "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "20:00"
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-29T17:09:48",
+    "state": "RUNNING",
+    "time_limit": "3:00:00"
    },
    {
-    "elapsed": "0:48",
+    "elapsed": "11:13",
     "jobid": "1513068",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1262,17 +1270,7 @@
     "time_limit": "3:00:00"
    },
    {
-    "elapsed": "12:37",
-    "jobid": "1513024",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-29T16:51:36",
-    "state": "RUNNING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "50:26",
+    "elapsed": "1:00:51",
     "jobid": "1513030",
     "name": "levelb-sample",
     "nodes": "1",
@@ -15150,7 +15148,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T13:45:07",
@@ -15773,14 +15771,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-29-xs-score-in100_smol_adarq_xfns_g2_b075-seed1-val_in100": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-29T17:14:37",
+   "finished": "2026-12-29T17:14:37",
    "invalid": null,
    "jobid": "1513024",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15863,5 +15861,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-29T17:04:12"
+ "updated": "2026-12-29T17:14:37"
 }
