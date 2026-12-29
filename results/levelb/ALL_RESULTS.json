@@ -3941,7 +3941,15 @@
   }
  },
  "in100_smol_bifrost_g20_n063_seed1": {
-  "metrics": {},
+  "metrics": {
+   "val_in100": {
+    "FID": 27.18694207512044,
+    "IS": 63.69883346557617,
+    "Precision": 0.817,
+    "Recall": 0.1928,
+    "sFID": 63.21016355756194
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.1874,
    "render": 1.2182
