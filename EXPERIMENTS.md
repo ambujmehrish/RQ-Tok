@@ -4072,3 +4072,9 @@ running: GenEval (`2026-12-29-ge-*`, eight rows) and the cross-family seeds 1–
 and SmolVLM (`2026-12-29-xs-*`). When both are in, the experiments are closed and the
 complete analysis follows (user, 12-17: "Once we have all results we will do complete
 analysis").
+
+**2026-12-29 16:45 UTC (status).** Runner alive, no failed job, disk 1,740 GB of 2,048 GB.
+GenEval: prompt directory built (job 1513067); the two rows of our selected version are
+sampling, six rows pending; no score yet. Cross-family seeds: InternVL seed 1 has the
+baseline (top-1 0.808, FID 23.17, sFID 55.99, R 0.277) and ours at 0.75 (0.811 / 23.69 / 54.57 /
+0.265), ours at 1.0 sampled and waiting for its score; SmolVLM seed 1 in progress.
