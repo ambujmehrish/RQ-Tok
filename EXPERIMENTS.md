@@ -4065,3 +4065,10 @@ settings are tuned on COCO for either arm. Under that protocol: Bifrost-1 as pub
 22.96 / sFID 84.62; ours (selected) 21.48 / 76.20 at temperature 0.5 and 17.77 / 76.31 at
 1.0. The guidance + noise rows (our training-free fix: 19.74 / 17.85) and the
 caption-retrieval column stay in the record.
+
+**Decision 2026-12-29 (user): GenEval is the last experiment.** "Lets keep geneval as last
+experiment. We r already better than baseline." Nothing further is queued after what is
+running: GenEval (`2026-12-29-ge-*`, eight rows) and the cross-family seeds 1–2 for InternVL
+and SmolVLM (`2026-12-29-xs-*`). When both are in, the experiments are closed and the
+complete analysis follows (user, 12-17: "Once we have all results we will do complete
+analysis").
