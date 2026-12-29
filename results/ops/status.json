@@ -294,8 +294,8 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 34,
-   "RUNNING": 1
+   "PENDING": 30,
+   "RUNNING": 3
   },
   "ended_24h": [
    {
@@ -344,14 +344,6 @@
     "exit": "0:0",
     "jobid": "1512657",
     "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "01:04:27",
-    "end": "2026-12-28T11:48:49",
-    "exit": "0:0",
-    "jobid": "1512659",
-    "name": "levelb-adarq",
     "state": "COMPLETED"
    },
    {
@@ -459,6 +451,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:42:45",
+    "end": "2026-12-29T11:59:55",
+    "exit": "0:0",
+    "jobid": "1512674",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:00:00",
     "end": "2026-12-28T14:53:06",
     "exit": "0:0",
@@ -536,6 +536,14 @@
     "exit": "0:0",
     "jobid": "1512686",
     "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:41",
+    "end": "2026-12-29T12:00:36",
+    "exit": "0:0",
+    "jobid": "1512693",
+    "name": "class-acc",
     "state": "COMPLETED"
    },
    {
@@ -940,13 +948,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc15",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:rtx6000:2",
@@ -985,7 +993,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1732G 2048G 2248G 622k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1737G 2048G 2248G 622k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -1288,54 +1296,34 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1513021",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "9:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513020",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "9:00:00"
-   },
-   {
-    "elapsed": "0:00",
+    "elapsed": "3:03",
     "jobid": "1513019",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-29T12:00:36",
+    "state": "RUNNING",
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1512693",
-    "name": "class-acc",
+    "elapsed": "3:03",
+    "jobid": "1513020",
+    "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "20:00"
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-29T12:00:36",
+    "state": "RUNNING",
+    "time_limit": "9:00:00"
    },
    {
-    "elapsed": "1:26:02",
-    "jobid": "1512674",
-    "name": "adm-score",
+    "elapsed": "3:03",
+    "jobid": "1513021",
+    "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-29T10:17:10",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-29T12:00:36",
     "state": "RUNNING",
-    "time_limit": "4:00:00"
+    "time_limit": "9:00:00"
    }
   ]
  },
@@ -13142,14 +13130,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-28-fs-classacc-adarq_xfns_g2_b100-seed0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-29T12:03:39",
+   "finished": "2026-12-29T12:03:39",
    "invalid": null,
    "jobid": "1512693",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-28T10:58:15",
@@ -13187,14 +13175,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-28-fs-score-adarq_xfns_g2_b100-seed0-val": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-29T12:03:39",
+   "finished": "2026-12-29T12:03:39",
    "invalid": null,
    "jobid": "1512674",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-28T10:58:15",
@@ -15339,7 +15327,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15369,7 +15357,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15399,7 +15387,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15647,5 +15635,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-29T11:43:11"
+ "updated": "2026-12-29T12:03:39"
 }
