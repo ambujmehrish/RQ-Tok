@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-29-xs-score-in100_ivl1b_adarq_xfns_g2_b100-seed1-val_in100",
+ "what": "TEST in100_ivl1b_adarq_xfns_g2_b100 seed 1: FID/sFID/IS/P/R vs val_in100",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/in100_ivl1b_adarq_xfns_g2_b100_seed1",
+  "REF": "val_in100"
+ },
+ "sbatch": {
+  "time": "02:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-29-xs-sample-in100_ivl1b_adarq_xfns_g2_b100-seed1"
+ ]
+}

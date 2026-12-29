@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-29-xs-score-in100_ivl1b_bifrost_g20_n033-seed2-val_in100",
+ "what": "TEST in100_ivl1b_bifrost_g20_n033 seed 2: FID/sFID/IS/P/R vs val_in100",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/in100_ivl1b_bifrost_g20_n033_seed2",
+  "REF": "val_in100"
+ },
+ "sbatch": {
+  "time": "02:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-29-xs-sample-in100_ivl1b_bifrost_g20_n033-seed2"
+ ]
+}

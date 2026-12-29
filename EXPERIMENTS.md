@@ -3919,3 +3919,22 @@ lower R@1 than the baseline as published (0.394 / 0.365 against 0.446).
 
 Other queues: full-scale temperature 1.0 sampled (scores pending); cross-family seeds: one
 chain done, two sampling, 49 pending.
+
+### 2026-12-29 06:40 UTC: no new scores overnight — my reorder starved the scoring jobs; fixed
+
+Runner alive, no failed job, disk 1,732 GB of 2,048 GB. But between 21:45 and 06:35 UTC no
+scoring job ran: the six pending text-to-image jobs (CLIP of the two guided baseline rows;
+scores and CLIP of the selected 2-epoch rows, both sampled) and the full-scale temperature-1.0
+scores sat behind cross-family **sampling** jobs.
+**Cause (mine):** yesterday's reorder gated the cross-family sampling jobs behind the head
+stage, so they all became eligible when it ended (17:27 UTC). Scoring jobs become eligible
+only when their own sampling ends, i.e. later, and SLURM ranks our jobs by how long they have
+been eligible — so every freed node went to the next 5-hour sampling job.
+**Fix:** the 11 cross-family chains whose sampling had not started are cancelled
+(`2026-12-29-xs-cancel-reorder`) and requeued unchanged as `2026-12-29-xs-*` in **three
+lanes**: a lane runs one chain at a time (sample → score → class accuracy → next sample), so
+each run is scored before that lane's next sampling starts, and each lane's first sampling
+waits for the pending text-to-image and full-scale scoring jobs. The three sampling jobs
+that are running and the chains already sampled are untouched. No run setting changed.
+Cross-family seeds so far: sampled seed 1 Qwen (all three rows) and seed 2 Qwen temperature
+0.75; none scored yet.
