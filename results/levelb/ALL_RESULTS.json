@@ -2709,7 +2709,15 @@
   }
  },
  "in100_adarq_xfns_g2_b075_seed1": {
-  "metrics": {},
+  "metrics": {
+   "val_in100": {
+    "FID": 22.05436516291428,
+    "IS": 65.58905792236328,
+    "Precision": 0.8005,
+    "Recall": 0.2946,
+    "sFID": 53.90617595288222
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.9096,
    "render": 1.2377
