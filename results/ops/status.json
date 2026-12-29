@@ -909,6 +909,16 @@
   "squeue": [
    {
     "elapsed": "0:00",
+    "jobid": "1512749",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-29T12:29:48",
+    "state": "PENDING",
+    "time_limit": "30:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1512696",
     "name": "class-acc",
     "nodes": "1",
@@ -1029,6 +1039,16 @@
    },
    {
     "elapsed": "0:00",
+    "jobid": "1512785",
+    "name": "class-acc",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-29T12:59:00",
+    "state": "PENDING",
+    "time_limit": "20:00"
+   },
+   {
+    "elapsed": "0:00",
     "jobid": "1512750",
     "name": "clip-score",
     "nodes": "1",
@@ -1039,13 +1059,13 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512749",
-    "name": "clip-score",
+    "jobid": "1512787",
+    "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T12:29:48",
+    "start": "2026-12-29T13:19:00",
     "state": "PENDING",
-    "time_limit": "30:00"
+    "time_limit": "20:00"
    },
    {
     "elapsed": "0:00",
@@ -1059,31 +1079,11 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512785",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T12:59:00",
-    "state": "PENDING",
-    "time_limit": "20:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1512788",
     "name": "class-acc",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
     "start": "2026-12-29T13:38:00",
-    "state": "PENDING",
-    "time_limit": "20:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512787",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T13:19:00",
     "state": "PENDING",
     "time_limit": "20:00"
    },
@@ -1338,7 +1338,7 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "2:41",
+    "elapsed": "13:01",
     "jobid": "1512772",
     "name": "adm-score",
     "nodes": "1",
@@ -1348,7 +1348,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "14:22",
+    "elapsed": "24:42",
     "jobid": "1512674",
     "name": "adm-score",
     "nodes": "1",
@@ -1358,7 +1358,7 @@
     "time_limit": "4:00:00"
    },
    {
-    "elapsed": "1:44",
+    "elapsed": "12:04",
     "jobid": "1512773",
     "name": "adm-score",
     "nodes": "1",
@@ -15677,5 +15677,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-29T10:31:31"
+ "updated": "2026-12-29T10:41:51"
 }
