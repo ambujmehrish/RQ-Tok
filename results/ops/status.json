@@ -255,7 +255,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 58,
+   "PENDING": 57,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -610,6 +610,14 @@
     "jobid": "1512751",
     "name": "levelb-sample",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "06:08:20",
+    "end": "2026-12-29T04:18:57",
+    "exit": "0:0",
+    "jobid": "1512752",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -641,7 +649,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc12",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -689,7 +697,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc27",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -698,7 +706,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1728G 2048G 2248G 621k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1730G 2048G 2248G 621k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -726,7 +734,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T16:10:00",
+    "start": "2026-12-29T13:18:57",
     "state": "PENDING",
     "time_limit": "9:00:00"
    },
@@ -745,18 +753,8 @@
     "jobid": "1512756",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-29T08:35:09",
-    "state": "PENDING",
-    "time_limit": "9:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512755",
-    "name": "levelb-sample",
-    "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-29T07:10:37",
+    "start": "2026-12-29T08:35:09",
     "state": "PENDING",
     "time_limit": "9:00:00"
    },
@@ -842,16 +840,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1512670",
-    "name": "clip-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "30:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1512673",
     "name": "adm-score",
     "nodes": "1",
@@ -859,6 +847,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512670",
+    "name": "clip-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "30:00"
    },
    {
     "elapsed": "0:00",
@@ -893,6 +891,16 @@
    {
     "elapsed": "0:00",
     "jobid": "1512768",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1512769",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
@@ -1043,16 +1051,6 @@
    {
     "elapsed": "0:00",
     "jobid": "1512770",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1512769",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
@@ -1281,7 +1279,17 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "44:45",
+    "elapsed": "4:32",
+    "jobid": "1512755",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-29T04:18:57",
+    "state": "RUNNING",
+    "time_limit": "9:00:00"
+   },
+   {
+    "elapsed": "1:35:31",
     "jobid": "1512754",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1291,22 +1299,12 @@
     "time_limit": "9:00:00"
    },
    {
-    "elapsed": "3:57:34",
+    "elapsed": "4:48:20",
     "jobid": "1512753",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
     "start": "2026-12-28T23:35:09",
-    "state": "RUNNING",
-    "time_limit": "9:00:00"
-   },
-   {
-    "elapsed": "5:22:06",
-    "jobid": "1512752",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-28T22:10:37",
     "state": "RUNNING",
     "time_limit": "9:00:00"
    }
@@ -14597,14 +14595,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-28b-xs-sample-in100_adarq_xfns_g2_b075-seed2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-29T04:23:28",
+   "finished": "2026-12-29T04:23:28",
    "invalid": null,
    "jobid": "1512752",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-28T14:53:04",
@@ -14649,7 +14647,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-28T14:53:04",
@@ -15092,5 +15090,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-29T03:32:43"
+ "updated": "2026-12-29T04:23:28"
 }
