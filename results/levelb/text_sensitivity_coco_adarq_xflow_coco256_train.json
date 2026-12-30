@@ -1,0 +1,41 @@
+{
+  "arm": "adarq",
+  "branch": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow/final_trainable.pt",
+  "heads": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow/final_heads.pt",
+  "data": "/home/ambuj.mehrish/work/levelb/coco256",
+  "rows": "train",
+  "n": 2000,
+  "score": "code CE, nats per code",
+  "ratios": {
+    "1.0": {
+      "right": 3.120676040649414,
+      "wrong": 4.841911792755127,
+      "wrong_minus_right": 1.721235752105713,
+      "wrong_minus_right_relative": 0.5515586137771606,
+      "images_where_right_beats_one_wrong": 0.998,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.9855,
+        "mean_rank": 1.0175
+      },
+      "paraphrase": 3.117152452468872,
+      "paraphrase_minus_right": -0.003523588180541992
+    },
+    "0.5": {
+      "right": 1.0778768062591553,
+      "wrong": 1.1286433935165405,
+      "wrong_minus_right": 0.050766587257385254,
+      "wrong_minus_right_relative": 0.04709869250655174,
+      "images_where_right_beats_one_wrong": 0.9095,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.684,
+        "mean_rank": 1.681
+      },
+      "paraphrase": 1.0776467323303223,
+      "paraphrase_minus_right": -0.0002300739288330078
+    }
+  }
+}

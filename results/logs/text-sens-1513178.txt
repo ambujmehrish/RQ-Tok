@@ -4,3 +4,113 @@
 Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  5.23it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  5.74it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  5.65it/s]
 /home/ambuj.mehrish/projects/RQ-Tok/levelb/sample.py:429: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
   state = torch.load(branch_ckpt, map_location="cpu")
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/sample.py:461: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  heads.load_state_dict(torch.load(heads_ckpt, map_location="cpu"))
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+vision_denoising_type:  mar
+  ratio 1.0: 64/2000
+  ratio 1.0: 128/2000
+  ratio 1.0: 192/2000
+  ratio 1.0: 256/2000
+  ratio 1.0: 320/2000
+  ratio 1.0: 384/2000
+  ratio 1.0: 448/2000
+  ratio 1.0: 512/2000
+  ratio 1.0: 576/2000
+  ratio 1.0: 640/2000
+  ratio 1.0: 704/2000
+  ratio 1.0: 768/2000
+  ratio 1.0: 832/2000
+  ratio 1.0: 896/2000
+  ratio 1.0: 960/2000
+  ratio 1.0: 1024/2000
+  ratio 1.0: 1088/2000
+  ratio 1.0: 1152/2000
+  ratio 1.0: 1216/2000
+  ratio 1.0: 1280/2000
+  ratio 1.0: 1344/2000
+  ratio 1.0: 1408/2000
+  ratio 1.0: 1472/2000
+  ratio 1.0: 1536/2000
+  ratio 1.0: 1600/2000
+  ratio 1.0: 1664/2000
+  ratio 1.0: 1728/2000
+  ratio 1.0: 1792/2000
+  ratio 1.0: 1856/2000
+  ratio 1.0: 1920/2000
+  ratio 1.0: 1984/2000
+  ratio 1.0: 2000/2000
+  ratio 0.5: 64/2000
+  ratio 0.5: 128/2000
+  ratio 0.5: 192/2000
+  ratio 0.5: 256/2000
+  ratio 0.5: 320/2000
+  ratio 0.5: 384/2000
+  ratio 0.5: 448/2000
+  ratio 0.5: 512/2000
+  ratio 0.5: 576/2000
+  ratio 0.5: 640/2000
+  ratio 0.5: 704/2000
+  ratio 0.5: 768/2000
+  ratio 0.5: 832/2000
+  ratio 0.5: 896/2000
+  ratio 0.5: 960/2000
+  ratio 0.5: 1024/2000
+  ratio 0.5: 1088/2000
+  ratio 0.5: 1152/2000
+  ratio 0.5: 1216/2000
+  ratio 0.5: 1280/2000
+  ratio 0.5: 1344/2000
+  ratio 0.5: 1408/2000
+  ratio 0.5: 1472/2000
+  ratio 0.5: 1536/2000
+  ratio 0.5: 1600/2000
+  ratio 0.5: 1664/2000
+  ratio 0.5: 1728/2000
+  ratio 0.5: 1792/2000
+  ratio 0.5: 1856/2000
+  ratio 0.5: 1920/2000
+  ratio 0.5: 1984/2000
+  ratio 0.5: 2000/2000
+{
+  "arm": "adarq",
+  "branch": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow/final_trainable.pt",
+  "heads": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow/final_heads.pt",
+  "data": "/home/ambuj.mehrish/work/levelb/coco256",
+  "rows": "train",
+  "n": 2000,
+  "score": "code CE, nats per code",
+  "ratios": {
+    "1.0": {
+      "right": 3.120676040649414,
+      "wrong": 4.841911792755127,
+      "wrong_minus_right": 1.721235752105713,
+      "wrong_minus_right_relative": 0.5515586137771606,
+      "images_where_right_beats_one_wrong": 0.998,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.9855,
+        "mean_rank": 1.0175
+      },
+      "paraphrase": 3.117152452468872,
+      "paraphrase_minus_right": -0.003523588180541992
+    },
+    "0.5": {
+      "right": 1.0778768062591553,
+      "wrong": 1.1286433935165405,
+      "wrong_minus_right": 0.050766587257385254,
+      "wrong_minus_right_relative": 0.04709869250655174,
+      "images_where_right_beats_one_wrong": 0.9095,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.684,
+        "mean_rank": 1.681
+      },
+      "paraphrase": 1.0776467323303223,
+      "paraphrase_minus_right": -0.0002300739288330078
+    }
+  }
+}
+=== caption-swap check done: results/levelb/text_sensitivity_coco_adarq_xflow_coco256_train.json ===
