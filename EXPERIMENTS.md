@@ -4275,3 +4275,45 @@ ours selected 2-epoch} on held-out captions, and colour on training captions for
 Reading, fixed now: both arms near chance → neither bridge encodes the attribute (the image's
 attributes then come from FLUX's text path where the bridge leaves room, and from the
 bridge's arbitrary choice where it does not); the baseline clearly above ours → the head.
+
+### Results 2026-12-30 12:40 UTC: attribute check (colour valid; number and position to be rerun); SmolVLM seed 2
+
+All `2026-12-30-attr-*` jobs finished. **A bug of mine invalidates the number and position
+runs:** the spelling rule "grey → gray" was applied to every attribute kind, so captions
+with "grey" and no number / no left-right word were taken in and had "grey" replaced (the
+position file's first example: "a grey cat …" → "a left cat …"). Colour is unaffected.
+Fixed (the spelling table is per kind), with a test that every swap stays inside its own
+kind; number and position requeued as `2026-12-30-attr2-*` (6 short jobs; position also on
+training captions, where 2,000 examples exist against a few dozen held-out).
+
+**Colour (valid), mask ratio 1.0, the image's own caption against 7 copies with another
+colour word; chance 12.5%.**
+
+| model | rows (n) | wrong − right | identification |
+|---|---|---|---|
+| Bifrost-1 baseline | COCO held-out (749) | +0.77% | 41.9% |
+| ours, selected 2-epoch | COCO held-out (749) | +1.08% | 47.7% |
+| Bifrost-1 baseline | COCO train (2,000) | +0.73% | 44.2% |
+| ours, selected 2-epoch | COCO train (2,000) | +1.07% | 48.1% |
+
+At mask ratio 0.5: 12.8–13.6% (chance) for both arms.
+- Against the reading fixed beforehand: neither "both near chance" nor "baseline clearly
+  above ours". **Both bridges encode colour, weakly and about equally** — the right colour
+  wins among 8 for 42% (baseline) and 48% (ours), against 95.5% / 97.5% for the scene as a
+  whole; swapping the colour changes the score by about 1%, another scene by 21–49%.
+- Training captions are no better than held-out ones (44% / 48%): the weakness is not
+  missing coverage of these images, the bridges simply bind colour words loosely.
+- Our head is not behind the baseline here either.
+
+**Cross-family, SmolVLM-500M seed 2:** baseline 0.800 / 26.91 / 63.50 / 0.212; ours
+interpolated 23.16 / 56.12 / 0.269 → ΔFID −3.75, ΔsFID −7.39, ΔR +0.057. **Final 3-seed table
+(matched class accuracy; ours minus Bifrost-1 + guidance + noise):**
+
+| backbone | ΔFID | ΔsFID | ΔR |
+|---|---|---|---|
+| Qwen2.5-VL-3B (reduced recipe) | −2.55 ± 0.49 | −0.96 ± 0.31 | +0.043 ± 0.011 |
+| InternVL2.5-1B | −0.73 ± 0.57 | −2.48 ± 0.57 | +0.007 ± 0.010 |
+| SmolVLM-500M | −3.82 ± 0.09 | −7.22 ± 0.16 | +0.064 ± 0.007 |
+
+The baseline's top-1 is inside our range on all nine (backbone, seed) pairs. The cross-family
+seed runs are complete.

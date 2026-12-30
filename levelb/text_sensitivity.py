@@ -79,18 +79,18 @@ ATTRIBUTES = {
     "number": ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
     "position": ["left", "right"],
 }  # fmt: skip
-SPELLINGS = {"grey": "gray"}  # counted as the listed word
+SPELLINGS = {"colour": {"grey": "gray"}}  # other spellings, counted as the listed word
 
 
 def attribute_swaps(caption: str, kind: str, k: int, rng: np.random.Generator) -> list[str] | None:
     """``k`` copies of ``caption`` with its one ``kind`` word replaced by other words of the
     kind, or None when the caption does not hold exactly one such word."""
-    words = ATTRIBUTES[kind]
-    pattern = re.compile(r"\b(" + "|".join([*words, *SPELLINGS]) + r")\b", re.IGNORECASE)
+    words, alias = ATTRIBUTES[kind], SPELLINGS.get(kind, {})
+    pattern = re.compile(r"\b(" + "|".join([*words, *alias]) + r")\b", re.IGNORECASE)
     found = pattern.findall(caption)
     if len(found) != 1:
         return None
-    own = SPELLINGS.get(found[0].lower(), found[0].lower())
+    own = alias.get(found[0].lower(), found[0].lower())
     others = [w for w in words if w != own]
     if k > len(others):
         raise SystemExit(f"--negatives {kind}: at most {len(others) + 1} candidates")

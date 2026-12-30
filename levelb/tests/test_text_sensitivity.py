@@ -199,6 +199,14 @@ def test_attribute_swaps():
     assert ts.attribute_swaps("a dog on the left", "position", 1, rng) == ["a dog on the right"]
     with pytest.raises(SystemExit, match="at most"):
         ts.attribute_swaps("a dog on the left", "position", 2, rng)
+    # a colour spelling is no number or position word (the runs of 12-30 swapped "grey")
+    assert ts.attribute_swaps("a grey cat on the table", "position", 1, rng) is None
+    assert ts.attribute_swaps("a grey cat on the table", "number", 3, rng) is None
+    assert ts.attribute_swaps("two grey cats", "number", 3, rng) is not None
+    for kind, words in ts.ATTRIBUTES.items():  # every swap is a word of its own kind
+        for w in words:
+            for out in ts.attribute_swaps(f"a {w} thing", kind, len(words) - 1, rng):
+                assert out.split()[1] in words and out.split()[1] != w
 
     caps = [["a dog"], ["a kite", "a red kite flying"], ["two blue cars"], ["a green field"]]
     rows, table = ts.attribute_table(caps, np.array([0, 1, 2, 3]), "colour", 3, n=10, seed=0)

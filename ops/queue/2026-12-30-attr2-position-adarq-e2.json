@@ -1,0 +1,18 @@
+{
+ "id": "2026-12-30-attr2-position-adarq-e2",
+ "what": "Attribute check rerun after the 'grey' fix (position word swapped), COCO held-out: ours, selected 2-epoch",
+ "script": "scripts/levelb/text_sensitivity.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "coco_adarq_xflow_e2",
+  "DATA": "${LEVELB_ROOT}/coco256",
+  "TOK": "${LEVELB_ROOT}/coco_adarq_tok",
+  "NEGATIVES": "position",
+  "ROWS": "heldout"
+ },
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

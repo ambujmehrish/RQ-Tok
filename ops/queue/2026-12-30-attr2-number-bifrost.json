@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-30-attr2-number-bifrost",
+ "what": "Attribute check rerun after the 'grey' fix (number word swapped), COCO held-out: Bifrost-1 baseline",
+ "script": "scripts/levelb/text_sensitivity.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "coco_bifrost_eq",
+  "DATA": "${LEVELB_ROOT}/coco256",
+  "NEGATIVES": "number",
+  "ROWS": "heldout"
+ },
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
