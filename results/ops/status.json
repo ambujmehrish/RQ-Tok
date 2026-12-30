@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 3,
+   "PENDING": 9,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -929,15 +929,15 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1537G 2048G 2248G 623k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1543G 2048G 2248G 623k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
     "jobid": "1513252",
     "name": "t2i-evalsets",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-30T22:41:14",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-30T23:13:31",
     "state": "PENDING",
     "time_limit": "4:00:00"
    },
@@ -946,8 +946,8 @@
     "jobid": "1513250",
     "name": "wds-data",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-30T23:13:31",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-30T22:41:14",
     "state": "PENDING",
     "time_limit": "1:00:00"
    },
@@ -962,7 +962,67 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "2:31",
+    "elapsed": "0:00",
+    "jobid": "1513258",
+    "name": "levelb-branch",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "5:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513257",
+    "name": "levelb-branch",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513256",
+    "name": "levelb-adarq",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "12:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513255",
+    "name": "levelb-branch",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "22:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513254",
+    "name": "levelb-adarq",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "5:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513253",
+    "name": "levelb-adarq",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "22:00:00"
+   },
+   {
+    "elapsed": "7:56",
     "jobid": "1513249",
     "name": "wds-data",
     "nodes": "1",
@@ -972,7 +1032,7 @@
     "time_limit": "6:00:00"
    },
    {
-    "elapsed": "3:45",
+    "elapsed": "9:10",
     "jobid": "1513248",
     "name": "wds-data",
     "nodes": "1",
@@ -982,7 +1042,7 @@
     "time_limit": "6:00:00"
    },
    {
-    "elapsed": "36:02",
+    "elapsed": "41:27",
     "jobid": "1513247",
     "name": "wds-data",
     "nodes": "1",
@@ -1927,6 +1987,12 @@
   "2026-12-30-t2i-data-pre-p1",
   "2026-12-30-t2i-data-pre-p2",
   "2026-12-30-t2i-evalsets",
+  "2026-12-30-t2i-train-adarq-head",
+  "2026-12-30-t2i-train-adarq-pre",
+  "2026-12-30-t2i-train-adarq-tune",
+  "2026-12-30-t2i-train-bifrost-head",
+  "2026-12-30-t2i-train-bifrost-pre",
+  "2026-12-30-t2i-train-bifrost-tune",
   "2026-12-30-ts-coco-adarq-e2",
   "2026-12-30-ts-coco-adarq-e2-train",
   "2026-12-30-ts-coco-adarq-e8",
@@ -15934,6 +16000,84 @@
    "waiting_for": null,
    "waiting_for_nodes": null
   },
+  "2026-12-30-t2i-train-adarq-head": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513256",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T17:22:40",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-t2i-train-adarq-pre": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513253",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T17:22:40",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-t2i-train-adarq-tune": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513254",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T17:22:40",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-t2i-train-bifrost-head": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513257",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T17:22:40",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-t2i-train-bifrost-pre": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513255",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T17:22:40",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-t2i-train-bifrost-tune": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513258",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T17:22:40",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
   "2026-12-30-ts-coco-adarq-e2": {
    "collected": "2026-12-30T08:46:20",
    "finished": "2026-12-30T08:46:20",
@@ -16085,5 +16229,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T17:17:15"
+ "updated": "2026-12-30T17:22:40"
 }
