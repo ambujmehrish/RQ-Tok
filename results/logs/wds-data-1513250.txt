@@ -1,0 +1,13 @@
+  dalle3.tar: rows 0-5334 of 50344
+  geneval_train.tar: rows 5334-12435 of 50344
+  human_gestures.tar: rows 12435-22242 of 50344
+  journeyDB.tar: rows 22242-31599 of 50344
+  object_1.tar: rows 31599-34491 of 50344
+  object_2.tar: rows 34491-35431 of 50344
+  occupation_1.tar: rows 35431-37918 of 50344
+  occupation_2.tar: rows 37918-40408 of 50344
+  text_1.tar: rows 40408-45382 of 50344
+  text_2.tar: rows 45382-50344 of 50344
+done: 50344 rows from 10 archives -> /home/ambuj.mehrish/work/levelb/blip3o_60k
+rows 50344 | per source {'dalle': 5334, 'geneval_train': 7101, 'human_gestures': 9807, 'journeyDB': 9357, 'object': 3832, 'occupation': 4977, 'text': 9936} | dropped (excluded prompts) 11
+=== assemble done: blip3o_60k ===

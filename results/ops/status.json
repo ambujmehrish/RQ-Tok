@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 8,
+   "PENDING": 7,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -504,14 +504,6 @@
     "exit": "0:0",
     "jobid": "1513051",
     "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "01:22:43",
-    "end": "2026-12-29T18:32:31",
-    "exit": "0:0",
-    "jobid": "1513069",
-    "name": "levelb-sample",
     "state": "COMPLETED"
    },
    {
@@ -841,6 +833,14 @@
     "jobid": "1513247",
     "name": "wds-data",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:01:52",
+    "end": "2026-12-30T18:30:15",
+    "exit": "0:0",
+    "jobid": "1513250",
+    "name": "wds-data",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -929,18 +929,8 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1631G 2048G 2248G 623k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1641G 2048G 2248G 623k 0 0",
   "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1513252",
-    "name": "t2i-evalsets",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-30T19:28:23",
-    "state": "PENDING",
-    "time_limit": "4:00:00"
-   },
    {
     "elapsed": "0:00",
     "jobid": "1513251",
@@ -1012,17 +1002,17 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "0:38",
-    "jobid": "1513250",
-    "name": "wds-data",
+    "elapsed": "4:10",
+    "jobid": "1513252",
+    "name": "t2i-evalsets",
     "nodes": "1",
     "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-30T18:28:23",
+    "start": "2026-12-30T18:30:15",
     "state": "RUNNING",
-    "time_limit": "1:00:00"
+    "time_limit": "4:00:00"
    },
    {
-    "elapsed": "1:14:16",
+    "elapsed": "1:19:40",
     "jobid": "1513249",
     "name": "wds-data",
     "nodes": "1",
@@ -1032,7 +1022,7 @@
     "time_limit": "6:00:00"
    },
    {
-    "elapsed": "1:15:30",
+    "elapsed": "1:20:54",
     "jobid": "1513248",
     "name": "wds-data",
     "nodes": "1",
@@ -15871,14 +15861,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-data-60k-assemble": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T18:34:25",
+   "finished": "2026-12-30T18:34:25",
    "invalid": null,
    "jobid": "1513250",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T16:41:14",
@@ -15983,7 +15973,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T17:11:52",
@@ -16231,5 +16221,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T18:29:00"
+ "updated": "2026-12-30T18:34:25"
 }
