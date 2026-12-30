@@ -3619,7 +3619,19 @@
   }
  },
  "in100_ivl1b_adarq_xfns_g2_b075_seed2": {
-  "metrics": {},
+  "metrics": {
+   "cls": {
+    "top1": 0.8137,
+    "top5": 0.9543
+   },
+   "val_in100": {
+    "FID": 23.621078696075188,
+    "IS": 64.35554504394531,
+    "Precision": 0.8473,
+    "Recall": 0.274,
+    "sFID": 54.94746582595701
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.5118,
    "render": 1.2272
