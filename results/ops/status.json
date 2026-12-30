@@ -293,9 +293,7 @@
   }
  },
  "cluster": {
-  "counts": {
-   "PENDING": 6
-  },
+  "counts": {},
   "ended_24h": [
    {
     "elapsed": "04:45:07",
@@ -840,6 +838,54 @@
     "jobid": "1513210",
     "name": "text-sens",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:02:15",
+    "end": "2026-12-30T13:45:26",
+    "exit": "0:0",
+    "jobid": "1513239",
+    "name": "text-sens",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:01:37",
+    "end": "2026-12-30T13:44:48",
+    "exit": "0:0",
+    "jobid": "1513240",
+    "name": "text-sens",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:01:39",
+    "end": "2026-12-30T13:44:50",
+    "exit": "0:0",
+    "jobid": "1513241",
+    "name": "text-sens",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:55",
+    "end": "2026-12-30T13:45:43",
+    "exit": "0:0",
+    "jobid": "1513242",
+    "name": "text-sens",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:01:29",
+    "end": "2026-12-30T13:46:20",
+    "exit": "0:0",
+    "jobid": "1513243",
+    "name": "text-sens",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:45",
+    "end": "2026-12-30T13:46:11",
+    "exit": "0:0",
+    "jobid": "1513244",
+    "name": "text-sens",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -929,68 +975,7 @@
    }
   ],
   "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1755G 2048G 2248G 623k 0 0",
-  "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1513244",
-    "name": "text-sens",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513243",
-    "name": "text-sens",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513242",
-    "name": "text-sens",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513241",
-    "name": "text-sens",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513240",
-    "name": "text-sens",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513239",
-    "name": "text-sens",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   }
-  ]
+  "squeue": []
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -15716,78 +15701,90 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-attr2-number-adarq-e2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T13:48:32",
+   "finished": "2026-12-30T13:48:32",
    "invalid": null,
    "jobid": "1513239",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "COMPLETED"
+   ],
    "submit_error": null,
    "submitted": "2026-12-30T13:43:10",
    "waiting_for": null,
    "waiting_for_nodes": null
   },
   "2026-12-30-attr2-number-bifrost": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T13:48:32",
+   "finished": "2026-12-30T13:48:32",
    "invalid": null,
    "jobid": "1513240",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "COMPLETED"
+   ],
    "submit_error": null,
    "submitted": "2026-12-30T13:43:10",
    "waiting_for": null,
    "waiting_for_nodes": null
   },
   "2026-12-30-attr2-position-adarq-e2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T13:48:32",
+   "finished": "2026-12-30T13:48:32",
    "invalid": null,
    "jobid": "1513242",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "COMPLETED"
+   ],
    "submit_error": null,
    "submitted": "2026-12-30T13:43:10",
    "waiting_for": null,
    "waiting_for_nodes": null
   },
   "2026-12-30-attr2-position-adarq-e2-train": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T13:48:32",
+   "finished": "2026-12-30T13:48:32",
    "invalid": null,
    "jobid": "1513241",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "COMPLETED"
+   ],
    "submit_error": null,
    "submitted": "2026-12-30T13:43:10",
    "waiting_for": null,
    "waiting_for_nodes": null
   },
   "2026-12-30-attr2-position-bifrost": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T13:48:32",
+   "finished": "2026-12-30T13:48:32",
    "invalid": null,
    "jobid": "1513244",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "COMPLETED"
+   ],
    "submit_error": null,
    "submitted": "2026-12-30T13:43:10",
    "waiting_for": null,
    "waiting_for_nodes": null
   },
   "2026-12-30-attr2-position-bifrost-train": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T13:48:32",
+   "finished": "2026-12-30T13:48:32",
    "invalid": null,
    "jobid": "1513243",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "COMPLETED"
+   ],
    "submit_error": null,
    "submitted": "2026-12-30T13:43:10",
    "waiting_for": null,
@@ -15944,5 +15941,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T13:43:10"
+ "updated": "2026-12-30T13:48:32"
 }
