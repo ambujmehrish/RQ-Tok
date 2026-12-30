@@ -4317,3 +4317,35 @@ interpolated 23.16 / 56.12 / 0.269 → ΔFID −3.75, ΔsFID −7.39, ΔR +0.057
 
 The baseline's top-1 is inside our range on all nine (backbone, seed) pairs. The cross-family
 seed runs are complete.
+
+### Results 2026-12-30 14:00 UTC: attribute check, number and position (rerun after the fix)
+
+All six `2026-12-30-attr2-*` jobs finished; the examples now swap a number or a left/right
+word only (22 "grey" captions left the number set: 519 → 497). Mask ratio 1.0.
+
+| attribute | rows (n) | chance | Bifrost-1 baseline | ours, selected 2-epoch |
+|---|---|---|---|---|
+| scene (other images' captions) | COCO held-out (2,000) | 12.5% | 95.5% | 97.5% |
+| colour | COCO held-out (749) | 12.5% | 41.9% | 47.7% |
+| colour | COCO train (2,000) | 12.5% | 44.2% | 48.1% |
+| number | COCO held-out (497) | 12.5% | 50.5% | 48.1% |
+| position (left ↔ right) | COCO train (1,571) | 50% | 53.9% | 54.7% |
+| position (left ↔ right) | COCO held-out (21: too few) | 50% | 47.6% | 38.1% |
+
+Swapping the word changes the score by about 1% (colour, number) and 0.1% (position);
+another scene changes it by 21–49%.
+**Summary of the diagnosis so far:** both bridges read the scene of a caption very well,
+colour and number weakly, left/right not at all — and **the two arms are level on every
+one of these**. Nothing here says our head reads prompts worse than the regression head.
+The GenEval gap (0.478 against 0.414 / 0.376) therefore does not come from what the bridges
+know; what differs is how much of the image each arm's output fixes before FLUX's own text
+conditioning can act.
+
+**Plan change (user, 12-30): "We need experiments to follow standard protocol, not [an]
+invented one to favour us."** The COCO + BLIP3o-60k build was stopped before any file was
+written. Proposed instead, awaiting the user's go: Bifrost-1's own text-to-image protocol at
+reduced scale — pretraining on 500k images of BLIP3o-Pretrain-Long-Caption, instruction
+tuning on BLIP3o-60k, the same fixed schedule for both arms, zero-shot COCO-30k FID, MJHQ-30K
+FID, GenEval and DPG-Bench with default settings; ours at one setting fixed beforehand
+(guidance 2, temperature 0.5). Checked: both datasets are on the Hub; BLIP3o-60k's
+GenEval-style group (7,103 prompts) has no exact overlap with the 553 test prompts.
