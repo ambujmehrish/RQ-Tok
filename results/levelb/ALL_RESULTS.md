@@ -112,7 +112,7 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | in100_ivl1b_bifrost_g20_n017_seed0 | val_in100 | 26.54 | 60.62 | 66.2 | 0.856 | 0.217 | 0.831 |  |  |  |  |  |
 | in100_ivl1b_bifrost_g20_n033_seed0 | val_in100 | 23.20 | 56.37 | 65.6 | 0.833 | 0.279 | 0.806 |  |  |  |  |  |
 | in100_ivl1b_bifrost_g20_n033_seed1 | val_in100 | 23.17 | 55.99 | 65.3 | 0.838 | 0.277 | 0.808 |  |  |  |  |  |
-| in100_ivl1b_bifrost_g20_n033_seed2 |  |  |  |  |  |  |  |  |  |  |  |  |
+| in100_ivl1b_bifrost_g20_n033_seed2 | val_in100 | 23.16 | 56.56 | 64.8 | 0.841 | 0.275 | 0.800 |  |  |  |  |  |
 | in100_ivl1b_bifrost_seed0 | val_in100 | 29.72 | 67.61 | 65.2 | 0.856 | 0.166 | 0.816 |  |  |  |  |  |
 | in100_smol_adarq_xfns_g2_b025_seed0 | val_in100 | 25.16 | 59.05 | 65.2 | 0.830 | 0.230 | 0.808 |  |  |  |  |  |
 | in100_smol_adarq_xfns_g2_b050_seed0 | val_in100 | 24.30 | 57.88 | 65.5 | 0.830 | 0.238 | 0.808 |  |  |  |  |  |

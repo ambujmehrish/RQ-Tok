@@ -3831,7 +3831,19 @@
   }
  },
  "in100_ivl1b_bifrost_g20_n033_seed2": {
-  "metrics": {},
+  "metrics": {
+   "cls": {
+    "top1": 0.8004,
+    "top5": 0.9406
+   },
+   "val_in100": {
+    "FID": 23.158256942541584,
+    "IS": 64.755859375,
+    "Precision": 0.8405,
+    "Recall": 0.2746,
+    "sFID": 56.563360651268795
+   }
+  },
   "seconds_per_image": {
    "bridge": 0.1796,
    "render": 1.2343
