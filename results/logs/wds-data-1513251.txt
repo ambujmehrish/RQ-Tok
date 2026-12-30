@@ -4,3 +4,52 @@
   webdataset_JDB_1.tar: rows 30812-40808 of 500000
   sa_000001.tar: rows 40808-51990 of 500000
   webdataset_shard_002.tar: rows 51990-61799 of 500000
+  webdataset_shard_003.tar: rows 61799-71630 of 500000
+  sa_000002.tar: rows 71630-82815 of 500000
+  webdataset_shard_004.tar: rows 82815-87797 of 500000
+  webdataset_JDB_2.tar: rows 87797-97796 of 500000
+  sa_000003.tar: rows 97796-108981 of 500000
+  webdataset_shard_006.tar: rows 108981-118787 of 500000
+  sa_000004.tar: rows 118787-129972 of 500000
+  webdataset_shard_007.tar: rows 129972-139790 of 500000
+  webdataset_shard_008.tar: rows 139790-149632 of 500000
+  sa_000005.tar: rows 149632-160817 of 500000
+  webdataset_JDB_3.tar: rows 160817-170817 of 500000
+  webdataset_shard_009.tar: rows 170817-180596 of 500000
+  sa_000006.tar: rows 180596-191779 of 500000
+  webdataset_shard_010.tar: rows 191779-198456 of 500000
+  webdataset_shard_012.tar: rows 198456-208291 of 500000
+  sa_000007.tar: rows 208291-219472 of 500000
+  webdataset_JDB_4.tar: rows 219472-229467 of 500000
+  webdataset_shard_013.tar: rows 229467-239281 of 500000
+  sa_000008.tar: rows 239281-250465 of 500000
+  webdataset_shard_014.tar: rows 250465-260259 of 500000
+  webdataset_shard_015.tar: rows 260259-270055 of 500000
+  sa_000009.tar: rows 270055-281239 of 500000
+  webdataset_shard_016.tar: rows 281239-291046 of 500000
+  webdataset_JDB_5.tar: rows 291046-301045 of 500000
+  sa_000010.tar: rows 301045-312225 of 500000
+  webdataset_shard_017.tar: rows 312225-322017 of 500000
+  webdataset_shard_018.tar: rows 322017-331830 of 500000
+  sa_000011.tar: rows 331830-343012 of 500000
+  webdataset_shard_019.tar: rows 343012-352795 of 500000
+  webdataset_JDB_6.tar: rows 352795-362793 of 500000
+  sa_000012.tar: rows 362793-373975 of 500000
+  webdataset_shard_020.tar: rows 373975-383770 of 500000
+  sa_000013.tar: rows 383770-394950 of 500000
+  webdataset_shard_021.tar: rows 394950-404763 of 500000
+  webdataset_shard_022.tar: rows 404763-414571 of 500000
+  sa_000014.tar: rows 414571-425757 of 500000
+  webdataset_JDB_7.tar: rows 425757-435756 of 500000
+  webdataset_shard_023.tar: rows 435756-445555 of 500000
+  sa_000015.tar: rows 445555-456740 of 500000
+  webdataset_shard_024.tar: rows 456740-462153 of 500000
+  webdataset_shard_027.tar: rows 462153-471964 of 500000
+  sa_000016.tar: rows 471964-483146 of 500000
+  webdataset_JDB_8.tar: rows 483146-493145 of 500000
+  webdataset_shard_028.tar: rows 493145-500000 of 500000
+  sa_000017.tar: rows 500000-500000 of 500000
+  webdataset_shard_029.tar: rows 500000-500000 of 500000
+done: 500000 rows from 52 archives -> /home/ambuj.mehrish/work/levelb/blip3o_pre500k
+rows 500000 | per source {'webdataset_shard': 229901, 'sa': 190114, 'webdataset_JDB': 79985} | dropped (excluded prompts) 0
+=== assemble done: blip3o_pre500k ===
