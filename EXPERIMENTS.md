@@ -4464,3 +4464,18 @@ Local checks at the 192-token limit: both trainers run (caption tests). Two note
 - Training (6 jobs) and the test-set build are submitted and waiting on these.
 - `scripts/levelb/consolidate_results.py`: reads `coco30k` / `mjhq30k` FID and DPG-Bench.
 - Disk 1,543 GB.
+
+### Status 2026-12-30 18:45 UTC: data and test sets complete, training running
+
+- **Pretraining set** (`blip3o_pre500k`, jobs 1513247–49, 1513251): 500,000 pairs — 229,901
+  from the third source (`webdataset_shard`), 190,114 SA-1B, 79,985 JourneyDB (46 / 38 /
+  16%); 2,000 held out; none dropped. The 52 archives held more than needed, the last two
+  were not used.
+- **BLIP3o-60k** (`blip3o_60k`, job 1513250): 50,344 pairs, 1,000 held out, 11 dropped
+  (GenEval test prompts, all in `object_2`). Tuning stage: 3 epochs = 1,155 steps.
+- **Test sets** (job 1513252): `coco30k` 30,000, `mjhq30k` 30,000, `dpg_prompts` 4,260 rows;
+  GenEval's 2,212 exist from 12-29.
+- **Training started 18:11 UTC:** both pretraining jobs run at 0.23–0.24 steps/s (4.2 s per
+  step, as estimated; no memory error at micro-batch 16), 7,780 steps → about 9 hours.
+  First losses: baseline MSE 1.50–1.61, ours code CE 2.75–2.82, flow 1.11–1.14.
+- Disk 1,654 GB.
