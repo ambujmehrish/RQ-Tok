@@ -293,7 +293,9 @@
   }
  },
  "cluster": {
-  "counts": {},
+  "counts": {
+   "PENDING": 6
+  },
   "ended_24h": [
    {
     "elapsed": "04:45:07",
@@ -927,7 +929,68 @@
    }
   ],
   "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1755G 2048G 2248G 623k 0 0",
-  "squeue": []
+  "squeue": [
+   {
+    "elapsed": "0:00",
+    "jobid": "1513244",
+    "name": "text-sens",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513243",
+    "name": "text-sens",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513242",
+    "name": "text-sens",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513241",
+    "name": "text-sens",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513240",
+    "name": "text-sens",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513239",
+    "name": "text-sens",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   }
+  ]
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -1849,6 +1912,12 @@
   "2026-12-30-attr-number-bifrost",
   "2026-12-30-attr-position-adarq-e2",
   "2026-12-30-attr-position-bifrost",
+  "2026-12-30-attr2-number-adarq-e2",
+  "2026-12-30-attr2-number-bifrost",
+  "2026-12-30-attr2-position-adarq-e2",
+  "2026-12-30-attr2-position-adarq-e2-train",
+  "2026-12-30-attr2-position-bifrost",
+  "2026-12-30-attr2-position-bifrost-train",
   "2026-12-30-ts-coco-adarq-e2",
   "2026-12-30-ts-coco-adarq-e2-train",
   "2026-12-30-ts-coco-adarq-e8",
@@ -15646,6 +15715,84 @@
    "waiting_for": null,
    "waiting_for_nodes": null
   },
+  "2026-12-30-attr2-number-adarq-e2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513239",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T13:43:10",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-attr2-number-bifrost": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513240",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T13:43:10",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-attr2-position-adarq-e2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513242",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T13:43:10",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-attr2-position-adarq-e2-train": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513241",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T13:43:10",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-attr2-position-bifrost": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513244",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T13:43:10",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-attr2-position-bifrost-train": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513243",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T13:43:10",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
   "2026-12-30-ts-coco-adarq-e2": {
    "collected": "2026-12-30T08:46:20",
    "finished": "2026-12-30T08:46:20",
@@ -15797,5 +15944,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T13:37:46"
+ "updated": "2026-12-30T13:43:10"
 }
