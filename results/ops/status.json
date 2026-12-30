@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 7,
+   "PENDING": 6,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -409,94 +409,6 @@
     "jobid": "1512756",
     "name": "levelb-sample",
     "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-29T07:36:36",
-    "exit": "0:0",
-    "jobid": "1512757",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-29T07:36:36",
-    "exit": "0:0",
-    "jobid": "1512758",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-29T07:36:36",
-    "exit": "0:0",
-    "jobid": "1512759",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-29T07:36:36",
-    "exit": "0:0",
-    "jobid": "1512760",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-29T07:36:36",
-    "exit": "0:0",
-    "jobid": "1512761",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-29T07:36:36",
-    "exit": "0:0",
-    "jobid": "1512762",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-29T07:36:36",
-    "exit": "0:0",
-    "jobid": "1512763",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-29T07:36:36",
-    "exit": "0:0",
-    "jobid": "1512764",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-29T07:36:36",
-    "exit": "0:0",
-    "jobid": "1512765",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-29T07:36:36",
-    "exit": "0:0",
-    "jobid": "1512766",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
-   },
-   {
-    "elapsed": "00:00:00",
-    "end": "2026-12-29T07:36:36",
-    "exit": "0:0",
-    "jobid": "1512767",
-    "name": "levelb-sample",
-    "state": "CANCELLED"
    },
    {
     "elapsed": "00:17:43",
@@ -743,6 +655,14 @@
     "end": "2026-12-30T02:26:02",
     "exit": "0:0",
     "jobid": "1513038",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "04:48:38",
+    "end": "2026-12-30T07:43:19",
+    "exit": "0:0",
+    "jobid": "1513039",
     "name": "levelb-sample",
     "state": "COMPLETED"
    },
@@ -1023,16 +943,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513042",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513040",
     "name": "adm-score",
     "nodes": "1",
@@ -1082,22 +992,22 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "4:12:06",
+    "elapsed": "0:49",
+    "jobid": "1513042",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-30T07:43:19",
+    "state": "RUNNING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "4:42:43",
     "jobid": "1513037",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
     "start": "2026-12-30T03:01:25",
-    "state": "RUNNING",
-    "time_limit": "9:00:00"
-   },
-   {
-    "elapsed": "4:18:50",
-    "jobid": "1513039",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-30T02:54:41",
     "state": "RUNNING",
     "time_limit": "9:00:00"
    }
@@ -15443,14 +15353,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-29-xs-sample-in100_smol_adarq_xfns_g2_b075-seed2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T07:44:07",
+   "finished": "2026-12-30T07:44:07",
    "invalid": null,
    "jobid": "1513039",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15615,7 +15525,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15683,5 +15593,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T07:13:31"
+ "updated": "2026-12-30T07:44:07"
 }
