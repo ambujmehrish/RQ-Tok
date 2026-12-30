@@ -41,3 +41,22 @@ vision_denoising_type:  mar
   step 1550/7780 loss 1.54324 |g| 0.116 lr 4.22e-04 0.23 it/s
   step 1600/7780 loss 1.48223 |g| 0.105 lr 4.19e-04 0.23 it/s
   step 1650/7780 loss 1.50440 |g| 0.162 lr 4.15e-04 0.23 it/s
+  step 1700/7780 loss 1.42684 |g| 0.155 lr 4.12e-04 0.23 it/s
+  step 1750/7780 loss 1.52785 |g| 0.137 lr 4.09e-04 0.23 it/s
+  step 1800/7780 loss 1.45133 |g| 0.125 lr 4.05e-04 0.23 it/s
+  step 1850/7780 loss 1.49838 |g| 0.137 lr 4.02e-04 0.23 it/s
+  step 1900/7780 loss 1.43436 |g| 0.145 lr 3.98e-04 0.24 it/s
+  step 1950/7780 loss 1.51544 |g| 0.119 lr 3.95e-04 0.24 it/s
+  step 2000/7780 loss 1.46989 |g| 0.118 lr 3.92e-04 0.24 it/s
+  [heldout] step 2000 mse 1.51304
+  step 2050/7780 loss 1.53761 |g| 0.118 lr 3.88e-04 0.23 it/s
+  step 2100/7780 loss 1.44833 |g| 0.129 lr 3.85e-04 0.23 it/s
+  step 2150/7780 loss 1.49524 |g| 0.141 lr 3.81e-04 0.23 it/s
+  step 2200/7780 loss 1.42545 |g| 0.126 lr 3.78e-04 0.23 it/s
+  step 2250/7780 loss 1.53417 |g| 0.123 lr 3.75e-04 0.23 it/s
+  step 2300/7780 loss 1.59848 |g| 0.118 lr 3.71e-04 0.23 it/s
+  step 2350/7780 loss 1.48788 |g| 0.125 lr 3.68e-04 0.23 it/s
+  step 2400/7780 loss 1.57103 |g| 0.149 lr 3.64e-04 0.23 it/s
+  step 2450/7780 loss 1.53222 |g| 0.150 lr 3.61e-04 0.23 it/s
+  step 2500/7780 loss 1.53229 |g| 0.118 lr 3.58e-04 0.23 it/s
+  step 2550/7780 loss 1.50417 |g| 0.130 lr 3.54e-04 0.24 it/s
