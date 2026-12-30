@@ -295,7 +295,7 @@
  "cluster": {
   "counts": {
    "PENDING": 7,
-   "RUNNING": 2
+   "RUNNING": 1
   },
   "ended_24h": [
    {
@@ -835,6 +835,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:33:59",
+    "end": "2026-12-30T18:47:30",
+    "exit": "0:0",
+    "jobid": "1513248",
+    "name": "wds-data",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:01:52",
     "end": "2026-12-30T18:30:15",
     "exit": "0:0",
@@ -886,7 +894,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -937,7 +945,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1648G 2048G 2248G 623k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1658G 2048G 2248G 623k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -1010,22 +1018,12 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "1:25:05",
+    "elapsed": "1:35:35",
     "jobid": "1513249",
     "name": "wds-data",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
     "start": "2026-12-30T17:14:45",
-    "state": "RUNNING",
-    "time_limit": "6:00:00"
-   },
-   {
-    "elapsed": "1:26:19",
-    "jobid": "1513248",
-    "name": "wds-data",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-30T17:13:31",
     "state": "RUNNING",
     "time_limit": "6:00:00"
    }
@@ -15934,14 +15932,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-data-pre-p1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T18:50:19",
+   "finished": "2026-12-30T18:50:19",
    "invalid": null,
    "jobid": "1513248",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T16:41:14",
@@ -16219,5 +16217,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T18:39:49"
+ "updated": "2026-12-30T18:50:19"
 }
