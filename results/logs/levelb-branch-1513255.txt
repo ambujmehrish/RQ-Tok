@@ -10,3 +10,21 @@ vision_denoising_type:  mar
   step 50/7780 loss 1.49672 |g| 0.183 lr 6.25e-05 0.23 it/s
   step 100/7780 loss 1.51390 |g| 0.145 lr 1.25e-04 0.23 it/s
   step 150/7780 loss 1.61028 |g| 0.132 lr 1.88e-04 0.23 it/s
+  step 200/7780 loss 1.47485 |g| 0.170 lr 2.50e-04 0.23 it/s
+  step 250/7780 loss 1.58959 |g| 0.137 lr 3.13e-04 0.23 it/s
+  step 300/7780 loss 1.52097 |g| 0.130 lr 3.75e-04 0.23 it/s
+  step 350/7780 loss 1.58987 |g| 0.152 lr 4.38e-04 0.23 it/s
+  step 400/7780 loss 1.47364 |g| 0.123 lr 5.00e-04 0.23 it/s
+  step 450/7780 loss 1.53604 |g| 0.148 lr 4.97e-04 0.23 it/s
+  step 500/7780 loss 1.50323 |g| 0.127 lr 4.93e-04 0.23 it/s
+  step 550/7780 loss 1.50731 |g| 0.169 lr 4.90e-04 0.23 it/s
+  step 600/7780 loss 1.52581 |g| 0.127 lr 4.86e-04 0.23 it/s
+  step 650/7780 loss 1.56026 |g| 0.155 lr 4.83e-04 0.23 it/s
+  step 700/7780 loss 1.59605 |g| 0.138 lr 4.80e-04 0.23 it/s
+  step 750/7780 loss 1.50933 |g| 0.160 lr 4.76e-04 0.23 it/s
+  step 800/7780 loss 1.56336 |g| 0.136 lr 4.73e-04 0.23 it/s
+  step 850/7780 loss 1.47588 |g| 0.130 lr 4.70e-04 0.23 it/s
+  step 900/7780 loss 1.54723 |g| 0.120 lr 4.66e-04 0.23 it/s
+  step 950/7780 loss 1.52779 |g| 0.125 lr 4.63e-04 0.23 it/s
+  step 1000/7780 loss 1.48821 |g| 0.118 lr 4.59e-04 0.23 it/s
+  [heldout] step 1000 mse 1.52391

@@ -331,14 +331,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "03:56:21",
-    "end": "2026-12-29T20:10:08",
-    "exit": "0:0",
-    "jobid": "1513030",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:18:12",
     "end": "2026-12-30T02:54:06",
     "exit": "0:0",
@@ -504,22 +496,6 @@
     "exit": "0:0",
     "jobid": "1513051",
     "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "01:22:29",
-    "end": "2026-12-29T19:48:44",
-    "exit": "0:0",
-    "jobid": "1513070",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "01:22:20",
-    "end": "2026-12-29T19:54:51",
-    "exit": "0:0",
-    "jobid": "1513071",
-    "name": "levelb-sample",
     "state": "COMPLETED"
    },
    {
@@ -1004,7 +980,7 @@
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "14:43",
+    "elapsed": "1:15:40",
     "jobid": "1513255",
     "name": "levelb-branch",
     "nodes": "1",
@@ -1014,7 +990,7 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "14:44",
+    "elapsed": "1:15:41",
     "jobid": "1513253",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -16213,5 +16189,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T19:26:38"
+ "updated": "2026-12-30T20:27:36"
 }
