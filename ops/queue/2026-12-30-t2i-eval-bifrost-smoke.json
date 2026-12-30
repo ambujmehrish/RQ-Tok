@@ -1,0 +1,22 @@
+{
+ "id": "2026-12-30-t2i-eval-bifrost-smoke",
+ "what": "Standard T2I, sampling check before the test runs (64 images, 192-token prompts): Bifrost-1 as published (defaults)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "t2i_bifrost",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "SEED": "100",
+  "DATA": "${LEVELB_ROOT}/coco30k",
+  "N": "64",
+  "TAG": "t2i_smoke_bifrost"
+ },
+ "sbatch": {
+  "time": "00:45:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-train-bifrost-tune"
+ ],
+ "collect": true
+}

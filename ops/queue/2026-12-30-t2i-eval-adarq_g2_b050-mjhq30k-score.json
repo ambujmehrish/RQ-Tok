@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-30-t2i-eval-adarq_g2_b050-mjhq30k-score",
+ "what": "Standard T2I test, mjhq30k: score: ours (guidance 2, temperature 0.5)",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/t2i_mjhq30k_adarq_g2_b050_seed0",
+  "REF": "mjhq30k",
+  "NSAMPLES": "30000"
+ },
+ "sbatch": {
+  "time": "04:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-adarq_g2_b050-mjhq30k-sample2"
+ ],
+ "collect": true,
+ "after_mode": "afterany"
+}

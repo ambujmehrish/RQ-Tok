@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-30-t2i-eval-adarq_g2_b050-dpg-score",
+ "what": "Standard T2I test, dpg: score: ours (guidance 2, temperature 0.5)",
+ "script": "scripts/levelb/dpg_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/t2i_dpg_adarq_g2_b050_seed0"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-adarq_g2_b050-dpg-sample"
+ ],
+ "collect": true,
+ "after_mode": "afterany"
+}

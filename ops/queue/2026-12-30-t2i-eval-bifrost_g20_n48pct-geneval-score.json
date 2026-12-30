@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-30-t2i-eval-bifrost_g20_n48pct-geneval-score",
+ "what": "Standard T2I test, geneval: score: Bifrost-1 + our fix (guidance 2, noise 48% of its RMS)",
+ "script": "scripts/levelb/geneval_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/t2i_geneval_bifrost_g20_n48pct_seed0"
+ },
+ "sbatch": {
+  "time": "01:30:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-bifrost_g20_n48pct-geneval-sample"
+ ],
+ "collect": true,
+ "after_mode": "afterany"
+}

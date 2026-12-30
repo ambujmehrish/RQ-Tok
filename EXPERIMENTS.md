@@ -4479,3 +4479,31 @@ Local checks at the 192-token limit: both trainers run (caption tests). Two note
   step, as estimated; no memory error at micro-batch 16), 7,780 steps → about 9 hours.
   First losses: baseline MSE 1.50–1.61, ours code CE 2.75–2.82, flow 1.11–1.14.
 - Disk 1,654 GB.
+
+### 2026-12-30 20:40 UTC: standard protocol, evaluation queued (user: "Queue all three rows")
+
+Three rows, each on its own GPU as one sequential chain (`2026-12-30-t2i-eval-<row>-*`, 39
+jobs): sampling check (64 images) → GenEval (2,212 images, score) → DPG-Bench (4,260,
+score) → COCO-30k (3 × 10,000, score) → MJHQ-30K (3 × 10,000, score). Seed 0, 192-token
+prompt limit, the ImageNet ControlNet and FLUX defaults (28 steps, scale 0.7, guidance 3.5).
+
+| row | model | bridge sampling (fixed now) |
+|---|---|---|
+| `bifrost` | `t2i_bifrost` | as published: no guidance, no noise |
+| `bifrost_g20_n48pct` | `t2i_bifrost` | our training-free fix: guidance 2 (random other prompt), token noise = 48% of the model's held-out RMS |
+| `adarq_g2_b050` | `t2i_adarq_xflow` | guidance 2 (random other prompt), temperature 0.5, greedy codes |
+
+- **The fix row's noise** is the lower dose of the COCO runs (48% of the held-out regression
+  RMS; there 1.296 → 0.62). The baseline is not trained yet, so the sampling job derives it
+  (`levelb/noise_dose.py`: 0.48 × the square root of the held-out MSE the final model logged
+  at its last step, two decimals) and prints it. The higher dose (93%) is not run.
+- Nothing is chosen on these benchmarks: one setting per row, stated here before any
+  training has finished.
+- Chains continue past a failed link except after the sampling check; a failed link is
+  rerun, not replaced.
+- Prompts longer than 168 tokens are cut (both arms, training and testing alike); this
+  can touch the longest DPG-Bench prompts. Bifrost-1's own script allows 300.
+- Cost, corrected: sampling uses the default 64 decoding steps, so with 192-token prompts
+  I expect about 1.9 s (baseline), 2.6 s (fix) and 3.1 s (ours) per image, i.e. roughly
+  35 + 48 + 57 = 140 GPU-hours of sampling (my estimate to the user was 120 in all). The
+  rows run in parallel; ours ends last, around the night of 2 January.

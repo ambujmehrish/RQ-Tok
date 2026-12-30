@@ -1,0 +1,19 @@
+{
+ "id": "2026-12-30-t2i-eval-bifrost-coco30k-score",
+ "what": "Standard T2I test, coco30k: score: Bifrost-1 as published (defaults)",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/t2i_coco30k_bifrost_seed0",
+  "REF": "coco30k",
+  "NSAMPLES": "30000"
+ },
+ "sbatch": {
+  "time": "04:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-bifrost-coco30k-sample2"
+ ],
+ "collect": true,
+ "after_mode": "afterany"
+}

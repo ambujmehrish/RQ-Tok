@@ -1,0 +1,25 @@
+{
+ "id": "2026-12-30-t2i-eval-bifrost-mjhq30k-sample2",
+ "what": "Standard T2I test, mjhq30k: sample 30000 images (part 3 of 3): Bifrost-1 as published (defaults)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "t2i_bifrost",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "SEED": "0",
+  "DATA": "${LEVELB_ROOT}/mjhq30k",
+  "N": "30000",
+  "TAG": "t2i_mjhq30k_bifrost",
+  "SHARD": "2",
+  "NSHARDS": "3"
+ },
+ "sbatch": {
+  "time": "16:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-bifrost-mjhq30k-sample1"
+ ],
+ "collect": true,
+ "after_mode": "afterany"
+}

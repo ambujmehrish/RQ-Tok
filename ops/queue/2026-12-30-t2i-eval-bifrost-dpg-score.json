@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-30-t2i-eval-bifrost-dpg-score",
+ "what": "Standard T2I test, dpg: score: Bifrost-1 as published (defaults)",
+ "script": "scripts/levelb/dpg_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/t2i_dpg_bifrost_seed0"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-bifrost-dpg-sample"
+ ],
+ "collect": true,
+ "after_mode": "afterany"
+}

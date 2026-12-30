@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-30-t2i-eval-bifrost_g20_n48pct-dpg-score",
+ "what": "Standard T2I test, dpg: score: Bifrost-1 + our fix (guidance 2, noise 48% of its RMS)",
+ "script": "scripts/levelb/dpg_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/t2i_dpg_bifrost_g20_n48pct_seed0"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-bifrost_g20_n48pct-dpg-sample"
+ ],
+ "collect": true,
+ "after_mode": "afterany"
+}

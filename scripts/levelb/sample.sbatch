@@ -87,6 +87,14 @@ if [ "$ARM" != "flux" ]; then EXTRA+=(--branch "$BRANCH" --controlnet "$CN"); fi
 # trained without prompt dropout); TOKEN_NOISE: the Bifrost-1 + noise baseline
 [ -n "${CFG_WEIGHT:-}" ] && EXTRA+=(--cfg-weight "$CFG_WEIGHT")
 [ -n "${NEG_PROMPT:-}" ] && EXTRA+=(--neg-prompt "$NEG_PROMPT")
+if [ -n "${TOKEN_NOISE_REL:-}" ]; then
+  # the dose as a fraction of the run's own held-out regression RMS (levelb.noise_dose), so a
+  # fix row can be requested before the baseline has finished training
+  [ -z "${TOKEN_NOISE:-}" ] || die "set TOKEN_NOISE or TOKEN_NOISE_REL, not both"
+  TOKEN_NOISE=$(python -m levelb.noise_dose --run "$LEVELB_ROOT/$RUN" --rel "$TOKEN_NOISE_REL") \
+    || die "no noise dose for $RUN"
+  echo "token noise $TOKEN_NOISE = $TOKEN_NOISE_REL x the held-out RMS of $RUN"
+fi
 [ -n "${TOKEN_NOISE:-}" ] && EXTRA+=(--token-noise "$TOKEN_NOISE")
 # adarq: separate guidance weight for the residual flow, halting from unguided logits, and
 # the anchor mix with the Bifrost-1 branch (tokens = mu + ANCHOR_BETA * (sample - mu))

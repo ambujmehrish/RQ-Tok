@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-30-t2i-eval-adarq_g2_b050-geneval-sample",
+ "what": "Standard T2I test, geneval: sample 2212 images: ours (guidance 2, temperature 0.5)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "t2i_adarq_xflow",
+  "TOK": "${LEVELB_ROOT}/blip3o_pre500k_adarq_tok",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "RES_BETA": "0.5",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "SEED": "0",
+  "DATA": "${LEVELB_ROOT}/geneval_prompts",
+  "N": "2212",
+  "TAG": "t2i_geneval_adarq_g2_b050"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-adarq_g2_b050-smoke"
+ ],
+ "collect": true
+}

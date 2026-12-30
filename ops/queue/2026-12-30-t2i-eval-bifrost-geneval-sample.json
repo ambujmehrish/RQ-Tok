@@ -1,0 +1,22 @@
+{
+ "id": "2026-12-30-t2i-eval-bifrost-geneval-sample",
+ "what": "Standard T2I test, geneval: sample 2212 images: Bifrost-1 as published (defaults)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "t2i_bifrost",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "SEED": "0",
+  "DATA": "${LEVELB_ROOT}/geneval_prompts",
+  "N": "2212",
+  "TAG": "t2i_geneval_bifrost"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-bifrost-smoke"
+ ],
+ "collect": true
+}

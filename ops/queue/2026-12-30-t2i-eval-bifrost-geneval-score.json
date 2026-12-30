@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-30-t2i-eval-bifrost-geneval-score",
+ "what": "Standard T2I test, geneval: score: Bifrost-1 as published (defaults)",
+ "script": "scripts/levelb/geneval_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/t2i_geneval_bifrost_seed0"
+ },
+ "sbatch": {
+  "time": "01:30:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-bifrost-geneval-sample"
+ ],
+ "collect": true,
+ "after_mode": "afterany"
+}

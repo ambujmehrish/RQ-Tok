@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-30-t2i-eval-adarq_g2_b050-geneval-score",
+ "what": "Standard T2I test, geneval: score: ours (guidance 2, temperature 0.5)",
+ "script": "scripts/levelb/geneval_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/t2i_geneval_adarq_g2_b050_seed0"
+ },
+ "sbatch": {
+  "time": "01:30:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-adarq_g2_b050-geneval-sample"
+ ],
+ "collect": true,
+ "after_mode": "afterany"
+}

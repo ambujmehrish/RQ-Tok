@@ -1,0 +1,23 @@
+{
+ "id": "2026-12-30-t2i-eval-bifrost-dpg-sample",
+ "what": "Standard T2I test, dpg: sample 4260 images: Bifrost-1 as published (defaults)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "t2i_bifrost",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "SEED": "0",
+  "DATA": "${LEVELB_ROOT}/dpg_prompts",
+  "N": "4260",
+  "TAG": "t2i_dpg_bifrost"
+ },
+ "sbatch": {
+  "time": "08:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-bifrost-geneval-score"
+ ],
+ "collect": true,
+ "after_mode": "afterany"
+}

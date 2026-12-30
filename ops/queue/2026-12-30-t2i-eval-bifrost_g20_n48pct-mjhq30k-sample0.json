@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-30-t2i-eval-bifrost_g20_n48pct-mjhq30k-sample0",
+ "what": "Standard T2I test, mjhq30k: sample 30000 images (part 1 of 3): Bifrost-1 + our fix (guidance 2, noise 48% of its RMS)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "t2i_bifrost",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "TOKEN_NOISE_REL": "0.48",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "SEED": "0",
+  "DATA": "${LEVELB_ROOT}/mjhq30k",
+  "N": "30000",
+  "TAG": "t2i_mjhq30k_bifrost_g20_n48pct",
+  "SHARD": "0",
+  "NSHARDS": "3"
+ },
+ "sbatch": {
+  "time": "16:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-eval-bifrost_g20_n48pct-coco30k-score"
+ ],
+ "collect": true,
+ "after_mode": "afterany"
+}
