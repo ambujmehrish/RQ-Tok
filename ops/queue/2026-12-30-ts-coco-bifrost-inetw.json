@@ -1,0 +1,15 @@
+{
+ "id": "2026-12-30-ts-coco-bifrost-inetw",
+ "what": "Caption-swap check, COCO held-out captions: Bifrost-1 with its ImageNet weights (before caption training)",
+ "script": "scripts/levelb/text_sensitivity.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "branch_bifrost",
+  "DATA": "${LEVELB_ROOT}/coco256"
+ },
+ "sbatch": {
+  "time": "01:30:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

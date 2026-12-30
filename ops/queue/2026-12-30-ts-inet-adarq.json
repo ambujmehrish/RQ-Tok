@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-30-ts-inet-adarq",
+ "what": "Caption-swap check, calibration: ImageNet held-out images and class names, ours (adarq_xflow_nosem)",
+ "script": "scripts/levelb/text_sensitivity.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "adarq_xflow_nosem",
+  "DATA": "${LEVELB_ROOT}/imagenet256",
+  "TOK": "${LEVELB_ROOT}/adarq_tok"
+ },
+ "sbatch": {
+  "time": "01:30:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

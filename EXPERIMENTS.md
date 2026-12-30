@@ -4169,3 +4169,34 @@ alone; the baseline loses GenEval as noise makes its latents more specific: 0.47
 0.435). Supporting numbers on record: COCO training improved both arms little over their
 ImageNet starting point on held-out captions (baseline MSE 1.78 → 1.68; our code CE 2.58 →
 2.44).
+
+### 2026-12-30: caption-swap check built and queued (user: "run the caption-swap check first")
+
+Question: does each bridge read its prompt, and is the regression baseline better at it than
+our head, or equally weak? (User's hypothesis: the weakness comes from the 118k-image
+training set; Bifrost-1 trained on 9–62 M.)
+
+`levelb/text_sensitivity.py`, `scripts/levelb/text_sensitivity.sbatch` (no image generated):
+real images' latents are scored teacher-forced with fixed masks under (a) the image's own
+caption, (b) another caption of the same image, (c) the captions of seven other images. Score
+per image, on the masked tokens: the regression arm's MSE; our arm's cross-entropy of the
+image's codes. Reported at mask ratio 1.0 (the prompt is all the model has) and 0.5: mean
+score per prompt kind, wrong − right, and **identification** — how often the image's own
+caption gets the best score among the 8 (chance 12.5%), the same question for both arms.
+Tests (4): the per-image scores reproduce each arm's training loss (regression: upstream's
+loss exactly at full mask; codes: `AdaRQHeads.loss` with varied depths); candidates never
+include the image's own row or class; command line for both arms. The local test environment
+was rebuilt after the session moved (torch 2.5.1, transformers 4.49.0, diffusers 0.33.1,
+upstream at 3047de2).
+
+Queued `2026-12-30-ts-*`, 10 jobs, ~2 GPU-hours, 2,000 images each:
+- COCO held-out captions (never trained on): baseline `coco_bifrost_eq`; ours 2-epoch
+  (`coco_adarq_xflow_e2`) and 8-epoch (`coco_adarq_xflow`); both arms with their ImageNet
+  weights (what the bridges knew before caption training).
+- COCO training captions, the three COCO-trained models (how much is memorised).
+- Calibration on ImageNet held-out images with class names (wrong = another class's name),
+  both ImageNet models: what a bridge that works scores on this test.
+Reading, fixed now: if the baseline identifies held-out captions clearly better than our
+head (say ≥ 10 points at mask ratio 1.0), our head/training is the weak part; if both are
+near each other and far below the ImageNet calibration, the limit is what 118k captions teach
+either arm (data), as the user expects.

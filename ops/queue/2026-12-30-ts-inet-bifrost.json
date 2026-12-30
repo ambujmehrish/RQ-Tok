@@ -1,0 +1,15 @@
+{
+ "id": "2026-12-30-ts-inet-bifrost",
+ "what": "Caption-swap check, calibration: ImageNet held-out images and class names, Bifrost-1 (branch_bifrost)",
+ "script": "scripts/levelb/text_sensitivity.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "branch_bifrost",
+  "DATA": "${LEVELB_ROOT}/imagenet256"
+ },
+ "sbatch": {
+  "time": "01:30:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
