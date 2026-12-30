@@ -7,3 +7,6 @@
 Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
 vision_denoising_type:  mar
 [branch] 2,779,103,232 trainable / 3,754,622,976 frozen | 7780 steps (2.0 epochs x 3890)
+  step 50/7780 loss 1.49672 |g| 0.183 lr 6.25e-05 0.23 it/s
+  step 100/7780 loss 1.51390 |g| 0.145 lr 1.25e-04 0.23 it/s
+  step 150/7780 loss 1.61028 |g| 0.132 lr 1.88e-04 0.23 it/s
