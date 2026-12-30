@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 4,
+   "PENDING": 2,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -675,6 +675,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:18:39",
+    "end": "2026-12-30T08:08:11",
+    "exit": "0:0",
+    "jobid": "1513040",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:17:47",
     "end": "2026-12-30T02:43:49",
     "exit": "0:0",
@@ -688,6 +696,14 @@
     "exit": "0:0",
     "jobid": "1513042",
     "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:37",
+    "end": "2026-12-30T08:08:48",
+    "exit": "0:0",
+    "jobid": "1513043",
+    "name": "class-acc",
     "state": "COMPLETED"
    },
    {
@@ -902,13 +918,13 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc14",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -953,7 +969,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1753G 2048G 2248G 623k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1755G 2048G 2248G 623k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -976,34 +992,14 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "1:25",
     "jobid": "1513046",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "9:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513043",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "20:00"
-   },
-   {
-    "elapsed": "15:21",
-    "jobid": "1513040",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-30T07:49:32",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-30T08:08:48",
     "state": "RUNNING",
-    "time_limit": "2:00:00"
+    "time_limit": "9:00:00"
    }
   ]
  },
@@ -15122,14 +15118,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-29-xs-classacc-in100_ivl1b_adarq_xfns_g2_b100-seed2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T08:10:12",
+   "finished": "2026-12-30T08:10:12",
    "invalid": null,
    "jobid": "1513043",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15384,7 +15380,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15452,14 +15448,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-29-xs-score-in100_ivl1b_adarq_xfns_g2_b100-seed2-val_in100": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T08:10:12",
+   "finished": "2026-12-30T08:10:12",
    "invalid": null,
    "jobid": "1513040",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15587,5 +15583,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T08:04:53"
+ "updated": "2026-12-30T08:10:12"
 }
