@@ -1,0 +1,43 @@
+{
+  "arm": "adarq",
+  "branch": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow_e2/final_trainable.pt",
+  "heads": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow_e2/final_heads.pt",
+  "data": "/home/ambuj.mehrish/work/levelb/coco256",
+  "rows": "train",
+  "negatives": "colour",
+  "n": 2000,
+  "example": [
+    "A white toilet sitting next to a tub with a little girl.",
+    "A blue toilet sitting next to a tub with a little girl.",
+    "A red toilet sitting next to a tub with a little girl."
+  ],
+  "score": "code CE, nats per code",
+  "ratios": {
+    "1.0": {
+      "right": 3.164127826690674,
+      "wrong": 3.1978867053985596,
+      "wrong_minus_right": 0.03375887870788574,
+      "wrong_minus_right_relative": 0.010669252835214138,
+      "images_where_right_beats_one_wrong": 0.7915,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.481,
+        "mean_rank": 2.4895
+      }
+    },
+    "0.5": {
+      "right": 1.962890386581421,
+      "wrong": 1.9630149602890015,
+      "wrong_minus_right": 0.0001245737075805664,
+      "wrong_minus_right_relative": 6.34644238743931e-05,
+      "images_where_right_beats_one_wrong": 0.5115,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.1315,
+        "mean_rank": 4.443
+      }
+    }
+  }
+}

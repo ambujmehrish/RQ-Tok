@@ -1,0 +1,43 @@
+{
+  "arm": "adarq",
+  "branch": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow_e2/final_trainable.pt",
+  "heads": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow_e2/final_heads.pt",
+  "data": "/home/ambuj.mehrish/work/levelb/coco256",
+  "rows": "heldout",
+  "negatives": "colour",
+  "n": 749,
+  "example": [
+    "A bathroom with white walls and a bathtub.",
+    "A bathroom with brown walls and a bathtub.",
+    "A bathroom with purple walls and a bathtub."
+  ],
+  "score": "code CE, nats per code",
+  "ratios": {
+    "1.0": {
+      "right": 3.141044855117798,
+      "wrong": 3.175004243850708,
+      "wrong_minus_right": 0.033959388732910156,
+      "wrong_minus_right_relative": 0.010811494663357735,
+      "images_where_right_beats_one_wrong": 0.7930574098798397,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.4766355140186916,
+        "mean_rank": 2.464619492656876
+      }
+    },
+    "0.5": {
+      "right": 2.009280204772949,
+      "wrong": 2.009561777114868,
+      "wrong_minus_right": 0.0002815723419189453,
+      "wrong_minus_right_relative": 0.0001401359331794083,
+      "images_where_right_beats_one_wrong": 0.5300400534045394,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.13618157543391188,
+        "mean_rank": 4.292389853137516
+      }
+    }
+  }
+}
