@@ -293,10 +293,7 @@
   }
  },
  "cluster": {
-  "counts": {
-   "PENDING": 1,
-   "RUNNING": 1
-  },
+  "counts": {},
   "ended_24h": [
    {
     "elapsed": "04:45:07",
@@ -531,11 +528,27 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:13:53",
+    "end": "2026-12-30T13:01:05",
+    "exit": "0:0",
+    "jobid": "1513048",
+    "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:18:20",
     "end": "2026-12-30T07:07:43",
     "exit": "0:0",
     "jobid": "1513049",
     "name": "adm-score",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:00:34",
+    "end": "2026-12-30T13:01:39",
+    "exit": "0:0",
+    "jobid": "1513050",
+    "name": "class-acc",
     "state": "COMPLETED"
    },
    {
@@ -862,7 +875,7 @@
     "gres": "gpu:h200:1",
     "in_service": true,
     "node": "vhpc13",
-    "state": "mixed"
+    "state": "idle"
    },
    {
     "gres": "gpu:h200:1",
@@ -914,28 +927,7 @@
    }
   ],
   "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1755G 2048G 2248G 623k 0 0",
-  "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1513050",
-    "name": "class-acc",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "20:00"
-   },
-   {
-    "elapsed": "4:33",
-    "jobid": "1513048",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-30T12:47:12",
-    "state": "RUNNING",
-    "time_limit": "2:00:00"
-   }
-  ]
+  "squeue": []
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -15160,14 +15152,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-29-xs-classacc-in100_smol_adarq_xfns_g2_b100-seed2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T13:02:08",
+   "finished": "2026-12-30T13:02:08",
    "invalid": null,
    "jobid": "1513050",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15490,14 +15482,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-29-xs-score-in100_smol_adarq_xfns_g2_b100-seed2-val_in100": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T13:02:08",
+   "finished": "2026-12-30T13:02:08",
    "invalid": null,
    "jobid": "1513048",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15805,5 +15797,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T12:51:44"
+ "updated": "2026-12-30T13:02:08"
 }
