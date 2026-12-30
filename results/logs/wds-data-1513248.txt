@@ -30,3 +30,5 @@ Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed.
 Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
   webdataset_shard_022.tar: 9808 pairs, 0 dropped, 30.1 rows/s
 Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+  webdataset_shard_023.tar: 9799 pairs, 0 dropped, 30.1 rows/s
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`

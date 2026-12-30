@@ -21,3 +21,32 @@
 }
 
 === COCO-30k ===
+30000 prompts + reference -> /home/ambuj.mehrish/work/levelb/coco30k
+
+=== MJHQ-30K: download ===
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+/home/ambuj.mehrish/work/levelb/mjhq_src/meta_data.json
+/home/ambuj.mehrish/work/levelb/mjhq_src/mjhq30k_imgs.zip
+{
+ "source": "Hub dataset playgroundai/MJHQ-30K",
+ "files": {
+  "mjhq30k_imgs.zip": {
+   "bytes": 3600520871,
+   "sha256": "dacdc4328f294696ef0ee389be4bcf3fc96d112060ef10c13384836b54d4a8ec"
+  },
+  "meta_data.json": {
+   "bytes": 8819316,
+   "sha256": "db9cc0a0c637adbb16eda4c644e46dd23b63111f70434649d66a601e0f0eef30"
+  }
+ }
+}
+
+=== MJHQ-30K ===
+30000 prompts + reference -> /home/ambuj.mehrish/work/levelb/mjhq30k
+
+=== DPG-Bench prompts ===
+1065 prompts x 4 -> /home/ambuj.mehrish/work/levelb/dpg_prompts
+coco30k: 30000 rows (coco-val2014-30k)
+mjhq30k: 30000 rows (mjhq-30k)
+dpg_prompts: 4260 rows (dpg-bench)
+=== text-to-image test sets ready ===
