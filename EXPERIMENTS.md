@@ -4406,3 +4406,23 @@ tests on small archives in the datasets' layout. Queued `2026-12-30-t2i-data-*` 
   77.88 against the paper's 77.67).
 - `scripts/bench/adm_score.sbatch`: `REF=coco30k` / `REF=mjhq30k`, exactly 30,000 samples.
 - GenEval: prompt directory and scorer exist from 12-29.
+
+### 2026-12-30 16:55 UTC: standard protocol, training schedule (proposed; waits for the user's OK)
+
+One schedule, fixed before any training, no per-arm choice of length or checkpoint; prompt
+limit 192 tokens, batch 128, seed 0, the trainers' defaults otherwise (as the COCO runs).
+
+| stage | data | steps | baseline (Bifrost-1) | ours |
+|---|---|---|---|---|
+| pretraining | 498,000 pretraining pairs | 2 epochs = 7,781 (warmup 400) | branch + head, from its ImageNet weights | branch + code head, from its ImageNet weights; targets = the ImageNet tokenizer's codes |
+| tuning | BLIP3o-60k without `mscoco_human` | 3 epochs (≈ 1,200; warmup 100) | branch + head | branch + code head |
+| head only | the pretraining pairs | 10,000 (lr 5e-4, warmup 1,000, EMA 0.9997) | its linear head | a new 2048 × 4 clean-target flow head |
+
+Order: pretraining → head only → tuning for the baseline, so that its last stage is the
+standard one (everything it trains, on the tuning set); pretraining → tuning → head only
+for ours, because our flow head is always fit on the finished, frozen branch (as in every
+experiment so far). Same data and the same number of steps per stage for both.
+Expected cost at 192-token prompts (COCO runs: 2.0 s per step at 60 tokens): about 16
+GPU-hours per arm. Then per evaluated row 66,472 images (30,000 + 30,000 + 2,212 + 4,260),
+about 40 GPU-hours. Baseline as published and ours at guidance 2 / temperature 0.5: about
+125 GPU-hours in all with scoring, results around 3 January.
