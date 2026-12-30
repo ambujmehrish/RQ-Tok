@@ -78,6 +78,8 @@ else
   # 5,000 samples, one per image); REF=coco_heldout is the tuning reference
   case "$REF" in
     coco_val) [ "$NSAMPLES" = 5000 ] || die "REF=coco_val scores exactly 5,000 samples (NSAMPLES=5000)" ;;
+    # zero-shot text-to-image test sets (scripts/levelb/t2i_evalsets.sbatch): one sample per prompt
+    coco30k|mjhq30k) [ "$NSAMPLES" = 30000 ] || die "REF=$REF scores exactly 30,000 samples (NSAMPLES=30000)" ;;
     coco_heldout|heldout) ;;
     *) [ "$NSAMPLES" = 10000 ] || die "NSAMPLES=$NSAMPLES is a validation pilot: only REF=heldout is allowed" ;;
   esac
@@ -151,9 +153,10 @@ case "$REF" in
   heldout) REF_NPZ="$REFS/heldout_10000.npz" ;;
   coco_val) REF_NPZ="$LEVELB_ROOT/coco256_val/ref_5000.npz" ;;
   coco_heldout) REF_NPZ="$LEVELB_ROOT/coco256/ref_heldout_2000.npz" ;;
+  coco30k|mjhq30k) REF_NPZ="$LEVELB_ROOT/$REF/ref_30000.npz" ;;
   # class-subset test references (levelb.val_ref --classes-from), e.g. REF=val_in100
   val_*) REF_NPZ="$REFS/${REF}.npz" ;;
-  *) die "REF must be adm, val, val_<subset>, coco_val, coco_heldout, adm64, adm128, adm512, valsquash or heldout" ;;
+  *) die "REF must be adm, val, val_<subset>, coco_val, coco_heldout, coco30k, mjhq30k, adm64, adm128, adm512, valsquash or heldout" ;;
 esac
 [ -f "$REF_NPZ" ] || die "$REF_NPZ missing"
 [ -f "$SAMPLES" ] || die "$SAMPLES missing"

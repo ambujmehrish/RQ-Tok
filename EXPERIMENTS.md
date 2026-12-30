@@ -4389,3 +4389,20 @@ Code: `levelb/precompute_wds.py` (archives → latents + captions, one archive a
 resumable, archive checksums recorded; images are not stored), `scripts/levelb/precompute_wds.sbatch`,
 tests on small archives in the datasets' layout. Queued `2026-12-30-t2i-data-*` (7 jobs:
 3 + 2 encode shards, 2 assemble).
+
+### 2026-12-30 16:40 UTC: standard protocol, test sets built in code and queued
+
+`levelb/t2i_evalsets.py` + `scripts/levelb/t2i_evalsets.sbatch` (queued as
+`2026-12-30-t2i-evalsets`; downloads only, no model is run):
+- **COCO-30k:** 30,000 of the 40,504 COCO val2014 images drawn with seed 0, one of each
+  image's captions drawn with the same generator; FID reference = those 30,000 images
+  (resize short side 256, centre crop). Bifrost-1: "30k randomly sampled images from MSCOCO
+  validation set".
+- **MJHQ-30K:** the benchmark's 30,000 prompts (`meta_data.json`), reference = its 30,000
+  images at 256 px (the benchmark is defined at 1024 px; we generate at 256 — disclosed).
+- **DPG-Bench:** 1,065 prompts × 4 images from the pinned ELLA checkout;
+  `scripts/levelb/dpg_score.sbatch` writes each prompt's four images as one 2×2 grid and
+  runs the Level A scorer unchanged with 256-px tiles (calibrated: SD v1.5, and Bifrost-1 7B
+  77.88 against the paper's 77.67).
+- `scripts/bench/adm_score.sbatch`: `REF=coco30k` / `REF=mjhq30k`, exactly 30,000 samples.
+- GenEval: prompt directory and scorer exist from 12-29.

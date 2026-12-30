@@ -1,0 +1,11 @@
+{
+ "id": "2026-12-30-t2i-evalsets",
+ "what": "Standard T2I protocol, test sets: COCO-30k (val2014) and MJHQ-30K prompt directories + FID references, DPG-Bench prompt directory (downloads, no model is run)",
+ "script": "scripts/levelb/t2i_evalsets.sbatch",
+ "env": {},
+ "sbatch": {
+  "time": "04:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
