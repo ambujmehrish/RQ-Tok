@@ -293,21 +293,15 @@
   }
  },
  "cluster": {
-  "counts": {},
+  "counts": {
+   "PENDING": 7
+  },
   "ended_24h": [
    {
     "elapsed": "04:45:07",
     "end": "2026-12-29T16:45:43",
     "exit": "0:0",
     "jobid": "1513019",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "03:54:27",
-    "end": "2026-12-29T15:55:03",
-    "exit": "0:0",
-    "jobid": "1513020",
     "name": "levelb-sample",
     "state": "COMPLETED"
    },
@@ -328,14 +322,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:18:04",
-    "end": "2026-12-29T16:13:12",
-    "exit": "0:0",
-    "jobid": "1513023",
-    "name": "adm-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:18:11",
     "end": "2026-12-29T17:09:47",
     "exit": "0:0",
@@ -348,14 +334,6 @@
     "end": "2026-12-29T21:08:30",
     "exit": "0:0",
     "jobid": "1513025",
-    "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:35",
-    "end": "2026-12-29T16:13:47",
-    "exit": "0:0",
-    "jobid": "1513026",
     "name": "class-acc",
     "state": "COMPLETED"
    },
@@ -557,14 +535,6 @@
     "exit": "0:0",
     "jobid": "1513051",
     "name": "class-acc",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:05",
-    "end": "2026-12-29T15:55:08",
-    "exit": "0:0",
-    "jobid": "1513067",
-    "name": "geneval-prompts",
     "state": "COMPLETED"
    },
    {
@@ -974,8 +944,79 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1755G 2048G 2248G 623k 0 0",
-  "squeue": []
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1508G 2048G 2248G 623k 0 0",
+  "squeue": [
+   {
+    "elapsed": "0:00",
+    "jobid": "1513251",
+    "name": "wds-data",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513250",
+    "name": "wds-data",
+    "nodes": "1",
+    "reason_or_nodelist": "(Dependency)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513249",
+    "name": "wds-data",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "6:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513248",
+    "name": "wds-data",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "6:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513247",
+    "name": "wds-data",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "6:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513246",
+    "name": "wds-data",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "6:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513245",
+    "name": "wds-data",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "N/A",
+    "state": "PENDING",
+    "time_limit": "6:00:00"
+   }
+  ]
  },
  "queue": [
   "2026-11-18-watch-flux1024",
@@ -1903,6 +1944,13 @@
   "2026-12-30-attr2-position-adarq-e2-train",
   "2026-12-30-attr2-position-bifrost",
   "2026-12-30-attr2-position-bifrost-train",
+  "2026-12-30-t2i-data-60k-assemble",
+  "2026-12-30-t2i-data-60k-p0",
+  "2026-12-30-t2i-data-60k-p1",
+  "2026-12-30-t2i-data-pre-assemble",
+  "2026-12-30-t2i-data-pre-p0",
+  "2026-12-30-t2i-data-pre-p1",
+  "2026-12-30-t2i-data-pre-p2",
   "2026-12-30-ts-coco-adarq-e2",
   "2026-12-30-ts-coco-adarq-e2-train",
   "2026-12-30-ts-coco-adarq-e8",
@@ -15790,6 +15838,97 @@
    "waiting_for": null,
    "waiting_for_nodes": null
   },
+  "2026-12-30-t2i-data-60k-assemble": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513250",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T16:41:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-t2i-data-60k-p0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513245",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T16:41:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-t2i-data-60k-p1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513246",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T16:41:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-t2i-data-pre-assemble": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513251",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T16:41:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-t2i-data-pre-p0": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513247",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T16:41:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-t2i-data-pre-p1": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513248",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T16:41:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
+  "2026-12-30-t2i-data-pre-p2": {
+   "collected": null,
+   "finished": null,
+   "invalid": null,
+   "jobid": "1513249",
+   "post_error": null,
+   "post_output_tail": "",
+   "states": [],
+   "submit_error": null,
+   "submitted": "2026-12-30T16:41:14",
+   "waiting_for": null,
+   "waiting_for_nodes": null
+  },
   "2026-12-30-ts-coco-adarq-e2": {
    "collected": "2026-12-30T08:46:20",
    "finished": "2026-12-30T08:46:20",
@@ -15941,5 +16080,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T15:45:21"
+ "updated": "2026-12-30T16:41:14"
 }
