@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-30-attr-colour-bifrost-train",
+ "what": "Attribute check (colour word swapped), COCO TRAINING captions: Bifrost-1 baseline",
+ "script": "scripts/levelb/text_sensitivity.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "coco_bifrost_eq",
+  "DATA": "${LEVELB_ROOT}/coco256",
+  "NEGATIVES": "colour",
+  "ROWS": "train"
+ },
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

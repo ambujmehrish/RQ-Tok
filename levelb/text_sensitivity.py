@@ -19,6 +19,12 @@ of the image's tokens given):
     identification: among K prompts (the right one and K - 1 wrong ones), how often the
         right prompt gets the best score — the same question for both arms (chance 1 / K)
 Rows: the held-out rows (never trained on) or the first training rows (``--rows train``).
+
+``--negatives colour | number | position`` asks the finer question (caption directories):
+the wrong prompts are the image's OWN caption with one attribute word swapped ("a red bus" ->
+"a blue bus"; "two dogs" -> "three dogs"; "left" <-> "right"), on the images that have a
+caption with exactly one such word. Identification then says whether the bridge encodes that
+attribute, not just the scene.
 """
 
 from __future__ import annotations
@@ -26,6 +32,7 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import re
 
 import numpy as np
 import torch
@@ -64,6 +71,55 @@ def wrong_rows(rows: np.ndarray, k: int, seed: int, labels: np.ndarray | None) -
             raise SystemExit(f"row {i}: only {len(pool)} rows with another prompt, need {k}")
         out[i] = rows[rng.choice(pool, size=k, replace=False)]
     return out
+
+
+ATTRIBUTES = {
+    "colour": ["red", "blue", "green", "yellow", "orange", "purple", "pink", "brown", "black",
+               "white", "gray"],
+    "number": ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+    "position": ["left", "right"],
+}  # fmt: skip
+SPELLINGS = {"grey": "gray"}  # counted as the listed word
+
+
+def attribute_swaps(caption: str, kind: str, k: int, rng: np.random.Generator) -> list[str] | None:
+    """``k`` copies of ``caption`` with its one ``kind`` word replaced by other words of the
+    kind, or None when the caption does not hold exactly one such word."""
+    words = ATTRIBUTES[kind]
+    pattern = re.compile(r"\b(" + "|".join([*words, *SPELLINGS]) + r")\b", re.IGNORECASE)
+    found = pattern.findall(caption)
+    if len(found) != 1:
+        return None
+    own = SPELLINGS.get(found[0].lower(), found[0].lower())
+    others = [w for w in words if w != own]
+    if k > len(others):
+        raise SystemExit(f"--negatives {kind}: at most {len(others) + 1} candidates")
+    picks = [others[i] for i in rng.permutation(len(others))[:k]]
+
+    def swap(new: str) -> str:
+        cased = new.capitalize() if found[0][0].isupper() else new
+        return pattern.sub(cased, caption, count=1)
+
+    return [swap(w) for w in picks]
+
+
+def attribute_table(captions, pool: np.ndarray, kind: str, k: int, n: int, seed: int):
+    """(rows, prompts [len(rows)][k + 1]) for up to ``n`` rows of ``pool`` (shuffled) that
+    have a caption with exactly one ``kind`` word; column 0 is that caption."""
+    rng = np.random.default_rng(seed)
+    rows, table = [], []
+    for r in pool[rng.permutation(len(pool))]:
+        for cap in captions[int(r)]:
+            wrong = attribute_swaps(cap, kind, k, rng)
+            if wrong is not None:
+                rows.append(int(r))
+                table.append([cap, *wrong])
+                break
+        if len(rows) == n:
+            break
+    if not rows:
+        raise SystemExit(f"no caption with exactly one {kind} word")
+    return np.asarray(rows, dtype=np.int64), table
 
 
 def mse_per_image(pred: torch.Tensor, z: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
@@ -169,6 +225,13 @@ def main() -> None:
     ap.add_argument("--rows", choices=["heldout", "train"], default="heldout")
     ap.add_argument("--n", type=int, default=2000)
     ap.add_argument("--candidates", type=int, default=8, help="prompts per image incl. its own")
+    ap.add_argument(
+        "--negatives",
+        choices=["rows", *ATTRIBUTES],
+        default="rows",
+        help="rows: other images' prompts; colour / number / position: the image's own "
+        "caption with that one word swapped (position: 2 candidates)",
+    )
     ap.add_argument("--ratios", default="1.0,0.5", help="mask ratios")
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--seed", type=int, default=0)
@@ -185,14 +248,24 @@ def main() -> None:
     dev = torch.device(args.device)
     data = CodedData(args.data, args.tok) if args.arm == "adarq" else LatentData(args.data)
     pool = np.sort(data.heldout if args.rows == "heldout" else data.train)
-    if args.n > len(pool):
-        raise SystemExit(f"--n {args.n}: only {len(pool)} {args.rows} rows")
-    rows = pool[np.random.default_rng(args.seed).permutation(len(pool))[: args.n]]
-    labels = None  # class prompts: the wrong prompt must be another class's name
-    if data.captions is None:
-        labels = np.asarray([int(data.lab[int(r)]) for r in rows])
-    others = wrong_rows(rows, args.candidates - 1, args.seed + 1, labels)
-    paraphrase = data.captions is not None and all(len(data.captions[int(r)]) > 1 for r in rows)
+    paraphrase = False
+    if args.negatives == "rows":
+        if args.n > len(pool):
+            raise SystemExit(f"--n {args.n}: only {len(pool)} {args.rows} rows")
+        rows = pool[np.random.default_rng(args.seed).permutation(len(pool))[: args.n]]
+        labels = None  # class prompts: the wrong prompt must be another class's name
+        if data.captions is None:
+            labels = np.asarray([int(data.lab[int(r)]) for r in rows])
+        others = wrong_rows(rows, args.candidates - 1, args.seed + 1, labels)
+        table = [[prompt_of(data, r), *(prompt_of(data, o) for o in others[i])]
+                 for i, r in enumerate(rows)]  # fmt: skip
+        paraphrase = data.captions is not None and all(len(data.captions[int(r)]) > 1 for r in rows)
+    else:
+        if data.captions is None:
+            raise SystemExit("--negatives colour / number / position needs a caption directory")
+        k = 1 if args.negatives == "position" else args.candidates - 1
+        rows, table = attribute_table(data.captions, pool, args.negatives, k, args.n, args.seed)
+    n, n_wrong = len(rows), len(table[0]) - 1
     score = Scorer(args, data, dev)
 
     result = {
@@ -201,24 +274,26 @@ def main() -> None:
         "heads": args.heads,
         "data": args.data,
         "rows": args.rows,
-        "n": int(args.n),
+        "negatives": args.negatives,
+        "n": int(n),
+        "example": table[0][:3],
         "score": "MSE on the masked tokens" if args.arm == "bifrost" else "code CE, nats per code",
         "ratios": {},
     }
     for ratio in (float(r) for r in args.ratios.split(",")):
-        masks = fixed_masks(args.n, ratio, args.seed + 2)
-        cols = {"right": [], "paraphrase": [], **{f"wrong{j}": [] for j in range(others.shape[1])}}
-        for s in range(0, args.n, args.batch):
+        masks = fixed_masks(n, ratio, args.seed + 2)
+        cols = {"right": [], "paraphrase": [], **{f"wrong{j}": [] for j in range(n_wrong)}}
+        for s in range(0, n, args.batch):
             part, mask = rows[s : s + args.batch], masks[s : s + args.batch]
-            cols["right"].append(score(part, [prompt_of(data, r) for r in part], mask))
+            mine = table[s : s + args.batch]
+            cols["right"].append(score(part, [t[0] for t in mine], mask))
             if paraphrase:
                 cols["paraphrase"].append(score(part, [prompt_of(data, r, 1) for r in part], mask))
-            for j in range(others.shape[1]):
-                wrong = [prompt_of(data, r) for r in others[s : s + args.batch, j]]
-                cols[f"wrong{j}"].append(score(part, wrong, mask))
-            print(f"  ratio {ratio}: {min(s + args.batch, args.n)}/{args.n}", flush=True)
+            for j in range(n_wrong):
+                cols[f"wrong{j}"].append(score(part, [t[j + 1] for t in mine], mask))
+            print(f"  ratio {ratio}: {min(s + args.batch, n)}/{n}", flush=True)
         right = np.concatenate(cols["right"])
-        wrongs = np.stack([np.concatenate(cols[f"wrong{j}"]) for j in range(others.shape[1])], 1)
+        wrongs = np.stack([np.concatenate(cols[f"wrong{j}"]) for j in range(n_wrong)], 1)
         if not (np.isfinite(right).all() and np.isfinite(wrongs).all()):
             raise RuntimeError("non-finite scores")
         entry = {

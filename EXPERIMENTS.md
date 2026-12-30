@@ -4261,3 +4261,17 @@ interpolated 22.16 / 53.91 / 0.287 → ΔFID −0.99, ΔsFID −2.65, ΔR +0.012
 21.73 / 53.60 / 0.290). **InternVL on three seeds: ΔFID −0.73 ± 0.57 (−1.13, −0.08, −0.99),
 ΔsFID −2.48 ± 0.57, ΔR +0.007 ± 0.010.** SmolVLM seed 2: ours at temperature 1.0 is sampling
 (the last job); seeds 0–1: −3.86 ± 0.09 / −7.13 ± 0.09 / +0.067.
+
+### 2026-12-30: attribute check queued (user: "run the attribute check")
+
+`text_sensitivity --negatives colour | number | position`: the wrong prompts are the image's
+own caption with one attribute word swapped ("a red bus" → "a blue bus"; "two dogs" → "three
+dogs"; "left" ↔ "right"), on held-out COCO images that have a caption with exactly one such
+word; identification among 8 (position: 2) then says whether the bridge encodes the
+attribute, not just the scene. Whole words only; the caption's own word is never a swap
+("grey" counts as gray). Tests (6 in the file) pass.
+Queued `2026-12-30-attr-*`, 8 short jobs: colour, number, position × {Bifrost-1 baseline,
+ours selected 2-epoch} on held-out captions, and colour on training captions for both.
+Reading, fixed now: both arms near chance → neither bridge encodes the attribute (the image's
+attributes then come from FLUX's text path where the bridge leaves room, and from the
+bridge's arbitrary choice where it does not); the baseline clearly above ours → the head.

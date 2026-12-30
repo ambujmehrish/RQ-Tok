@@ -1,0 +1,18 @@
+{
+ "id": "2026-12-30-attr-colour-adarq-e2-train",
+ "what": "Attribute check (colour word swapped), COCO TRAINING captions: ours, selected 2-epoch",
+ "script": "scripts/levelb/text_sensitivity.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "coco_adarq_xflow_e2",
+  "DATA": "${LEVELB_ROOT}/coco256",
+  "TOK": "${LEVELB_ROOT}/coco_adarq_tok",
+  "NEGATIVES": "colour",
+  "ROWS": "train"
+ },
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

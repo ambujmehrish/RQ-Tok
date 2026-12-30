@@ -178,3 +178,57 @@ def test_cli_both_arms(tiny_vlm, tmp_path):  # noqa: F811
     got2 = json.loads(out2.read_text())
     assert got2["score"].startswith("code CE") and got2["rows"] == "train"
     assert set(got2["ratios"]) == {"1.0"}
+
+
+def test_attribute_swaps():
+    rng = np.random.default_rng(0)
+    got = ts.attribute_swaps("A red bus parked near a tree.", "colour", 7, rng)
+    assert len(got) == len(set(got)) == 7 and all(g != "A red bus parked near a tree." for g in got)
+    assert all(g.startswith("A ") and g.endswith(" bus parked near a tree.") for g in got)
+    assert all(g.split()[1] in ts.ATTRIBUTES["colour"] and g.split()[1] != "red" for g in got)
+    # the word's capital is kept; "grey" counts as gray and is never offered as its own swap
+    assert ts.attribute_swaps("Red bus", "colour", 1, rng)[0].split()[0].istitle()
+    grey = ts.attribute_swaps("a grey cat", "colour", 10, rng)
+    assert len(grey) == 10 and "a gray cat" not in grey and "a grey cat" not in grey
+    # whole words only, and exactly one attribute word
+    assert ts.attribute_swaps("a redhead in a bored mood", "colour", 3, rng) is None
+    assert ts.attribute_swaps("a red and blue kite", "colour", 3, rng) is None
+    assert ts.attribute_swaps("a kite", "colour", 3, rng) is None
+    assert ts.attribute_swaps("Two dogs play", "number", 2, rng)[0].split()[0] in {
+        "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"}  # fmt: skip
+    assert ts.attribute_swaps("a dog on the left", "position", 1, rng) == ["a dog on the right"]
+    with pytest.raises(SystemExit, match="at most"):
+        ts.attribute_swaps("a dog on the left", "position", 2, rng)
+
+    caps = [["a dog"], ["a kite", "a red kite flying"], ["two blue cars"], ["a green field"]]
+    rows, table = ts.attribute_table(caps, np.array([0, 1, 2, 3]), "colour", 3, n=10, seed=0)
+    assert sorted(rows.tolist()) == [1, 2, 3]  # row 0 has no colour caption
+    by_row = dict(zip(rows.tolist(), table, strict=True))
+    assert by_row[1][0] == "a red kite flying" and len(by_row[1]) == 4  # its qualifying caption
+    assert by_row[2][0] == "two blue cars" and all(t.startswith("two ") for t in by_row[2])
+    assert len(ts.attribute_table(caps, np.array([0, 1, 2, 3]), "colour", 3, n=2, seed=0)[0]) == 2
+    with pytest.raises(SystemExit, match="no caption"):
+        ts.attribute_table(caps, np.array([0]), "colour", 3, n=5, seed=0)
+
+
+def test_cli_attribute_negatives(tiny_vlm, tmp_path):  # noqa: F811
+    data = tmp_path / "coco"
+    _captions(data)
+    caps = json.loads((data / "captions.json").read_text())
+    colours = ts.ATTRIBUTES["colour"]
+    for i in range(0, 12, 2):  # six of the twelve held-out images get a colour caption
+        caps[i].append(f"a {colours[i % len(colours)]} thing number {i}")
+    (data / "captions.json").write_text(json.dumps(caps))
+    model = bb.build_model(tiny_vlm, inner_dim=HIDDEN)
+    bb.set_trainable(model)
+    branch = tmp_path / "branch.pt"
+    torch.save({n: p.detach() for n, p in model.named_parameters() if p.requires_grad}, branch)
+    out = tmp_path / "c.json"
+    _cli("--arm", "bifrost", "--branch", str(branch), "--data", str(data), "--vlm", tiny_vlm,
+         "--negatives", "colour", "--ratios", "1.0", "--out", str(out))  # fmt: skip
+    got = json.loads(out.read_text())
+    assert got["negatives"] == "colour" and got["n"] == 6  # only the images that qualify
+    entry = got["ratios"]["1.0"]
+    assert entry["identification"]["candidates"] == 4 and "paraphrase" not in entry
+    right, wrong = got["example"][0], got["example"][1]
+    assert right != wrong and right.split()[2:] == wrong.split()[2:]  # one word differs

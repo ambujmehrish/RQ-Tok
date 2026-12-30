@@ -52,7 +52,12 @@ set +u; conda activate "$BIFROST_ENV"; set -u
 gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 || true)
 [[ "$gpu" == *H200* ]] || die "expected an H200, got '${gpu:-no GPU}'"
 export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
-NAME="${NAME:-${RUN}_$(basename "$DATA")_${ROWS}}"
+# NEGATIVES=colour | number | position: the image's own caption with that one word swapped
+# (does the bridge encode the attribute?); default: other images' prompts
+NEG="${NEGATIVES:-rows}"
+SUFFIX=""
+if [ "$NEG" != rows ]; then EXTRA+=(--negatives "$NEG"); SUFFIX="_$NEG"; fi
+NAME="${NAME:-${RUN}_$(basename "$DATA")_${ROWS}${SUFFIX}}"
 OUT="results/levelb/text_sensitivity_${NAME}.json"
 python -m levelb.text_sensitivity --arm "$ARM" --branch "$BRANCH" "${EXTRA[@]+"${EXTRA[@]}"}" \
     --data "$DATA" --rows "$ROWS" --n "${N:-2000}" --candidates "${CANDIDATES:-8}" \

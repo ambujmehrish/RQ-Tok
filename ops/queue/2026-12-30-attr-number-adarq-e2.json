@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-30-attr-number-adarq-e2",
+ "what": "Attribute check (number word swapped in the caption), COCO held-out: ours, selected 2-epoch",
+ "script": "scripts/levelb/text_sensitivity.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "coco_adarq_xflow_e2",
+  "DATA": "${LEVELB_ROOT}/coco256",
+  "TOK": "${LEVELB_ROOT}/coco_adarq_tok",
+  "NEGATIVES": "number"
+ },
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}
