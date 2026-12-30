@@ -4426,3 +4426,27 @@ Expected cost at 192-token prompts (COCO runs: 2.0 s per step at 60 tokens): abo
 GPU-hours per arm. Then per evaluated row 66,472 images (30,000 + 30,000 + 2,212 + 4,260),
 about 40 GPU-hours. Baseline as published and ours at guidance 2 / temperature 0.5: about
 125 GPU-hours in all with scoring, results around 3 January.
+
+### 2026-12-30 17:00 UTC: standard protocol, training queued (user: "Queue the training")
+
+The schedule of 16:55 UTC, unchanged, as `2026-12-30-t2i-train-*` (6 jobs, each gated on its
+data and on the stage before it):
+
+| arm | stage 1 | stage 2 | stage 3 (final model) |
+|---|---|---|---|
+| baseline | `t2i_bifrost_pre` (pretraining) | `t2i_bifrost_eq` (head only) | `t2i_bifrost` (tuning on 60k) |
+| ours | `t2i_adarq_pre` (pretraining) | `t2i_adarq_tuned` (tuning on 60k) | `t2i_adarq_xflow` (new flow head) |
+
+All with `LEVELB_MAX_SEQ_LEN=192` and micro-batches of 16 instead of 32 (prompts are three
+times as long; the update is the same full batch of 128, only memory changes). Held-out loss
+is logged every 1,000 steps (pretraining) / 200 steps (tuning) for monitoring only; the
+final checkpoint is used whatever it shows.
+
+Local checks at the 192-token limit: both trainers run (caption tests). Two notes:
+- The exact-resume test (a run stopped at step 3 and resumed must equal an uninterrupted
+  one bit for bit) failed in two of three runs at 192 inside the whole test file and passed
+  when run alone, at 192 and at 60; unexplained so far. It matters only if a training job is
+  interrupted and resumed, and the time limits are set at twice the expected run time.
+- The sampler tests could not run at 192 today (the Hub rate-limited this machine, so
+  their small test pipeline could not be fetched). A 64-image sampling smoke test on the
+  cluster comes before any evaluation job.

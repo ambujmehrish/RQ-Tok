@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-30-t2i-train-adarq-pre",
+ "what": "Standard T2I, ours stage 1: branch + code head on 498k pretraining pairs (ImageNet tokenizer's codes), 2 epochs, from its ImageNet weights",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "DATA": "${LEVELB_ROOT}/blip3o_pre500k",
+  "TOK": "${LEVELB_ROOT}/blip3o_pre500k_adarq_tok",
+  "FROM_TOK": "${LEVELB_ROOT}/adarq_tok",
+  "INIT_FROM": "${LEVELB_ROOT}/branch_adarq",
+  "EPOCHS": "2",
+  "WARMUP": "400",
+  "EVAL_EVERY": "1000",
+  "EVAL_N": "2000",
+  "OUT": "${LEVELB_ROOT}/t2i_adarq_pre",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "MICRO": "16"
+ },
+ "sbatch": {
+  "time": "22:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-data-pre-assemble"
+ ],
+ "collect": true
+}

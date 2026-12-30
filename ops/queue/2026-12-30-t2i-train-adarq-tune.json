@@ -1,0 +1,27 @@
+{
+ "id": "2026-12-30-t2i-train-adarq-tune",
+ "what": "Standard T2I, ours stage 2: tuning on BLIP3o-60k (without its COCO group), 3 epochs, branch + code head",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "DATA": "${LEVELB_ROOT}/blip3o_60k",
+  "TOK": "${LEVELB_ROOT}/blip3o_60k_adarq_tok",
+  "FROM_TOK": "${LEVELB_ROOT}/adarq_tok",
+  "INIT_FROM": "${LEVELB_ROOT}/t2i_adarq_pre",
+  "EPOCHS": "3",
+  "WARMUP": "100",
+  "EVAL_EVERY": "200",
+  "EVAL_N": "1000",
+  "OUT": "${LEVELB_ROOT}/t2i_adarq_tuned",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "MICRO": "16"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-train-adarq-pre",
+  "2026-12-30-t2i-data-60k-assemble"
+ ],
+ "collect": true
+}

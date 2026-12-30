@@ -1,0 +1,24 @@
+{
+ "id": "2026-12-30-t2i-train-bifrost-pre",
+ "what": "Standard T2I, baseline stage 1: Bifrost-1 branch on 498k BLIP3-o pretraining pairs, 2 epochs, from its ImageNet weights",
+ "script": "scripts/levelb/train_branch.sbatch",
+ "env": {
+  "DATA": "${LEVELB_ROOT}/blip3o_pre500k",
+  "INIT_FROM": "${LEVELB_ROOT}/branch_bifrost",
+  "EPOCHS": "2",
+  "WARMUP": "400",
+  "EVAL_EVERY": "1000",
+  "EVAL_N": "2000",
+  "OUT": "${LEVELB_ROOT}/t2i_bifrost_pre",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "MICRO": "16"
+ },
+ "sbatch": {
+  "time": "22:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-data-pre-assemble"
+ ],
+ "collect": true
+}

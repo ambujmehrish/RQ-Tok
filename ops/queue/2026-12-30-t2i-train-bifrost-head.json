@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-30-t2i-train-bifrost-head",
+ "what": "Standard T2I, baseline stage 2: head only, 10,000 steps on the pretraining pairs (equal budget to our head stage)",
+ "script": "scripts/levelb/train_branch.sbatch",
+ "env": {
+  "DATA": "${LEVELB_ROOT}/blip3o_pre500k",
+  "INIT_FROM": "${LEVELB_ROOT}/t2i_bifrost_pre",
+  "TRAIN_ONLY": "head",
+  "EMA": "0.9997",
+  "TOTAL_STEPS": "10000",
+  "LR": "5e-4",
+  "WARMUP": "1000",
+  "EVAL_N": "2000",
+  "OUT": "${LEVELB_ROOT}/t2i_bifrost_eq",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "MICRO": "16"
+ },
+ "sbatch": {
+  "time": "12:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-train-bifrost-pre"
+ ],
+ "collect": true
+}

@@ -1,0 +1,25 @@
+{
+ "id": "2026-12-30-t2i-train-bifrost-tune",
+ "what": "Standard T2I, baseline stage 3: tuning on BLIP3o-60k (without its COCO group), 3 epochs, branch + head: the baseline's final model",
+ "script": "scripts/levelb/train_branch.sbatch",
+ "env": {
+  "DATA": "${LEVELB_ROOT}/blip3o_60k",
+  "INIT_FROM": "${LEVELB_ROOT}/t2i_bifrost_eq",
+  "EPOCHS": "3",
+  "WARMUP": "100",
+  "EVAL_EVERY": "200",
+  "EVAL_N": "1000",
+  "OUT": "${LEVELB_ROOT}/t2i_bifrost",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "MICRO": "16"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "after": [
+  "2026-12-30-t2i-train-bifrost-head",
+  "2026-12-30-t2i-data-60k-assemble"
+ ],
+ "collect": true
+}
