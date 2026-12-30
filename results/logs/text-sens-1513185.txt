@@ -57,3 +57,54 @@ vision_denoising_type:  mar
   ratio 0.5: 1088/2000
   ratio 0.5: 1152/2000
   ratio 0.5: 1216/2000
+  ratio 0.5: 1280/2000
+  ratio 0.5: 1344/2000
+  ratio 0.5: 1408/2000
+  ratio 0.5: 1472/2000
+  ratio 0.5: 1536/2000
+  ratio 0.5: 1600/2000
+  ratio 0.5: 1664/2000
+  ratio 0.5: 1728/2000
+  ratio 0.5: 1792/2000
+  ratio 0.5: 1856/2000
+  ratio 0.5: 1920/2000
+  ratio 0.5: 1984/2000
+  ratio 0.5: 2000/2000
+{
+  "arm": "bifrost",
+  "branch": "/home/ambuj.mehrish/work/levelb/branch_bifrost/final_trainable.pt",
+  "heads": null,
+  "data": "/home/ambuj.mehrish/work/levelb/imagenet256",
+  "rows": "heldout",
+  "n": 2000,
+  "score": "MSE on the masked tokens",
+  "ratios": {
+    "1.0": {
+      "right": 2.8338215351104736,
+      "wrong": 3.646815776824951,
+      "wrong_minus_right": 0.8129942417144775,
+      "wrong_minus_right_relative": 0.2868897020816803,
+      "images_where_right_beats_one_wrong": 0.9825,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.9455,
+        "mean_rank": 1.1195
+      }
+    },
+    "0.5": {
+      "right": 1.498127818107605,
+      "wrong": 1.5039043426513672,
+      "wrong_minus_right": 0.005776524543762207,
+      "wrong_minus_right_relative": 0.003855828894302249,
+      "images_where_right_beats_one_wrong": 0.5825,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.244,
+        "mean_rank": 3.861
+      }
+    }
+  }
+}
+=== caption-swap check done: results/levelb/text_sensitivity_branch_bifrost_imagenet256_heldout.json ===
