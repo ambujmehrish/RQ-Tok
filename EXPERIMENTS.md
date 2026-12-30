@@ -4450,3 +4450,17 @@ Local checks at the 192-token limit: both trainers run (caption tests). Two note
 - The sampler tests could not run at 192 today (the Hub rate-limited this machine, so
   their small test pipeline could not be fetched). A 64-image sampling smoke test on the
   cluster comes before any evaluation job.
+
+### Status 2026-12-30 17:15 UTC: data stage half done
+
+- **BLIP3o-60k encoded** (jobs 1513245/46, 95 min): 50,344 pairs in the 10 archives
+  (dalle3 5,334; geneval_train 7,101; human_gestures 9,807; journeyDB 9,357; object 2,892 +
+  940; occupation 2,487 + 2,490; text 4,974 + 4,962). **11 pairs were dropped because their
+  caption is a GenEval test prompt** — all in `object_2`; my check of the dataset's caption
+  lists had covered `geneval_train` only, where there is none. Assembly is queued.
+- **Pretraining set:** three encode jobs running at about 30 pairs/s; archives hold 11,183
+  (SA), 9,999 (JourneyDB) and about 9,800 (third source) pairs, so the 52 archives hold
+  about 536,000 — enough for the 500,000 cap. Expected to finish around 18:15 UTC.
+- Training (6 jobs) and the test-set build are submitted and waiting on these.
+- `scripts/levelb/consolidate_results.py`: reads `coco30k` / `mjhq30k` FID and DPG-Bench.
+- Disk 1,543 GB.
