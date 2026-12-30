@@ -1,0 +1,37 @@
+{
+  "arm": "adarq",
+  "branch": "/home/ambuj.mehrish/work/levelb/adarq_xflow_nosem/final_trainable.pt",
+  "heads": "/home/ambuj.mehrish/work/levelb/adarq_xflow_nosem/final_heads.pt",
+  "data": "/home/ambuj.mehrish/work/levelb/imagenet256",
+  "rows": "heldout",
+  "n": 2000,
+  "score": "code CE, nats per code",
+  "ratios": {
+    "1.0": {
+      "right": 3.1417887210845947,
+      "wrong": 5.13341760635376,
+      "wrong_minus_right": 1.991628885269165,
+      "wrong_minus_right_relative": 0.6339156031608582,
+      "images_where_right_beats_one_wrong": 0.9975,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.9795,
+        "mean_rank": 1.0265
+      }
+    },
+    "0.5": {
+      "right": 2.299006462097168,
+      "wrong": 2.3839190006256104,
+      "wrong_minus_right": 0.08491253852844238,
+      "wrong_minus_right_relative": 0.03693445026874542,
+      "images_where_right_beats_one_wrong": 0.8155,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.526,
+        "mean_rank": 2.3205
+      }
+    }
+  }
+}
