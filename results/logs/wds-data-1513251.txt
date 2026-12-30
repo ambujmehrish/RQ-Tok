@@ -1,0 +1,6 @@
+  webdataset_shard_000.tar: rows 0-9827 of 500000
+  sa_000000.tar: rows 9827-21010 of 500000
+  webdataset_shard_001.tar: rows 21010-30812 of 500000
+  webdataset_JDB_1.tar: rows 30812-40808 of 500000
+  sa_000001.tar: rows 40808-51990 of 500000
+  webdataset_shard_002.tar: rows 51990-61799 of 500000
