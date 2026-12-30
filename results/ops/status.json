@@ -929,7 +929,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1543G 2048G 2248G 623k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1623G 2048G 2248G 623k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -1022,7 +1022,7 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "7:56",
+    "elapsed": "1:08:54",
     "jobid": "1513249",
     "name": "wds-data",
     "nodes": "1",
@@ -1032,7 +1032,7 @@
     "time_limit": "6:00:00"
    },
    {
-    "elapsed": "9:10",
+    "elapsed": "1:10:08",
     "jobid": "1513248",
     "name": "wds-data",
     "nodes": "1",
@@ -1042,7 +1042,7 @@
     "time_limit": "6:00:00"
    },
    {
-    "elapsed": "41:27",
+    "elapsed": "1:42:25",
     "jobid": "1513247",
     "name": "wds-data",
     "nodes": "1",
@@ -16007,7 +16007,9 @@
    "jobid": "1513256",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-30T17:22:40",
    "waiting_for": null,
@@ -16020,7 +16022,9 @@
    "jobid": "1513253",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-30T17:22:40",
    "waiting_for": null,
@@ -16033,7 +16037,9 @@
    "jobid": "1513254",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-30T17:22:40",
    "waiting_for": null,
@@ -16046,7 +16052,9 @@
    "jobid": "1513257",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-30T17:22:40",
    "waiting_for": null,
@@ -16059,7 +16067,9 @@
    "jobid": "1513255",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-30T17:22:40",
    "waiting_for": null,
@@ -16072,7 +16082,9 @@
    "jobid": "1513258",
    "post_error": null,
    "post_output_tail": "",
-   "states": [],
+   "states": [
+    "PENDING"
+   ],
    "submit_error": null,
    "submitted": "2026-12-30T17:22:40",
    "waiting_for": null,
@@ -16229,5 +16241,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T17:22:40"
+ "updated": "2026-12-30T18:23:38"
 }
