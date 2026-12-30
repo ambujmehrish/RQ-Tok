@@ -4117,3 +4117,23 @@ As measured:
 1.0 → 0.802 / 22.06 / 53.44 / 0.285. With seed 0 (−1.13 / −2.95 / +0.013): **ΔFID −0.60 ± 0.74
 (not separated from zero on two seeds), ΔsFID −2.39 ± 0.78.** Seed 2 and SmolVLM seeds 1–2
 are running (18 jobs pending).
+
+### Results 2026-12-30 07:00 UTC: cross-family seeds (SmolVLM seed 1; nearly complete)
+
+Runner alive, no failed job, disk 1,753 GB of 2,048 GB. Two scoring jobs running, five jobs
+pending; everything else of the last batch is finished.
+
+**SmolVLM-500M seed 1** (matched at the baseline's top-1 0.799, inside our range 0.781–0.799):
+baseline (guidance 2, noise 0.63) 27.19 / 63.21 / R 0.193; ours interpolated 23.26 / 56.14 /
+0.256 → ΔFID −3.92, ΔsFID −7.07, ΔR +0.063. Rows: ours 0.75 → 0.799 / 23.29 / 56.19 / 0.255;
+1.0 → 0.781 / 22.37 / 54.59 / 0.292.
+
+| backbone | seeds | ΔFID | ΔsFID | ΔR |
+|---|---|---|---|---|
+| Qwen-3B (reduced) | 0, 1, 2 | −2.55 ± 0.49 | −0.96 ± 0.31 | +0.043 ± 0.011 |
+| InternVL2.5-1B | 0, 1 | −0.60 ± 0.74 (−1.13, −0.08) | −2.39 ± 0.78 | +0.004 ± 0.012 |
+| SmolVLM-500M | 0, 1 | −3.86 ± 0.09 (−3.80, −3.92) | −7.13 ± 0.09 | +0.067 ± 0.006 |
+
+Seed 2 so far: InternVL baseline 0.800 / 23.16 / 56.56 / 0.275 and ours 0.75 → 0.814 / 23.62 /
+54.95 / 0.274 (ours 1.0 being scored); SmolVLM baseline 0.800 / 26.91 / 63.50 / 0.212 (ours
+0.75 being scored, 1.0 pending).
