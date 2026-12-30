@@ -95,3 +95,23 @@ vision_denoising_type:  mar
   step 3350/7780 loss 3.6834 (ce 2.5920 flow 1.0914) 0.24 it/s
   step 3400/7780 loss 3.6902 (ce 2.6018 flow 1.0884) 0.24 it/s
   step 3450/7780 loss 3.7345 (ce 2.6419 flow 1.0926) 0.24 it/s
+  step 3500/7780 loss 3.6539 (ce 2.5696 flow 1.0843) 0.24 it/s
+  step 3550/7780 loss 3.6151 (ce 2.5401 flow 1.0750) 0.24 it/s
+  step 3600/7780 loss 3.6933 (ce 2.5873 flow 1.1060) 0.24 it/s
+  step 3650/7780 loss 3.5495 (ce 2.5012 flow 1.0483) 0.24 it/s
+  step 3700/7780 loss 3.7878 (ce 2.6899 flow 1.0978) 0.24 it/s
+  step 3750/7780 loss 3.6768 (ce 2.6038 flow 1.0730) 0.24 it/s
+  step 3800/7780 loss 3.6301 (ce 2.5656 flow 1.0646) 0.24 it/s
+  step 3850/7780 loss 3.7095 (ce 2.6219 flow 1.0875) 0.24 it/s
+  step 3900/7780 loss 3.6990 (ce 2.5989 flow 1.1001) 0.24 it/s
+  step 3950/7780 loss 3.6031 (ce 2.5280 flow 1.0750) 0.25 it/s
+  step 4000/7780 loss 3.6775 (ce 2.5764 flow 1.1010) 0.25 it/s
+  [heldout] step 4000 {'heldout_loss': 3.670724411010742, 'heldout_code_ce': 2.5859081573486327, 'heldout_flow': 1.0848162541389466, 'heldout_code_ce_hard': 2.5859081573486327}
+  step 4050/7780 loss 3.6875 (ce 2.5909 flow 1.0966) 0.24 it/s
+  step 4100/7780 loss 3.6277 (ce 2.5464 flow 1.0814) 0.24 it/s
+  step 4150/7780 loss 3.5920 (ce 2.5101 flow 1.0818) 0.24 it/s
+  step 4200/7780 loss 3.6245 (ce 2.5215 flow 1.1030) 0.24 it/s
+  step 4250/7780 loss 3.6765 (ce 2.5653 flow 1.1112) 0.24 it/s
+  step 4300/7780 loss 3.6117 (ce 2.5238 flow 1.0879) 0.24 it/s
+  step 4350/7780 loss 3.5715 (ce 2.5009 flow 1.0706) 0.24 it/s
+  step 4400/7780 loss 3.6893 (ce 2.5809 flow 1.1084) 0.25 it/s
