@@ -1,0 +1,22 @@
+{
+ "id": "2026-12-30-t2i-data-pre-assemble",
+ "what": "Standard T2I protocol, data: assemble the pretraining directory, 500,000 image-caption pairs (2,000 held out)",
+ "script": "scripts/levelb/precompute_wds.sbatch",
+ "env": {
+  "STAGE": "assemble",
+  "NAME": "blip3o_pre500k",
+  "ROWS": "500000",
+  "HELDOUT": "2000",
+  "DATASET": "BLIP3o-Pretrain-Long-Caption_500k"
+ },
+ "sbatch": {
+  "time": "02:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-30-t2i-data-pre-p0",
+  "2026-12-30-t2i-data-pre-p1",
+  "2026-12-30-t2i-data-pre-p2"
+ ]
+}

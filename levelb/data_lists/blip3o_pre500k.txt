@@ -1,0 +1,56 @@
+# BLIP3o/BLIP3o-Pretrain-Long-Caption (Hub dataset, Apache-2.0): 52 of its 2891 archives.
+# Rule: the first k archives of each source in numeric order, k proportional to the source's
+# archive count (sa: 18 of 1000, webdataset_JDB: 8 of 419, webdataset_shard: 26 of 1472), interleaved
+# so that a cap on the rows (500,000) keeps that mix.
+webdataset_shard_000.tar
+sa_000000.tar
+webdataset_shard_001.tar
+webdataset_JDB_1.tar
+sa_000001.tar
+webdataset_shard_002.tar
+webdataset_shard_003.tar
+sa_000002.tar
+webdataset_shard_004.tar
+webdataset_JDB_2.tar
+sa_000003.tar
+webdataset_shard_006.tar
+sa_000004.tar
+webdataset_shard_007.tar
+webdataset_shard_008.tar
+sa_000005.tar
+webdataset_JDB_3.tar
+webdataset_shard_009.tar
+sa_000006.tar
+webdataset_shard_010.tar
+webdataset_shard_012.tar
+sa_000007.tar
+webdataset_JDB_4.tar
+webdataset_shard_013.tar
+sa_000008.tar
+webdataset_shard_014.tar
+webdataset_shard_015.tar
+sa_000009.tar
+webdataset_shard_016.tar
+webdataset_JDB_5.tar
+sa_000010.tar
+webdataset_shard_017.tar
+webdataset_shard_018.tar
+sa_000011.tar
+webdataset_shard_019.tar
+webdataset_JDB_6.tar
+sa_000012.tar
+webdataset_shard_020.tar
+sa_000013.tar
+webdataset_shard_021.tar
+webdataset_shard_022.tar
+sa_000014.tar
+webdataset_JDB_7.tar
+webdataset_shard_023.tar
+sa_000015.tar
+webdataset_shard_024.tar
+webdataset_shard_027.tar
+sa_000016.tar
+webdataset_JDB_8.tar
+webdataset_shard_028.tar
+sa_000017.tar
+webdataset_shard_029.tar

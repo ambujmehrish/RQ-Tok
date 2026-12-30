@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-30-t2i-data-pre-p0",
+ "what": "Standard T2I protocol, data: BLIP3-o pretraining set, 52 archives -> Qwen latents + captions (shard 0 of 3; download, encode, delete)",
+ "script": "scripts/levelb/precompute_wds.sbatch",
+ "env": {
+  "STAGE": "parts",
+  "NAME": "blip3o_pre500k",
+  "HUB": "BLIP3o/BLIP3o-Pretrain-Long-Caption",
+  "SHARD": "0",
+  "NSHARDS": "3"
+ },
+ "sbatch": {
+  "time": "06:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

@@ -1,0 +1,18 @@
+{
+ "id": "2026-12-30-t2i-data-60k-p0",
+ "what": "Standard T2I protocol, data: BLIP3o-60k without its COCO group, 10 archives -> Qwen latents + captions (shard 0 of 2); GenEval test prompts excluded",
+ "script": "scripts/levelb/precompute_wds.sbatch",
+ "env": {
+  "STAGE": "parts",
+  "NAME": "blip3o_60k",
+  "HUB": "BLIP3o/BLIP3o-60k",
+  "SHARD": "0",
+  "NSHARDS": "2",
+  "EXCLUDE_GENEVAL": "1"
+ },
+ "sbatch": {
+  "time": "06:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

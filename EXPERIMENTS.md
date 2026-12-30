@@ -4349,3 +4349,43 @@ tuning on BLIP3o-60k, the same fixed schedule for both arms, zero-shot COCO-30k 
 FID, GenEval and DPG-Bench with default settings; ours at one setting fixed beforehand
 (guidance 2, temperature 0.5). Checked: both datasets are on the Hub; BLIP3o-60k's
 GenEval-style group (7,103 prompts) has no exact overlap with the 553 test prompts.
+
+### 2026-12-30 15:50 UTC: standard text-to-image protocol, design and data stage (queued)
+
+User (12-30): "Go ahead with the standard protocol at 500k". Fixed before any result:
+
+- **Training data, both arms the same.** Pretraining: 500,000 image-caption pairs of
+  `BLIP3o/BLIP3o-Pretrain-Long-Caption` (the set Bifrost-1 trains on; they use 9 M) — the
+  first 18 / 8 / 26 archives of its three sources (SA-1B, JourneyDB, the third "shard"
+  source), i.e. proportional to the sources' archive counts
+  (`levelb/data_lists/blip3o_pre500k.txt`). Instruction tuning: `BLIP3o/BLIP3o-60k`
+  **without its `mscoco_human` group** (`levelb/data_lists/blip3o_60k.txt`).
+- **Why `mscoco_human` is left out (checked today):** all 8,604 of its captions are captions
+  of COCO val2014 images (3,593 distinct images) — the set COCO-30k FID is measured on.
+  Training on it would break the zero-shot test, for both arms alike.
+- **GenEval:** BLIP3o-60k's `geneval_train` group (7,103 prompts) shares GenEval's templates;
+  no prompt equals any of the 553 test prompts (checked on the caption list). The data script
+  nevertheless drops any pair whose caption is a test prompt and records the count.
+- **Prompt length.** The long captions average about 90–120 tokens (0.6% of a sample exceed
+  168). The bridge's prompt limit was upstream's 60 ("only enough for imagenet"; their
+  text-to-image script uses 300): now `LEVELB_MAX_SEQ_LEN`, **192 for this experiment**, both
+  arms, training and sampling; recorded in each run's config and enforced at sampling. All
+  earlier runs used 60 — no earlier COCO or GenEval prompt was truncated (longest 31 of the
+  36 tokens that fit).
+- **Test, zero-shot, as in the Bifrost-1 paper:** COCO-30k FID (val2014), MJHQ-30K FID,
+  GenEval, DPG-Bench; default sampling settings (28 steps, ControlNet scale 0.7, FLUX
+  guidance 3.5), no prompt rewriting. Baseline = Bifrost-1 as published; ours at one setting
+  fixed now: bridge guidance 2, temperature 0.5. Nothing is selected on these benchmarks.
+- **Disclosed differences from their paper:** 500k instead of 9 M pretraining images; 256 px;
+  both arms start from their ImageNet weights; the 60k tuning stage (BLIP3-o's, not stated
+  in the Bifrost-1 paper).
+- The training schedule (same steps for both arms, no per-arm selection) is fixed and
+  recorded before the first training job is queued.
+
+Disk: the user removed the image files of all but 14 sample sets (273 → 25 GB); quota use
+1,755 → 1,508 GB. Every score of the removed sets is in git.
+
+Code: `levelb/precompute_wds.py` (archives → latents + captions, one archive at a time,
+resumable, archive checksums recorded; images are not stored), `scripts/levelb/precompute_wds.sbatch`,
+tests on small archives in the datasets' layout. Queued `2026-12-30-t2i-data-*` (7 jobs:
+3 + 2 encode shards, 2 assemble).

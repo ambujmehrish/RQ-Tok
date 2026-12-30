@@ -1,0 +1,20 @@
+{
+ "id": "2026-12-30-t2i-data-60k-assemble",
+ "what": "Standard T2I protocol, data: assemble the BLIP3o-60k directory (all pairs; 1,000 held out)",
+ "script": "scripts/levelb/precompute_wds.sbatch",
+ "env": {
+  "STAGE": "assemble",
+  "NAME": "blip3o_60k",
+  "HELDOUT": "1000",
+  "DATASET": "BLIP3o-60k_without_mscoco_human"
+ },
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-30-t2i-data-60k-p0",
+  "2026-12-30-t2i-data-60k-p1"
+ ]
+}

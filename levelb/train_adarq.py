@@ -413,6 +413,7 @@ def main() -> None:
             {
                 **vars(args),
                 "split": split_name(),
+                "max_seq_len": bb.MAX_SEQ_LEN,
                 "steps_total": total,
                 "steps_per_epoch": steps_per_epoch,
                 "tau": tau,

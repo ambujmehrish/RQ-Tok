@@ -175,6 +175,7 @@ class Scorer:
             self.heads = None
         on_gpu = device.type == "cuda"
         self.model = self.model.to(torch.bfloat16) if on_gpu else self.model.float()
+        bb.require_seq_len(pathlib.Path(args.branch).parent)
         self.conv = bb.make_conversation(args.processor)
 
     @torch.no_grad()

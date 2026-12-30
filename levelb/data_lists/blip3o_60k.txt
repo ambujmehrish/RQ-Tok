@@ -1,0 +1,14 @@
+# BLIP3o/BLIP3o-60k (Hub dataset, Apache-2.0): every archive except mscoco_human.tar.
+# mscoco_human is left out because all 8,604 of its captions are captions of COCO val2014
+# images (3,593 images; checked against captions_val2014.json), the set COCO-30k FID is
+# measured on: training on it would break the zero-shot test.
+dalle3.tar
+geneval_train.tar
+human_gestures.tar
+journeyDB.tar
+object_1.tar
+object_2.tar
+occupation_1.tar
+occupation_2.tar
+text_1.tar
+text_2.tar

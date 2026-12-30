@@ -738,6 +738,7 @@ def main() -> None:
         # upstream inference casts the whole model to bf16; CPU (tests only) runs in fp32.
         # The AdaRQ heads stay fp32 (they are small; sampling precision for the flow ODE).
         model = model.to(torch.bfloat16) if dev.type == "cuda" else model.float()
+        bb.require_seq_len(pathlib.Path(args.branch).parent)
         conv = bb.make_conversation(args.processor)
         pipe = load_pipeline(args.flux, args.controlnet, width, dev, dtype)
 

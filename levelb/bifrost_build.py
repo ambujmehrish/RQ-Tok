@@ -16,7 +16,10 @@ requires:
 
 from __future__ import annotations
 
+import json
 import math
+import os
+import pathlib
 from typing import Any
 
 import numpy as np
@@ -26,7 +29,35 @@ from .upstream import add_upstream_to_path
 
 NUM_TOKENS = 64  # 8x8 post-merger latents at 224 px (EXPERIMENTS.md Level B)
 RESOLUTION = 224
-MAX_SEQ_LEN = 60  # upstream Conversation default; "only enough for imagenet"
+
+
+def _max_seq_len() -> int:
+    """Text tokens per prompt, chat template included (24 tokens with Qwen2.5-VL, so 60 leaves
+    36 for the prompt: class names and short captions). 60 is upstream's Conversation default,
+    which it calls "only enough for imagenet"; its text-to-image script uses 300. Long
+    captions need ``LEVELB_MAX_SEQ_LEN`` (prompts beyond it are truncated, as upstream does)."""
+    raw = os.environ.get("LEVELB_MAX_SEQ_LEN", "").strip()
+    if not raw:
+        return 60
+    if not raw.isdigit() or not 60 <= int(raw) <= 512:
+        raise SystemExit(f"LEVELB_MAX_SEQ_LEN={raw!r}: an integer in [60, 512] is needed")
+    return int(raw)
+
+
+MAX_SEQ_LEN = _max_seq_len()
+
+
+def require_seq_len(run_dir: str | pathlib.Path) -> None:
+    """A trained run is used with the prompt length it was trained with (its config.json;
+    runs from before the setting existed used 60)."""
+    cfg = pathlib.Path(run_dir) / "config.json"
+    trained = int(json.loads(cfg.read_text()).get("max_seq_len", 60)) if cfg.is_file() else 60
+    if trained != MAX_SEQ_LEN:
+        raise SystemExit(
+            f"{run_dir} was trained with prompt length {trained}, this process uses "
+            f"{MAX_SEQ_LEN}: set LEVELB_MAX_SEQ_LEN={trained}"
+        )
+
 
 _TRAINABLE_PREFIXES = ("vision_head.", "mask_token", "learnable_pos_emb")
 _BRANCH_MARKER = "vision_branch_"
