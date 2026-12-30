@@ -62,3 +62,55 @@ vision_denoising_type:  mar
   ratio 0.5: 1408/2000
   ratio 0.5: 1472/2000
   ratio 0.5: 1536/2000
+  ratio 0.5: 1600/2000
+  ratio 0.5: 1664/2000
+  ratio 0.5: 1728/2000
+  ratio 0.5: 1792/2000
+  ratio 0.5: 1856/2000
+  ratio 0.5: 1920/2000
+  ratio 0.5: 1984/2000
+  ratio 0.5: 2000/2000
+{
+  "arm": "bifrost",
+  "branch": "/home/ambuj.mehrish/work/levelb/coco_bifrost_eq/final_trainable.pt",
+  "heads": null,
+  "data": "/home/ambuj.mehrish/work/levelb/coco256",
+  "rows": "train",
+  "negatives": "colour",
+  "n": 2000,
+  "example": [
+    "A white toilet sitting next to a tub with a little girl.",
+    "A blue toilet sitting next to a tub with a little girl.",
+    "A red toilet sitting next to a tub with a little girl."
+  ],
+  "score": "MSE on the masked tokens",
+  "ratios": {
+    "1.0": {
+      "right": 2.563716411590576,
+      "wrong": 2.582529067993164,
+      "wrong_minus_right": 0.01881265640258789,
+      "wrong_minus_right_relative": 0.007338040973991156,
+      "images_where_right_beats_one_wrong": 0.775,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.442,
+        "mean_rank": 2.6395
+      }
+    },
+    "0.5": {
+      "right": 1.297025203704834,
+      "wrong": 1.2972005605697632,
+      "wrong_minus_right": 0.00017535686492919922,
+      "wrong_minus_right_relative": 0.000135199268697761,
+      "images_where_right_beats_one_wrong": 0.5075,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.128,
+        "mean_rank": 4.4495000000000005
+      }
+    }
+  }
+}
+=== caption-swap check done: results/levelb/text_sensitivity_coco_bifrost_eq_coco256_train_colour.json ===

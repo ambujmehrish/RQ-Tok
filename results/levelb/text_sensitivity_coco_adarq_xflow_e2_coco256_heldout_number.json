@@ -1,0 +1,43 @@
+{
+  "arm": "adarq",
+  "branch": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow_e2/final_trainable.pt",
+  "heads": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow_e2/final_heads.pt",
+  "data": "/home/ambuj.mehrish/work/levelb/coco256",
+  "rows": "heldout",
+  "negatives": "number",
+  "n": 519,
+  "example": [
+    "A white three piece bathroom with beige walls.",
+    "A white two piece bathroom with beige walls.",
+    "A white eight piece bathroom with beige walls."
+  ],
+  "score": "code CE, nats per code",
+  "ratios": {
+    "1.0": {
+      "right": 3.195173740386963,
+      "wrong": 3.2199923992156982,
+      "wrong_minus_right": 0.02481865882873535,
+      "wrong_minus_right_relative": 0.0077675459906458855,
+      "images_where_right_beats_one_wrong": 0.6628131021194605,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.47784200385356457,
+        "mean_rank": 3.086705202312139
+      }
+    },
+    "0.5": {
+      "right": 2.03564453125,
+      "wrong": 2.035829782485962,
+      "wrong_minus_right": 0.00018525123596191406,
+      "wrong_minus_right_relative": 9.100372699322179e-05,
+      "images_where_right_beats_one_wrong": 0.51252408477842,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.1676300578034682,
+        "mean_rank": 4.410404624277456
+      }
+    }
+  }
+}

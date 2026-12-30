@@ -1,0 +1,72 @@
+/home/ambuj.mehrish/miniforge3/envs/bifrost1/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+2026-12-30 11:40:48 PID=1262656 __init__.py:49 setup_logging() INFO → 'standard' logger initialized.
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  5.46it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  5.81it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  5.75it/s]
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/sample.py:429: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state = torch.load(branch_ckpt, map_location="cpu")
+/home/ambuj.mehrish/projects/RQ-Tok/levelb/sample.py:461: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  heads.load_state_dict(torch.load(heads_ckpt, map_location="cpu"))
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+vision_denoising_type:  mar
+  ratio 1.0: 64/519
+  ratio 1.0: 128/519
+  ratio 1.0: 192/519
+  ratio 1.0: 256/519
+  ratio 1.0: 320/519
+  ratio 1.0: 384/519
+  ratio 1.0: 448/519
+  ratio 1.0: 512/519
+  ratio 1.0: 519/519
+  ratio 0.5: 64/519
+  ratio 0.5: 128/519
+  ratio 0.5: 192/519
+  ratio 0.5: 256/519
+  ratio 0.5: 320/519
+  ratio 0.5: 384/519
+  ratio 0.5: 448/519
+  ratio 0.5: 512/519
+  ratio 0.5: 519/519
+{
+  "arm": "adarq",
+  "branch": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow_e2/final_trainable.pt",
+  "heads": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow_e2/final_heads.pt",
+  "data": "/home/ambuj.mehrish/work/levelb/coco256",
+  "rows": "heldout",
+  "negatives": "number",
+  "n": 519,
+  "example": [
+    "A white three piece bathroom with beige walls.",
+    "A white two piece bathroom with beige walls.",
+    "A white eight piece bathroom with beige walls."
+  ],
+  "score": "code CE, nats per code",
+  "ratios": {
+    "1.0": {
+      "right": 3.195173740386963,
+      "wrong": 3.2199923992156982,
+      "wrong_minus_right": 0.02481865882873535,
+      "wrong_minus_right_relative": 0.0077675459906458855,
+      "images_where_right_beats_one_wrong": 0.6628131021194605,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.47784200385356457,
+        "mean_rank": 3.086705202312139
+      }
+    },
+    "0.5": {
+      "right": 2.03564453125,
+      "wrong": 2.035829782485962,
+      "wrong_minus_right": 0.00018525123596191406,
+      "wrong_minus_right_relative": 9.100372699322179e-05,
+      "images_where_right_beats_one_wrong": 0.51252408477842,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.1676300578034682,
+        "mean_rank": 4.410404624277456
+      }
+    }
+  }
+}
+=== caption-swap check done: results/levelb/text_sensitivity_coco_adarq_xflow_e2_coco256_heldout_number.json ===

@@ -1,0 +1,43 @@
+{
+  "arm": "bifrost",
+  "branch": "/home/ambuj.mehrish/work/levelb/coco_bifrost_eq/final_trainable.pt",
+  "heads": null,
+  "data": "/home/ambuj.mehrish/work/levelb/coco256",
+  "rows": "heldout",
+  "negatives": "colour",
+  "n": 749,
+  "example": [
+    "A bathroom with white walls and a bathtub.",
+    "A bathroom with brown walls and a bathtub.",
+    "A bathroom with purple walls and a bathtub."
+  ],
+  "score": "MSE on the masked tokens",
+  "ratios": {
+    "1.0": {
+      "right": 2.5666022300720215,
+      "wrong": 2.5864744186401367,
+      "wrong_minus_right": 0.019872188568115234,
+      "wrong_minus_right_relative": 0.00774260563775897,
+      "images_where_right_beats_one_wrong": 0.7917222963951935,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.4192256341789052,
+        "mean_rank": 2.6728971962616823
+      }
+    },
+    "0.5": {
+      "right": 1.4309072494506836,
+      "wrong": 1.4310303926467896,
+      "wrong_minus_right": 0.00012314319610595703,
+      "wrong_minus_right_relative": 8.605952461948618e-05,
+      "images_where_right_beats_one_wrong": 0.5300400534045394,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.13618157543391188,
+        "mean_rank": 4.437917222963952
+      }
+    }
+  }
+}
