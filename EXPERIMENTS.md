@@ -4200,3 +4200,64 @@ Reading, fixed now: if the baseline identifies held-out captions clearly better 
 head (say ≥ 10 points at mask ratio 1.0), our head/training is the weak part; if both are
 near each other and far below the ImageNet calibration, the limit is what 118k captions teach
 either arm (data), as the user expects.
+
+### Results 2026-12-30 10:10 UTC: caption-swap check; InternVL seed 2
+
+All ten `2026-12-30-ts-*` jobs finished (no failure). 2,000 images each; identification =
+the image's own prompt gets the best score among 8 (chance 12.5%).
+
+**Mask ratio 1.0 (nothing revealed: the prompt is all the model has).**
+
+| model | data (rows) | score: right / wrong | wrong − right | identification |
+|---|---|---|---|---|
+| Bifrost-1, COCO-trained (`coco_bifrost_eq`) | COCO held-out | MSE 2.588 / 3.141 | +21.4% | **95.5%** |
+| ours, 2-epoch (selected) | COCO held-out | CE 3.181 / 4.748 | +49.3% | **97.5%** |
+| ours, 8-epoch | COCO held-out | CE 3.189 / 4.830 | +51.4% | **97.5%** |
+| Bifrost-1, ImageNet weights only | COCO held-out | MSE 2.670 / 3.104 | +16.3% | 92.0% |
+| ours, ImageNet weights only | COCO held-out | CE 3.327 / 4.606 | +38.5% | 96.0% |
+| Bifrost-1, COCO-trained | COCO train | MSE 2.577 / 3.144 | +22.0% | 96.7% |
+| ours, 2-epoch | COCO train | CE 3.177 / 4.768 | +50.1% | 98.0% |
+| ours, 8-epoch | COCO train | CE 3.121 / 4.842 | +55.2% | 98.6% |
+| Bifrost-1 (calibration) | ImageNet held-out, class names | MSE 2.834 / 3.647 | +28.7% | 94.6% |
+| ours (calibration) | ImageNet held-out, class names | CE 3.142 / 5.133 | +63.4% | 98.0% |
+
+Another caption of the same image scores like the image's own (differences ≤ 0.01).
+
+**Mask ratio 0.5 (half of the image's tokens given).**
+
+| model | data | wrong − right | identification |
+|---|---|---|---|
+| Bifrost-1, COCO-trained | COCO held-out | +0.1% | 17.4% |
+| ours, 2-epoch | COCO held-out | +0.2% | 24.3% |
+| ours, 8-epoch | COCO held-out | +0.3% | 19.8% |
+| Bifrost-1 (calibration) | ImageNet held-out | +0.4% | 24.4% |
+| ours (calibration) | ImageNet held-out | +3.7% | 52.6% |
+| ours, 8-epoch | COCO **train** | +4.7% (CE right 1.08 against 2.68 held-out) | 68.4% |
+
+**Outcome against the reading fixed beforehand: neither of the two expected cases.**
+- **Both bridges read the gist of a caption, and ours at least as well as the baseline:**
+  held-out captions are identified 95.5% (baseline) and 97.5% (ours) of the time, as high as
+  the ImageNet calibration (94.6% / 98.0%). So our head is *not* the weaker reader, and the
+  bridges are *not* text-blind at 118k images — even the ImageNet-only models, which never
+  saw a caption, score 92% / 96%.
+- **Once half of the image is given, the prompt hardly matters to either arm,** on COCO and
+  on ImageNet alike. The small prompt effect I reported yesterday from the decoding logs
+  (0.05 nats averaged over 64 steps, 0.02 in the last steps) is this: normal behaviour of the
+  masked decoder, not a defect of our COCO models. **Yesterday's statement "our code head
+  barely depends on the prompt" was an over-reading and is withdrawn.**
+- **Memorisation is of images, not of captions:** with nothing revealed, training and
+  held-out captions score the same for every model (e.g. 8-epoch: CE 3.12 / 3.19); with half
+  revealed, the 8-epoch model recalls training images (CE 1.08 against 2.68). So my earlier
+  explanation of the over-fitting ("a caption identifies its image") was also wrong: the
+  branch memorises how to complete training images from their visible part.
+- **What this test cannot see:** it separates captions of different scenes. GenEval's gap is
+  in counting, colours, position and colour attribution — fine attributes inside one scene.
+  Whether either bridge encodes those is not measured yet; the per-task GenEval pattern
+  (single object level, attributes behind) and FLUX-alone scoring best still point to the
+  bridge's latents fixing attributes that FLUX would get right from the text.
+
+**Cross-family, InternVL2.5-1B seed 2:** baseline 0.800 / 23.16 / 56.56 / 0.275; ours
+interpolated 22.16 / 53.91 / 0.287 → ΔFID −0.99, ΔsFID −2.65, ΔR +0.012 (ours 1.0 → 0.796 /
+21.73 / 53.60 / 0.290). **InternVL on three seeds: ΔFID −0.73 ± 0.57 (−1.13, −0.08, −0.99),
+ΔsFID −2.48 ± 0.57, ΔR +0.007 ± 0.010.** SmolVLM seed 2: ours at temperature 1.0 is sampling
+(the last job); seeds 0–1: −3.86 ± 0.09 / −7.13 ± 0.09 / +0.067.
