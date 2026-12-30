@@ -1,0 +1,41 @@
+{
+  "arm": "bifrost",
+  "branch": "/home/ambuj.mehrish/work/levelb/branch_bifrost/final_trainable.pt",
+  "heads": null,
+  "data": "/home/ambuj.mehrish/work/levelb/coco256",
+  "rows": "heldout",
+  "n": 2000,
+  "score": "MSE on the masked tokens",
+  "ratios": {
+    "1.0": {
+      "right": 2.67026948928833,
+      "wrong": 3.10442852973938,
+      "wrong_minus_right": 0.4341590404510498,
+      "wrong_minus_right_relative": 0.16258996725082397,
+      "images_where_right_beats_one_wrong": 0.9825,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.9205,
+        "mean_rank": 1.1179999999999999
+      },
+      "paraphrase": 2.6674702167510986,
+      "paraphrase_minus_right": -0.0027992725372314453
+    },
+    "0.5": {
+      "right": 1.4303884506225586,
+      "wrong": 1.4325580596923828,
+      "wrong_minus_right": 0.0021696090698242188,
+      "wrong_minus_right_relative": 0.0015167971141636372,
+      "images_where_right_beats_one_wrong": 0.544,
+      "identification": {
+        "candidates": 8,
+        "chance": 0.125,
+        "accuracy": 0.1825,
+        "mean_rank": 4.191
+      },
+      "paraphrase": 1.4321577548980713,
+      "paraphrase_minus_right": 0.0017693042755126953
+    }
+  }
+}

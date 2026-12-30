@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 6,
+   "PENDING": 4,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -889,6 +889,22 @@
     "jobid": "1513179",
     "name": "text-sens",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:04:37",
+    "end": "2026-12-30T08:54:32",
+    "exit": "0:0",
+    "jobid": "1513180",
+    "name": "text-sens",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:04:33",
+    "end": "2026-12-30T08:54:55",
+    "exit": "0:0",
+    "jobid": "1513181",
+    "name": "text-sens",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -995,7 +1011,7 @@
     "name": "text-sens",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-30T14:50:00",
+    "start": "2026-12-30T11:54:00",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -1004,28 +1020,8 @@
     "jobid": "1513184",
     "name": "text-sens",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-30T13:20:00",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513183",
-    "name": "text-sens",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-30T11:50:00",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513182",
-    "name": "text-sens",
-    "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-30T10:20:22",
+    "start": "2026-12-30T10:24:55",
     "state": "PENDING",
     "time_limit": "1:30:00"
    },
@@ -1040,27 +1036,27 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "1:20",
-    "jobid": "1513181",
+    "elapsed": "2:08",
+    "jobid": "1513183",
     "name": "text-sens",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-30T08:50:22",
+    "start": "2026-12-30T08:54:55",
     "state": "RUNNING",
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "1:47",
-    "jobid": "1513180",
+    "elapsed": "2:31",
+    "jobid": "1513182",
     "name": "text-sens",
     "nodes": "1",
     "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-30T08:49:55",
+    "start": "2026-12-30T08:54:32",
     "state": "RUNNING",
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "42:54",
+    "elapsed": "48:15",
     "jobid": "1513046",
     "name": "levelb-sample",
     "nodes": "1",
@@ -15721,14 +15717,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-ts-coco-adarq-inetw": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T08:57:03",
+   "finished": "2026-12-30T08:57:03",
    "invalid": null,
    "jobid": "1513180",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T08:41:00",
@@ -15743,7 +15739,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T08:41:00",
@@ -15751,14 +15747,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-ts-coco-bifrost-inetw": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T08:57:03",
+   "finished": "2026-12-30T08:57:03",
    "invalid": null,
    "jobid": "1513181",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T08:41:00",
@@ -15773,7 +15769,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T08:41:00",
@@ -15811,5 +15807,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T08:51:42"
+ "updated": "2026-12-30T08:57:03"
 }
