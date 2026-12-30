@@ -1,0 +1,42 @@
+{
+  "arm": "adarq",
+  "branch": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow_e2/final_trainable.pt",
+  "heads": "/home/ambuj.mehrish/work/levelb/coco_adarq_xflow_e2/final_heads.pt",
+  "data": "/home/ambuj.mehrish/work/levelb/coco256",
+  "rows": "train",
+  "negatives": "position",
+  "n": 1571,
+  "example": [
+    "A stop sign on right side of brick street with a person crossing it.",
+    "A stop sign on left side of brick street with a person crossing it."
+  ],
+  "score": "code CE, nats per code",
+  "ratios": {
+    "1.0": {
+      "right": 3.1874148845672607,
+      "wrong": 3.1908326148986816,
+      "wrong_minus_right": 0.0034177303314208984,
+      "wrong_minus_right_relative": 0.0010722577571868896,
+      "images_where_right_beats_one_wrong": 0.5455124124761298,
+      "identification": {
+        "candidates": 2,
+        "chance": 0.5,
+        "accuracy": 0.5467854869509866,
+        "mean_rank": 1.4532145130490135
+      }
+    },
+    "0.5": {
+      "right": 1.892472267150879,
+      "wrong": 1.8924840688705444,
+      "wrong_minus_right": 1.1801719665527344e-05,
+      "wrong_minus_right_relative": 6.2361386881093495e-06,
+      "images_where_right_beats_one_wrong": 0.49777211966900065,
+      "identification": {
+        "candidates": 2,
+        "chance": 0.5,
+        "accuracy": 0.4996817313812858,
+        "mean_rank": 1.5003182686187142
+      }
+    }
+  }
+}

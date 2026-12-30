@@ -5,37 +5,37 @@
   "data": "/home/ambuj.mehrish/work/levelb/coco256",
   "rows": "heldout",
   "negatives": "position",
-  "n": 48,
+  "n": 21,
   "example": [
-    "a grey cat looking at a toy elephant on the table",
-    "a left cat looking at a toy elephant on the table"
+    "A baseball player catching a ball in his left hand.",
+    "A baseball player catching a ball in his right hand."
   ],
   "score": "code CE, nats per code",
   "ratios": {
     "1.0": {
-      "right": 3.2663609981536865,
-      "wrong": 3.272515058517456,
-      "wrong_minus_right": 0.006154060363769531,
-      "wrong_minus_right_relative": 0.001884072320535779,
-      "images_where_right_beats_one_wrong": 0.5833333333333334,
+      "right": 3.2995898723602295,
+      "wrong": 3.2978453636169434,
+      "wrong_minus_right": -0.0017445087432861328,
+      "wrong_minus_right_relative": -0.0005287047242745757,
+      "images_where_right_beats_one_wrong": 0.38095238095238093,
       "identification": {
         "candidates": 2,
         "chance": 0.5,
-        "accuracy": 0.5833333333333334,
-        "mean_rank": 1.4166666666666667
+        "accuracy": 0.38095238095238093,
+        "mean_rank": 1.619047619047619
       }
     },
     "0.5": {
-      "right": 2.078275442123413,
-      "wrong": 2.0784106254577637,
-      "wrong_minus_right": 0.00013518333435058594,
-      "wrong_minus_right_relative": 6.50459187454544e-05,
-      "images_where_right_beats_one_wrong": 0.5625,
+      "right": 2.015648603439331,
+      "wrong": 2.0150179862976074,
+      "wrong_minus_right": -0.0006306171417236328,
+      "wrong_minus_right_relative": -0.00031286064768210053,
+      "images_where_right_beats_one_wrong": 0.42857142857142855,
       "identification": {
         "candidates": 2,
         "chance": 0.5,
-        "accuracy": 0.5625,
-        "mean_rank": 1.4375
+        "accuracy": 0.42857142857142855,
+        "mean_rank": 1.5714285714285714
       }
     }
   }

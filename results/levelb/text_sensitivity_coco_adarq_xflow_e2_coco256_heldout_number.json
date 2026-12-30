@@ -5,7 +5,7 @@
   "data": "/home/ambuj.mehrish/work/levelb/coco256",
   "rows": "heldout",
   "negatives": "number",
-  "n": 519,
+  "n": 497,
   "example": [
     "A white three piece bathroom with beige walls.",
     "A white two piece bathroom with beige walls.",
@@ -14,29 +14,29 @@
   "score": "code CE, nats per code",
   "ratios": {
     "1.0": {
-      "right": 3.195173740386963,
-      "wrong": 3.2199923992156982,
-      "wrong_minus_right": 0.02481865882873535,
-      "wrong_minus_right_relative": 0.0077675459906458855,
-      "images_where_right_beats_one_wrong": 0.6628131021194605,
+      "right": 3.1900506019592285,
+      "wrong": 3.2150442600250244,
+      "wrong_minus_right": 0.0249936580657959,
+      "wrong_minus_right_relative": 0.00783487781882286,
+      "images_where_right_beats_one_wrong": 0.7062374245472837,
       "identification": {
         "candidates": 8,
         "chance": 0.125,
-        "accuracy": 0.47784200385356457,
-        "mean_rank": 3.086705202312139
+        "accuracy": 0.48088531187122735,
+        "mean_rank": 3.0684104627766597
       }
     },
     "0.5": {
-      "right": 2.03564453125,
-      "wrong": 2.035829782485962,
-      "wrong_minus_right": 0.00018525123596191406,
-      "wrong_minus_right_relative": 9.100372699322179e-05,
-      "images_where_right_beats_one_wrong": 0.51252408477842,
+      "right": 2.0505266189575195,
+      "wrong": 2.0507149696350098,
+      "wrong_minus_right": 0.00018835067749023438,
+      "wrong_minus_right_relative": 9.18547812034376e-05,
+      "images_where_right_beats_one_wrong": 0.5110663983903421,
       "identification": {
         "candidates": 8,
         "chance": 0.125,
-        "accuracy": 0.1676300578034682,
-        "mean_rank": 4.410404624277456
+        "accuracy": 0.15492957746478872,
+        "mean_rank": 4.372233400402415
       }
     }
   }
