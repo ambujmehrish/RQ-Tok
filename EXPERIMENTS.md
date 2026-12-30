@@ -4137,3 +4137,35 @@ baseline (guidance 2, noise 0.63) 27.19 / 63.21 / R 0.193; ours interpolated 23.
 Seed 2 so far: InternVL baseline 0.800 / 23.16 / 56.56 / 0.275 and ours 0.75 → 0.814 / 23.62 /
 54.95 / 0.274 (ours 1.0 being scored); SmolVLM baseline 0.800 / 26.91 / 63.50 / 0.212 (ours
 0.75 being scored, 1.0 pending).
+
+### 2026-12-30: why text-to-image goes wrong — first diagnosis from existing logs
+
+User: "We need to fix text to image" / "Lets try to figure out the issue". No new run; read
+from the shard metadata of finished runs. Every run of our method with guidance logs, per
+decoding step and code level, KL(code distribution with the prompt ‖ with another prompt):
+how many nats the prompt moves the code prediction. Weighted mean over the 64 steps, levels
+1–4; H = entropy of the prompt-conditioned distribution.
+
+| run | KL by level (nats) | level 1: first 8 steps / last 8 steps | H by level |
+|---|---|---|---|
+| ImageNet-1k full scale, class prompts | 0.28 0.25 0.33 0.36 | 0.61 / 0.26 | 2.40 2.36 2.44 2.45 |
+| COCO val, ours 8-epoch | 0.11 0.09 0.12 0.14 | 0.46 / 0.08 | 2.33 2.31 2.31 2.28 |
+| COCO val, ours 2-epoch (selected) | 0.06 0.04 0.06 0.07 | 0.37 / 0.03 | 2.76 2.95 3.00 3.02 |
+| GenEval, ours 2-epoch (selected) | 0.04 0.04 0.05 0.06 | 0.28 / 0.02 | 2.90 3.02 3.09 3.14 |
+| GenEval, ours 8-epoch | 0.12 0.11 0.15 0.16 | 0.38 / 0.10 | 2.36 2.31 2.33 2.28 |
+
+**Finding 1 (measured): on captions our code head barely depends on the prompt.** A class
+name moves a code prediction by ~0.3 nats; a COCO caption moves the selected model's by
+~0.05 nats, a GenEval prompt by ~0.05, and in the last decoding steps by 0.02–0.03 — there
+the codes follow the tokens already decoded, not the text. Guidance has nothing to amplify
+(guided and unguided entropies are within 0.06 nats).
+**Finding 2:** the model chosen on held-out loss (2 epochs) uses the text *less* than the
+8-epoch one (0.06 against 0.11 nats). Two epochs from the ImageNet weights mostly taught the
+branch what COCO images look like (hence the FID), not what a caption says.
+**Not yet measured:** the same quantity for the regression baseline (its decoder does not
+log it), i.e. whether it reads the text better or is equally weak and only hides it —
+its averaged latents steer FLUX weakly, and FLUX follows the prompt by itself (GenEval 0.589
+alone; the baseline loses GenEval as noise makes its latents more specific: 0.478 → 0.470 →
+0.435). Supporting numbers on record: COCO training improved both arms little over their
+ImageNet starting point on held-out captions (baseline MSE 1.78 → 1.68; our code CE 2.58 →
+2.44).
