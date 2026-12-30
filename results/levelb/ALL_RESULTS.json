@@ -4043,6 +4043,30 @@
    "split": "split_in100.npz"
   }
  },
+ "in100_smol_adarq_xfns_g2_b100_seed1": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 0.5163,
+   "render": 1.2123
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "adarq",
+   "branch": "adarq_in100_smol_xflow_nosem",
+   "cfg_weight": 2.0,
+   "data": "imagenet256_in100_smolvlm_500m",
+   "dev_beta": 1.0,
+   "greedy_codes": true,
+   "heads": "adarq_in100_smol_xflow_nosem",
+   "mean_depth": 1.846465625,
+   "n": 10000,
+   "neg_prompt": "random-class",
+   "res_beta": 1.0,
+   "residual_scale": 1.0,
+   "seed": 1,
+   "split": "split_in100.npz"
+  }
+ },
  "in100_smol_bifrost_g20_n063_seed0": {
   "metrics": {
    "cls": {

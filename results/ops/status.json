@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 16,
+   "PENDING": 15,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -699,6 +699,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "04:49:54",
+    "end": "2026-12-30T02:42:27",
+    "exit": "0:0",
+    "jobid": "1513029",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "03:56:21",
     "end": "2026-12-29T20:10:08",
     "exit": "0:0",
@@ -953,7 +961,7 @@
     "state": "allocated"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1748G 2048G 2248G 622k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1749G 2048G 2248G 622k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -988,16 +996,6 @@
    {
     "elapsed": "0:00",
     "jobid": "1513040",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513032",
     "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
@@ -1116,7 +1114,17 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "1:33",
+    "elapsed": "0:18",
+    "jobid": "1513032",
+    "name": "adm-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-30T02:42:27",
+    "state": "RUNNING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "6:51",
     "jobid": "1513031",
     "name": "adm-score",
     "nodes": "1",
@@ -1126,7 +1134,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "11:25",
+    "elapsed": "16:43",
     "jobid": "1513041",
     "name": "adm-score",
     "nodes": "1",
@@ -1134,16 +1142,6 @@
     "start": "2026-12-30T02:26:02",
     "state": "RUNNING",
     "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "4:44:54",
-    "jobid": "1513029",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-29T21:52:33",
-    "state": "RUNNING",
-    "time_limit": "9:00:00"
    }
   ]
  },
@@ -15502,14 +15500,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-29-xs-sample-in100_smol_adarq_xfns_g2_b100-seed1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T02:42:45",
+   "finished": "2026-12-30T02:42:45",
    "invalid": null,
    "jobid": "1513029",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15674,7 +15672,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15727,5 +15725,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T02:37:26"
+ "updated": "2026-12-30T02:42:45"
 }
