@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 2,
+   "PENDING": 1,
    "RUNNING": 1
   },
   "ended_24h": [
@@ -512,6 +512,14 @@
     "exit": "0:0",
     "jobid": "1513045",
     "name": "class-acc",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "04:38:24",
+    "end": "2026-12-30T12:47:12",
+    "exit": "0:0",
+    "jobid": "1513046",
+    "name": "levelb-sample",
     "state": "COMPLETED"
    },
    {
@@ -909,16 +917,6 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1513048",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513050",
     "name": "class-acc",
     "nodes": "1",
@@ -928,14 +926,14 @@
     "time_limit": "20:00"
    },
    {
-    "elapsed": "4:27:26",
-    "jobid": "1513046",
-    "name": "levelb-sample",
+    "elapsed": "4:33",
+    "jobid": "1513048",
+    "name": "adm-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-30T08:08:48",
+    "start": "2026-12-30T12:47:12",
     "state": "RUNNING",
-    "time_limit": "9:00:00"
+    "time_limit": "2:00:00"
    }
   ]
  },
@@ -15327,14 +15325,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-29-xs-sample-in100_smol_adarq_xfns_g2_b100-seed2": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-30T12:51:44",
+   "finished": "2026-12-30T12:51:44",
    "invalid": null,
    "jobid": "1513046",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15499,7 +15497,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-29T07:36:35",
@@ -15807,5 +15805,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-30T12:36:14"
+ "updated": "2026-12-30T12:51:44"
 }

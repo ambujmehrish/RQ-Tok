@@ -122,6 +122,7 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | in100_smol_adarq_xfns_g2_b075_seed2 | val_in100 | 23.18 | 56.14 | 65.2 | 0.827 | 0.269 | 0.801 |  |  |  |  |  |
 | in100_smol_adarq_xfns_g2_b100_seed0 | val_in100 | 22.13 | 54.82 | 64.5 | 0.819 | 0.300 | 0.785 |  |  |  |  |  |
 | in100_smol_adarq_xfns_g2_b100_seed1 | val_in100 | 22.37 | 54.59 | 64.2 | 0.818 | 0.292 | 0.780 |  |  |  |  |  |
+| in100_smol_adarq_xfns_g2_b100_seed2 |  |  |  |  |  |  |  |  |  |  |  |  |
 | in100_smol_bifrost_g20_n063_seed0 | val_in100 | 27.09 | 63.21 | 63.8 | 0.814 | 0.193 | 0.800 |  |  |  |  |  |
 | in100_smol_bifrost_g20_n063_seed1 | val_in100 | 27.19 | 63.21 | 63.7 | 0.817 | 0.193 | 0.799 |  |  |  |  |  |
 | in100_smol_bifrost_g20_n063_seed2 | val_in100 | 26.91 | 63.50 | 63.8 | 0.819 | 0.212 | 0.800 |  |  |  |  |  |
