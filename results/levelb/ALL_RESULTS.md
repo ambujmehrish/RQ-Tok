@@ -203,6 +203,8 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | smoke_adarq_xfns_g2_b050_k32_seed100 |  |  |  |  |  |  | 0.887 |  |  |  |  |  |  |
 | smoke_bifrost_g20_n066_k08_seed100 |  |  |  |  |  |  | 0.879 |  |  |  |  |  |  |
 | smoke_bifrost_g20_n066_k32_seed100 |  |  |  |  |  |  | 0.887 |  |  |  |  |  |  |
+| t2i_smoke_bifrost_g20_n48pct_seed100 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| t2i_smoke_bifrost_seed100 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | tf_bifrost_seed100 |  |  |  |  |  |  | 0.718 |  | 23.95 |  |  |  |  |
 | tf_codes_flow_nd_seed100 |  |  |  |  |  |  | 0.712 |  | 23.78 |  |  |  |  |
 | tf_codes_flow_seed100 |  |  |  |  |  |  | 0.673 |  | 24.65 |  |  |  |  |

@@ -199,3 +199,7 @@ vision_denoising_type:  mar
   step 9350/10000 loss 3.4228 (ce 2.7159 flow 0.7069) 0.60 it/s
   step 9400/10000 loss 3.4434 (ce 2.7404 flow 0.7030) 0.60 it/s
   step 9450/10000 loss 3.3100 (ce 2.6367 flow 0.6733) 0.60 it/s
+  step 9500/10000 loss 3.3252 (ce 2.6071 flow 0.7181) 0.60 it/s
+  step 9550/10000 loss 3.3018 (ce 2.6194 flow 0.6823) 0.60 it/s
+  step 9600/10000 loss 3.2796 (ce 2.6074 flow 0.6721) 0.60 it/s
+  step 9650/10000 loss 3.2779 (ce 2.5867 flow 0.6913) 0.60 it/s

@@ -6439,6 +6439,47 @@
    "n": 256
   }
  },
+ "t2i_smoke_bifrost_g20_n48pct_seed100": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 1.3508,
+   "render": 1.2558
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "bifrost",
+   "branch": "t2i_bifrost",
+   "cfg_weight": 2.0,
+   "data": "coco30k",
+   "dev_beta": 1.0,
+   "n": 64,
+   "neg_prompt": "random-class",
+   "residual_scale": 1.0,
+   "seed": 100,
+   "split": "split_seed0.npz",
+   "token_noise": 0.54
+  }
+ },
+ "t2i_smoke_bifrost_seed100": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 1.2958,
+   "render": 1.2339
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "bifrost",
+   "branch": "t2i_bifrost",
+   "cfg_weight": 1.0,
+   "data": "coco30k",
+   "dev_beta": 1.0,
+   "n": 64,
+   "neg_prompt": "empty",
+   "residual_scale": 1.0,
+   "seed": 100,
+   "split": "split_seed0.npz"
+  }
+ },
  "tf_bifrost_seed100": {
   "metrics": {
    "cls": {
