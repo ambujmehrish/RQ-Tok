@@ -20,3 +20,24 @@ vision_denoising_type:  mar
 Loading pipeline components...:  29%|██▊       | 2/7 [00:01<00:02,  1.92it/s]Loading pipeline components...:  57%|█████▋    | 4/7 [00:01<00:00,  3.81it/s]Loading pipeline components...:  71%|███████▏  | 5/7 [00:01<00:00,  4.52it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  5.04it/s]
   16/2212 images
   32/2212 images
+  48/2212 images
+  64/2212 images
+  80/2212 images
+  96/2212 images
+  112/2212 images
+  128/2212 images
+  144/2212 images
+  160/2212 images
+  176/2212 images
+  192/2212 images
+  208/2212 images
+  224/2212 images
+  240/2212 images
+  256/2212 images
+  272/2212 images
+  288/2212 images
+  304/2212 images
+  320/2212 images
+  336/2212 images
+  352/2212 images
+  368/2212 images
