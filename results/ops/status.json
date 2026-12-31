@@ -776,7 +776,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -1242,7 +1242,7 @@
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "6:05:27",
+    "elapsed": "7:06:17",
     "jobid": "1513255",
     "name": "levelb-branch",
     "nodes": "1",
@@ -1252,7 +1252,7 @@
     "time_limit": "22:00:00"
    },
    {
-    "elapsed": "6:05:28",
+    "elapsed": "7:06:18",
     "jobid": "1513253",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -17075,5 +17075,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T01:17:22"
+ "updated": "2026-12-31T02:18:13"
 }
