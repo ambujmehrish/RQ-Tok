@@ -4507,3 +4507,26 @@ prompt limit, the ImageNet ControlNet and FLUX defaults (28 steps, scale 0.7, gu
   I expect about 1.9 s (baseline), 2.6 s (fix) and 3.1 s (ours) per image, i.e. roughly
   35 + 48 + 57 = 140 GPU-hours of sampling (my estimate to the user was 120 in all). The
   rows run in parallel; ours ends last, around the night of 2 January.
+
+### Status 2026-12-31 04:00 UTC: standard protocol, pretraining finished for both arms
+
+Both pretraining stages finished at 02:59 UTC (7,780 steps, 8.8 h each, no failure).
+Held-out loss on the 2,000 held-out pretraining pairs, every 1,000 steps:
+
+| step | baseline MSE | ours code CE | ours flow |
+|---|---|---|---|
+| 1,000 | 1.524 | 2.652 | 1.097 |
+| 2,000 | 1.513 | 2.622 | 1.091 |
+| 3,000 | 1.501 | 2.600 | 1.088 |
+| 4,000 | 1.492 | 2.586 | 1.085 |
+| 5,000 | 1.484 | 2.573 | 1.082 |
+| 6,000 | 1.476 | 2.560 | 1.079 |
+| 7,000 | 1.468 | 2.548 | 1.077 |
+| 7,780 | 1.465 | 2.542 | 1.075 |
+
+Both still falling at the end; no sign of over-fitting (on COCO our code CE turned up after
+two epochs). ImageNet tokenizer on the pretraining set: mean depth 2.66, residual RMS 1.343
+(as fitted on ImageNet: 1.401).
+Running now: baseline head-only stage (0.64 steps/s, about 4.3 h) and our tuning stage on
+BLIP3o-60k (0.26 steps/s, about 1.2 h; held-out code CE 2.432 at step 200 on the 60k
+held-out pairs). All 39 evaluation jobs are submitted and waiting. Disk 1,675 GB.
