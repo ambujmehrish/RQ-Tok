@@ -17,4 +17,81 @@ vision_denoising_type:  mar
 Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  8.20it/s][A
 Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.39it/s][ALoading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  7.50it/s]
 You set `add_prefix_space`. The tokenizer needs to be converted from the slow tokenizers
-Loading pipeline components...:  57%|█████▋    | 4/7 [00:00<00:00,  4.09it/s]
+Loading pipeline components...:  57%|█████▋    | 4/7 [00:00<00:00,  4.09it/s]Loading pipeline components...:  86%|████████▌ | 6/7 [00:01<00:00,  6.23it/s]Loading pipeline components...: 100%|██████████| 7/7 [00:01<00:00,  6.82it/s]
+  16/1200 images
+  32/1200 images
+  48/1200 images
+  64/1200 images
+  80/1200 images
+  96/1200 images
+  112/1200 images
+  128/1200 images
+  144/1200 images
+  160/1200 images
+  176/1200 images
+  192/1200 images
+  208/1200 images
+  224/1200 images
+  240/1200 images
+  256/1200 images
+  272/1200 images
+  288/1200 images
+  304/1200 images
+  320/1200 images
+  336/1200 images
+  352/1200 images
+  368/1200 images
+  384/1200 images
+  400/1200 images
+  416/1200 images
+  432/1200 images
+  448/1200 images
+  464/1200 images
+  480/1200 images
+  496/1200 images
+  512/1200 images
+  528/1200 images
+  544/1200 images
+  560/1200 images
+  576/1200 images
+  592/1200 images
+  608/1200 images
+  624/1200 images
+  640/1200 images
+  656/1200 images
+  672/1200 images
+  688/1200 images
+  704/1200 images
+  720/1200 images
+  736/1200 images
+  752/1200 images
+  768/1200 images
+  784/1200 images
+  800/1200 images
+  816/1200 images
+  832/1200 images
+  848/1200 images
+  864/1200 images
+  880/1200 images
+  896/1200 images
+  912/1200 images
+  928/1200 images
+  944/1200 images
+  960/1200 images
+  976/1200 images
+  992/1200 images
+  1008/1200 images
+  1024/1200 images
+  1040/1200 images
+  1056/1200 images
+  1072/1200 images
+  1088/1200 images
+  1104/1200 images
+  1120/1200 images
+  1136/1200 images
+  1152/1200 images
+  1168/1200 images
+  1184/1200 images
+  1200/1200 images
+wrote /home/ambuj.mehrish/work/levelb/samples/t2i_genevalval_adarq_t60k_seed0/shard00of01.npz
+=== shard 0/1 of adarq seed 0 done: /home/ambuj.mehrish/work/levelb/samples/t2i_genevalval_adarq_t60k_seed0 ===
