@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 28,
+   "PENDING": 27,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -515,6 +515,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:11:29",
+    "end": "2026-12-31T12:04:28",
+    "exit": "0:0",
+    "jobid": "1513277",
+    "name": "geneval-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "01:35:22",
     "end": "2026-12-31T11:25:17",
     "exit": "0:0",
@@ -633,7 +641,7 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1731G 2048G 2248G 627k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1731G 2048G 2248G 624k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -906,27 +914,17 @@
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "4:57",
     "jobid": "1513282",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-31T12:04:28",
+    "state": "RUNNING",
     "time_limit": "8:00:00"
    },
    {
-    "elapsed": "1:01",
-    "jobid": "1513277",
-    "name": "geneval-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-31T11:52:59",
-    "state": "RUNNING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "17:11",
+    "elapsed": "32:36",
     "jobid": "1513286",
     "name": "levelb-sample",
     "nodes": "1",
@@ -936,7 +934,7 @@
     "time_limit": "8:00:00"
    },
    {
-    "elapsed": "17:25",
+    "elapsed": "32:50",
     "jobid": "1513284",
     "name": "levelb-sample",
     "nodes": "1",
@@ -15986,7 +15984,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16024,14 +16022,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-adarq_g2_b050-geneval-score": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T12:09:24",
+   "finished": "2026-12-31T12:09:24",
    "invalid": null,
    "jobid": "1513277",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16759,5 +16757,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T11:53:59"
+ "updated": "2026-12-31T12:09:24"
 }
