@@ -69,3 +69,4 @@ vision_denoising_type:  mar
   step 3000/10000 loss 1.36016 |g| 0.009 lr 3.89e-04 0.64 it/s
   step 3050/10000 loss 1.39826 |g| 0.009 lr 3.86e-04 0.64 it/s
   step 3100/10000 loss 1.32441 |g| 0.009 lr 3.83e-04 0.64 it/s
+  step 3150/10000 loss 1.32262 |g| 0.008 lr 3.81e-04 0.64 it/s
