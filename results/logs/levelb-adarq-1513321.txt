@@ -12,3 +12,26 @@ vision_denoising_type:  mar
   step 50/1155 loss 2.6832 (ce 2.0004 flow 0.6828) 0.60 it/s
   step 100/1155 loss 2.6464 (ce 1.9299 flow 0.7165) 0.61 it/s
   step 150/1155 loss 2.7253 (ce 1.9672 flow 0.7582) 0.61 it/s
+  step 200/1155 loss 2.5120 (ce 1.8562 flow 0.6558) 0.61 it/s
+  [heldout] step 200 {'heldout_loss': 3.0275168571472166, 'heldout_code_ce': 2.388382986068726, 'heldout_flow': 0.6391338596343994, 'heldout_code_ce_hard': 2.388382986068726}
+  step 250/1155 loss 2.5158 (ce 1.9008 flow 0.6150) 0.59 it/s
+  step 300/1155 loss 2.5083 (ce 1.8959 flow 0.6123) 0.59 it/s
+  step 350/1155 loss 2.5637 (ce 1.9114 flow 0.6522) 0.59 it/s
+  step 400/1155 loss 2.4908 (ce 1.8406 flow 0.6502) 0.60 it/s
+  [heldout] step 400 {'heldout_loss': 3.018075830459595, 'heldout_code_ce': 2.388382986068726, 'heldout_flow': 0.6296928505897522, 'heldout_code_ce_hard': 2.388382986068726}
+  step 450/1155 loss 2.5047 (ce 1.8810 flow 0.6237) 0.59 it/s
+  step 500/1155 loss 2.5982 (ce 1.9620 flow 0.6362) 0.59 it/s
+  step 550/1155 loss 2.5593 (ce 1.8855 flow 0.6737) 0.59 it/s
+  step 600/1155 loss 2.5880 (ce 1.9506 flow 0.6374) 0.59 it/s
+  [heldout] step 600 {'heldout_loss': 3.010253734588623, 'heldout_code_ce': 2.388382986068726, 'heldout_flow': 0.6218707494735718, 'heldout_code_ce_hard': 2.388382986068726}
+  step 650/1155 loss 2.5804 (ce 1.9537 flow 0.6267) 0.59 it/s
+  step 700/1155 loss 2.5414 (ce 1.9203 flow 0.6211) 0.59 it/s
+  step 750/1155 loss 2.5408 (ce 1.8915 flow 0.6493) 0.59 it/s
+  step 800/1155 loss 2.5974 (ce 1.9706 flow 0.6269) 0.59 it/s
+  [heldout] step 800 {'heldout_loss': 3.0035468559265137, 'heldout_code_ce': 2.388382986068726, 'heldout_flow': 0.6151638512611389, 'heldout_code_ce_hard': 2.388382986068726}
+  step 850/1155 loss 2.5643 (ce 1.9629 flow 0.6015) 0.59 it/s
+  step 900/1155 loss 2.5879 (ce 1.9796 flow 0.6084) 0.59 it/s
+  step 950/1155 loss 2.6640 (ce 2.0088 flow 0.6552) 0.59 it/s
+  step 1000/1155 loss 2.6106 (ce 2.0109 flow 0.5996) 0.59 it/s
+  [heldout] step 1000 {'heldout_loss': 2.998155839920044, 'heldout_code_ce': 2.388382986068726, 'heldout_flow': 0.6097728404998779, 'heldout_code_ce_hard': 2.388382986068726}
+  step 1050/1155 loss 2.6592 (ce 2.0501 flow 0.6091) 0.59 it/s
