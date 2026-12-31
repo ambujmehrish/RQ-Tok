@@ -6439,6 +6439,26 @@
    "n": 256
   }
  },
+ "t2i_dpg_bifrost_g20_n48pct_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 1.3512,
+   "render": 1.247
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "bifrost",
+   "branch": "t2i_bifrost",
+   "cfg_weight": 2.0,
+   "data": "dpg_prompts",
+   "dev_beta": 1.0,
+   "n": 4260,
+   "neg_prompt": "random-class",
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz",
+   "token_noise": 0.54
+  }
+ },
  "t2i_dpg_bifrost_seed0": {
   "metrics": {},
   "seconds_per_image": {

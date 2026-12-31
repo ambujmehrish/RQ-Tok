@@ -1,0 +1,15 @@
+1065 grids, 256-px tiles
+The following values were not passed to `accelerate launch` and had defaults used instead:
+	`--dynamo_backend` was set to a value of `'no'`
+To avoid this warning pass in values for each of the problematic parameters or run `accelerate config`.
+/home/ambuj.mehrish/miniforge3/envs/dpgbench/lib/python3.10/site-packages/accelerate/accelerator.py:463: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = torch.cuda.amp.GradScaler(**kwargs)
+2026-12-31 14:47:00,365 - modelscope - INFO - PyTorch version 2.5.1+cu124 Found.
+2026-12-31 14:47:00,366 - modelscope - INFO - Loading ast index from /home/ambuj.mehrish/.cache/modelscope/ast_indexer
+2026-12-31 14:47:02,157 - modelscope - INFO - Loading done! Current index file version is 1.13.3, with md5 7c2f834585eb8bacbe9363c81fedc785 and a total number of 972 components indexed
+2026-12-31 14:47:09 | INFO | fairseq.tasks.text_to_speech | Please install tensorboardX: pip install tensorboardX
+2026-12-31 14:47:17,350 - modelscope - INFO - initiate model from /home/ambuj.mehrish/work/bench/mplug_large
+2026-12-31 14:47:17,351 - modelscope - INFO - initiate model from location /home/ambuj.mehrish/work/bench/mplug_large.
+2026-12-31 14:47:17,357 - modelscope - INFO - initialize model from /home/ambuj.mehrish/work/bench/mplug_large
+/home/ambuj.mehrish/miniforge3/envs/dpgbench/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1947: FutureWarning: Calling BertTokenizer.from_pretrained() with the path to a single file or url is deprecated and won't be possible anymore in v5. Use a model identifier or the path to a directory instead.
+  warnings.warn(
