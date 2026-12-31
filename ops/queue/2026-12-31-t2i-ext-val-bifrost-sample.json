@@ -1,0 +1,22 @@
+{
+ "id": "2026-12-31-t2i-ext-val-bifrost-sample",
+ "what": "T2I extension, validation prompts: sample 1200 images: Bifrost-1 as published",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "bifrost",
+  "RUN": "t2i_bifrost",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "SEED": "0",
+  "DATA": "${LEVELB_ROOT}/geneval_val_prompts",
+  "N": "1200",
+  "TAG": "t2i_genevalval_bifrost"
+ },
+ "sbatch": {
+  "time": "02:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-31-t2i-ext-val-prompts"
+ ]
+}

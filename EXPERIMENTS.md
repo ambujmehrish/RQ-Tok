@@ -4638,3 +4638,9 @@ after the first test result.
 - Code: validation option of `scripts/levelb/geneval_prompts.sbatch` (refuses prompts shared
   with the test file), prompt count read from the prompt folder in `geneval_score.sbatch`,
   tests for both and for a second head stage (`test_flow_head.py`).
+
+### 2026-12-31 13:50 UTC: text-to-image extension check queued (user: "Queue extension check")
+
+Ten requests `2026-12-31-t2i-ext-*` as designed above: validation prompt folder, the head
+continuation on BLIP3o-60k (`t2i_adarq_xflow_t60k`), and four validation variants (sample 1,200
+images, score). They share the three GPUs with the running evaluation chains.

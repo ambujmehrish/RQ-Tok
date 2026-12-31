@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-31-t2i-ext-val-adarq_t60k-score",
+ "what": "T2I extension, validation prompts: score: ours, head continued on the tuning set",
+ "script": "scripts/levelb/geneval_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/t2i_genevalval_adarq_t60k_seed0",
+  "PROMPTS": "${LEVELB_ROOT}/geneval_val_prompts"
+ },
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-31-t2i-ext-val-adarq_t60k-sample"
+ ]
+}

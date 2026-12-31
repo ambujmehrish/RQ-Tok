@@ -1,0 +1,27 @@
+{
+ "id": "2026-12-31-t2i-ext-adarq-head60k",
+ "what": "T2I extension: continue our residual head on BLIP3o-60k (3 epochs, branch and code head frozen)",
+ "script": "scripts/levelb/train_adarq.sbatch",
+ "env": {
+  "DATA": "${LEVELB_ROOT}/blip3o_60k",
+  "TOK": "${LEVELB_ROOT}/blip3o_60k_adarq_tok",
+  "INIT_FROM": "${LEVELB_ROOT}/t2i_adarq_xflow",
+  "TRAIN_ONLY": "flow",
+  "FLOW_WIDTH": "2048",
+  "FLOW_DEPTH": "4",
+  "FLOW_PARAM": "x",
+  "EMA": "0.9997",
+  "EPOCHS": "3",
+  "WARMUP": "100",
+  "EVAL_EVERY": "200",
+  "EVAL_N": "1000",
+  "OUT": "${LEVELB_ROOT}/t2i_adarq_xflow_t60k",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "MICRO": "16"
+ },
+ "sbatch": {
+  "time": "01:30:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

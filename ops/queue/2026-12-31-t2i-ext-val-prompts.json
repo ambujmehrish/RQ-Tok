@@ -1,0 +1,13 @@
+{
+ "id": "2026-12-31-t2i-ext-val-prompts",
+ "what": "T2I extension: GenEval-style validation prompts (300 prompts x 4, none in the test or tuning set)",
+ "script": "scripts/levelb/geneval_prompts.sbatch",
+ "env": {
+  "VALIDATION": "1"
+ },
+ "sbatch": {
+  "time": "00:15:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true
+}

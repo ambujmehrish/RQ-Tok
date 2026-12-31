@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-31-t2i-ext-val-adarq-sample",
+ "what": "T2I extension, validation prompts: sample 1200 images: ours as evaluated",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "TOK": "${LEVELB_ROOT}/blip3o_pre500k_adarq_tok",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "RES_BETA": "0.5",
+  "RUN": "t2i_adarq_xflow",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "SEED": "0",
+  "DATA": "${LEVELB_ROOT}/geneval_val_prompts",
+  "N": "1200",
+  "TAG": "t2i_genevalval_adarq"
+ },
+ "sbatch": {
+  "time": "02:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-31-t2i-ext-val-prompts"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "2026-12-31-t2i-ext-val-bifrost-score",
+ "what": "T2I extension, validation prompts: score: Bifrost-1 as published",
+ "script": "scripts/levelb/geneval_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/t2i_genevalval_bifrost_seed0",
+  "PROMPTS": "${LEVELB_ROOT}/geneval_val_prompts"
+ },
+ "sbatch": {
+  "time": "01:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2026-12-31-t2i-ext-val-bifrost-sample"
+ ]
+}
