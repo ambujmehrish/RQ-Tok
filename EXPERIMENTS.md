@@ -4547,3 +4547,12 @@ held-out pairs). All 39 evaluation jobs are submitted and waiting. Disk 1,675 GB
   the same with and without guidance, so the baseline rows take about 2.55 s per image, not
   the 1.9 s I assumed: about 47 GPU-hours each.
 - GenEval sampling is running for both baseline rows. Disk 1,718 GB.
+
+### Status 2026-12-31 09:45 UTC: all final models trained, all three rows sampling GenEval
+
+- **Our final model `t2i_adarq_xflow`** finished 09:01 UTC: held-out flow loss on the
+  pretraining pairs 0.753 (step 5,000) → **0.693** (final).
+- Our sampling check passed (64 images, mean code depth 2.10): bridge 1.53 s, render 1.24 s
+  per image, about 2.8 s in all (51 GPU-hours for the row; I had estimated 3.1 s).
+- All six training jobs and all three sampling checks completed without a failure.
+  Evaluation in all: about 145 GPU-hours. Disk 1,729 GB.
