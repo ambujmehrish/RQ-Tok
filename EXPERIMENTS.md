@@ -4664,3 +4664,29 @@ flow loss on the 60k held-out pairs 0.639 (step 200) → 0.630 → 0.622 → 0.6
 logged. Validation samples done for baseline, ours and ours without residual; the continued
 head is sampling; scores pending. COCO-30k sampling has started for the baseline row.
 Disk 1,744 GB.
+
+### Results 2026-12-31 19:30 UTC: DPG-Bench (all rows); extension validation (3 of 4 variants)
+
+**DPG-Bench** (test; 1,064 grids of 256-px tiles):
+
+| row | GenEval | DPG-Bench |
+|---|---|---|
+| Bifrost-1 as published | 0.737 | 80.01 |
+| + our fix (guidance 2, noise 0.54) | 0.728 | 80.36 |
+| ours (guidance 2, temperature 0.5) | 0.663 | **80.52** |
+
+**Extension check, validation prompts** (300 unseen prompts × 4 images; not a test result):
+
+| variant | score | two objects | position | colour attribution |
+|---|---|---|---|---|
+| Bifrost-1 as published | 0.740 | 0.902 | 0.757 | 0.560 |
+| ours as evaluated | 0.586 | 0.770 | 0.557 | 0.430 |
+| ours, residual switched off | 0.508 | 0.693 | 0.463 | 0.367 |
+| ours, head continued on the tuning set | pending | | | |
+
+- The same three tasks on the test set: baseline 0.686, ours 0.574 (gap 0.112; here 0.154).
+- Switching the residual off lowers our score by 0.078: the residual head adds to
+  composition; the codes alone are 0.23 below the baseline.
+- The continued head's images are sampled; its scoring job waits for a GPU (all three are
+  on COCO-30k parts until about 23:20 UTC). The rule needs ≥ 0.616 for it to go to the test.
+- COCO-30k sampling runs for all three rows. Disk 1,749 GB.
