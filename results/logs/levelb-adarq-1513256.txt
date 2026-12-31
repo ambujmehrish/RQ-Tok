@@ -9,3 +9,46 @@
 Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
 vision_denoising_type:  mar
 [adarq] 105,435,136 trainable (heads 105,435,136 vs Bifrost-1 linear head 4,196,352) | 10000 steps
+  step 50/10000 loss 34.7121 (ce 2.6385 flow 32.0736) 0.42 it/s
+  step 100/10000 loss 28.1190 (ce 2.6250 flow 25.4941) 0.45 it/s
+  step 150/10000 loss 20.8807 (ce 2.6630 flow 18.2177) 0.49 it/s
+  step 200/10000 loss 13.5758 (ce 2.5445 flow 11.0313) 0.51 it/s
+  step 250/10000 loss 10.2903 (ce 2.5530 flow 7.7372) 0.53 it/s
+  step 300/10000 loss 7.6441 (ce 2.5932 flow 5.0509) 0.54 it/s
+  step 350/10000 loss 7.0322 (ce 2.5082 flow 4.5240) 0.55 it/s
+  step 400/10000 loss 6.0380 (ce 2.5292 flow 3.5088) 0.55 it/s
+  step 450/10000 loss 5.8376 (ce 2.4431 flow 3.3946) 0.56 it/s
+  step 500/10000 loss 5.5031 (ce 2.5743 flow 2.9288) 0.56 it/s
+  step 550/10000 loss 4.9348 (ce 2.4808 flow 2.4540) 0.56 it/s
+  step 600/10000 loss 4.9594 (ce 2.5105 flow 2.4488) 0.57 it/s
+  step 650/10000 loss 5.1196 (ce 2.5790 flow 2.5406) 0.57 it/s
+  step 700/10000 loss 4.7491 (ce 2.5022 flow 2.2469) 0.57 it/s
+  step 750/10000 loss 4.4889 (ce 2.4760 flow 2.0129) 0.57 it/s
+  step 800/10000 loss 4.3021 (ce 2.5391 flow 1.7630) 0.58 it/s
+  step 850/10000 loss 4.1031 (ce 2.5447 flow 1.5584) 0.58 it/s
+  step 900/10000 loss 4.1470 (ce 2.5209 flow 1.6261) 0.58 it/s
+  step 950/10000 loss 4.0583 (ce 2.5256 flow 1.5326) 0.58 it/s
+  step 1000/10000 loss 4.2714 (ce 2.5076 flow 1.7639) 0.58 it/s
+  step 1050/10000 loss 4.0099 (ce 2.4113 flow 1.5987) 0.58 it/s
+  step 1100/10000 loss 3.8755 (ce 2.4346 flow 1.4409) 0.58 it/s
+  step 1150/10000 loss 3.8891 (ce 2.5106 flow 1.3785) 0.58 it/s
+  step 1200/10000 loss 3.8439 (ce 2.4134 flow 1.4306) 0.58 it/s
+  step 1250/10000 loss 3.7804 (ce 2.5105 flow 1.2698) 0.58 it/s
+  step 1300/10000 loss 3.7247 (ce 2.4176 flow 1.3071) 0.58 it/s
+  step 1350/10000 loss 3.8690 (ce 2.5337 flow 1.3353) 0.58 it/s
+  step 1400/10000 loss 3.7540 (ce 2.5173 flow 1.2367) 0.58 it/s
+  step 1450/10000 loss 3.6963 (ce 2.4855 flow 1.2108) 0.59 it/s
+  step 1500/10000 loss 3.7701 (ce 2.4799 flow 1.2902) 0.59 it/s
+  step 1550/10000 loss 3.6407 (ce 2.4765 flow 1.1642) 0.59 it/s
+  step 1600/10000 loss 3.6331 (ce 2.5095 flow 1.1237) 0.59 it/s
+  step 1650/10000 loss 3.5977 (ce 2.4787 flow 1.1190) 0.59 it/s
+  step 1700/10000 loss 3.6800 (ce 2.4902 flow 1.1898) 0.59 it/s
+  step 1750/10000 loss 3.6024 (ce 2.4787 flow 1.1238) 0.59 it/s
+  step 1800/10000 loss 3.4269 (ce 2.4152 flow 1.0117) 0.59 it/s
+  step 1850/10000 loss 3.4844 (ce 2.5064 flow 0.9780) 0.59 it/s
+  step 1900/10000 loss 3.5725 (ce 2.4985 flow 1.0740) 0.59 it/s
+  step 1950/10000 loss 3.4911 (ce 2.5225 flow 0.9686) 0.59 it/s
+  step 2000/10000 loss 3.4943 (ce 2.5284 flow 0.9659) 0.59 it/s
+  step 2050/10000 loss 3.5312 (ce 2.5522 flow 0.9790) 0.59 it/s
+  step 2100/10000 loss 3.4128 (ce 2.4738 flow 0.9390) 0.59 it/s
+  step 2150/10000 loss 3.4158 (ce 2.4393 flow 0.9765) 0.59 it/s
