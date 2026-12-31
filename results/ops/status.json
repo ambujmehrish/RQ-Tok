@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 22,
+   "PENDING": 21,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -467,6 +467,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "07:12:43",
+    "end": "2027-01-01T00:29:01",
+    "exit": "0:0",
+    "jobid": "1513296",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:35:41",
     "end": "2026-12-31T15:16:58",
     "exit": "0:0",
@@ -625,18 +633,8 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1749G 2048G 2248G 624k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1749G 2048G 2248G 626k 0 0",
   "squeue": [
-   {
-    "elapsed": "0:00",
-    "jobid": "1513328",
-    "name": "geneval-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2027-01-01T10:13:16",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
    {
     "elapsed": "0:00",
     "jobid": "1513311",
@@ -696,6 +694,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "4:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513297",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2027-01-01T01:29:23",
+    "state": "PENDING",
+    "time_limit": "16:00:00"
    },
    {
     "elapsed": "0:00",
@@ -789,16 +797,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513297",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "16:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513294",
     "name": "levelb-sample",
     "nodes": "1",
@@ -848,7 +846,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "6:13:12",
+    "elapsed": "6:18:31",
     "jobid": "1513304",
     "name": "levelb-sample",
     "nodes": "1",
@@ -858,17 +856,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "7:10:10",
-    "jobid": "1513296",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-31T17:16:18",
-    "state": "RUNNING",
-    "time_limit": "16:00:00"
-   },
-   {
-    "elapsed": "5:53:27",
+    "elapsed": "5:58:46",
     "jobid": "1513288",
     "name": "levelb-sample",
     "nodes": "1",
@@ -876,6 +864,16 @@
     "start": "2026-12-31T18:33:01",
     "state": "RUNNING",
     "time_limit": "16:00:00"
+   },
+   {
+    "elapsed": "2:24",
+    "jobid": "1513328",
+    "name": "geneval-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2027-01-01T00:29:23",
+    "state": "RUNNING",
+    "time_limit": "1:00:00"
    }
   ]
  },
@@ -16056,14 +16054,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-bifrost-coco30k-sample0": {
-   "collected": null,
-   "finished": null,
+   "collected": "2027-01-01T00:31:46",
+   "finished": "2027-01-01T00:31:46",
    "invalid": null,
    "jobid": "1513296",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16798,7 +16796,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-31T13:10:32",
@@ -16851,5 +16849,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2027-01-01T00:26:27"
+ "updated": "2027-01-01T00:31:46"
 }
