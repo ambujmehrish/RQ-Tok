@@ -7,3 +7,26 @@
 Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
 vision_denoising_type:  mar
 [branch] 2,779,103,232 trainable / 3,754,622,976 frozen | 1155 steps (3.0 epochs x 385)
+  step 50/1155 loss 1.29721 |g| 0.137 lr 2.50e-04 0.23 it/s
+  step 100/1155 loss 1.29975 |g| 0.175 lr 5.00e-04 0.24 it/s
+  step 150/1155 loss 1.31864 |g| 0.176 lr 4.76e-04 0.24 it/s
+  step 200/1155 loss 1.32114 |g| 0.168 lr 4.53e-04 0.24 it/s
+  [heldout] step 200 mse 1.29951
+  step 250/1155 loss 1.23373 |g| 0.174 lr 4.29e-04 0.24 it/s
+  step 300/1155 loss 1.23491 |g| 0.138 lr 4.05e-04 0.24 it/s
+  step 350/1155 loss 1.25988 |g| 0.145 lr 3.82e-04 0.25 it/s
+  step 400/1155 loss 1.23243 |g| 0.163 lr 3.58e-04 0.25 it/s
+  [heldout] step 400 mse 1.28264
+  step 450/1155 loss 1.17352 |g| 0.129 lr 3.34e-04 0.25 it/s
+  step 500/1155 loss 1.29295 |g| 0.133 lr 3.10e-04 0.25 it/s
+  step 550/1155 loss 1.24969 |g| 0.132 lr 2.87e-04 0.25 it/s
+  step 600/1155 loss 1.26305 |g| 0.126 lr 2.63e-04 0.25 it/s
+  [heldout] step 600 mse 1.26960
+  step 650/1155 loss 1.24552 |g| 0.136 lr 2.39e-04 0.25 it/s
+  step 700/1155 loss 1.25249 |g| 0.156 lr 2.16e-04 0.26 it/s
+  step 750/1155 loss 1.17640 |g| 0.144 lr 1.92e-04 0.26 it/s
+  step 800/1155 loss 1.27467 |g| 0.146 lr 1.68e-04 0.26 it/s
+  [heldout] step 800 mse 1.25968
+  step 850/1155 loss 1.21381 |g| 0.139 lr 1.45e-04 0.26 it/s
+  step 900/1155 loss 1.24909 |g| 0.185 lr 1.21e-04 0.26 it/s
+  step 950/1155 loss 1.29630 |g| 0.158 lr 9.72e-05 0.26 it/s

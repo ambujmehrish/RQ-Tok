@@ -140,3 +140,47 @@ vision_denoising_type:  mar
   step 6400/10000 loss 3.2981 (ce 2.5707 flow 0.7274) 0.59 it/s
   step 6450/10000 loss 3.3671 (ce 2.6046 flow 0.7625) 0.59 it/s
   step 6500/10000 loss 3.3418 (ce 2.5889 flow 0.7529) 0.59 it/s
+  step 6550/10000 loss 3.4034 (ce 2.6332 flow 0.7702) 0.59 it/s
+  step 6600/10000 loss 3.3353 (ce 2.5677 flow 0.7676) 0.59 it/s
+  step 6650/10000 loss 3.2637 (ce 2.5532 flow 0.7105) 0.59 it/s
+  step 6700/10000 loss 3.3067 (ce 2.5733 flow 0.7333) 0.59 it/s
+  step 6750/10000 loss 3.3165 (ce 2.5885 flow 0.7280) 0.59 it/s
+  step 6800/10000 loss 3.3600 (ce 2.5972 flow 0.7629) 0.59 it/s
+  step 6850/10000 loss 3.3463 (ce 2.6141 flow 0.7322) 0.59 it/s
+  step 6900/10000 loss 3.4217 (ce 2.6643 flow 0.7575) 0.59 it/s
+  step 6950/10000 loss 3.3595 (ce 2.6163 flow 0.7433) 0.59 it/s
+  step 7000/10000 loss 3.2750 (ce 2.5624 flow 0.7126) 0.59 it/s
+  step 7050/10000 loss 3.3179 (ce 2.5994 flow 0.7185) 0.59 it/s
+  step 7100/10000 loss 3.2130 (ce 2.4832 flow 0.7297) 0.59 it/s
+  step 7150/10000 loss 3.3102 (ce 2.5485 flow 0.7617) 0.59 it/s
+  step 7200/10000 loss 3.2690 (ce 2.5594 flow 0.7096) 0.59 it/s
+  step 7250/10000 loss 3.3406 (ce 2.5874 flow 0.7533) 0.59 it/s
+  step 7300/10000 loss 3.3030 (ce 2.5749 flow 0.7281) 0.59 it/s
+  step 7350/10000 loss 3.3583 (ce 2.5932 flow 0.7651) 0.59 it/s
+  step 7400/10000 loss 3.2952 (ce 2.5825 flow 0.7127) 0.59 it/s
+  step 7450/10000 loss 3.3653 (ce 2.6452 flow 0.7201) 0.59 it/s
+  step 7500/10000 loss 3.2997 (ce 2.5870 flow 0.7127) 0.59 it/s
+  step 7550/10000 loss 3.3108 (ce 2.6046 flow 0.7063) 0.59 it/s
+  step 7600/10000 loss 3.3563 (ce 2.5517 flow 0.8045) 0.59 it/s
+  step 7650/10000 loss 3.3242 (ce 2.5776 flow 0.7466) 0.59 it/s
+  step 7700/10000 loss 3.4068 (ce 2.6705 flow 0.7363) 0.59 it/s
+  step 7750/10000 loss 3.3340 (ce 2.6212 flow 0.7127) 0.59 it/s
+  step 7800/10000 loss 3.3121 (ce 2.6052 flow 0.7069) 0.59 it/s
+  step 7850/10000 loss 3.3285 (ce 2.6198 flow 0.7087) 0.59 it/s
+  step 7900/10000 loss 3.2553 (ce 2.5541 flow 0.7012) 0.59 it/s
+  step 7950/10000 loss 3.3319 (ce 2.6265 flow 0.7054) 0.59 it/s
+  step 8000/10000 loss 3.2346 (ce 2.5414 flow 0.6933) 0.59 it/s
+  step 8050/10000 loss 3.3726 (ce 2.6288 flow 0.7437) 0.59 it/s
+  step 8100/10000 loss 3.2859 (ce 2.5601 flow 0.7258) 0.59 it/s
+  step 8150/10000 loss 3.3088 (ce 2.5870 flow 0.7218) 0.59 it/s
+  step 8200/10000 loss 3.3781 (ce 2.6650 flow 0.7131) 0.59 it/s
+  step 8250/10000 loss 3.3357 (ce 2.6211 flow 0.7146) 0.59 it/s
+  step 8300/10000 loss 3.2625 (ce 2.5732 flow 0.6893) 0.60 it/s
+  step 8350/10000 loss 3.2817 (ce 2.5742 flow 0.7075) 0.60 it/s
+  step 8400/10000 loss 3.2092 (ce 2.5048 flow 0.7044) 0.60 it/s
+  step 8450/10000 loss 3.2158 (ce 2.5170 flow 0.6988) 0.60 it/s
+  step 8500/10000 loss 3.3502 (ce 2.6353 flow 0.7148) 0.60 it/s
+  step 8550/10000 loss 3.2599 (ce 2.5739 flow 0.6859) 0.60 it/s
+  step 8600/10000 loss 3.3188 (ce 2.6049 flow 0.7139) 0.60 it/s
+  step 8650/10000 loss 3.2111 (ce 2.5058 flow 0.7054) 0.60 it/s
+  step 8700/10000 loss 3.3308 (ce 2.6104 flow 0.7204) 0.60 it/s

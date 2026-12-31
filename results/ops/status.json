@@ -323,86 +323,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:04:37",
-    "end": "2026-12-30T08:45:38",
-    "exit": "0:0",
-    "jobid": "1513176",
-    "name": "text-sens",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:04:48",
-    "end": "2026-12-30T08:45:50",
-    "exit": "0:0",
-    "jobid": "1513177",
-    "name": "text-sens",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:04:43",
-    "end": "2026-12-30T08:50:21",
-    "exit": "0:0",
-    "jobid": "1513178",
-    "name": "text-sens",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:04:05",
-    "end": "2026-12-30T08:49:55",
-    "exit": "0:0",
-    "jobid": "1513179",
-    "name": "text-sens",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:04:37",
-    "end": "2026-12-30T08:54:32",
-    "exit": "0:0",
-    "jobid": "1513180",
-    "name": "text-sens",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:04:33",
-    "end": "2026-12-30T08:54:55",
-    "exit": "0:0",
-    "jobid": "1513181",
-    "name": "text-sens",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:03:59",
-    "end": "2026-12-30T08:58:31",
-    "exit": "0:0",
-    "jobid": "1513182",
-    "name": "text-sens",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:04:27",
-    "end": "2026-12-30T08:59:22",
-    "exit": "0:0",
-    "jobid": "1513183",
-    "name": "text-sens",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:03:57",
-    "end": "2026-12-30T09:02:28",
-    "exit": "0:0",
-    "jobid": "1513184",
-    "name": "text-sens",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:03:41",
-    "end": "2026-12-30T09:03:03",
-    "exit": "0:0",
-    "jobid": "1513185",
-    "name": "text-sens",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "00:03:46",
     "end": "2026-12-30T11:38:39",
     "exit": "0:0",
@@ -1090,7 +1010,7 @@
     "time_limit": "45:00"
    },
    {
-    "elapsed": "2:15",
+    "elapsed": "1:03:19",
     "jobid": "1513258",
     "name": "levelb-branch",
     "nodes": "1",
@@ -1100,7 +1020,7 @@
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "3:04:49",
+    "elapsed": "4:05:53",
     "jobid": "1513256",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -16923,5 +16843,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T08:24:02"
+ "updated": "2026-12-31T09:25:07"
 }
