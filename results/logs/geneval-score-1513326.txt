@@ -1,0 +1,3 @@
+1200 images -> /home/ambuj.mehrish/work/levelb/samples/t2i_genevalval_adarq_codes_seed0/geneval_images (300 prompts x 4)
+Function 'load_models' executed in 5.958s
+load checkpoint from local path: /home/ambuj.mehrish/work/bench/geneval_models/mask2former_swin-s-p4-w7-224_lsj_8x2_50e_coco.pth

@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 25,
+   "PENDING": 24,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -539,6 +539,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:06:59",
+    "end": "2026-12-31T18:20:01",
+    "exit": "0:0",
+    "jobid": "1513324",
+    "name": "geneval-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:59:29",
     "end": "2026-12-31T17:16:18",
     "exit": "0:0",
@@ -656,18 +664,8 @@
     "jobid": "1513330",
     "name": "geneval-score",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-31T20:13:00",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513326",
-    "name": "geneval-score",
-    "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-31T19:13:02",
+    "start": "2026-12-31T19:20:01",
     "state": "PENDING",
     "time_limit": "1:00:00"
    },
@@ -747,7 +745,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-31T21:13:00",
+    "start": "2026-12-31T20:20:00",
     "state": "PENDING",
     "time_limit": "16:00:00"
    },
@@ -902,17 +900,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "4:37",
-    "jobid": "1513324",
-    "name": "geneval-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-31T18:13:02",
-    "state": "RUNNING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "4:23",
+    "elapsed": "9:58",
     "jobid": "1513304",
     "name": "levelb-sample",
     "nodes": "1",
@@ -922,7 +910,17 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "1:01:21",
+    "elapsed": "3:13",
+    "jobid": "1513326",
+    "name": "geneval-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-31T18:20:01",
+    "state": "RUNNING",
+    "time_limit": "1:00:00"
+   },
+   {
+    "elapsed": "1:06:56",
     "jobid": "1513296",
     "name": "levelb-sample",
     "nodes": "1",
@@ -16785,14 +16783,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-31-t2i-ext-val-adarq-score": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T18:23:13",
+   "finished": "2026-12-31T18:23:13",
    "invalid": null,
    "jobid": "1513324",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-31T13:10:32",
@@ -16822,7 +16820,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-31T13:10:32",
@@ -16905,5 +16903,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T18:17:38"
+ "updated": "2026-12-31T18:23:13"
 }
