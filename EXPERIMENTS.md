@@ -4584,3 +4584,26 @@ Ours is 0.075 below the baseline as published and 0.065 below the fix row; on th
 COCO-trained models the gaps were 0.064 and 0.056. Level on colours; behind on position
 (−0.16), counting (−0.13), colour attribution (−0.11) and two objects (−0.07).
 DPG-Bench sampling is running for all three rows; COCO-30k and MJHQ-30K follow.
+
+### Note 2026-12-31 12:30 UTC: what the GenEval run recorded about our decoding (no new job)
+
+From `t2i_geneval_adarq_g2_b050_seed0/shard00of01.json` (2,212 images, 64 decoding steps):
+
+- Both bridges add composition beyond the renderer: FLUX alone scored 0.589 (position 0.14);
+  the baseline 0.737 (position 0.70), ours 0.663 (position 0.54).
+- The fix row uses the same guidance as ours plus noise and loses 0.009, so neither guidance
+  nor added randomness explains our gap; it lies in the code path or the residual head.
+- Prompt influence on our codes, KL(prompt || other prompt) per code, by decoding step:
+  4.07 nats at step 0, 1.29, 0.68, 0.41, below 0.10 from step 10, about 0.04 from step 30.
+- Entropy of the code distributions we take the arg-max of: 2.3 to 3.2 nats (10 to 25
+  equally likely codes of 1,024) at every step and level.
+- Emitted depth: mean 2.16 (46% of patches stop at depth 1, 25% reach depth 4); the tokenizer
+  gives 2.66 on the pretraining images.
+- Not comparable with the baseline: the regression arm logs no such measure.
+- Design asymmetry (mine): our residual head was fit on the pretraining pairs only, after the
+  tuning stage, so it never saw BLIP3o-60k; the baseline's whole output path was tuned on it
+  last. Untested as a cause.
+
+Cause not established. Checks proposed to the user (not queued): the attribute probe on both
+tuned models, and a decoding sweep for ours on GenEval-style validation prompts (GenEval's
+generator with another seed, the 553 test prompts removed).
