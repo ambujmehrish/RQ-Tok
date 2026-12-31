@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 34,
+   "PENDING": 33,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -547,6 +547,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:07:05",
+    "end": "2026-12-31T10:08:22",
+    "exit": "0:0",
+    "jobid": "1513273",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:07:15",
     "end": "2026-12-31T09:49:55",
     "exit": "0:0",
@@ -649,7 +657,7 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1728G 2048G 2248G 624k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1729G 2048G 2248G 624k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -982,27 +990,17 @@
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "3:19",
     "jobid": "1513276",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-31T10:08:22",
+    "state": "RUNNING",
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "0:02",
-    "jobid": "1513273",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-31T10:01:17",
-    "state": "RUNNING",
-    "time_limit": "45:00"
-   },
-   {
-    "elapsed": "11:24",
+    "elapsed": "21:46",
     "jobid": "1513278",
     "name": "levelb-sample",
     "nodes": "1",
@@ -1012,7 +1010,7 @@
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "13:53",
+    "elapsed": "24:15",
     "jobid": "1513280",
     "name": "levelb-sample",
     "nodes": "1",
@@ -16092,7 +16090,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16175,14 +16173,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-adarq_g2_b050-smoke": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T10:11:41",
+   "finished": "2026-12-31T10:11:41",
    "invalid": null,
    "jobid": "1513273",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16835,5 +16833,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T10:01:18"
+ "updated": "2026-12-31T10:11:41"
 }
