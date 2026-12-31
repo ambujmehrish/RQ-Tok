@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 33,
+   "PENDING": 31,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -569,6 +569,22 @@
     "jobid": "1513275",
     "name": "levelb-sample",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:35:22",
+    "end": "2026-12-31T11:25:17",
+    "exit": "0:0",
+    "jobid": "1513278",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:38:24",
+    "end": "2026-12-31T11:25:50",
+    "exit": "0:0",
+    "jobid": "1513280",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -657,7 +673,7 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1729G 2048G 2248G 624k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1729G 2048G 2248G 631k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -961,26 +977,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513281",
-    "name": "geneval-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513279",
-    "name": "geneval-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:30:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513277",
     "name": "geneval-score",
     "nodes": "1",
@@ -990,32 +986,32 @@
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "18:45",
+    "elapsed": "2:08",
+    "jobid": "1513281",
+    "name": "geneval-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-31T11:25:50",
+    "state": "RUNNING",
+    "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "2:40",
+    "jobid": "1513279",
+    "name": "geneval-score",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc14",
+    "start": "2026-12-31T11:25:18",
+    "state": "RUNNING",
+    "time_limit": "1:30:00"
+   },
+   {
+    "elapsed": "1:19:36",
     "jobid": "1513276",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
     "start": "2026-12-31T10:08:22",
-    "state": "RUNNING",
-    "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "37:12",
-    "jobid": "1513278",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-31T09:49:55",
-    "state": "RUNNING",
-    "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "39:41",
-    "jobid": "1513280",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-31T09:47:26",
     "state": "RUNNING",
     "time_limit": "5:00:00"
    }
@@ -16278,14 +16274,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-bifrost-geneval-sample": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T11:27:57",
+   "finished": "2026-12-31T11:27:57",
    "invalid": null,
    "jobid": "1513278",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16300,7 +16296,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16473,14 +16469,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-bifrost_g20_n48pct-geneval-sample": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T11:27:57",
+   "finished": "2026-12-31T11:27:57",
    "invalid": null,
    "jobid": "1513280",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16495,7 +16491,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16833,5 +16829,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T10:27:06"
+ "updated": "2026-12-31T11:27:57"
 }

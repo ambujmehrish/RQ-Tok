@@ -6439,6 +6439,45 @@
    "n": 256
   }
  },
+ "t2i_geneval_bifrost_g20_n48pct_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 1.3405,
+   "render": 1.2473
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "bifrost",
+   "branch": "t2i_bifrost",
+   "cfg_weight": 2.0,
+   "data": "geneval_prompts",
+   "dev_beta": 1.0,
+   "n": 2212,
+   "neg_prompt": "random-class",
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz",
+   "token_noise": 0.54
+  }
+ },
+ "t2i_geneval_bifrost_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 1.2942,
+   "render": 1.2305
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "bifrost",
+   "branch": "t2i_bifrost",
+   "cfg_weight": 1.0,
+   "data": "geneval_prompts",
+   "dev_beta": 1.0,
+   "n": 2212,
+   "neg_prompt": "empty",
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz"
+  }
+ },
  "t2i_smoke_adarq_g2_b050_seed100": {
   "metrics": {},
   "seconds_per_image": {
