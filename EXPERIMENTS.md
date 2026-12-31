@@ -4530,3 +4530,20 @@ two epochs). ImageNet tokenizer on the pretraining set: mean depth 2.66, residua
 Running now: baseline head-only stage (0.64 steps/s, about 4.3 h) and our tuning stage on
 BLIP3o-60k (0.26 steps/s, about 1.2 h; held-out code CE 2.432 at step 200 on the 60k
 held-out pairs). All 39 evaluation jobs are submitted and waiting. Disk 1,675 GB.
+
+### Status 2026-12-31 09:00 UTC: baseline trained, its two rows sampling; our head stage ending
+
+- **Baseline final model `t2i_bifrost`** (finished 08:45 UTC). Head-only stage: held-out MSE
+  on the pretraining pairs 1.468 → 1.466 (pretraining ended at 1.465: the extra head-only
+  steps changed nothing). Tuning on BLIP3o-60k: held-out MSE on the 60k pairs 1.260 (step
+  800) → 1.253 → **1.249** (final), RMS 1.118.
+- **Fix row's noise:** the job printed 0.54 (= 0.48 × 1.118), as the rule fixed yesterday.
+- **Ours:** tuning stage finished 04:21 UTC, held-out on the 60k pairs: code CE 2.432 (step
+  200) → 2.394 → **2.388**, flow 0.999. Head stage (`t2i_adarq_xflow`) at step 9,650 of
+  10,000; at step 5,000 held-out flow loss 0.753 on the pretraining pairs (code CE of the
+  tuned branch on those pairs 2.708; it was 2.542 before the tuning stage).
+- **Sampling checks at 192-token prompts (64 images):** both baseline rows passed. Seconds
+  per image: bridge 1.30 (as published) / 1.35 (fix), render 1.23 / 1.26 — the bridge costs
+  the same with and without guidance, so the baseline rows take about 2.55 s per image, not
+  the 1.9 s I assumed: about 47 GPU-hours each.
+- GenEval sampling is running for both baseline rows. Disk 1,718 GB.
