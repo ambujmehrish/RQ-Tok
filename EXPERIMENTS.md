@@ -4621,8 +4621,8 @@ after the first test result.
   average 0.9997). Reason: in every earlier experiment the head was fit on all the data the
   model was trained on; in this run I fit it on the pretraining pairs only. Method, codes and
   sampling settings unchanged; no earlier result and no baseline row is affected.
-- **Validation prompts** (`levelb/data_lists/geneval_val_metadata.jsonl`, sha256 prefix
-  of the build recorded by the job): GenEval's own generator at the pinned commit, seed 44,
+- **Validation prompts** (`levelb/data_lists/geneval_val_metadata.jsonl`, committed):
+  GenEval's own generator at the pinned commit, seed 44,
   160 per task; the first 100 two-object, 100 position and 100 colour-attribution prompts that
   are neither test prompts nor captions of the tuning set. Counting and colours cannot be
   validated this way: the tuning set contains all but 2 of 119 and 21 of 149 generated prompts
