@@ -4585,7 +4585,7 @@ COCO-trained models the gaps were 0.064 and 0.056. Level on colours; behind on p
 (−0.16), counting (−0.13), colour attribution (−0.11) and two objects (−0.07).
 DPG-Bench sampling is running for all three rows; COCO-30k and MJHQ-30K follow.
 
-### Note 2026-12-31 12:30 UTC: what the GenEval run recorded about our decoding (no new job)
+### Note 2026-12-31 11:55 UTC: what the GenEval run recorded about our decoding (no new job)
 
 From `t2i_geneval_adarq_g2_b050_seed0/shard00of01.json` (2,212 images, 64 decoding steps):
 
@@ -4608,7 +4608,7 @@ Cause not established. Checks proposed to the user (not queued): the attribute p
 tuned models, and a decoding sweep for ours on GenEval-style validation prompts (GenEval's
 generator with another seed, the 553 test prompts removed).
 
-### Design 2026-12-31 13:30 UTC: text-to-image extension (prepared, NOT queued)
+### Design 2026-12-31 12:00 UTC: text-to-image extension (prepared, NOT queued)
 
 User: the GenEval gap (0.663 against 0.737) is too large; a fix must not invalidate earlier
 results and must be a follow-up, a valid extension of the text-to-image experiment. So the
@@ -4639,7 +4639,7 @@ after the first test result.
   with the test file), prompt count read from the prompt folder in `geneval_score.sbatch`,
   tests for both and for a second head stage (`test_flow_head.py`).
 
-### 2026-12-31 13:50 UTC: text-to-image extension check queued (user: "Queue extension check")
+### 2026-12-31 12:05 UTC: text-to-image extension check queued (user: "Queue extension check")
 
 Ten requests `2026-12-31-t2i-ext-*` as designed above: validation prompt folder, the head
 continuation on BLIP3o-60k (`t2i_adarq_xflow_t60k`), and four validation variants (sample 1,200
