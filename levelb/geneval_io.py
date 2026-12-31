@@ -41,10 +41,25 @@ def read_metadata(path: str | pathlib.Path) -> list[dict]:
     return meta
 
 
-def build_prompts(metadata: str, out: str, latent_width: int, expect: int = N_PROMPTS) -> None:
+def build_prompts(
+    metadata: str,
+    out: str,
+    latent_width: int,
+    expect: int = N_PROMPTS,
+    disjoint_from: str | None = None,
+) -> None:
+    """``disjoint_from``: another metadata file (the official test prompts) that a validation
+    prompt set must share no prompt with."""
     meta = read_metadata(metadata)
     if len(meta) != expect:
         raise SystemExit(f"{metadata}: {len(meta)} prompts, expected {expect}")
+    if disjoint_from is not None:
+        other = {m["prompt"].strip().lower() for m in read_metadata(disjoint_from)}
+        shared = [m["prompt"] for m in meta if m["prompt"].strip().lower() in other]
+        if shared:
+            raise SystemExit(
+                f"{metadata}: {len(shared)} prompts are also in {disjoint_from}: {shared[:3]}"
+            )
     root = pathlib.Path(out)
     root.mkdir(parents=True, exist_ok=True)
     captions = [[m["prompt"]] for m in meta for _ in range(PER_PROMPT)]
@@ -155,6 +170,7 @@ def main(argv=None) -> None:
     p.add_argument("--out", required=True)
     p.add_argument("--latent-width", type=int, default=2048, help="the bridge's latent width")
     p.add_argument("--expect", type=int, default=N_PROMPTS)
+    p.add_argument("--disjoint-from", help="metadata the prompts must not overlap (test set)")
     e = sub.add_parser("export")
     e.add_argument("--samples", required=True, help="a levelb.sample folder")
     e.add_argument("--prompts", required=True, help="the prompt directory the samples used")
@@ -165,7 +181,7 @@ def main(argv=None) -> None:
     s.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     if args.cmd == "prompts":
-        build_prompts(args.metadata, args.out, args.latent_width, args.expect)
+        build_prompts(args.metadata, args.out, args.latent_width, args.expect, args.disjoint_from)
     elif args.cmd == "export":
         export(args.samples, args.prompts, args.out)
     else:

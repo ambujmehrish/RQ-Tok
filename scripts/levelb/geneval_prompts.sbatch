@@ -36,7 +36,17 @@ source "$HOME/miniforge3/etc/profile.d/conda.sh"
 set +u; conda activate "$GENEVAL_ENV"; set -u
 [ "$(git -C "$GENEVAL_CODE" rev-parse HEAD)" = "$GENEVAL_COMMIT" ] || die "geneval checkout moved"
 export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
-OUT="$LEVELB_ROOT/geneval_prompts"
-python -m levelb.geneval_io prompts --metadata "$GENEVAL_CODE/prompts/evaluation_metadata.jsonl" \
-    --out "$OUT" --latent-width "${LATENT_WIDTH:-2048}"
+OFFICIAL="$GENEVAL_CODE/prompts/evaluation_metadata.jsonl"
+if [ "${VALIDATION:-0}" = 1 ]; then
+  # validation prompts (EXPERIMENTS.md 2026-12-31): GenEval's own generator at this commit,
+  # seed 44, the first 100 two-object / position / colour-attribution prompts that are neither
+  # test prompts nor captions of the tuning set; anything chosen for our method is chosen here
+  OUT="$LEVELB_ROOT/geneval_val_prompts"
+  python -m levelb.geneval_io prompts --metadata levelb/data_lists/geneval_val_metadata.jsonl \
+      --expect 300 --disjoint-from "$OFFICIAL" --out "$OUT" --latent-width "${LATENT_WIDTH:-2048}"
+else
+  OUT="$LEVELB_ROOT/geneval_prompts"
+  python -m levelb.geneval_io prompts --metadata "$OFFICIAL" \
+      --out "$OUT" --latent-width "${LATENT_WIDTH:-2048}"
+fi
 echo "=== GenEval prompts ready: $OUT ==="

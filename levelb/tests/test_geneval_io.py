@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import pathlib
 
 import numpy as np
 import pytest
@@ -161,3 +162,21 @@ def test_runs_on_the_evaluators_python():
         n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module
     }
     assert imports <= {"__future__", "argparse", "json", "pathlib", "re", "numpy", "PIL"}
+
+
+def test_validation_prompts_are_checked_against_the_test_prompts(tmp_path):
+    """The committed validation set: 100 prompts for each of three tasks, no duplicates; the
+    builder refuses a set that shares a prompt with the file it must be disjoint from."""
+    val = pathlib.Path(gi.__file__).parent / "data_lists" / "geneval_val_metadata.jsonl"
+    meta = gi.read_metadata(val)
+    tags = [m["tag"] for m in meta]
+    assert {t: tags.count(t) for t in set(tags)} == {
+        "two_object": 100, "position": 100, "color_attr": 100}  # fmt: skip
+    assert len({m["prompt"] for m in meta}) == 300
+    other = tmp_path / "test.jsonl"
+    other.write_text(json.dumps({"tag": "position", "prompt": "a photo of a dog left of a cup"}))
+    gi.build_prompts(str(val), str(tmp_path / "ok"), 2048, expect=300, disjoint_from=str(other))
+    assert json.loads((tmp_path / "ok" / "meta.json").read_text())["rows"] == 1200
+    other.write_text(json.dumps({"tag": "x", "prompt": meta[7]["prompt"].upper()}))
+    with pytest.raises(SystemExit, match="1 prompts are also in"):
+        gi.build_prompts(str(val), str(tmp_path / "no"), 2048, expect=300, disjoint_from=str(other))

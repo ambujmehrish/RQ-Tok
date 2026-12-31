@@ -4607,3 +4607,34 @@ From `t2i_geneval_adarq_g2_b050_seed0/shard00of01.json` (2,212 images, 64 decodi
 Cause not established. Checks proposed to the user (not queued): the attribute probe on both
 tuned models, and a decoding sweep for ours on GenEval-style validation prompts (GenEval's
 generator with another seed, the 553 test prompts removed).
+
+### Design 2026-12-31 13:30 UTC: text-to-image extension (prepared, NOT queued)
+
+User: the GenEval gap (0.663 against 0.737) is too large; a fix must not invalidate earlier
+results and must be a follow-up, a valid extension of the text-to-image experiment. So the
+three pre-stated rows stay as they are, and the extension is one added row, labelled as made
+after the first test result.
+
+- **Extension: our residual head also sees the tuning set.** `t2i_adarq_xflow_t60k` = the
+  head of `t2i_adarq_xflow` continued on BLIP3o-60k with the branch and the code head frozen,
+  on the tuning stage's schedule (3 epochs = 1,155 steps, warmup 100, default learning rate,
+  average 0.9997). Reason: in every earlier experiment the head was fit on all the data the
+  model was trained on; in this run I fit it on the pretraining pairs only. Method, codes and
+  sampling settings unchanged; no earlier result and no baseline row is affected.
+- **Validation prompts** (`levelb/data_lists/geneval_val_metadata.jsonl`, sha256 prefix
+  of the build recorded by the job): GenEval's own generator at the pinned commit, seed 44,
+  160 per task; the first 100 two-object, 100 position and 100 colour-attribution prompts that
+  are neither test prompts nor captions of the tuning set. Counting and colours cannot be
+  validated this way: the tuning set contains all but 2 of 119 and 21 of 149 generated prompts
+  (it covers nearly every such prompt outside the test set). 300 prompts × 4 images, official
+  evaluator, score = mean of the three task accuracies.
+- **Variants on the validation prompts** (seed 0, the rows' fixed settings): baseline as
+  published; ours as evaluated; ours with the residual switched off (where does the
+  composition sit?); ours with the continued head.
+- **Rule, fixed now:** the extension row is run on the four test benchmarks only if the
+  continued head beats ours-as-evaluated by at least 0.03 on the validation score. Otherwise
+  it is recorded as a negative check and the GenEval gap is reported as it is.
+- Requests prepared (ten, about 6 GPU-hours), to be pushed on the user's OK.
+- Code: validation option of `scripts/levelb/geneval_prompts.sbatch` (refuses prompts shared
+  with the test file), prompt count read from the prompt folder in `geneval_score.sbatch`,
+  tests for both and for a second head stage (`test_flow_head.py`).

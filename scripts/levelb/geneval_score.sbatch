@@ -49,14 +49,18 @@ gpu=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1 ||
 export PYTHONPATH="$REPO${PYTHONPATH:+:$PYTHONPATH}"
 
 IMAGES="$SAMPLES/geneval_images"
-METRICS="$SAMPLES/samples_2212.geneval.metrics.json"
+# 553 prompts for the benchmark; PROMPTS=$LEVELB_ROOT/geneval_val_prompts has 300 (validation)
+want_prompts=$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' \
+    "$PROMPTS/geneval_metadata.json")
+want_imgs=$((want_prompts * 4))
+METRICS="$SAMPLES/samples_${want_imgs}.geneval.metrics.json"
 rm -rf "$IMAGES"
 python -m levelb.geneval_io export --samples "$SAMPLES" --prompts "$PROMPTS" --out "$IMAGES"
-# the benchmark must be fully covered: 553 prompts x 4 images
+# the prompt set must be fully covered: every prompt x 4 images
 n_prompts=$(find "$IMAGES" -mindepth 1 -maxdepth 1 -type d | wc -l)
 n_imgs=$(find "$IMAGES" -path '*/samples/*.png' | wc -l)
-[ "$n_prompts" -eq 553 ] || die "$IMAGES has $n_prompts prompt folders, expected 553"
-[ "$n_imgs" -eq 2212 ] || die "$IMAGES has $n_imgs images, expected 2212"
+[ "$n_prompts" -eq "$want_prompts" ] || die "$IMAGES has $n_prompts prompt folders, expected $want_prompts"
+[ "$n_imgs" -eq "$want_imgs" ] || die "$IMAGES has $n_imgs images, expected $want_imgs"
 
 python "$GENEVAL_CODE/evaluation/evaluate_images.py" "$IMAGES" \
     --outfile "$SAMPLES/geneval_results.jsonl" --model-path "$GENEVAL_MODELS"

@@ -172,6 +172,20 @@ def test_fresh_full_width_flow_head_with_ema(tiny_vlm, tmp_path):  # noqa: F811
     assert heads.flow.param == "x" and heads.flow.out.weight.shape == (HIDDEN, HIDDEN)
     assert torch.equal(heads.flow.out.weight, avg["flow.out.weight"])
 
+    # a second stage for the same head (the tuning-set extension of 2026-12-31): it starts from
+    # the averaged head, and the branch and the code head stay as they were
+    more = tmp_path / "more"
+    cont = ("--init-from", str(new), "--train-only", "flow", "--flow-width", str(HIDDEN),
+            "--flow-depth", "1", "--flow-param", "x", "--ema", "0.5")  # fmt: skip
+    assert "finished 5 steps" in _run(data, tok, more, tiny_vlm, *cont).stdout
+    m_avg = torch.load(more / "final_heads.pt")
+    assert m_avg.keys() == avg.keys()
+    for k in m_avg:
+        moved = k.startswith(("flow.", "res_cond."))
+        assert torch.equal(m_avg[k], avg[k]) != moved or m_avg[k].numel() == 0, k
+    m_tr = torch.load(more / "final_trainable.pt")
+    assert all(torch.equal(b_tr[k], m_tr[k]) for k in b_tr)
+
     def fails(*extra, out="x"):
         cmd = [sys.executable, "-m", "levelb.train_adarq", "--data", str(data), "--tok", str(tok),
                "--out", str(tmp_path / out), "--vlm", tiny_vlm, "--batch", "4", "--warmup", "2",
