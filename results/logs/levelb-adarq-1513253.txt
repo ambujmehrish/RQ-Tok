@@ -174,3 +174,18 @@ vision_denoising_type:  mar
   step 7100/7780 loss 3.4742 (ce 2.4005 flow 1.0737) 0.25 it/s
   step 7150/7780 loss 3.5291 (ce 2.4579 flow 1.0713) 0.25 it/s
   step 7200/7780 loss 3.5222 (ce 2.4681 flow 1.0541) 0.25 it/s
+  step 7250/7780 loss 3.5662 (ce 2.4874 flow 1.0788) 0.25 it/s
+  step 7300/7780 loss 3.5120 (ce 2.4344 flow 1.0776) 0.25 it/s
+  step 7350/7780 loss 3.5839 (ce 2.4669 flow 1.1170) 0.25 it/s
+  step 7400/7780 loss 3.5331 (ce 2.4649 flow 1.0682) 0.25 it/s
+  step 7450/7780 loss 3.5869 (ce 2.5047 flow 1.0822) 0.25 it/s
+  step 7500/7780 loss 3.5218 (ce 2.4544 flow 1.0674) 0.25 it/s
+  step 7550/7780 loss 3.5194 (ce 2.4623 flow 1.0572) 0.25 it/s
+  step 7600/7780 loss 3.5227 (ce 2.4226 flow 1.1001) 0.25 it/s
+  step 7650/7780 loss 3.5290 (ce 2.4397 flow 1.0893) 0.25 it/s
+  step 7700/7780 loss 3.5956 (ce 2.5106 flow 1.0849) 0.25 it/s
+  step 7750/7780 loss 3.5375 (ce 2.4651 flow 1.0724) 0.25 it/s
+  [heldout] step 7780 {'heldout_loss': 3.6172915477752685, 'heldout_code_ce': 2.5424070453643797, 'heldout_flow': 1.0748845052719116, 'heldout_code_ce_hard': 2.5424070453643797}
+[adarq] finished 7780 steps -> /home/ambuj.mehrish/work/levelb/t2i_adarq_pre
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/t2i_adarq_pre ===

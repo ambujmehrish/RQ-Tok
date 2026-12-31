@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 43,
+   "PENDING": 41,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -649,6 +649,22 @@
     "jobid": "1513252",
     "name": "t2i-evalsets",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "08:47:19",
+    "end": "2026-12-31T03:59:14",
+    "exit": "0:0",
+    "jobid": "1513253",
+    "name": "levelb-adarq",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "08:44:56",
+    "end": "2026-12-31T03:56:52",
+    "exit": "0:0",
+    "jobid": "1513255",
+    "name": "levelb-branch",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -737,7 +753,7 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1716G 2048G 2248G 623k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1675G 2048G 2248G 623k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -1141,16 +1157,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513257",
-    "name": "levelb-branch",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "12:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513256",
     "name": "levelb-adarq",
     "nodes": "1",
@@ -1160,34 +1166,24 @@
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "0:33",
     "jobid": "1513254",
     "name": "levelb-adarq",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-31T03:59:14",
+    "state": "RUNNING",
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "8:07:09",
-    "jobid": "1513255",
+    "elapsed": "2:55",
+    "jobid": "1513257",
     "name": "levelb-branch",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-30T19:11:56",
+    "start": "2026-12-31T03:56:52",
     "state": "RUNNING",
-    "time_limit": "22:00:00"
-   },
-   {
-    "elapsed": "8:07:10",
-    "jobid": "1513253",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-30T19:11:55",
-    "state": "RUNNING",
-    "time_limit": "22:00:00"
+    "time_limit": "12:00:00"
    }
   ]
  },
@@ -16778,14 +16774,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-train-adarq-pre": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T03:59:46",
+   "finished": "2026-12-31T03:59:46",
    "invalid": null,
    "jobid": "1513253",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T17:22:40",
@@ -16800,7 +16796,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T17:22:40",
@@ -16815,7 +16811,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T17:22:40",
@@ -16823,14 +16819,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-train-bifrost-pre": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T03:59:46",
+   "finished": "2026-12-31T03:59:46",
    "invalid": null,
    "jobid": "1513255",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T17:22:40",
@@ -17003,5 +16999,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T03:19:05"
+ "updated": "2026-12-31T03:59:46"
 }

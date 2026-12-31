@@ -159,3 +159,16 @@ vision_denoising_type:  mar
   step 7150/7780 loss 1.43394 |g| 0.136 lr 4.27e-05 0.25 it/s
   step 7200/7780 loss 1.34287 |g| 0.106 lr 3.93e-05 0.25 it/s
   step 7250/7780 loss 1.40109 |g| 0.139 lr 3.59e-05 0.25 it/s
+  step 7300/7780 loss 1.43779 |g| 0.122 lr 3.25e-05 0.25 it/s
+  step 7350/7780 loss 1.51076 |g| 0.146 lr 2.91e-05 0.25 it/s
+  step 7400/7780 loss 1.44890 |g| 0.120 lr 2.57e-05 0.25 it/s
+  step 7450/7780 loss 1.40769 |g| 0.112 lr 2.24e-05 0.25 it/s
+  step 7500/7780 loss 1.44068 |g| 0.121 lr 1.90e-05 0.25 it/s
+  step 7550/7780 loss 1.38659 |g| 0.130 lr 1.56e-05 0.25 it/s
+  step 7600/7780 loss 1.47371 |g| 0.147 lr 1.22e-05 0.25 it/s
+  step 7650/7780 loss 1.41881 |g| 0.146 lr 8.81e-06 0.25 it/s
+  step 7700/7780 loss 1.55443 |g| 0.125 lr 5.42e-06 0.25 it/s
+  step 7750/7780 loss 1.38879 |g| 0.126 lr 2.03e-06 0.25 it/s
+  [heldout] step 7780 mse 1.46523
+[branch] finished 7780 steps -> /home/ambuj.mehrish/work/levelb/t2i_bifrost_pre/final_trainable.pt
+=== Stage 1 complete: /home/ambuj.mehrish/work/levelb/t2i_bifrost_pre ===
