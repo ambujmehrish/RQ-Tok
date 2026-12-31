@@ -4644,3 +4644,23 @@ after the first test result.
 Ten requests `2026-12-31-t2i-ext-*` as designed above: validation prompt folder, the head
 continuation on BLIP3o-60k (`t2i_adarq_xflow_t60k`), and four validation variants (sample 1,200
 images, score). They share the three GPUs with the running evaluation chains.
+
+### Results 2026-12-31 16:20 UTC: standard protocol, DPG-Bench (baseline rows); extension progress
+
+DPG-Bench, 1,065 prompts × 4 images as 2×2 grids of 256-px tiles, ELLA's scorer (1,064 grids
+scored). Ours is being scored.
+
+| row | DPG-Bench |
+|---|---|
+| Bifrost-1 as published | **80.01** |
+| + our fix (guidance 2, noise 0.54) | **80.36** |
+
+(The Bifrost-1 paper reports 77.67 for its 7B model at 512 px; not the same setting.)
+
+Extension check: validation prompt folder built (300 × 4, disjoint from the test prompts). Head
+continuation on BLIP3o-60k finished (`t2i_adarq_xflow_t60k`, 1,155 steps, 33 min): held-out
+flow loss on the 60k held-out pairs 0.639 (step 200) → 0.630 → 0.622 → 0.615 → 0.610 →
+**0.607**; code CE unchanged at 2.388 (frozen). The value before the continuation was not
+logged. Validation samples done for baseline, ours and ours without residual; the continued
+head is sampling; scores pending. COCO-30k sampling has started for the baseline row.
+Disk 1,744 GB.
