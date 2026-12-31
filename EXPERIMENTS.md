@@ -4556,3 +4556,16 @@ held-out pairs). All 39 evaluation jobs are submitted and waiting. Disk 1,675 GB
   per image, about 2.8 s in all (51 GPU-hours for the row; I had estimated 3.1 s).
 - All six training jobs and all three sampling checks completed without a failure.
   Evaluation in all: about 145 GPU-hours. Disk 1,729 GB.
+
+### Results 2026-12-31 10:45 UTC: standard protocol, GenEval, the two baseline rows
+
+Zero-shot, 553 prompts × 4 images, official evaluator. Ours is still sampling.
+
+| row | overall | single | two objects | counting | colours | position | colour attribution |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 as published (`t2i_bifrost`) | **0.737** | 0.991 | 0.828 | 0.603 | 0.771 | 0.698 | 0.532 |
+| + our fix (guidance 2, noise 0.54) | **0.728** | 0.997 | 0.821 | 0.534 | 0.806 | 0.680 | 0.530 |
+
+For scale: the COCO-trained baseline scored 0.478, FLUX alone 0.589; the Bifrost-1 paper
+reports 0.61 for its 3B model (9 M pretraining images, no BLIP3o-60k stage). The tuning set
+contains GenEval-style prompts (`geneval_train`), as stated in the design.
