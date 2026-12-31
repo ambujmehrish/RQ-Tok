@@ -4569,3 +4569,18 @@ Zero-shot, 553 prompts × 4 images, official evaluator. Ours is still sampling.
 For scale: the COCO-trained baseline scored 0.478, FLUX alone 0.589; the Bifrost-1 paper
 reports 0.61 for its 3B model (9 M pretraining images, no BLIP3o-60k stage). The tuning set
 contains GenEval-style prompts (`geneval_train`), as stated in the design.
+
+### Results 2026-12-31 11:50 UTC: standard protocol, GenEval, all three rows
+
+Zero-shot, 553 prompts × 4 images, official evaluator, seed 0, one fixed setting per row.
+
+| row | overall | single | two objects | counting | colours | position | colour attribution |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 as published | **0.737** | 0.991 | 0.828 | 0.603 | 0.771 | 0.698 | 0.532 |
+| + our fix (guidance 2, noise 0.54) | **0.728** | 0.997 | 0.821 | 0.534 | 0.806 | 0.680 | 0.530 |
+| ours (guidance 2, temperature 0.5) | **0.663** | 0.975 | 0.760 | 0.472 | 0.806 | 0.537 | 0.425 |
+
+Ours is 0.075 below the baseline as published and 0.065 below the fix row; on the
+COCO-trained models the gaps were 0.064 and 0.056. Level on colours; behind on position
+(−0.16), counting (−0.13), colour attribution (−0.11) and two objects (−0.07).
+DPG-Bench sampling is running for all three rows; COCO-30k and MJHQ-30K follow.
