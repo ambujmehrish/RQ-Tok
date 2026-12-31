@@ -1,0 +1,12 @@
+{
+  "geneval_overall": 0.5075,
+  "geneval_tasks": {
+    "color_attr": 0.3675,
+    "position": 0.4625,
+    "two_object": 0.6925
+  },
+  "images": 1200,
+  "prompts": 300,
+  "correct_images": 0.5075,
+  "doc": "GenEval (official evaluator): overall = mean of the six task accuracies"
+}

@@ -294,18 +294,10 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 24,
+   "PENDING": 23,
    "RUNNING": 3
   },
   "ended_24h": [
-   {
-    "elapsed": "01:47:09",
-    "end": "2026-12-30T18:28:23",
-    "exit": "0:0",
-    "jobid": "1513247",
-    "name": "wds-data",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "01:33:59",
     "end": "2026-12-30T18:47:30",
@@ -555,6 +547,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:07:02",
+    "end": "2026-12-31T18:27:03",
+    "exit": "0:0",
+    "jobid": "1513326",
+    "name": "geneval-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:57:49",
     "end": "2026-12-31T18:13:02",
     "exit": "0:0",
@@ -661,16 +661,6 @@
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1513330",
-    "name": "geneval-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-31T19:20:01",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513311",
     "name": "adm-score",
     "nodes": "1",
@@ -744,8 +734,8 @@
     "jobid": "1513288",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-31T20:20:00",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2026-12-31T19:27:04",
     "state": "PENDING",
     "time_limit": "16:00:00"
    },
@@ -900,7 +890,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "9:58",
+    "elapsed": "15:21",
     "jobid": "1513304",
     "name": "levelb-sample",
     "nodes": "1",
@@ -910,17 +900,17 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "3:13",
-    "jobid": "1513326",
+    "elapsed": "1:33",
+    "jobid": "1513330",
     "name": "geneval-score",
     "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-31T18:20:01",
+    "start": "2026-12-31T18:27:04",
     "state": "RUNNING",
     "time_limit": "1:00:00"
    },
    {
-    "elapsed": "1:06:56",
+    "elapsed": "1:12:19",
     "jobid": "1513296",
     "name": "levelb-sample",
     "nodes": "1",
@@ -16813,14 +16803,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-31-t2i-ext-val-adarq_codes-score": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T18:28:36",
+   "finished": "2026-12-31T18:28:36",
    "invalid": null,
    "jobid": "1513326",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-31T13:10:32",
@@ -16880,7 +16870,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-31T13:10:32",
@@ -16903,5 +16893,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T18:23:13"
+ "updated": "2026-12-31T18:28:36"
 }
