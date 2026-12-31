@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 41,
+   "PENDING": 40,
    "RUNNING": 2
   },
   "ended_24h": [
@@ -659,6 +659,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:20:00",
+    "end": "2026-12-31T05:19:14",
+    "exit": "0:0",
+    "jobid": "1513254",
+    "name": "levelb-adarq",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "08:44:56",
     "end": "2026-12-31T03:56:52",
     "exit": "0:0",
@@ -753,7 +761,7 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1675G 2048G 2248G 623k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1685G 2048G 2248G 623k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -1156,27 +1164,17 @@
     "time_limit": "5:00:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "2:00",
     "jobid": "1513256",
     "name": "levelb-adarq",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-31T05:19:14",
+    "state": "RUNNING",
     "time_limit": "12:00:00"
    },
    {
-    "elapsed": "21:05",
-    "jobid": "1513254",
-    "name": "levelb-adarq",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-31T03:59:14",
-    "state": "RUNNING",
-    "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "23:27",
+    "elapsed": "1:24:22",
     "jobid": "1513257",
     "name": "levelb-branch",
     "nodes": "1",
@@ -16766,7 +16764,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T17:22:40",
@@ -16789,14 +16787,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-train-adarq-tune": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T05:21:14",
+   "finished": "2026-12-31T05:21:14",
    "invalid": null,
    "jobid": "1513254",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T17:22:40",
@@ -16999,5 +16997,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T04:20:18"
+ "updated": "2026-12-31T05:21:14"
 }

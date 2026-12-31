@@ -20,3 +20,29 @@ vision_denoising_type:  mar
   step 200/1155 loss 3.3953 (ce 2.3699 flow 1.0254) 0.27 it/s
   [heldout] step 200 {'heldout_loss': 3.4490160179138183, 'heldout_code_ce': 2.432485778808594, 'heldout_flow': 1.0165302381515502, 'heldout_code_ce_hard': 2.432485778808594}
   step 250/1155 loss 3.3643 (ce 2.3693 flow 0.9950) 0.26 it/s
+  step 300/1155 loss 3.3256 (ce 2.3381 flow 0.9875) 0.26 it/s
+  step 350/1155 loss 3.3925 (ce 2.3802 flow 1.0123) 0.26 it/s
+  step 400/1155 loss 3.2690 (ce 2.2579 flow 1.0111) 0.26 it/s
+  [heldout] step 400 {'heldout_loss': 3.4234593448638915, 'heldout_code_ce': 2.4131927604675294, 'heldout_flow': 1.01026659822464, 'heldout_code_ce_hard': 2.4131927604675294}
+  step 450/1155 loss 3.2964 (ce 2.3009 flow 0.9955) 0.26 it/s
+  step 500/1155 loss 3.3646 (ce 2.3499 flow 1.0147) 0.26 it/s
+  step 550/1155 loss 3.2869 (ce 2.2793 flow 1.0076) 0.26 it/s
+  step 600/1155 loss 3.3122 (ce 2.3126 flow 0.9997) 0.26 it/s
+  [heldout] step 600 {'heldout_loss': 3.3990708503723144, 'heldout_code_ce': 2.3930862159729003, 'heldout_flow': 1.0059846386909486, 'heldout_code_ce_hard': 2.3930862159729003}
+  step 650/1155 loss 3.2902 (ce 2.2889 flow 1.0013) 0.26 it/s
+  step 700/1155 loss 3.2547 (ce 2.2581 flow 0.9966) 0.26 it/s
+  step 750/1155 loss 3.1787 (ce 2.1865 flow 0.9922) 0.26 it/s
+  step 800/1155 loss 3.2540 (ce 2.2533 flow 1.0007) 0.26 it/s
+  [heldout] step 800 {'heldout_loss': 3.4044810123443603, 'heldout_code_ce': 2.4009535121917724, 'heldout_flow': 1.003527500629425, 'heldout_code_ce_hard': 2.4009535121917724}
+  step 850/1155 loss 3.1964 (ce 2.2100 flow 0.9863) 0.26 it/s
+  step 900/1155 loss 3.1983 (ce 2.2041 flow 0.9943) 0.26 it/s
+  step 950/1155 loss 3.2140 (ce 2.1889 flow 1.0251) 0.26 it/s
+  step 1000/1155 loss 3.1406 (ce 2.1543 flow 0.9863) 0.26 it/s
+  [heldout] step 1000 {'heldout_loss': 3.394448040008545, 'heldout_code_ce': 2.3937301731109617, 'heldout_flow': 1.000717857837677, 'heldout_code_ce_hard': 2.3937301731109617}
+  step 1050/1155 loss 3.1583 (ce 2.1550 flow 1.0033) 0.26 it/s
+  step 1100/1155 loss 3.1871 (ce 2.1870 flow 1.0000) 0.26 it/s
+  step 1150/1155 loss 3.1779 (ce 2.1965 flow 0.9813) 0.26 it/s
+  [heldout] step 1155 {'heldout_loss': 3.3875459785461426, 'heldout_code_ce': 2.388382986068726, 'heldout_flow': 0.9991630010604858, 'heldout_code_ce_hard': 2.388382986068726}
+[adarq] finished 1155 steps -> /home/ambuj.mehrish/work/levelb/t2i_adarq_tuned
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/t2i_adarq_tuned ===
