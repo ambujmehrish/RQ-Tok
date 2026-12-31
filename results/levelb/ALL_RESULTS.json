@@ -6463,7 +6463,11 @@
   }
  },
  "t2i_dpg_bifrost_g20_n48pct_seed0": {
-  "metrics": {},
+  "metrics": {
+   "dpg": {
+    "dpg_bench": 80.36132430142602
+   }
+  },
   "seconds_per_image": {
    "bridge": 1.3512,
    "render": 1.247

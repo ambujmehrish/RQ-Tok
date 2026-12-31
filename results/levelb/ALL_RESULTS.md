@@ -204,7 +204,7 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | smoke_bifrost_g20_n066_k08_seed100 |  |  |  |  |  |  | 0.879 |  |  |  |  |  |  |
 | smoke_bifrost_g20_n066_k32_seed100 |  |  |  |  |  |  | 0.887 |  |  |  |  |  |  |
 | t2i_dpg_adarq_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| t2i_dpg_bifrost_g20_n48pct_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| t2i_dpg_bifrost_g20_n48pct_seed0 |  |  |  |  |  |  |  |  |  |  |  |  | 80.36 |
 | t2i_dpg_bifrost_seed0 |  |  |  |  |  |  |  |  |  |  |  |  | 80.01 |
 | t2i_geneval_adarq_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.663 |  |
 | t2i_geneval_bifrost_g20_n48pct_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.728 |  |
