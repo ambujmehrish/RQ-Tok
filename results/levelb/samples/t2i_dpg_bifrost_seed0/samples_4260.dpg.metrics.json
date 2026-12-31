@@ -1,0 +1,6 @@
+{
+  "dpg_bench": 80.00631864017339,
+  "grids_scored": 1064,
+  "tile_px": 256,
+  "doc": "DPG-Bench (ELLA's scorer, mPLUG-large judge), four images per prompt"
+}

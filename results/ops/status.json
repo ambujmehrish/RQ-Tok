@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 32,
+   "PENDING": 31,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -499,6 +499,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "01:32:18",
+    "end": "2026-12-31T16:16:49",
+    "exit": "0:0",
+    "jobid": "1513285",
+    "name": "levelb-dpg",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "03:07:38",
     "end": "2026-12-31T14:44:27",
     "exit": "0:0",
@@ -609,21 +617,11 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1744G 2048G 2248G 626k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1743G 2048G 2248G 625k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
     "jobid": "1513329",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-31T19:24:00",
-    "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513325",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
@@ -697,7 +695,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-31T20:16:58",
+    "start": "2026-12-31T19:24:00",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -707,9 +705,19 @@
     "name": "levelb-dpg",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-31T19:44:31",
+    "start": "2026-12-31T18:16:49",
     "state": "PENDING",
     "time_limit": "5:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513296",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-31T20:16:58",
+    "state": "PENDING",
+    "time_limit": "16:00:00"
    },
    {
     "elapsed": "0:00",
@@ -863,16 +871,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513296",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "16:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513294",
     "name": "levelb-sample",
     "nodes": "1",
@@ -932,7 +930,17 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "49:46",
+    "elapsed": "2:58",
+    "jobid": "1513325",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2026-12-31T16:16:49",
+    "state": "RUNNING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "55:08",
     "jobid": "1513323",
     "name": "levelb-sample",
     "nodes": "1",
@@ -942,22 +950,12 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "57:27",
+    "elapsed": "1:02:49",
     "jobid": "1513287",
     "name": "levelb-dpg",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
     "start": "2026-12-31T15:16:58",
-    "state": "RUNNING",
-    "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "1:29:54",
-    "jobid": "1513285",
-    "name": "levelb-dpg",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-31T14:44:31",
     "state": "RUNNING",
     "time_limit": "5:00:00"
    }
@@ -16215,14 +16213,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-bifrost-dpg-score": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T16:19:46",
+   "finished": "2026-12-31T16:19:46",
    "invalid": null,
    "jobid": "1513285",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16837,7 +16835,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-31T13:10:32",
@@ -16935,5 +16933,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T16:14:24"
+ "updated": "2026-12-31T16:19:46"
 }
