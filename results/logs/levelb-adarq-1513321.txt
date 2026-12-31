@@ -35,3 +35,9 @@ vision_denoising_type:  mar
   step 1000/1155 loss 2.6106 (ce 2.0109 flow 0.5996) 0.59 it/s
   [heldout] step 1000 {'heldout_loss': 2.998155839920044, 'heldout_code_ce': 2.388382986068726, 'heldout_flow': 0.6097728404998779, 'heldout_code_ce_hard': 2.388382986068726}
   step 1050/1155 loss 2.6592 (ce 2.0501 flow 0.6091) 0.59 it/s
+  step 1100/1155 loss 2.7366 (ce 2.1358 flow 0.6008) 0.59 it/s
+  step 1150/1155 loss 2.7831 (ce 2.1946 flow 0.5886) 0.59 it/s
+  [heldout] step 1155 {'heldout_loss': 2.99523805809021, 'heldout_code_ce': 2.388382986068726, 'heldout_flow': 0.606855076789856, 'heldout_code_ce_hard': 2.388382986068726}
+[adarq] finished 1155 steps -> /home/ambuj.mehrish/work/levelb/t2i_adarq_xflow_t60k
+note: no held-out eval logged yet
+=== AdaRQ-Flow Stage 1 complete: /home/ambuj.mehrish/work/levelb/t2i_adarq_xflow_t60k ===
