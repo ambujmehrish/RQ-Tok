@@ -1,3 +1,30 @@
 1200 images -> /home/ambuj.mehrish/work/levelb/samples/t2i_genevalval_bifrost_seed0/geneval_images (300 prompts x 4)
 Function 'load_models' executed in 5.898s
 load checkpoint from local path: /home/ambuj.mehrish/work/bench/geneval_models/mask2former_swin-s-p4-w7-224_lsj_8x2_50e_coco.pth
+Summary
+=======
+Total images: 1200
+Total prompts: 300
+% correct images: 74.00%
+% correct prompts: 90.00%
+
+Task breakdown
+==============
+color_attr       = 56.00% (224 / 400)
+position         = 75.75% (303 / 400)
+two_object       = 90.25% (361 / 400)
+
+Overall score (avg. over tasks): 0.74000
+{
+  "geneval_overall": 0.7399999999999999,
+  "geneval_tasks": {
+    "color_attr": 0.56,
+    "position": 0.7575,
+    "two_object": 0.9025
+  },
+  "images": 1200,
+  "prompts": 300,
+  "correct_images": 0.74,
+  "doc": "GenEval (official evaluator): overall = mean of the six task accuracies"
+}
+=== GenEval done: /home/ambuj.mehrish/work/levelb/samples/t2i_genevalval_bifrost_seed0/samples_1200.geneval.metrics.json ===
