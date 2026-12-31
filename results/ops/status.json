@@ -299,38 +299,6 @@
   },
   "ended_24h": [
    {
-    "elapsed": "01:33:59",
-    "end": "2026-12-30T18:47:30",
-    "exit": "0:0",
-    "jobid": "1513248",
-    "name": "wds-data",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "01:38:08",
-    "end": "2026-12-30T18:52:53",
-    "exit": "0:0",
-    "jobid": "1513249",
-    "name": "wds-data",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:19:02",
-    "end": "2026-12-30T19:11:55",
-    "exit": "0:0",
-    "jobid": "1513251",
-    "name": "wds-data",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:07:09",
-    "end": "2026-12-30T18:37:24",
-    "exit": "0:0",
-    "jobid": "1513252",
-    "name": "t2i-evalsets",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "08:47:19",
     "end": "2026-12-31T03:59:14",
     "exit": "0:0",
@@ -657,8 +625,18 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1747G 2048G 2248G 624k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1749G 2048G 2248G 624k 0 0",
   "squeue": [
+   {
+    "elapsed": "0:00",
+    "jobid": "1513328",
+    "name": "geneval-score",
+    "nodes": "1",
+    "reason_or_nodelist": "(Resources)",
+    "start": "2027-01-01T09:16:18",
+    "state": "PENDING",
+    "time_limit": "1:00:00"
+   },
    {
     "elapsed": "0:00",
     "jobid": "1513311",
@@ -718,16 +696,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513328",
-    "name": "geneval-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2027-01-01T09:16:18",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
    },
    {
     "elapsed": "0:00",
@@ -880,7 +848,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "20:44",
+    "elapsed": "1:06:35",
     "jobid": "1513304",
     "name": "levelb-sample",
     "nodes": "1",
@@ -890,7 +858,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "1:17:42",
+    "elapsed": "2:03:33",
     "jobid": "1513296",
     "name": "levelb-sample",
     "nodes": "1",
@@ -900,7 +868,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "0:59",
+    "elapsed": "46:50",
     "jobid": "1513288",
     "name": "levelb-sample",
     "nodes": "1",
@@ -16883,5 +16851,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T18:33:59"
+ "updated": "2026-12-31T19:19:50"
 }
