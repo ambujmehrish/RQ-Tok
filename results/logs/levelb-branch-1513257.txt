@@ -164,3 +164,50 @@ vision_denoising_type:  mar
   step 7700/10000 loss 1.55040 |g| 0.009 lr 1.28e-04 0.64 it/s
   step 7750/10000 loss 1.38819 |g| 0.009 lr 1.25e-04 0.64 it/s
   step 7800/10000 loss 1.43999 |g| 0.009 lr 1.22e-04 0.64 it/s
+  step 7850/10000 loss 1.45731 |g| 0.009 lr 1.19e-04 0.64 it/s
+  step 7900/10000 loss 1.41975 |g| 0.009 lr 1.17e-04 0.64 it/s
+  step 7950/10000 loss 1.42576 |g| 0.008 lr 1.14e-04 0.64 it/s
+  step 8000/10000 loss 1.37485 |g| 0.008 lr 1.11e-04 0.64 it/s
+  step 8050/10000 loss 1.44788 |g| 0.009 lr 1.08e-04 0.64 it/s
+  step 8100/10000 loss 1.46292 |g| 0.009 lr 1.06e-04 0.64 it/s
+  step 8150/10000 loss 1.48894 |g| 0.009 lr 1.03e-04 0.64 it/s
+  step 8200/10000 loss 1.51213 |g| 0.010 lr 1.00e-04 0.64 it/s
+  step 8250/10000 loss 1.48498 |g| 0.009 lr 9.72e-05 0.64 it/s
+  step 8300/10000 loss 1.40334 |g| 0.008 lr 9.44e-05 0.64 it/s
+  step 8350/10000 loss 1.46592 |g| 0.009 lr 9.17e-05 0.64 it/s
+  step 8400/10000 loss 1.36014 |g| 0.009 lr 8.89e-05 0.64 it/s
+  step 8450/10000 loss 1.42228 |g| 0.009 lr 8.61e-05 0.64 it/s
+  step 8500/10000 loss 1.41804 |g| 0.009 lr 8.33e-05 0.64 it/s
+  step 8550/10000 loss 1.40461 |g| 0.009 lr 8.06e-05 0.64 it/s
+  step 8600/10000 loss 1.41964 |g| 0.009 lr 7.78e-05 0.64 it/s
+  step 8650/10000 loss 1.38901 |g| 0.009 lr 7.50e-05 0.64 it/s
+  step 8700/10000 loss 1.48671 |g| 0.009 lr 7.22e-05 0.64 it/s
+  step 8750/10000 loss 1.41438 |g| 0.009 lr 6.94e-05 0.64 it/s
+  step 8800/10000 loss 1.41538 |g| 0.008 lr 6.67e-05 0.64 it/s
+  step 8850/10000 loss 1.41427 |g| 0.008 lr 6.39e-05 0.64 it/s
+  step 8900/10000 loss 1.46079 |g| 0.009 lr 6.11e-05 0.64 it/s
+  step 8950/10000 loss 1.42465 |g| 0.008 lr 5.83e-05 0.64 it/s
+  step 9000/10000 loss 1.54430 |g| 0.010 lr 5.56e-05 0.64 it/s
+  step 9050/10000 loss 1.44068 |g| 0.009 lr 5.28e-05 0.64 it/s
+  step 9100/10000 loss 1.50939 |g| 0.009 lr 5.00e-05 0.64 it/s
+  step 9150/10000 loss 1.48896 |g| 0.009 lr 4.72e-05 0.64 it/s
+  step 9200/10000 loss 1.37283 |g| 0.008 lr 4.44e-05 0.64 it/s
+  step 9250/10000 loss 1.42006 |g| 0.010 lr 4.17e-05 0.64 it/s
+  step 9300/10000 loss 1.42607 |g| 0.009 lr 3.89e-05 0.64 it/s
+  step 9350/10000 loss 1.53154 |g| 0.009 lr 3.61e-05 0.64 it/s
+  step 9400/10000 loss 1.49788 |g| 0.010 lr 3.33e-05 0.64 it/s
+  step 9450/10000 loss 1.39076 |g| 0.008 lr 3.06e-05 0.64 it/s
+  step 9500/10000 loss 1.47391 |g| 0.009 lr 2.78e-05 0.64 it/s
+  step 9550/10000 loss 1.42201 |g| 0.008 lr 2.50e-05 0.64 it/s
+  step 9600/10000 loss 1.41714 |g| 0.009 lr 2.22e-05 0.64 it/s
+  step 9650/10000 loss 1.38722 |g| 0.009 lr 1.94e-05 0.64 it/s
+  step 9700/10000 loss 1.47609 |g| 0.010 lr 1.67e-05 0.64 it/s
+  step 9750/10000 loss 1.46848 |g| 0.008 lr 1.39e-05 0.64 it/s
+  step 9800/10000 loss 1.45335 |g| 0.009 lr 1.11e-05 0.64 it/s
+  step 9850/10000 loss 1.47900 |g| 0.009 lr 8.33e-06 0.64 it/s
+  step 9900/10000 loss 1.56315 |g| 0.009 lr 5.56e-06 0.64 it/s
+  step 9950/10000 loss 1.42920 |g| 0.008 lr 2.78e-06 0.64 it/s
+  step 10000/10000 loss 1.48239 |g| 0.009 lr 0.00e+00 0.64 it/s
+  [heldout] step 10000 mse 1.46555
+[branch] finished 10000 steps -> /home/ambuj.mehrish/work/levelb/t2i_bifrost_eq/final_trainable.pt
+=== Stage 1 complete: /home/ambuj.mehrish/work/levelb/t2i_bifrost_eq ===
