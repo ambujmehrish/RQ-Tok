@@ -6607,6 +6607,28 @@
    "split": "split_seed0.npz"
   }
  },
+ "t2i_genevalval_adarq_codes_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 1.6114,
+   "render": 1.2463
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "adarq",
+   "branch": "t2i_adarq_xflow",
+   "cfg_weight": 2.0,
+   "data": "geneval_val_prompts",
+   "dev_beta": 1.0,
+   "greedy_codes": true,
+   "heads": "t2i_adarq_xflow",
+   "mean_depth": 2.2850651041666667,
+   "n": 1200,
+   "neg_prompt": "random-class",
+   "res_beta": 0.5,
+   "split": "split_seed0.npz"
+  }
+ },
  "t2i_genevalval_adarq_seed0": {
   "metrics": {},
   "seconds_per_image": {
@@ -6626,6 +6648,25 @@
    "n": 1200,
    "neg_prompt": "random-class",
    "res_beta": 0.5,
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz"
+  }
+ },
+ "t2i_genevalval_bifrost_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 1.3055,
+   "render": 1.2423
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "bifrost",
+   "branch": "t2i_bifrost",
+   "cfg_weight": 1.0,
+   "data": "geneval_val_prompts",
+   "dev_beta": 1.0,
+   "n": 1200,
+   "neg_prompt": "empty",
    "residual_scale": 1.0,
    "split": "split_seed0.npz"
   }

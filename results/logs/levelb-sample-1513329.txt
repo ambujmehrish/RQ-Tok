@@ -48,3 +48,48 @@ vision_denoising_type:  mar
   480/1200 images
   496/1200 images
   512/1200 images
+  528/1200 images
+  544/1200 images
+  560/1200 images
+  576/1200 images
+  592/1200 images
+  608/1200 images
+  624/1200 images
+  640/1200 images
+  656/1200 images
+  672/1200 images
+  688/1200 images
+  704/1200 images
+  720/1200 images
+  736/1200 images
+  752/1200 images
+  768/1200 images
+  784/1200 images
+  800/1200 images
+  816/1200 images
+  832/1200 images
+  848/1200 images
+  864/1200 images
+  880/1200 images
+  896/1200 images
+  912/1200 images
+  928/1200 images
+  944/1200 images
+  960/1200 images
+  976/1200 images
+  992/1200 images
+  1008/1200 images
+  1024/1200 images
+  1040/1200 images
+  1056/1200 images
+  1072/1200 images
+  1088/1200 images
+  1104/1200 images
+  1120/1200 images
+  1136/1200 images
+  1152/1200 images
+  1168/1200 images
+  1184/1200 images
+  1200/1200 images
+wrote /home/ambuj.mehrish/work/levelb/samples/t2i_genevalval_bifrost_seed0/shard00of01.npz
+=== shard 0/1 of bifrost seed 0 done: /home/ambuj.mehrish/work/levelb/samples/t2i_genevalval_bifrost_seed0 ===
