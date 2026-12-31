@@ -30,3 +30,11 @@ vision_denoising_type:  mar
   step 850/1155 loss 1.21381 |g| 0.139 lr 1.45e-04 0.26 it/s
   step 900/1155 loss 1.24909 |g| 0.185 lr 1.21e-04 0.26 it/s
   step 950/1155 loss 1.29630 |g| 0.158 lr 9.72e-05 0.26 it/s
+  step 1000/1155 loss 1.16063 |g| 0.153 lr 7.35e-05 0.26 it/s
+  [heldout] step 1000 mse 1.25312
+  step 1050/1155 loss 1.18892 |g| 0.131 lr 4.98e-05 0.26 it/s
+  step 1100/1155 loss 1.18131 |g| 0.127 lr 2.61e-05 0.26 it/s
+  step 1150/1155 loss 1.16621 |g| 0.140 lr 2.37e-06 0.26 it/s
+  [heldout] step 1155 mse 1.24921
+[branch] finished 1155 steps -> /home/ambuj.mehrish/work/levelb/t2i_bifrost/final_trainable.pt
+=== Stage 1 complete: /home/ambuj.mehrish/work/levelb/t2i_bifrost ===
