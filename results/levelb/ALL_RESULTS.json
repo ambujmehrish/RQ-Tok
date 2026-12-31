@@ -6440,7 +6440,19 @@
   }
  },
  "t2i_geneval_bifrost_g20_n48pct_seed0": {
-  "metrics": {},
+  "metrics": {
+   "geneval": {
+    "geneval_overall": 0.7279680224228097,
+    "geneval_tasks": {
+     "color_attr": 0.53,
+     "colors": 0.8058510638297872,
+     "counting": 0.534375,
+     "position": 0.68,
+     "single_object": 0.996875,
+     "two_object": 0.8207070707070707
+    }
+   }
+  },
   "seconds_per_image": {
    "bridge": 1.3405,
    "render": 1.2473
@@ -6460,7 +6472,19 @@
   }
  },
  "t2i_geneval_bifrost_seed0": {
-  "metrics": {},
+  "metrics": {
+   "geneval": {
+    "geneval_overall": 0.7372182373379181,
+    "geneval_tasks": {
+     "color_attr": 0.5325,
+     "colors": 0.7712765957446809,
+     "counting": 0.603125,
+     "position": 0.6975,
+     "single_object": 0.990625,
+     "two_object": 0.8282828282828283
+    }
+   }
+  },
   "seconds_per_image": {
    "bridge": 1.2942,
    "render": 1.2305

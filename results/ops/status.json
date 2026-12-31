@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 31,
+   "PENDING": 29,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -327,14 +327,6 @@
     "end": "2026-12-30T11:38:39",
     "exit": "0:0",
     "jobid": "1513203",
-    "name": "text-sens",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:02:01",
-    "end": "2026-12-30T11:36:54",
-    "exit": "0:0",
-    "jobid": "1513204",
     "name": "text-sens",
     "state": "COMPLETED"
    },
@@ -579,11 +571,27 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "00:11:17",
+    "end": "2026-12-31T11:36:35",
+    "exit": "0:0",
+    "jobid": "1513279",
+    "name": "geneval-score",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "01:38:24",
     "end": "2026-12-31T11:25:50",
     "exit": "0:0",
     "jobid": "1513280",
     "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:10:59",
+    "end": "2026-12-31T11:36:49",
+    "exit": "0:0",
+    "jobid": "1513281",
+    "name": "geneval-score",
     "state": "COMPLETED"
    }
   ],
@@ -673,7 +681,7 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1729G 2048G 2248G 631k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1730G 2048G 2248G 624k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -927,16 +935,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513286",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "8:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513285",
     "name": "levelb-dpg",
     "nodes": "1",
@@ -944,16 +942,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513284",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "8:00:00"
    },
    {
     "elapsed": "0:00",
@@ -986,27 +974,27 @@
     "time_limit": "1:30:00"
    },
    {
-    "elapsed": "2:08",
-    "jobid": "1513281",
-    "name": "geneval-score",
+    "elapsed": "1:46",
+    "jobid": "1513286",
+    "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc15",
-    "start": "2026-12-31T11:25:50",
+    "start": "2026-12-31T11:36:49",
     "state": "RUNNING",
-    "time_limit": "1:30:00"
+    "time_limit": "8:00:00"
    },
    {
-    "elapsed": "2:40",
-    "jobid": "1513279",
-    "name": "geneval-score",
+    "elapsed": "2:00",
+    "jobid": "1513284",
+    "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2026-12-31T11:25:18",
+    "start": "2026-12-31T11:36:35",
     "state": "RUNNING",
-    "time_limit": "1:30:00"
+    "time_limit": "8:00:00"
    },
    {
-    "elapsed": "1:19:36",
+    "elapsed": "1:30:13",
     "jobid": "1513276",
     "name": "levelb-sample",
     "nodes": "1",
@@ -16251,7 +16239,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16289,14 +16277,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-bifrost-geneval-score": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T11:38:34",
+   "finished": "2026-12-31T11:38:34",
    "invalid": null,
    "jobid": "1513279",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16446,7 +16434,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16484,14 +16472,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-bifrost_g20_n48pct-geneval-score": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T11:38:34",
+   "finished": "2026-12-31T11:38:34",
    "invalid": null,
    "jobid": "1513281",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16829,5 +16817,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T11:27:57"
+ "updated": "2026-12-31T11:38:34"
 }
