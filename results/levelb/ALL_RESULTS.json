@@ -6603,6 +6603,29 @@
    "split": "split_seed0.npz"
   }
  },
+ "t2i_genevalval_adarq_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 1.5306,
+   "render": 1.2399
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "adarq",
+   "branch": "t2i_adarq_xflow",
+   "cfg_weight": 2.0,
+   "data": "geneval_val_prompts",
+   "dev_beta": 1.0,
+   "greedy_codes": true,
+   "heads": "t2i_adarq_xflow",
+   "mean_depth": 2.0921875,
+   "n": 1200,
+   "neg_prompt": "random-class",
+   "res_beta": 0.5,
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz"
+  }
+ },
  "t2i_smoke_adarq_g2_b050_seed100": {
   "metrics": {},
   "seconds_per_image": {

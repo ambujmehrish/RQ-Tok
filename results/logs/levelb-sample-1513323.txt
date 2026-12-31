@@ -90,3 +90,8 @@ vision_denoising_type:  mar
   1120/1200 images
   1136/1200 images
   1152/1200 images
+  1168/1200 images
+  1184/1200 images
+  1200/1200 images
+wrote /home/ambuj.mehrish/work/levelb/samples/t2i_genevalval_adarq_seed0/shard00of01.npz
+=== shard 0/1 of adarq seed 0 done: /home/ambuj.mehrish/work/levelb/samples/t2i_genevalval_adarq_seed0 ===

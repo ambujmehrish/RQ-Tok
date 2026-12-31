@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 31,
+   "PENDING": 30,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -529,6 +529,14 @@
     "jobid": "1513322",
     "name": "geneval-prompts",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:57:08",
+    "end": "2026-12-31T16:21:47",
+    "exit": "0:0",
+    "jobid": "1513323",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -617,15 +625,25 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1743G 2048G 2248G 625k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1744G 2048G 2248G 625k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
-    "jobid": "1513329",
+    "jobid": "1513283",
+    "name": "levelb-dpg",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2026-12-31T18:21:48",
+    "state": "PENDING",
+    "time_limit": "5:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513327",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2026-12-31T17:24:39",
+    "start": "2026-12-31T18:16:49",
     "state": "PENDING",
     "time_limit": "2:00:00"
    },
@@ -691,23 +709,13 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513327",
-    "name": "levelb-sample",
+    "jobid": "1513324",
+    "name": "geneval-score",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-31T19:24:00",
+    "start": "2026-12-31T20:16:58",
     "state": "PENDING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513283",
-    "name": "levelb-dpg",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-31T18:16:49",
-    "state": "PENDING",
-    "time_limit": "5:00:00"
+    "time_limit": "1:00:00"
    },
    {
     "elapsed": "0:00",
@@ -715,7 +723,7 @@
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Priority)",
-    "start": "2026-12-31T20:16:58",
+    "start": "2026-12-31T20:16:00",
     "state": "PENDING",
     "time_limit": "16:00:00"
    },
@@ -742,16 +750,6 @@
    {
     "elapsed": "0:00",
     "jobid": "1513326",
-    "name": "geneval-score",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "1:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513324",
     "name": "geneval-score",
     "nodes": "1",
     "reason_or_nodelist": "(Dependency)",
@@ -930,7 +928,17 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "2:58",
+    "elapsed": "3:21",
+    "jobid": "1513329",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2026-12-31T16:21:48",
+    "state": "RUNNING",
+    "time_limit": "2:00:00"
+   },
+   {
+    "elapsed": "8:20",
     "jobid": "1513325",
     "name": "levelb-sample",
     "nodes": "1",
@@ -940,17 +948,7 @@
     "time_limit": "2:00:00"
    },
    {
-    "elapsed": "55:08",
-    "jobid": "1513323",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2026-12-31T15:24:39",
-    "state": "RUNNING",
-    "time_limit": "2:00:00"
-   },
-   {
-    "elapsed": "1:02:49",
+    "elapsed": "1:08:11",
     "jobid": "1513287",
     "name": "levelb-dpg",
     "nodes": "1",
@@ -16798,14 +16796,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-31-t2i-ext-val-adarq-sample": {
-   "collected": null,
-   "finished": null,
+   "collected": "2026-12-31T16:25:09",
+   "finished": "2026-12-31T16:25:09",
    "invalid": null,
    "jobid": "1513323",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-31T13:10:32",
@@ -16895,7 +16893,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-31T13:10:32",
@@ -16933,5 +16931,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2026-12-31T16:19:46"
+ "updated": "2026-12-31T16:25:09"
 }
