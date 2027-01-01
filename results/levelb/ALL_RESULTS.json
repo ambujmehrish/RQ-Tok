@@ -6439,6 +6439,29 @@
    "n": 256
   }
  },
+ "t2i_coco30k_adarq_g2_b050_seed0": {
+  "metrics": {},
+  "seconds_per_image": {
+   "bridge": 1.5462,
+   "render": 1.2403
+  },
+  "settings": {
+   "anchor_beta": 1.0,
+   "arm": "adarq",
+   "branch": "t2i_adarq_xflow",
+   "cfg_weight": 2.0,
+   "data": "coco30k",
+   "dev_beta": 1.0,
+   "greedy_codes": true,
+   "heads": "t2i_adarq_xflow",
+   "mean_depth": 2.062253125,
+   "n": 30000,
+   "neg_prompt": "random-class",
+   "res_beta": 0.5,
+   "residual_scale": 1.0,
+   "split": "split_seed0.npz"
+  }
+ },
  "t2i_coco30k_bifrost_g20_n48pct_seed0": {
   "metrics": {},
   "seconds_per_image": {
