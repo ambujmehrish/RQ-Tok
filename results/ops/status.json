@@ -294,50 +294,10 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 16,
+   "PENDING": 15,
    "RUNNING": 3
   },
   "ended_24h": [
-   {
-    "elapsed": "04:42:02",
-    "end": "2026-12-31T10:01:16",
-    "exit": "0:0",
-    "jobid": "1513256",
-    "name": "levelb-adarq",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "01:20:52",
-    "end": "2026-12-31T09:42:40",
-    "exit": "0:0",
-    "jobid": "1513258",
-    "name": "levelb-branch",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:07:05",
-    "end": "2026-12-31T10:08:22",
-    "exit": "0:0",
-    "jobid": "1513273",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:07:15",
-    "end": "2026-12-31T09:49:55",
-    "exit": "0:0",
-    "jobid": "1513274",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:04:45",
-    "end": "2026-12-31T09:47:26",
-    "exit": "0:0",
-    "jobid": "1513275",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "01:44:37",
     "end": "2026-12-31T11:52:59",
@@ -439,6 +399,14 @@
     "end": "2027-01-01T02:22:32",
     "exit": "0:0",
     "jobid": "1513288",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "07:50:50",
+    "end": "2027-01-01T10:13:22",
+    "exit": "0:0",
+    "jobid": "1513289",
     "name": "levelb-sample",
     "state": "COMPLETED"
    },
@@ -641,7 +609,7 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1758G 2048G 2248G 624k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1760G 2048G 2248G 624k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -794,27 +762,17 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "0:00",
+    "elapsed": "4:10",
     "jobid": "1513290",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "16:00:00"
-   },
-   {
-    "elapsed": "7:14:16",
-    "jobid": "1513289",
-    "name": "levelb-sample",
-    "nodes": "1",
     "reason_or_nodelist": "vhpc13",
-    "start": "2027-01-01T02:22:32",
+    "start": "2027-01-01T10:13:22",
     "state": "RUNNING",
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "59:27",
+    "elapsed": "1:40:11",
     "jobid": "1513306",
     "name": "levelb-sample",
     "nodes": "1",
@@ -824,7 +782,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "1:48:14",
+    "elapsed": "2:28:58",
     "jobid": "1513298",
     "name": "levelb-sample",
     "nodes": "1",
@@ -15832,14 +15790,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-adarq_g2_b050-coco30k-sample1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2027-01-01T10:17:31",
+   "finished": "2027-01-01T10:17:31",
    "invalid": null,
    "jobid": "1513289",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -15854,7 +15812,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16807,5 +16765,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2027-01-01T09:36:47"
+ "updated": "2027-01-01T10:17:31"
 }
