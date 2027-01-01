@@ -520,10 +520,20 @@
     "jobid": "1513292",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Resources)",
-    "start": "2027-01-02T10:02:26",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2027-01-02T11:02:00",
     "state": "PENDING",
     "time_limit": "16:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513400",
+    "name": "levelb-dpg",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2027-01-02T11:32:33",
+    "state": "PENDING",
+    "time_limit": "5:00:00"
    },
    {
     "elapsed": "0:00",
@@ -574,16 +584,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513400",
-    "name": "levelb-dpg",
-    "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
-    "start": "2027-01-02T11:32:33",
-    "state": "PENDING",
-    "time_limit": "5:00:00"
    },
    {
     "elapsed": "0:00",
@@ -706,7 +706,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "2:34:27",
+    "elapsed": "3:35:32",
     "jobid": "1513308",
     "name": "levelb-sample",
     "nodes": "1",
@@ -716,7 +716,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "4:04:34",
+    "elapsed": "5:05:39",
     "jobid": "1513300",
     "name": "levelb-sample",
     "nodes": "1",
@@ -16891,5 +16891,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2027-01-01T22:07:00"
+ "updated": "2027-01-01T23:08:04"
 }
