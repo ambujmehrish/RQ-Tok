@@ -307,14 +307,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "04:24:56",
-    "end": "2026-12-31T08:21:48",
-    "exit": "0:0",
-    "jobid": "1513257",
-    "name": "levelb-branch",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:20:52",
     "end": "2026-12-31T09:42:40",
     "exit": "0:0",
@@ -641,7 +633,7 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1754G 2048G 2248G 624k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1756G 2048G 2248G 624k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -814,7 +806,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "5:27:10",
+    "elapsed": "6:12:58",
     "jobid": "1513289",
     "name": "levelb-sample",
     "nodes": "1",
@@ -824,7 +816,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "6:24:35",
+    "elapsed": "7:10:23",
     "jobid": "1513305",
     "name": "levelb-sample",
     "nodes": "1",
@@ -834,7 +826,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "1:08",
+    "elapsed": "46:56",
     "jobid": "1513298",
     "name": "levelb-sample",
     "nodes": "1",
@@ -16817,5 +16809,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2027-01-01T07:49:41"
+ "updated": "2027-01-01T08:35:29"
 }
