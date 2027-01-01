@@ -4749,3 +4749,20 @@ and 0.018 below the fix row. Against the baseline: ahead on two objects (+0.020)
 images): baseline as published **FID 24.29**, sFID 47.48, IS 40.09, precision 0.713, recall
 0.276. The fix row and our row are being scored. MJHQ-30K sampling has started for the
 baseline. No failed job. Disk 1,762 GB.
+
+### Results 2027-01-01 21:00 UTC: standard protocol, COCO-30k (test), the three pre-stated rows
+
+Zero-shot, 30,000 val2014 captions, seed 0, 256 px; reference = the same 30,000 images.
+
+| row | FID | sFID | IS | precision | recall |
+|---|---|---|---|---|---|
+| Bifrost-1 as published | 24.29 | 47.48 | 40.09 | 0.713 | 0.276 |
+| + our fix (guidance 2, noise 0.54) | 20.02 | 32.84 | 40.77 | 0.711 | 0.343 |
+| ours (guidance 2, temperature 0.5) | **12.26** | **20.50** | 39.63 | 0.678 | **0.447** |
+
+Ours against the baseline as published: FID −12.03, sFID −26.98, recall +0.171, precision
+−0.036, IS −0.46. Against the fix row: FID −7.76, sFID −12.34, recall +0.105.
+(Bifrost-1's paper: COCO-30k FID 23.02 for its 3B model, at its own resolution and data.)
+
+Running: MJHQ-30K part 1 for the baseline and the fix row; the extension row's DPG-Bench
+images; our MJHQ-30K waits for a GPU (four chains on three GPUs). No failed job. Disk 1,765 GB.
