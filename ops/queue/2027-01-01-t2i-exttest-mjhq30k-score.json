@@ -1,0 +1,19 @@
+{
+ "id": "2027-01-01-t2i-exttest-mjhq30k-score",
+ "what": "Standard T2I test, mjhq30k: score: ours, head continued on the tuning set (extension)",
+ "script": "scripts/bench/adm_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/t2i_mjhq30k_adarq_t60k_g2_b050_seed0",
+  "REF": "mjhq30k",
+  "NSAMPLES": "30000"
+ },
+ "sbatch": {
+  "time": "04:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2027-01-01-t2i-exttest-mjhq30k-sample2"
+ ],
+ "after_mode": "afterany"
+}

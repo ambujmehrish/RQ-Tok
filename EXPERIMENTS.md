@@ -4718,3 +4718,14 @@ No failed job. COCO-30k parts (10,000 images each): baseline 2 of 3 done (7.1 an
 fix row 2 of 3 done (7.2 h each), ours 1 of 3 done (7.8 h), second part ending. Scores expected
 between 15:30 and 17:30 UTC; MJHQ-30K follows. Disk 1,758 GB. The extension row's test runs
 still wait for the user's OK.
+
+### 2027-01-01 09:50 UTC: extension row queued on the four test benchmarks (user: "Queue extension test")
+
+Row `adarq_t60k_g2_b050` = `t2i_adarq_xflow_t60k` (our model with the residual head continued
+on the tuning set), sampling settings identical to our main row (guidance 2, temperature 0.5,
+greedy codes, seed 0, 192-token prompts). Twelve requests `2027-01-01-t2i-exttest-*` as one
+chain: GenEval → DPG-Bench → COCO-30k (3 parts) → MJHQ-30K (3 parts), each scored. About 51
+GPU-hours, sharing the three GPUs with the main rows. Reported as an added row, labelled as
+made after the first test result and selected on the validation prompts (0.661 against 0.586).
+The validation check showed no gain on position, so the GenEval gap is not expected to close
+fully.

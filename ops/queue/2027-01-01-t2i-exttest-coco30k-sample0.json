@@ -1,0 +1,31 @@
+{
+ "id": "2027-01-01-t2i-exttest-coco30k-sample0",
+ "what": "Standard T2I test, coco30k: sample 30000 images (part 1 of 3): ours, head continued on the tuning set (extension)",
+ "script": "scripts/levelb/sample.sbatch",
+ "env": {
+  "ARM": "adarq",
+  "RUN": "t2i_adarq_xflow_t60k",
+  "TOK": "${LEVELB_ROOT}/blip3o_pre500k_adarq_tok",
+  "GREEDY": "1",
+  "RESIDUAL_SCALE": "1.0",
+  "NEG_PROMPT": "random-class",
+  "CFG_WEIGHT": "2.0",
+  "RES_BETA": "0.5",
+  "LEVELB_MAX_SEQ_LEN": "192",
+  "SEED": "0",
+  "DATA": "${LEVELB_ROOT}/coco30k",
+  "N": "30000",
+  "TAG": "t2i_coco30k_adarq_t60k_g2_b050",
+  "SHARD": "0",
+  "NSHARDS": "3"
+ },
+ "sbatch": {
+  "time": "16:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2027-01-01-t2i-exttest-dpg-score"
+ ],
+ "after_mode": "afterany"
+}

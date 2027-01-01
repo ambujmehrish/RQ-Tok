@@ -1,0 +1,17 @@
+{
+ "id": "2027-01-01-t2i-exttest-dpg-score",
+ "what": "Standard T2I test, dpg: score: ours, head continued on the tuning set (extension)",
+ "script": "scripts/levelb/dpg_score.sbatch",
+ "env": {
+  "SAMPLES": "${LEVELB_ROOT}/samples/t2i_dpg_adarq_t60k_g2_b050_seed0"
+ },
+ "sbatch": {
+  "time": "05:00:00"
+ },
+ "needs_gres": "gpu:h200",
+ "collect": true,
+ "after": [
+  "2027-01-01-t2i-exttest-dpg-sample"
+ ],
+ "after_mode": "afterany"
+}
