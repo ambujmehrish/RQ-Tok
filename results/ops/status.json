@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 22,
+   "PENDING": 21,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -433,6 +433,14 @@
     "jobid": "1513397",
     "name": "levelb-sample",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "00:10:55",
+    "end": "2027-01-01T18:02:26",
+    "exit": "0:0",
+    "jobid": "1513398",
+    "name": "geneval-score",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -521,7 +529,7 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1760G 2048G 2248G 621k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1762G 2048G 2248G 617k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -575,13 +583,13 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513300",
+    "jobid": "1513399",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2027-01-01T19:21:31",
+    "start": "2027-01-01T20:50:41",
     "state": "PENDING",
-    "time_limit": "16:00:00"
+    "time_limit": "8:00:00"
    },
    {
     "elapsed": "0:00",
@@ -652,16 +660,6 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "0:00",
-    "jobid": "1513399",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "8:00:00"
    },
    {
     "elapsed": "0:00",
@@ -744,7 +742,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "1:10:42",
+    "elapsed": "1:16:26",
     "jobid": "1513307",
     "name": "adm-score",
     "nodes": "1",
@@ -754,7 +752,7 @@
     "time_limit": "4:00:00"
    },
    {
-    "elapsed": "0:21",
+    "elapsed": "6:05",
     "jobid": "1513291",
     "name": "adm-score",
     "nodes": "1",
@@ -764,14 +762,14 @@
     "time_limit": "4:00:00"
    },
    {
-    "elapsed": "9:52",
-    "jobid": "1513398",
-    "name": "geneval-score",
+    "elapsed": "4:41",
+    "jobid": "1513300",
+    "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2027-01-01T17:51:31",
+    "start": "2027-01-01T18:02:26",
     "state": "RUNNING",
-    "time_limit": "1:30:00"
+    "time_limit": "16:00:00"
    }
   ]
  },
@@ -16091,7 +16089,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16864,14 +16862,14 @@
    "waiting_for_nodes": null
   },
   "2027-01-01-t2i-exttest-geneval-score": {
-   "collected": null,
-   "finished": null,
+   "collected": "2027-01-01T18:07:07",
+   "finished": "2027-01-01T18:07:07",
    "invalid": null,
    "jobid": "1513398",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2027-01-01T10:53:37",
@@ -16939,5 +16937,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2027-01-01T18:01:22"
+ "updated": "2027-01-01T18:07:07"
 }
