@@ -395,14 +395,6 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:05:57",
-    "end": "2026-12-31T18:33:01",
-    "exit": "0:0",
-    "jobid": "1513330",
-    "name": "geneval-score",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:48:20",
     "end": "2027-01-01T16:50:40",
     "exit": "0:0",
@@ -430,7 +422,7 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc3",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:1",
@@ -505,7 +497,7 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1762G 2048G 2248G 617k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1763G 2048G 2248G 617k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -708,7 +700,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "31:41",
+    "elapsed": "1:02:21",
     "jobid": "1513291",
     "name": "adm-score",
     "nodes": "1",
@@ -718,7 +710,7 @@
     "time_limit": "4:00:00"
    },
    {
-    "elapsed": "1:36",
+    "elapsed": "32:16",
     "jobid": "1513399",
     "name": "levelb-sample",
     "nodes": "1",
@@ -728,7 +720,7 @@
     "time_limit": "8:00:00"
    },
    {
-    "elapsed": "30:17",
+    "elapsed": "1:00:57",
     "jobid": "1513300",
     "name": "levelb-sample",
     "nodes": "1",
@@ -16903,5 +16895,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2027-01-01T18:32:42"
+ "updated": "2027-01-01T19:03:23"
 }
