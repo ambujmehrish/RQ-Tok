@@ -4707,7 +4707,7 @@ Validation prompts (300 unseen prompts × 4 images, official evaluator; not a te
 - Two objects (−0.03) and colour attribution (−0.02) are now close to the baseline; position
   did not move (0.557 → 0.568, baseline 0.757) and is the whole remaining gap here.
 - Counting and colours are not in the validation set.
-- Test runs of the extension row (`t2i_adarq_xflow_t60k`, same sampling settings, 13 requests
+- Test runs of the extension row (`t2i_adarq_xflow_t60k`, same sampling settings, 12 requests
   `2027-01-01-t2i-exttest-*`, about 51 GPU-hours) are prepared, not queued: they wait for
   the user's OK.
 - Main rows: the baseline's first COCO-30k part finished (7.1 h); all three rows sampling.
