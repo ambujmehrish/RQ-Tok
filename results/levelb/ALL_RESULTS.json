@@ -6463,7 +6463,15 @@
   }
  },
  "t2i_coco30k_bifrost_g20_n48pct_seed0": {
-  "metrics": {},
+  "metrics": {
+   "coco30k": {
+    "FID": 20.018322813445934,
+    "IS": 40.77081298828125,
+    "Precision": 0.7107,
+    "Recall": 0.34246666666666664,
+    "sFID": 32.8405844592005
+   }
+  },
   "seconds_per_image": {
    "bridge": 1.3269,
    "render": 1.2316

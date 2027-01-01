@@ -294,18 +294,10 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 21,
+   "PENDING": 20,
    "RUNNING": 3
   },
   "ended_24h": [
-   {
-    "elapsed": "01:27:44",
-    "end": "2026-12-31T18:13:16",
-    "exit": "0:0",
-    "jobid": "1513283",
-    "name": "levelb-dpg",
-    "state": "COMPLETED"
-   },
    {
     "elapsed": "07:49:31",
     "end": "2027-01-01T02:22:32",
@@ -387,27 +379,11 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "00:06:59",
-    "end": "2026-12-31T18:20:01",
+    "elapsed": "01:40:26",
+    "end": "2027-01-01T18:31:07",
     "exit": "0:0",
-    "jobid": "1513324",
-    "name": "geneval-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:07:02",
-    "end": "2026-12-31T18:27:03",
-    "exit": "0:0",
-    "jobid": "1513326",
-    "name": "geneval-score",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:57:49",
-    "end": "2026-12-31T18:13:02",
-    "exit": "0:0",
-    "jobid": "1513327",
-    "name": "levelb-sample",
+    "jobid": "1513307",
+    "name": "adm-score",
     "state": "COMPLETED"
    },
    {
@@ -583,13 +559,13 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513399",
+    "jobid": "1513308",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2027-01-01T20:50:41",
+    "start": "2027-01-01T22:01:02",
     "state": "PENDING",
-    "time_limit": "8:00:00"
+    "time_limit": "16:00:00"
    },
    {
     "elapsed": "0:00",
@@ -683,16 +659,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513308",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "16:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513302",
     "name": "levelb-sample",
     "nodes": "1",
@@ -742,17 +708,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "1:16:26",
-    "jobid": "1513307",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2027-01-01T16:50:41",
-    "state": "RUNNING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "6:05",
+    "elapsed": "31:41",
     "jobid": "1513291",
     "name": "adm-score",
     "nodes": "1",
@@ -762,7 +718,17 @@
     "time_limit": "4:00:00"
    },
    {
-    "elapsed": "4:41",
+    "elapsed": "1:36",
+    "jobid": "1513399",
+    "name": "levelb-sample",
+    "nodes": "1",
+    "reason_or_nodelist": "vhpc15",
+    "start": "2027-01-01T18:31:07",
+    "state": "RUNNING",
+    "time_limit": "8:00:00"
+   },
+   {
+    "elapsed": "30:17",
     "jobid": "1513300",
     "name": "levelb-sample",
     "nodes": "1",
@@ -16202,14 +16168,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-bifrost_g20_n48pct-coco30k-score": {
-   "collected": null,
-   "finished": null,
+   "collected": "2027-01-01T18:32:42",
+   "finished": "2027-01-01T18:32:42",
    "invalid": null,
    "jobid": "1513307",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16824,7 +16790,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2027-01-01T10:53:37",
@@ -16937,5 +16903,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2027-01-01T18:07:07"
+ "updated": "2027-01-01T18:32:42"
 }
