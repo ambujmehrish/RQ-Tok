@@ -4711,3 +4711,10 @@ Validation prompts (300 unseen prompts × 4 images, official evaluator; not a te
   `2027-01-01-t2i-exttest-*`, about 51 GPU-hours) are prepared, not queued: they wait for
   the user's OK.
 - Main rows: the baseline's first COCO-30k part finished (7.1 h); all three rows sampling.
+
+### Status 2027-01-01 08:00 UTC: COCO-30k sampling on schedule
+
+No failed job. COCO-30k parts (10,000 images each): baseline 2 of 3 done (7.1 and 7.3 h),
+fix row 2 of 3 done (7.2 h each), ours 1 of 3 done (7.8 h), second part ending. Scores expected
+between 15:30 and 17:30 UTC; MJHQ-30K follows. Disk 1,758 GB. The extension row's test runs
+still wait for the user's OK.
