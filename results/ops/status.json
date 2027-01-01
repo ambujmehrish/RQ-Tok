@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 17,
+   "PENDING": 16,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -467,6 +467,14 @@
     "state": "COMPLETED"
    },
    {
+    "elapsed": "07:11:53",
+    "end": "2027-01-01T08:37:00",
+    "exit": "0:0",
+    "jobid": "1513305",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
     "elapsed": "00:35:41",
     "end": "2026-12-31T15:16:58",
     "exit": "0:0",
@@ -633,7 +641,7 @@
     "state": "mixed"
    }
   ],
-  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1756G 2048G 2248G 624k 0 0",
+  "quota": "Disk quotas for user ambuj.mehrish (uid 58792): Filesystem space quota limit grace files quota limit grace vhpc-nfs:/mnt/vhpc 1758G 2048G 2248G 624k 0 0",
   "squeue": [
    {
     "elapsed": "0:00",
@@ -727,16 +735,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513306",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "16:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513302",
     "name": "levelb-sample",
     "nodes": "1",
@@ -806,7 +804,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "6:12:58",
+    "elapsed": "6:18:21",
     "jobid": "1513289",
     "name": "levelb-sample",
     "nodes": "1",
@@ -816,17 +814,17 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "7:10:23",
-    "jobid": "1513305",
+    "elapsed": "3:32",
+    "jobid": "1513306",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc14",
-    "start": "2027-01-01T01:25:07",
+    "start": "2027-01-01T08:37:21",
     "state": "RUNNING",
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "46:56",
+    "elapsed": "52:19",
     "jobid": "1513298",
     "name": "levelb-sample",
     "nodes": "1",
@@ -16224,14 +16222,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-bifrost_g20_n48pct-coco30k-sample1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2027-01-01T08:40:52",
+   "finished": "2027-01-01T08:40:52",
    "invalid": null,
    "jobid": "1513305",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16246,7 +16244,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16809,5 +16807,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2027-01-01T08:35:29"
+ "updated": "2027-01-01T08:40:52"
 }
