@@ -295,7 +295,7 @@
  "cluster": {
   "counts": {
    "PENDING": 19,
-   "RUNNING": 3
+   "RUNNING": 2
   },
   "ended_24h": [
    {
@@ -417,6 +417,14 @@
     "jobid": "1513398",
     "name": "geneval-score",
     "state": "COMPLETED"
+   },
+   {
+    "elapsed": "03:27:03",
+    "end": "2027-01-01T21:58:10",
+    "exit": "0:0",
+    "jobid": "1513399",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
    }
   ],
   "gpu_nodes": [
@@ -472,7 +480,7 @@
     "gres": "gpu:rtx6000:2",
     "in_service": true,
     "node": "vhpc23",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:a40:3",
@@ -512,7 +520,7 @@
     "jobid": "1513292",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Priority)",
+    "reason_or_nodelist": "(Resources)",
     "start": "2027-01-02T10:02:26",
     "state": "PENDING",
     "time_limit": "16:00:00"
@@ -566,6 +574,16 @@
     "start": "N/A",
     "state": "PENDING",
     "time_limit": "4:00:00"
+   },
+   {
+    "elapsed": "0:00",
+    "jobid": "1513400",
+    "name": "levelb-dpg",
+    "nodes": "1",
+    "reason_or_nodelist": "(Priority)",
+    "start": "2027-01-02T11:32:33",
+    "state": "PENDING",
+    "time_limit": "5:00:00"
    },
    {
     "elapsed": "0:00",
@@ -629,16 +647,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513400",
-    "name": "levelb-dpg",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "5:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513310",
     "name": "levelb-sample",
     "nodes": "1",
@@ -698,7 +706,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "1:33:07",
+    "elapsed": "2:29:04",
     "jobid": "1513308",
     "name": "levelb-sample",
     "nodes": "1",
@@ -708,17 +716,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "2:34:33",
-    "jobid": "1513399",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc15",
-    "start": "2027-01-01T18:31:07",
-    "state": "RUNNING",
-    "time_limit": "8:00:00"
-   },
-   {
-    "elapsed": "3:03:14",
+    "elapsed": "3:59:11",
     "jobid": "1513300",
     "name": "levelb-sample",
     "nodes": "1",
@@ -16773,14 +16771,14 @@
    "waiting_for_nodes": null
   },
   "2027-01-01-t2i-exttest-dpg-sample": {
-   "collected": null,
-   "finished": null,
+   "collected": "2027-01-01T22:01:36",
+   "finished": "2027-01-01T22:01:36",
    "invalid": null,
    "jobid": "1513399",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2027-01-01T10:53:37",
@@ -16893,5 +16891,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2027-01-01T21:05:39"
+ "updated": "2027-01-01T22:01:36"
 }
