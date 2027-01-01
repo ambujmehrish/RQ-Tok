@@ -4690,3 +4690,24 @@ Disk 1,744 GB.
 - The continued head's images are sampled; its scoring job waits for a GPU (all three are
   on COCO-30k parts until about 23:20 UTC). The rule needs ≥ 0.616 for it to go to the test.
 - COCO-30k sampling runs for all three rows. Disk 1,749 GB.
+
+### Results 2027-01-01 00:15 UTC: extension check complete — the continued head passes the rule
+
+Validation prompts (300 unseen prompts × 4 images, official evaluator; not a test result):
+
+| variant | score | two objects | position | colour attribution |
+|---|---|---|---|---|
+| Bifrost-1 as published | 0.740 | 0.902 | 0.757 | 0.560 |
+| ours as evaluated | 0.586 | 0.770 | 0.557 | 0.430 |
+| ours, residual switched off | 0.508 | 0.693 | 0.463 | 0.367 |
+| ours, head continued on the tuning set | **0.661** | 0.875 | 0.568 | 0.540 |
+
+- The continued head is +0.075 over ours as evaluated; the rule asked for +0.03. Gap to the
+  baseline 0.154 → 0.079.
+- Two objects (−0.03) and colour attribution (−0.02) are now close to the baseline; position
+  did not move (0.557 → 0.568, baseline 0.757) and is the whole remaining gap here.
+- Counting and colours are not in the validation set.
+- Test runs of the extension row (`t2i_adarq_xflow_t60k`, same sampling settings, 13 requests
+  `2027-01-01-t2i-exttest-*`, about 51 GPU-hours) are prepared, not queued: they wait for
+  the user's OK.
+- Main rows: the baseline's first COCO-30k part finished (7.1 h); all three rows sampling.
