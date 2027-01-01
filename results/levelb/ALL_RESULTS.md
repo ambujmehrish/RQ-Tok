@@ -210,6 +210,7 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | t2i_dpg_bifrost_g20_n48pct_seed0 |  |  |  |  |  |  |  |  |  |  |  |  | 80.36 |
 | t2i_dpg_bifrost_seed0 |  |  |  |  |  |  |  |  |  |  |  |  | 80.01 |
 | t2i_geneval_adarq_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.663 |  |
+| t2i_geneval_adarq_t60k_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | t2i_geneval_bifrost_g20_n48pct_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.728 |  |
 | t2i_geneval_bifrost_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.737 |  |
 | t2i_genevalval_adarq_codes_seed0 |  |  |  |  |  |  |  |  |  |  |  | 0.507 |  |
