@@ -6440,7 +6440,15 @@
   }
  },
  "t2i_coco30k_adarq_g2_b050_seed0": {
-  "metrics": {},
+  "metrics": {
+   "coco30k": {
+    "FID": 12.258050389196569,
+    "IS": 39.6320686340332,
+    "Precision": 0.6776666666666666,
+    "Recall": 0.44706666666666667,
+    "sFID": 20.503257513835706
+   }
+  },
   "seconds_per_image": {
    "bridge": 1.5462,
    "render": 1.2403

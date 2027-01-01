@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 20,
+   "PENDING": 19,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -320,6 +320,14 @@
     "exit": "0:0",
     "jobid": "1513290",
     "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "01:31:31",
+    "end": "2027-01-01T19:32:33",
+    "exit": "0:0",
+    "jobid": "1513291",
+    "name": "adm-score",
     "state": "COMPLETED"
    },
    {
@@ -428,7 +436,7 @@
     "gres": "gpu:a40:1",
     "in_service": true,
     "node": "vhpc4",
-    "state": "idle"
+    "state": "mixed"
    },
    {
     "gres": "gpu:h200:1",
@@ -551,11 +559,11 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513308",
+    "jobid": "1513292",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "(Resources)",
-    "start": "2027-01-01T22:01:02",
+    "start": "2027-01-02T02:31:07",
     "state": "PENDING",
     "time_limit": "16:00:00"
    },
@@ -690,27 +698,17 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "0:00",
-    "jobid": "1513292",
+    "elapsed": "1:27",
+    "jobid": "1513308",
     "name": "levelb-sample",
     "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
+    "reason_or_nodelist": "vhpc13",
+    "start": "2027-01-01T19:32:33",
+    "state": "RUNNING",
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "1:02:21",
-    "jobid": "1513291",
-    "name": "adm-score",
-    "nodes": "1",
-    "reason_or_nodelist": "vhpc13",
-    "start": "2027-01-01T18:01:02",
-    "state": "RUNNING",
-    "time_limit": "4:00:00"
-   },
-   {
-    "elapsed": "32:16",
+    "elapsed": "1:02:53",
     "jobid": "1513399",
     "name": "levelb-sample",
     "nodes": "1",
@@ -720,7 +718,7 @@
     "time_limit": "8:00:00"
    },
    {
-    "elapsed": "1:00:57",
+    "elapsed": "1:31:34",
     "jobid": "1513300",
     "name": "levelb-sample",
     "nodes": "1",
@@ -15770,14 +15768,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-adarq_g2_b050-coco30k-score": {
-   "collected": null,
-   "finished": null,
+   "collected": "2027-01-01T19:33:59",
+   "finished": "2027-01-01T19:33:59",
    "invalid": null,
    "jobid": "1513291",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16242,7 +16240,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16895,5 +16893,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2027-01-01T19:03:23"
+ "updated": "2027-01-01T19:33:59"
 }

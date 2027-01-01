@@ -203,7 +203,7 @@ Test references: `adm` (ImageNet, ADM batch), `val` (ImageNet val), `val_in100` 
 | smoke_adarq_xfns_g2_b050_k32_seed100 |  |  |  |  |  |  | 0.887 |  |  |  |  |  |  |
 | smoke_bifrost_g20_n066_k08_seed100 |  |  |  |  |  |  | 0.879 |  |  |  |  |  |  |
 | smoke_bifrost_g20_n066_k32_seed100 |  |  |  |  |  |  | 0.887 |  |  |  |  |  |  |
-| t2i_coco30k_adarq_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| t2i_coco30k_adarq_g2_b050_seed0 | coco30k | 12.26 | 20.50 | 39.6 | 0.678 | 0.447 |  |  |  |  |  |  |  |
 | t2i_coco30k_bifrost_g20_n48pct_seed0 | coco30k | 20.02 | 32.84 | 40.8 | 0.711 | 0.342 |  |  |  |  |  |  |  |
 | t2i_coco30k_bifrost_seed0 | coco30k | 24.29 | 47.48 | 40.1 | 0.713 | 0.276 |  |  |  |  |  |  |  |
 | t2i_dpg_adarq_g2_b050_seed0 |  |  |  |  |  |  |  |  |  |  |  |  | 80.52 |
