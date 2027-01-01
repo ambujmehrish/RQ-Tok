@@ -4729,3 +4729,23 @@ GPU-hours, sharing the three GPUs with the main rows. Reported as an added row, 
 made after the first test result and selected on the validation prompts (0.661 against 0.586).
 The validation check showed no gain on position, so the GenEval gap is not expected to close
 fully.
+
+### Results 2027-01-01 17:30 UTC: extension row on GenEval (test); first COCO-30k score
+
+**GenEval, test set** (553 prompts × 4 images, official evaluator):
+
+| row | overall | single | two objects | counting | colours | position | colour attribution |
+|---|---|---|---|---|---|---|---|
+| Bifrost-1 as published | 0.737 | 0.991 | 0.828 | 0.603 | 0.771 | 0.698 | 0.532 |
+| + our fix (guidance 2, noise 0.54) | 0.728 | 0.997 | 0.821 | 0.534 | 0.806 | 0.680 | 0.530 |
+| ours, as pre-stated | 0.663 | 0.975 | 0.760 | 0.472 | 0.806 | 0.537 | 0.425 |
+| ours, extension (head continued on the tuning set) | **0.710** | 0.984 | 0.848 | 0.544 | 0.803 | 0.603 | 0.477 |
+
+The extension row is +0.047 over our pre-stated row; 0.027 below the baseline as published
+and 0.018 below the fix row. Against the baseline: ahead on two objects (+0.020) and colours
+(+0.032), behind on position (−0.095), counting (−0.059), colour attribution (−0.055).
+
+**COCO-30k, test** (30,000 val2014 captions, zero-shot, 256 px; reference = the same 30,000
+images): baseline as published **FID 24.29**, sFID 47.48, IS 40.09, precision 0.713, recall
+0.276. The fix row and our row are being scored. MJHQ-30K sampling has started for the
+baseline. No failed job. Disk 1,762 GB.
