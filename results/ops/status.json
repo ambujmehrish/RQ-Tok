@@ -294,7 +294,7 @@
  },
  "cluster": {
   "counts": {
-   "PENDING": 18,
+   "PENDING": 17,
    "RUNNING": 3
   },
   "ended_24h": [
@@ -455,6 +455,14 @@
     "end": "2027-01-01T00:29:01",
     "exit": "0:0",
     "jobid": "1513296",
+    "name": "levelb-sample",
+    "state": "COMPLETED"
+   },
+   {
+    "elapsed": "07:12:33",
+    "end": "2027-01-01T07:48:34",
+    "exit": "0:0",
+    "jobid": "1513297",
     "name": "levelb-sample",
     "state": "COMPLETED"
    },
@@ -767,16 +775,6 @@
    },
    {
     "elapsed": "0:00",
-    "jobid": "1513298",
-    "name": "levelb-sample",
-    "nodes": "1",
-    "reason_or_nodelist": "(Dependency)",
-    "start": "N/A",
-    "state": "PENDING",
-    "time_limit": "16:00:00"
-   },
-   {
-    "elapsed": "0:00",
     "jobid": "1513294",
     "name": "levelb-sample",
     "nodes": "1",
@@ -816,7 +814,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "5:11:40",
+    "elapsed": "5:27:10",
     "jobid": "1513289",
     "name": "levelb-sample",
     "nodes": "1",
@@ -826,7 +824,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "6:09:05",
+    "elapsed": "6:24:35",
     "jobid": "1513305",
     "name": "levelb-sample",
     "nodes": "1",
@@ -836,12 +834,12 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "6:58:11",
-    "jobid": "1513297",
+    "elapsed": "1:08",
+    "jobid": "1513298",
     "name": "levelb-sample",
     "nodes": "1",
     "reason_or_nodelist": "vhpc15",
-    "start": "2027-01-01T00:36:01",
+    "start": "2027-01-01T07:48:34",
     "state": "RUNNING",
     "time_limit": "16:00:00"
    }
@@ -16039,14 +16037,14 @@
    "waiting_for_nodes": null
   },
   "2026-12-30-t2i-eval-bifrost-coco30k-sample1": {
-   "collected": null,
-   "finished": null,
+   "collected": "2027-01-01T07:49:41",
+   "finished": "2027-01-01T07:49:41",
    "invalid": null,
    "jobid": "1513297",
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "RUNNING"
+    "COMPLETED"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16061,7 +16059,7 @@
    "post_error": null,
    "post_output_tail": "",
    "states": [
-    "PENDING"
+    "RUNNING"
    ],
    "submit_error": null,
    "submitted": "2026-12-30T21:13:25",
@@ -16819,5 +16817,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2027-01-01T07:34:12"
+ "updated": "2027-01-01T07:49:41"
 }
