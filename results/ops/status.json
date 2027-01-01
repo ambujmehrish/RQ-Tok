@@ -315,27 +315,11 @@
     "state": "COMPLETED"
    },
    {
-    "elapsed": "03:02:33",
-    "end": "2026-12-31T14:39:08",
-    "exit": "0:0",
-    "jobid": "1513284",
-    "name": "levelb-sample",
-    "state": "COMPLETED"
-   },
-   {
     "elapsed": "01:32:18",
     "end": "2026-12-31T16:16:49",
     "exit": "0:0",
     "jobid": "1513285",
     "name": "levelb-dpg",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "03:07:38",
-    "end": "2026-12-31T14:44:27",
-    "exit": "0:0",
-    "jobid": "1513286",
-    "name": "levelb-sample",
     "state": "COMPLETED"
    },
    {
@@ -400,14 +384,6 @@
     "exit": "0:0",
     "jobid": "1513321",
     "name": "levelb-adarq",
-    "state": "COMPLETED"
-   },
-   {
-    "elapsed": "00:00:04",
-    "end": "2026-12-31T14:44:31",
-    "exit": "0:0",
-    "jobid": "1513322",
-    "name": "geneval-prompts",
     "state": "COMPLETED"
    },
    {
@@ -834,7 +810,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "3:43:02",
+    "elapsed": "4:43:54",
     "jobid": "1513290",
     "name": "levelb-sample",
     "nodes": "1",
@@ -844,7 +820,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "5:19:03",
+    "elapsed": "6:19:55",
     "jobid": "1513306",
     "name": "levelb-sample",
     "nodes": "1",
@@ -854,7 +830,7 @@
     "time_limit": "16:00:00"
    },
    {
-    "elapsed": "6:07:50",
+    "elapsed": "7:08:42",
     "jobid": "1513298",
     "name": "levelb-sample",
     "nodes": "1",
@@ -17029,5 +17005,5 @@
    "waiting_for_nodes": null
   }
  },
- "updated": "2027-01-01T13:56:23"
+ "updated": "2027-01-01T14:57:15"
 }
