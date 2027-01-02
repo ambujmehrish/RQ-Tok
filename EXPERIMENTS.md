@@ -4766,3 +4766,15 @@ Ours against the baseline as published: FID −12.03, sFID −26.98, recall +0.1
 
 Running: MJHQ-30K part 1 for the baseline and the fix row; the extension row's DPG-Bench
 images; our MJHQ-30K waits for a GPU (four chains on three GPUs). No failed job. Disk 1,765 GB.
+
+### Status 2027-01-02 08:00 UTC: the cluster runner has not reported since 23:09 UTC on 1 January
+
+- Last runner commit: 00:09 cluster time on 2 January. Nothing since (9 hours); normally
+  there is a heartbeat every hour. All remaining jobs were already submitted to SLURM, so they
+  keep running; only collection and reporting are stalled until the runner is restarted on
+  vhpc01 (`ops/README.md`).
+- State at the last report: MJHQ-30K part 1 running for the baseline (6.1 h in) and the fix
+  row (4.6 h in); our MJHQ-30K part 1 and the extension's DPG-Bench scoring were waiting with
+  reason "Priority" (another user's jobs held the third H200; SLURM's start estimates were
+  10:02 and 10:32 UTC on 2 January). No failed job. Disk 1,765 GB.
+- No new score since the COCO-30k table.
